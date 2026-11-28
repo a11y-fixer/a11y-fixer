@@ -21,6 +21,7 @@ import {
   gatedConfidence,
   ALT_TEXT_CRITERION,
   SEMANTIC_PROPOSAL_SCHEMA,
+  SEMANTIC_QUEUE_THRESHOLD,
   type AltTextProposal,
   type AltTextProposalReport,
 } from '@a11y-fixer/core/semantic';
@@ -84,27 +85,55 @@ export function parseSemanticReport(text: string | null | undefined): AltTextPro
   };
 }
 
+/** The human-facing view of one gated proposal, for the approval queue (PR2). */
+export interface SemanticProposalDraft {
+  subjectKey: string;
+  criterion: string;
+  path: string;
+  locator: string;
+  altText: string;
+  rationale: string;
+  /** Backend-gated confidence (authoritative, in [0,1)). */
+  confidence: number;
+  /** The model's UNTRUSTED self-report, kept for audit + override calibration. */
+  selfReportedConfidence: number;
+  diff: string | null;
+  /** The producing agent + version, for per-model override-rate. */
+  model: string;
+  /** True when the gated confidence >= the queue-admission threshold T. */
+  queued: boolean;
+}
+
+/** A claim draft paired with the human-facing proposal it came from. */
+export interface SemanticDerivation {
+  draft: ClaimDraft;
+  proposal: SemanticProposalDraft;
+}
+
 /**
- * Derive semantic claim drafts from a validated proposal report. `repoId` is the
- * TRUSTED repo id from the webhook (never the report), and `assertedAt` is the
+ * Derive claim drafts + their human-facing proposals from a validated report.
+ * `repoId` is the TRUSTED webhook repo id (never the report); `assertedAt` is the
  * check-run completion time so a redelivered report produces byte-identical claims.
  *
  * Per proposal the backend re-runs the veto floor and gates the confidence. A
  * vetoed or zero-belief proposal produces NO claim — the agent declines and the
  * scanner's deterministic `fail` stands (honest "found, not guessed"). A proposal
  * the agent positively believes resolves 1.1.1 becomes a `semantic` `pass` claim
- * at the gated confidence (< 1); it is never warranted until a human supersedes it.
+ * at the gated confidence (< 1), never warranted until a human supersedes it. The
+ * `queued` flag marks whether it clears the admission threshold T (>= T → shown in
+ * the approval queue; below T → claimed but flagged, not queued).
  */
-export function semanticDerive(
+export function deriveSemantic(
   report: AltTextProposalReport,
   repoId: number,
   assertedAt: string,
-): ClaimDraft[] {
+  threshold: number = SEMANTIC_QUEUE_THRESHOLD,
+): SemanticDerivation[] {
   const assertedBy =
     report.agent && report.agentVersion ? `${report.agent}/${report.agentVersion}` : 'alt-text-agent';
   const level = levelOf(ALT_TEXT_CRITERION);
   if (!level) return []; // criterion not in the 2.2 catalog: can't type a claim
-  const drafts: ClaimDraft[] = [];
+  const out: SemanticDerivation[] = [];
 
   for (const proposal of report.proposals) {
     const veto = altTextVeto({
@@ -114,36 +143,62 @@ export function semanticDerive(
     });
     const confidence = gatedConfidence(proposal.confidence, veto);
     // No positive belief after the veto floor → decline; the deterministic
-    // violation stands, flagged not guessed. (The admission threshold T and the
-    // approval queue are Phase 3 PR2; here we only mint the signed proposal claim.)
+    // violation stands, flagged not guessed.
     if (confidence <= 0) continue;
 
-    drafts.push({
-      body: {
-        subjectKind: 'component',
-        subjectKey: componentSubjectKey(repoId, proposal.path, proposal.locator),
-        criterion: ALT_TEXT_CRITERION,
-        wcagVersion: '2.2',
-        level,
-        state: 'pass',
-        method: 'semantic',
-        confidence,
-        assertedBy,
-        assertedAt,
-      },
-      evidence: {
-        type: 'agent-rationale',
-        producerVersion: assertedBy,
-        blob: {
-          altText: proposal.altText,
-          rationale: proposal.rationale,
-          // The model's UNTRUSTED self-report, kept beside the gated value for audit.
-          selfReportedConfidence: proposal.confidence,
-          diff: proposal.diff ?? null,
+    const subjectKey = componentSubjectKey(repoId, proposal.path, proposal.locator);
+    out.push({
+      draft: {
+        body: {
+          subjectKind: 'component',
+          subjectKey,
+          criterion: ALT_TEXT_CRITERION,
+          wcagVersion: '2.2',
+          level,
+          state: 'pass',
+          method: 'semantic',
+          confidence,
+          assertedBy,
+          assertedAt,
         },
+        evidence: {
+          type: 'agent-rationale',
+          producerVersion: assertedBy,
+          blob: {
+            altText: proposal.altText,
+            rationale: proposal.rationale,
+            selfReportedConfidence: proposal.confidence,
+            diff: proposal.diff ?? null,
+          },
+        },
+      },
+      proposal: {
+        subjectKey,
+        criterion: ALT_TEXT_CRITERION,
+        path: proposal.path,
+        locator: proposal.locator,
+        altText: proposal.altText,
+        rationale: proposal.rationale,
+        confidence,
+        selfReportedConfidence: proposal.confidence,
+        diff: proposal.diff ?? null,
+        model: assertedBy,
+        queued: confidence >= threshold,
       },
     });
   }
 
-  return drafts;
+  return out;
+}
+
+/**
+ * The claim drafts alone (back-compat with the PR1 producer wiring). A thin view
+ * over {@link deriveSemantic}.
+ */
+export function semanticDerive(
+  report: AltTextProposalReport,
+  repoId: number,
+  assertedAt: string,
+): ClaimDraft[] {
+  return deriveSemantic(report, repoId, assertedAt).map(d => d.draft);
 }

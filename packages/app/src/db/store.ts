@@ -307,6 +307,42 @@ export interface SignedClaimRecord {
   keyId: string;
 }
 
+export type SemanticProposalStatus = 'queued' | 'approved' | 'rejected';
+
+/**
+ * A row in the Phase 3 alt-text approval queue: the human-facing view of a signed
+ * `semantic` claim that cleared the admission threshold T. Mirrors the
+ * `semantic_proposals` table. A reviewer's approve/edit mints a `human` claim that
+ * supersedes the claim at `claimId`; a reject records the decision only.
+ */
+export interface SemanticProposalRecord {
+  id: string;
+  repoId: number;
+  installationId: number;
+  /** The signed `semantic` claim this proposal views. Unique (idempotent re-ingest). */
+  claimId: string;
+  subjectKey: string;
+  criterion: string;
+  path: string;
+  locator: string;
+  altText: string;
+  rationale: string;
+  /** Backend-gated confidence (authoritative), strictly below the warranty floor. */
+  confidence: number;
+  /** The model's UNTRUSTED self-report, for audit + override calibration. */
+  selfReportedConfidence: number;
+  diff: string | null;
+  /** Producing agent + version, for per-model override rate. */
+  model: string;
+  status: SemanticProposalStatus;
+  /** The reviewer who decided, or null while queued. */
+  decidedBy: string | null;
+  /** The reviewer's edited alt text, when they edited before approving. */
+  editedValue: string | null;
+  createdAt: string;
+  decidedAt: string | null;
+}
+
 export interface Store {
   /**
    * Idempotency gate keyed by `X-GitHub-Delivery`. Returns true the first time
@@ -422,4 +458,37 @@ export interface Store {
    * ledger verifier and dashboard read-model walk; order is unspecified.
    */
   listSubjectKeys(): Promise<string[]>;
+
+  // --- Semantic approval queue (Phase 3) ----------------------------------
+
+  /**
+   * Insert a queued proposal. Idempotent by `claimId` (a repeat is a no-op), so a
+   * redelivered semantic report never double-queues the same signed claim.
+   */
+  insertSemanticProposal(record: SemanticProposalRecord): Promise<void>;
+  /** Fetch one proposal by id, or null if unknown. */
+  getSemanticProposal(id: string): Promise<SemanticProposalRecord | null>;
+  /**
+   * Proposals for one installation, newest first. `status` filters to one state
+   * (e.g. 'queued' for the review surface); omitted returns all states (the
+   * override-rate read-model reads every decision).
+   */
+  listSemanticProposalsByInstallation(
+    installationId: number,
+    status?: SemanticProposalStatus,
+  ): Promise<SemanticProposalRecord[]>;
+  /**
+   * Record a reviewer's decision on a queued proposal: its new status, the author,
+   * the (optional) edited value, and when. A no-op if the proposal is unknown or
+   * already decided (a decision is final).
+   */
+  recordSemanticProposalDecision(
+    id: string,
+    decision: {
+      status: Exclude<SemanticProposalStatus, 'queued'>;
+      decidedBy: string;
+      editedValue: string | null;
+      decidedAt: string;
+    },
+  ): Promise<void>;
 }

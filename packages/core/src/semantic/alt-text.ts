@@ -27,6 +27,15 @@ export const ALT_TEXT_CRITERION = '1.1.1';
  */
 export const SEMANTIC_MAX_CONFIDENCE = 0.99;
 
+/**
+ * The queue-admission threshold `T` — DISTINCT from the warranty floor `F`. A
+ * proposal with gated confidence >= T enters the human approval queue (with its
+ * diff shown); below T it is an honestly-flagged violation, never queued and
+ * never auto-applied. Conservative to start; it loosens only on override-rate
+ * data (never automatically). See docs/conformance/phase-3-agent-plan.md.
+ */
+export const SEMANTIC_QUEUE_THRESHOLD = 0.5;
+
 /** Alt text may be a short sentence — longer than an aria-label, but still bounded. */
 const MAX_ALT_LENGTH = 250;
 
