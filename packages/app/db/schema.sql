@@ -278,6 +278,47 @@ create table if not exists conformance_subject_head (
   updated_at    timestamptz not null default now()
 );
 
+-- Phase 3: the AI alt-text approval QUEUE. One row per gated semantic proposal
+-- that cleared the admission threshold T. A semantic judgment is below the
+-- warranty floor (F=1.0), so it NEVER auto-applies: a reviewer must approve (or
+-- edit-then-approve), which mints a `human` claim that supersedes the semantic
+-- one; a reject records the decision and the semantic claim stays un-superseded.
+-- The override rate off these rows is the empirical signal that calibrates T.
+-- Design: docs/conformance/phase-3-agent-plan.md.
+create table if not exists semantic_proposals (
+  id                        uuid primary key default gen_random_uuid(),
+  repo_id                   bigint not null references repos(repo_id) on delete cascade,
+  installation_id           bigint not null references installations(installation_id) on delete cascade,
+  -- The signed `semantic` claim this proposal is the human-facing view of. One
+  -- queued proposal per claim keeps a redelivered report idempotent.
+  claim_id                  text not null unique references conformance_claim(id),
+  subject_key               text not null,
+  criterion                 text not null,
+  path                      text not null,
+  locator                   text not null,
+  alt_text                  text not null,
+  rationale                 text not null default '',
+  -- Backend-gated confidence (authoritative); strictly below the warranty floor.
+  confidence                real not null check (confidence >= 0 and confidence < 1),
+  -- The model's UNTRUSTED self-report, kept for audit + override calibration.
+  self_reported_confidence  real not null,
+  diff                      text,
+  -- Producing agent + version, for per-model override rate.
+  model                     text not null default '',
+  status                    text not null default 'queued'
+                              check (status in ('queued', 'approved', 'rejected')),
+  decided_by                uuid references users(id) on delete set null,
+  -- The reviewer's edited alt text, when they edited before approving.
+  edited_value              text,
+  created_at                timestamptz not null default now(),
+  decided_at                timestamptz
+);
+
+create index if not exists semantic_proposals_installation_idx
+  on semantic_proposals (installation_id, status);
+create index if not exists semantic_proposals_model_idx
+  on semantic_proposals (criterion, model);
+
 -- Append-only enforcement at the DB, not just the app: block UPDATE/DELETE on the
 -- claim log. A correction is a NEW claim that supersedes the old one.
 create or replace function conformance_claim_append_only()
@@ -316,6 +357,7 @@ alter table audit_revisions enable row level security;
 alter table conformance_evidence enable row level security;
 alter table conformance_claim enable row level security;
 alter table conformance_subject_head enable row level security;
+alter table semantic_proposals enable row level security;
 
 -- A user sees only their own row and their own installation links.
 create policy users_self_select on users
@@ -391,6 +433,15 @@ create policy criterion_verdicts_member_select on criterion_verdicts
 -- the unguessable public_slug. This policy only governs the dashboard history UI.
 drop policy if exists audit_revisions_member_select on audit_revisions;
 create policy audit_revisions_member_select on audit_revisions
+  for select using (
+    installation_id in (select installation_id from user_installations where user_id = auth.uid())
+  );
+
+-- A user sees an installation's alt-text approval queue only if they are linked to
+-- it. Writes (insert + decision) happen server-side via the service-role key,
+-- which bypasses RLS, so this is select-only like every other dashboard policy.
+drop policy if exists semantic_proposals_member_select on semantic_proposals;
+create policy semantic_proposals_member_select on semantic_proposals
   for select using (
     installation_id in (select installation_id from user_installations where user_id = auth.uid())
   );

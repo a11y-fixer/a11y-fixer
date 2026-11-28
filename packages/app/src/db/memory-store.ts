@@ -11,6 +11,8 @@ import type {
   LicenseRecord,
   RepoRecord,
   ScanRecord,
+  SemanticProposalRecord,
+  SemanticProposalStatus,
   SignedClaimRecord,
   Store,
   SubscriptionRecord,
@@ -40,6 +42,9 @@ export class MemoryStore implements Store {
   readonly claims: SignedClaimRecord[] = [];
   private readonly claimIds = new Set<string>();
   readonly subjectHeads = new Map<string, string>();
+  /** Phase 3 approval queue, in insertion order; deduped by claim id. */
+  readonly semanticProposals: SemanticProposalRecord[] = [];
+  private readonly semanticProposalClaimIds = new Set<string>();
 
   async recordEventOnce(deliveryId: string): Promise<boolean> {
     if (this.deliveries.has(deliveryId)) return false;
@@ -251,5 +256,44 @@ export class MemoryStore implements Store {
 
   async listSubjectKeys(): Promise<string[]> {
     return [...this.subjectHeads.keys()];
+  }
+
+  async insertSemanticProposal(record: SemanticProposalRecord): Promise<void> {
+    if (this.semanticProposalClaimIds.has(record.claimId)) return; // idempotent by claim id
+    this.semanticProposals.push({ ...record });
+    this.semanticProposalClaimIds.add(record.claimId);
+  }
+
+  async getSemanticProposal(id: string): Promise<SemanticProposalRecord | null> {
+    const found = this.semanticProposals.find(p => p.id === id);
+    return found ? { ...found } : null;
+  }
+
+  async listSemanticProposalsByInstallation(
+    installationId: number,
+    status?: SemanticProposalStatus,
+  ): Promise<SemanticProposalRecord[]> {
+    return this.semanticProposals
+      .filter(p => p.installationId === installationId && (status === undefined || p.status === status))
+      .slice()
+      .reverse() // newest first
+      .map(p => ({ ...p }));
+  }
+
+  async recordSemanticProposalDecision(
+    id: string,
+    decision: {
+      status: Exclude<SemanticProposalStatus, 'queued'>;
+      decidedBy: string;
+      editedValue: string | null;
+      decidedAt: string;
+    },
+  ): Promise<void> {
+    const found = this.semanticProposals.find(p => p.id === id);
+    if (!found || found.status !== 'queued') return; // unknown or already decided: a decision is final
+    found.status = decision.status;
+    found.decidedBy = decision.decidedBy;
+    found.editedValue = decision.editedValue;
+    found.decidedAt = decision.decidedAt;
   }
 }
