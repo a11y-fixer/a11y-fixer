@@ -1,3 +1,4 @@
+import type { AltTextProposalDraft } from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 
 /**
@@ -51,11 +52,49 @@ export interface GenerateTextArgs {
 export type GenerateTextFn = (args: GenerateTextArgs) => Promise<{ text: string }>;
 export type ModelFactory = (config: AIConfig) => Promise<LanguageModel> | LanguageModel;
 
+export interface GenerateObjectArgs {
+  model: LanguageModel;
+  prompt: string;
+  /** A plain JSON-schema object; the default impl wraps it with the SDK's `jsonSchema`. */
+  schema: unknown;
+  maxOutputTokens: number;
+}
+
+export type GenerateObjectFn = (args: GenerateObjectArgs) => Promise<{ object: unknown }>;
+
 /** Injection seam for tests — fakes replace the SDK without module mocking. */
 export interface AISDKProviderDeps {
   generateText?: GenerateTextFn;
+  generateObject?: GenerateObjectFn;
   modelFactory?: ModelFactory;
 }
+
+/**
+ * JSON schema for the structured alt-text proposal. Kept as a plain object (not a
+ * zod schema) so the whole structured path stays out of the test import graph —
+ * the default impl wraps it with the SDK's `jsonSchema` at the one dynamic-import
+ * boundary; a test's fake `generateObject` ignores it.
+ */
+const ALT_TEXT_PROPOSAL_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['altText', 'confidence', 'rationale'],
+  properties: {
+    altText: {
+      type: 'string',
+      description: 'Concise, descriptive alt text specific to THIS image, from the context.',
+    },
+    confidence: {
+      type: 'number',
+      description:
+        'Your confidence in [0,1] that this alt text is accurate and specific to this image, scored against: (a) context sufficiency, (b) specificity to this image rather than a generic guess, (c) no filler or hedging. Low when the context is thin.',
+    },
+    rationale: {
+      type: 'string',
+      description: 'One sentence: what in the context supports this alt text (or why you are unsure).',
+    },
+  },
+} as const;
 
 async function defaultModelFactory(config: AIConfig): Promise<LanguageModel> {
   switch (config.provider) {
@@ -87,6 +126,18 @@ async function defaultGenerateText(args: GenerateTextArgs): Promise<{ text: stri
   return { text };
 }
 
+async function defaultGenerateObject(args: GenerateObjectArgs): Promise<{ object: unknown }> {
+  const { generateObject, jsonSchema } = await import('ai');
+  const { model, prompt, maxOutputTokens, schema } = args;
+  const { object } = await generateObject({
+    model,
+    prompt,
+    maxOutputTokens,
+    schema: jsonSchema(schema as Parameters<typeof jsonSchema>[0]),
+  } as unknown as Parameters<typeof generateObject>[0]);
+  return { object };
+}
+
 /**
  * One `AIProvider` for every API-key provider the AI SDK supports. The provider
  * is chosen by {@link AIConfig}, so swapping Claude for OpenAI/Gemini is config,
@@ -96,12 +147,14 @@ async function defaultGenerateText(args: GenerateTextArgs): Promise<{ text: stri
 export class AISDKProvider implements AIProvider {
   private readonly config: AIConfig;
   private readonly generate: GenerateTextFn;
+  private readonly generateObj: GenerateObjectFn;
   private readonly makeModel: ModelFactory;
   private model: LanguageModel | null = null;
 
   constructor(config: AIConfig, deps: AISDKProviderDeps = {}) {
     this.config = config;
     this.generate = deps.generateText ?? defaultGenerateText;
+    this.generateObj = deps.generateObject ?? defaultGenerateObject;
     this.makeModel = deps.modelFactory ?? defaultModelFactory;
   }
 
@@ -160,4 +213,32 @@ export class AISDKProvider implements AIProvider {
       60,
     );
   }
+
+  async proposeAltText(context: string): Promise<AltTextProposalDraft> {
+    const model = await this.getModel();
+    const { object } = await this.generateObj({
+      model,
+      maxOutputTokens: 200,
+      schema: ALT_TEXT_PROPOSAL_SCHEMA,
+      prompt:
+        `Propose alt text for an image, from the surrounding code and context. ` +
+        `Score your own confidence honestly: low when the context does not tell you what the image shows. ` +
+        `Context: ${context}.`,
+    });
+    return narrowAltTextProposal(object);
+  }
+}
+
+/**
+ * Narrow the model's structured output into a well-typed proposal. A model can
+ * return junk under structured output (missing/wrong-typed fields); rather than
+ * trust it, coerce defensively — a bad shape yields an empty/zero proposal the
+ * downstream veto floor rejects, never a thrown error that loses the whole batch.
+ */
+function narrowAltTextProposal(object: unknown): AltTextProposalDraft {
+  const o = (object ?? {}) as Record<string, unknown>;
+  const altText = typeof o.altText === 'string' ? o.altText : '';
+  const rationale = typeof o.rationale === 'string' ? o.rationale : '';
+  const confidence = typeof o.confidence === 'number' && Number.isFinite(o.confidence) ? o.confidence : 0;
+  return { altText, confidence, rationale };
 }

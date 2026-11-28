@@ -136,6 +136,19 @@ describe('claim invariants (claim-model.md)', () => {
     ).toThrow(/human-reviewed/);
   });
 
+  it('forces semantic claims below full confidence (< 1)', () => {
+    // A semantic judgment is probabilistic: it may never look like a certain machine claim.
+    expect(() =>
+      signClaim(body({ method: 'semantic', confidence: 1, state: 'pass' }), PEM, KEY_ID),
+    ).toThrow(/confidence < 1/);
+  });
+
+  it('accepts a semantic claim with confidence < 1', () => {
+    expect(() =>
+      signClaim(body({ method: 'semantic', confidence: 0.8, state: 'pass' }), PEM, KEY_ID),
+    ).not.toThrow();
+  });
+
   it('rejects out-of-range confidence and missing identity', () => {
     expect(() => signClaim(body({ confidence: 1.5 }), PEM, KEY_ID)).toThrow(/confidence/);
     expect(() => signClaim(body({ subjectKey: '' }), PEM, KEY_ID)).toThrow(/subjectKey/);

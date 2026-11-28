@@ -1,0 +1,149 @@
+// Turn an AI alt-text PROPOSAL report into conformance claim drafts — the
+// `semantic`-method analog of ledger-derive.ts (deterministic) and
+// sensor-derive.ts (runtime). The generator (an AI model in the Action) is
+// UNTRUSTED: its report carries a proposal and a SELF-REPORTED confidence, never
+// a verdict the backend must honor. This module is the backend trust gate:
+//   1. it re-validates the proposal shape (rejecting malformed/forged proposals, A9);
+//   2. it RE-APPLIES the deterministic veto floor server-side (the same pure
+//      `altTextVeto` the Action ran), so a confidently-wrong model cannot talk its
+//      way past "it had nothing to go on" — the veto only ever lowers confidence;
+//   3. it emits `semantic` claims with confidence < 1 (claim.ts invariant), which
+//      are categorically below the warranty floor and reach warranted state ONLY
+//      through a superseding `human` claim from the approval queue (PR2).
+//
+// A semantic claim is emitted at (page path, image locator, criterion) granularity
+// on `component:` subjects. See docs/conformance/phase-3-agent-plan.md.
+// Import the proposal contract + veto floor from the PURE `@a11y-fixer/core/semantic`
+// subpath, NOT the main barrel (which pulls in the component scanner a Next.js
+// server bundle can't resolve) — same discipline as sensor-derive.ts.
+import {
+  altTextVeto,
+  gatedConfidence,
+  ALT_TEXT_CRITERION,
+  SEMANTIC_PROPOSAL_SCHEMA,
+  type AltTextProposal,
+  type AltTextProposalReport,
+} from '@a11y-fixer/core/semantic';
+import { componentSubjectKey } from './claim.js';
+import type { ClaimDraft } from './ledger.js';
+import { levelOf } from './wcag-matrix.js';
+
+function isObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null;
+}
+
+/** Strictly validate one proposal (A9). Returns the typed proposal, or null. */
+function parseProposal(v: unknown): AltTextProposal | null {
+  if (!isObject(v)) return null;
+  if (typeof v.path !== 'string' || !v.path) return null;
+  if (typeof v.locator !== 'string' || !v.locator) return null;
+  if (typeof v.altText !== 'string') return null;
+  if (typeof v.confidence !== 'number') return null;
+  if (typeof v.rationale !== 'string') return null;
+  if (typeof v.context !== 'string') return null;
+  if (!(v.filename === null || typeof v.filename === 'string')) return null;
+  const diff = typeof v.diff === 'string' ? v.diff : null;
+  return {
+    path: v.path,
+    locator: v.locator,
+    altText: v.altText,
+    confidence: v.confidence,
+    rationale: v.rationale,
+    context: v.context,
+    filename: v.filename as string | null,
+    diff,
+  };
+}
+
+/**
+ * Parse + validate the proposal report embedded in the check-run output. Returns
+ * null (never throws) for absent/non-JSON/wrong-schema text; proposals that fail
+ * shape validation are dropped individually so one forged proposal can't poison
+ * the rest.
+ */
+export function parseSemanticReport(text: string | null | undefined): AltTextProposalReport | null {
+  if (!text) return null;
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!isObject(raw) || raw.schema !== SEMANTIC_PROPOSAL_SCHEMA) return null;
+  const proposalsRaw = Array.isArray(raw.proposals) ? raw.proposals : [];
+  const proposals: AltTextProposal[] = [];
+  for (const p of proposalsRaw) {
+    const parsed = parseProposal(p);
+    if (parsed) proposals.push(parsed);
+  }
+  return {
+    schema: raw.schema,
+    agent: typeof raw.agent === 'string' ? raw.agent : null,
+    agentVersion: typeof raw.agentVersion === 'string' ? raw.agentVersion : null,
+    proposals,
+  };
+}
+
+/**
+ * Derive semantic claim drafts from a validated proposal report. `repoId` is the
+ * TRUSTED repo id from the webhook (never the report), and `assertedAt` is the
+ * check-run completion time so a redelivered report produces byte-identical claims.
+ *
+ * Per proposal the backend re-runs the veto floor and gates the confidence. A
+ * vetoed or zero-belief proposal produces NO claim — the agent declines and the
+ * scanner's deterministic `fail` stands (honest "found, not guessed"). A proposal
+ * the agent positively believes resolves 1.1.1 becomes a `semantic` `pass` claim
+ * at the gated confidence (< 1); it is never warranted until a human supersedes it.
+ */
+export function semanticDerive(
+  report: AltTextProposalReport,
+  repoId: number,
+  assertedAt: string,
+): ClaimDraft[] {
+  const assertedBy =
+    report.agent && report.agentVersion ? `${report.agent}/${report.agentVersion}` : 'alt-text-agent';
+  const level = levelOf(ALT_TEXT_CRITERION);
+  if (!level) return []; // criterion not in the 2.2 catalog: can't type a claim
+  const drafts: ClaimDraft[] = [];
+
+  for (const proposal of report.proposals) {
+    const veto = altTextVeto({
+      altText: proposal.altText,
+      context: proposal.context,
+      filename: proposal.filename,
+    });
+    const confidence = gatedConfidence(proposal.confidence, veto);
+    // No positive belief after the veto floor → decline; the deterministic
+    // violation stands, flagged not guessed. (The admission threshold T and the
+    // approval queue are Phase 3 PR2; here we only mint the signed proposal claim.)
+    if (confidence <= 0) continue;
+
+    drafts.push({
+      body: {
+        subjectKind: 'component',
+        subjectKey: componentSubjectKey(repoId, proposal.path, proposal.locator),
+        criterion: ALT_TEXT_CRITERION,
+        wcagVersion: '2.2',
+        level,
+        state: 'pass',
+        method: 'semantic',
+        confidence,
+        assertedBy,
+        assertedAt,
+      },
+      evidence: {
+        type: 'agent-rationale',
+        producerVersion: assertedBy,
+        blob: {
+          altText: proposal.altText,
+          rationale: proposal.rationale,
+          // The model's UNTRUSTED self-report, kept beside the gated value for audit.
+          selfReportedConfidence: proposal.confidence,
+          diff: proposal.diff ?? null,
+        },
+      },
+    });
+  }
+
+  return drafts;
+}

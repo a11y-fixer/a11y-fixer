@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
+import type { AltTextProposalDraft } from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 
 export interface CachingProviderOptions {
@@ -59,6 +60,19 @@ export class CachingProvider implements AIProvider {
   suggestAccessibleName(element: string, context: string): Promise<string> {
     const key = this.keyFor('suggestAccessibleName', element, context);
     return this.memoize(key, () => this.delegate.suggestAccessibleName(element, context));
+  }
+
+  /**
+   * Structured alt-text proposal — forwarded to the delegate. The memoize layer
+   * here is string-only, so this path is NOT cached in PR1 (object caching for
+   * proposals is a Phase 3 approval-queue follow-up). Throws if the delegate has
+   * no structured path.
+   */
+  proposeAltText(context: string): Promise<AltTextProposalDraft> {
+    if (!this.delegate.proposeAltText) {
+      throw new Error('CachingProvider: delegate does not support proposeAltText.');
+    }
+    return this.delegate.proposeAltText(context);
   }
 
   /**

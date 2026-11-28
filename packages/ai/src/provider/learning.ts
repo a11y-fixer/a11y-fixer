@@ -1,3 +1,4 @@
+import type { AltTextProposalDraft } from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 import {
   buildExamplePreamble,
@@ -51,6 +52,19 @@ export class LearningProvider implements AIProvider {
   async suggestAccessibleName(element: string, context: string): Promise<string> {
     const value = await this.delegate.suggestAccessibleName(element, this.enrich('name', context));
     return this.record('suggestAccessibleName', value);
+  }
+
+  /**
+   * Structured alt-text proposal. Enriches context with house-style examples like
+   * the string path; the override-metric capture off these proposals is deferred
+   * to the Phase 3 approval queue (PR2). Throws if the underlying provider has no
+   * structured path (feature-detect with `available()`/presence before calling).
+   */
+  async proposeAltText(context: string): Promise<AltTextProposalDraft> {
+    if (!this.delegate.proposeAltText) {
+      throw new Error('LearningProvider: delegate does not support proposeAltText.');
+    }
+    return this.delegate.proposeAltText(this.enrich('alt', context));
   }
 
   /** Generations observed so far this run, for correlation with verified fixes. */

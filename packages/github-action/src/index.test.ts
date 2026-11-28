@@ -18,6 +18,7 @@ const h = vi.hoisted(() => ({
   loadExamples: vi.fn((..._a: unknown[]) => ({}) as Record<string, string[]>),
   writeStore: vi.fn(async (..._a: unknown[]) => {}),
   scanMarkdown: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
+  generateAltTextProposals: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
   // Mutable GitHub context: tests set `ctx.payload` to flip repo visibility or
   // supply a PR. Reset in beforeEach.
   ctx: { repo: { owner: 'o', repo: 'r' }, sha: 'deadbeef', ref: 'refs/heads/main', payload: {} as Record<string, unknown> },
@@ -91,6 +92,9 @@ vi.mock('@a11y-fixer/ai', () => ({
     }
   },
   buildFullRegistry: () => ({ register() {}, applyAll: () => h.applyAll() }),
+  // Phase 3 governed alt-text proposals — stubbed to none so the best-effort
+  // emission path is a clean no-op in these fix-mode tests.
+  generateAltTextProposals: (...a: unknown[]) => h.generateAltTextProposals(...a),
   // The action's `scanAll` wrapper concatenates these onto core's scanSource
   // output only when the `markdown` input is set.
   scanMarkdown: (...a: unknown[]) => h.scanMarkdown(...a),
@@ -208,6 +212,33 @@ describe('github-action fix mode', () => {
     expect(h.prCtor).toHaveBeenCalledWith(
       expect.objectContaining({ owner: 'o', repo: 'r', baseBranch: 'develop' }),
     );
+  });
+
+  it('posts the semantic alt-text proposal check when the agent produces proposals', async () => {
+    h.scan.mockResolvedValueOnce([{}]).mockResolvedValueOnce([{}]);
+    h.applyAll.mockResolvedValue([]);
+    h.generateAltTextProposals.mockResolvedValueOnce([
+      {
+        path: 'src/P.tsx',
+        locator: 'line:12',
+        altText: 'A model in a jacket',
+        confidence: 0.8,
+        rationale: 'product section',
+        context: '<section>jacket</section>\nImage src: jacket.jpg',
+        filename: 'jacket.jpg',
+        diff: '- x\n+ y',
+      },
+    ]);
+    setInputs({ mode: 'fix', dir: '.', 'github-token': 'tok' });
+
+    const { run } = await import('./index.js');
+    await run();
+
+    const semanticPost = h.checksCreate.mock.calls.find(
+      (c) => (c[0] as { name?: string }).name === 'a11y-fixer-semantic',
+    );
+    expect(semanticPost).toBeDefined();
+    expect((semanticPost![0] as { conclusion?: string }).conclusion).toBe('neutral');
   });
 
   it('wires the PR url to the pr-url output and logs the PR lifecycle', async () => {

@@ -17,12 +17,16 @@ import { deriveClaims, type DerivableScan } from '../../conformance/ledger-deriv
 import { writeClaims } from '../../conformance/ledger.js';
 import type { ScanPath } from '../../conformance/evaluated-set.js';
 import { parseSensorReport, sensorDerive } from '../../conformance/sensor-derive.js';
+import { parseSemanticReport, semanticDerive } from '../../conformance/semantic-derive.js';
 
 /** The Check Run name the Action posts; must match github-action `report.ts`. */
 export const A11Y_FIXER_CHECK_NAME = 'a11y-fixer';
 
 /** The Check Run name the runtime sensor posts; must match github-action `sensor-report.ts`. */
 export const A11Y_FIXER_SENSOR_CHECK_NAME = 'a11y-fixer-runtime';
+
+/** The Check Run name the alt-text agent posts; must match github-action `semantic-report.ts`. */
+export const A11Y_FIXER_SEMANTIC_CHECK_NAME = 'a11y-fixer-semantic';
 
 /**
  * Accepted scan-contract schemas. v1 carries violations only (fail-only claims);
@@ -193,7 +197,13 @@ export async function handleCheckRun(
   if (event.action !== 'completed') return;
 
   const run = event.check_run;
-  if (run.name !== A11Y_FIXER_CHECK_NAME && run.name !== A11Y_FIXER_SENSOR_CHECK_NAME) return;
+  if (
+    run.name !== A11Y_FIXER_CHECK_NAME &&
+    run.name !== A11Y_FIXER_SENSOR_CHECK_NAME &&
+    run.name !== A11Y_FIXER_SEMANTIC_CHECK_NAME
+  ) {
+    return;
+  }
 
   const installationId = event.installation?.id;
   if (installationId === undefined) return;
@@ -218,6 +228,31 @@ export async function handleCheckRun(
       }
     } catch (err) {
       console.error('[conformance] runtime claim append failed for check_run', run.id, err);
+    }
+    return;
+  }
+
+  // The alt-text agent posts a separate check carrying UNTRUSTED alt-text proposals
+  // (meaningful-alt is semantic: no deterministic/runtime producer can decide it).
+  // The backend re-applies the veto floor and appends `semantic` claims (confidence
+  // < 1). No scans/violations row. Fatal-safe like the other producer paths.
+  if (run.name === A11Y_FIXER_SEMANTIC_CHECK_NAME) {
+    if (!conformance) return;
+    const semanticReport = parseSemanticReport(run.output?.text);
+    if (!semanticReport) return;
+    try {
+      const assertedAt = run.completed_at ?? now().toISOString();
+      const drafts = semanticDerive(semanticReport, event.repository.id, assertedAt);
+      if (drafts.length > 0) {
+        await writeClaims({
+          store,
+          drafts,
+          signingKeyPem: conformance.signingKeyPem,
+          keyId: conformance.keyId,
+        });
+      }
+    } catch (err) {
+      console.error('[conformance] semantic claim append failed for check_run', run.id, err);
     }
     return;
   }
