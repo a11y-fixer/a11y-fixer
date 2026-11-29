@@ -38,6 +38,23 @@ describe('signLicense (the one true minting algorithm)', () => {
     expect(decoded).toEqual(payload);
   });
 
+  it('stamps `tier` into the payload only for a non-free tier', () => {
+    const now = new Date('2026-01-01T00:00:00Z');
+    const warranted = signLicense({ sub: 'c', days: 30, pem, now, tier: 'warranted' });
+    expect(Object.keys(warranted.payload).sort()).toEqual(['exp', 'sub', 'tier', 'v']);
+    expect(warranted.payload.tier).toBe('warranted');
+
+    // Free and omitted-tier mints carry no `tier` and are byte-identical.
+    const free = signLicense({ sub: 'c', days: 30, pem, now, tier: 'free' });
+    const omitted = signLicense({ sub: 'c', days: 30, pem, now });
+    expect(Object.keys(free.payload).sort()).toEqual(['exp', 'sub', 'v']);
+    expect(free.token).toBe(omitted.token);
+  });
+
+  it('rejects a non-string `tier`', () => {
+    expect(() => signLicense({ sub: 'c', days: 30, pem, tier: 2 as unknown as string })).toThrow(/tier/);
+  });
+
   it('signs the ASCII bytes of the payload segment (verifiable with the matching public key)', () => {
     const { token } = signLicense({ sub: 'customer@example.com', days: 365, pem });
     const [payloadB64, sigB64] = token.split('.');

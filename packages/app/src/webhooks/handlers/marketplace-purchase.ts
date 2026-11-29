@@ -32,6 +32,12 @@ function toRecord(event: MarketplacePurchaseEvent): SubscriptionRecord {
   };
 }
 
+// Note: this only syncs the `subscriptions` row. The installation's license
+// token carries the entitlement tier, but it is minted lazily on dashboard load
+// (see provision.ts), which re-mints when the stored token's tier no longer
+// matches the tier resolved from the subscription — so an upgrade/downgrade here
+// takes effect on the next read without an inline re-mint. Eager re-provisioning
+// on this event is a possible follow-up.
 export async function handleMarketplacePurchase(event: MarketplacePurchaseEvent, store: Store): Promise<void> {
   switch (event.action) {
     case 'purchased':

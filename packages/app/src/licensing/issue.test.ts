@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createPublicKey, generateKeyPairSync, verify as cryptoVerify } from 'node:crypto';
-import { FREE_LICENSE_DAYS, issueFreeLicense } from './issue.js';
+import { FREE_LICENSE_DAYS, issueFreeLicense, issueLicense } from './issue.js';
 
 function keypair() {
   return generateKeyPairSync('ed25519', {
@@ -44,5 +44,23 @@ describe('issueFreeLicense', () => {
     const now = new Date('2026-01-01T00:00:00.000Z');
     const rec = issueFreeLicense({ account: 'a', installationId: 1, signingKeyPem: privateKey, days: 30, now });
     expect(Math.round((new Date(rec.expiresAt).getTime() - now.getTime()) / DAY_MS)).toBe(30);
+  });
+
+  it('issueFreeLicense omits the tier (byte-identical to a pre-tier token)', () => {
+    const { privateKey } = keypair();
+    const now = new Date('2026-01-01T00:00:00.000Z');
+    const free = issueFreeLicense({ account: 'a', installationId: 1, signingKeyPem: privateKey, now });
+    const payload = JSON.parse(Buffer.from(free.token.split('.')[0], 'base64url').toString('utf8'));
+    expect(payload.tier).toBeUndefined();
+  });
+});
+
+describe('issueLicense', () => {
+  it('stamps the warranted tier into the token payload', () => {
+    const { privateKey } = keypair();
+    const now = new Date('2026-01-01T00:00:00.000Z');
+    const rec = issueLicense({ account: 'a', installationId: 1, signingKeyPem: privateKey, tier: 'warranted', now });
+    const payload = JSON.parse(Buffer.from(rec.token.split('.')[0], 'base64url').toString('utf8'));
+    expect(payload.tier).toBe('warranted');
   });
 });

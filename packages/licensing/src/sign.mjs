@@ -60,14 +60,19 @@ export function verifyPayload(bytes, sigB64, pubPem) {
 /**
  * Mints and signs a license token.
  *
- * @param {{ sub: string, days: number, pem: string, now?: Date }} opts
+ * @param {{ sub: string, days: number, pem: string, now?: Date, tier?: string }} opts
  *   - `sub`  customer id / email (the license subject)
  *   - `days` validity window in days from `now` (must be a positive number)
  *   - `pem`  PKCS#8 PEM of the Ed25519 private signing key
  *   - `now`  issuance time; defaults to `new Date()` (injectable for tests)
- * @returns {{ token: string, payload: { v: 1, sub: string, exp: number }, iat: number, exp: number }}
+ *   - `tier` optional entitlement tier (e.g. `'warranted'`). Stamped into the
+ *            payload ONLY when it is a non-empty string other than `'free'`, so
+ *            free-tier tokens stay byte-identical to pre-tier tokens and every
+ *            already-shipped offline verifier (which checks `v`/`sub`/`exp` and
+ *            ignores unknown fields) keeps accepting both.
+ * @returns {{ token: string, payload: { v: 1, sub: string, exp: number, tier?: string }, iat: number, exp: number }}
  */
-export function signLicense({ sub, days, pem, now = new Date() }) {
+export function signLicense({ sub, days, pem, now = new Date(), tier } = {}) {
   if (!sub || typeof sub !== 'string') {
     throw new Error('signLicense: `sub` (customer id/email) is required.');
   }
@@ -78,9 +83,15 @@ export function signLicense({ sub, days, pem, now = new Date() }) {
     throw new Error('signLicense: `pem` signing key is required.');
   }
 
+  if (tier != null && typeof tier !== 'string') {
+    throw new Error('signLicense: `tier` must be a string when provided.');
+  }
+
   const iat = Math.floor(now.getTime() / 1000);
   const exp = iat + Math.round(days * 86400);
-  const payload = { v: 1, sub, exp };
+  // Keep `tier` out of the payload for the free tier so its bytes are identical
+  // to pre-tier tokens; only stamp it for a real (non-free) entitlement.
+  const payload = tier && tier !== 'free' ? { v: 1, sub, exp, tier } : { v: 1, sub, exp };
   const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
 
   // Sign the ASCII bytes of the payload segment — unchanged from the original

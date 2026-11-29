@@ -4,6 +4,8 @@ export interface LicensePayload {
   v: 1;
   sub: string;
   exp: number;
+  /** Entitlement tier; present only for a non-free tier (e.g. `'warranted'`). */
+  tier?: string;
 }
 
 export interface SignLicenseOptions {
@@ -15,6 +17,11 @@ export interface SignLicenseOptions {
   pem: string;
   /** Issuance time; defaults to `new Date()`. Injectable for tests. */
   now?: Date;
+  /**
+   * Entitlement tier to stamp into the payload. Omitted or `'free'` keeps the
+   * token byte-identical to a pre-tier token; any other value is included.
+   */
+  tier?: string;
 }
 
 export interface SignLicenseResult {

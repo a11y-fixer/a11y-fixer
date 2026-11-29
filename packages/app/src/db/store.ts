@@ -413,6 +413,8 @@ export interface Store {
   upsertSubscription(record: SubscriptionRecord): Promise<void>;
   /** Soft-cancel a subscription: set its cancelled timestamp, keep the row. */
   cancelSubscription(accountId: number, cancelledAt: string): Promise<void>;
+  /** The subscription for an account id, or null if none has been recorded. */
+  getSubscription(accountId: number): Promise<SubscriptionRecord | null>;
 
   /** The installation's free-tier license, or null if one hasn't been issued. */
   getLicense(installationId: number): Promise<LicenseRecord | null>;

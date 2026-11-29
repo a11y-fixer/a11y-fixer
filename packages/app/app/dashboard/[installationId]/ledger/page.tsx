@@ -7,6 +7,8 @@ import { notFound } from 'next/navigation';
 import { getSignedInUser } from '../../../lib/auth.js';
 import { serviceRoleStore } from '../../../lib/supabase.js';
 import { authorizeInstallationView } from '../../../../src/auth/installations.js';
+import { isWarranted } from '../../../../src/entitlement/gate.js';
+import { WarrantedUpsell } from '../WarrantedUpsell.js';
 import { conformanceKeyringFromEnv } from '../../../../src/conformance/keyring.js';
 import { buildLedgerReadModel } from '../../../../src/conformance/ledger-verify.js';
 import { flowRegressions } from '../../../../src/conformance/flow-regression.js';
@@ -37,6 +39,10 @@ export default async function LedgerPage({
   const store = serviceRoleStore();
   const viewableIds = await store.listInstallationsForUser(user.id);
   if (!authorizeInstallationView(viewableIds, id)) notFound();
+
+  if (!(await isWarranted(store, id))) {
+    return <WarrantedUpsell installationId={id} feature="Conformance ledger" />;
+  }
 
   const keyring = conformanceKeyringFromEnv();
   if (Object.keys(keyring).length === 0) {

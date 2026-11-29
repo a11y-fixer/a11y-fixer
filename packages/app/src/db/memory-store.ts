@@ -199,6 +199,11 @@ export class MemoryStore implements Store {
     if (existing) existing.cancelledAt = cancelledAt;
   }
 
+  async getSubscription(accountId: number): Promise<SubscriptionRecord | null> {
+    const existing = this.subscriptions.get(accountId);
+    return existing ? { ...existing } : null;
+  }
+
   async getLicense(installationId: number): Promise<LicenseRecord | null> {
     const existing = this.licenses.get(installationId);
     return existing ? { ...existing } : null;

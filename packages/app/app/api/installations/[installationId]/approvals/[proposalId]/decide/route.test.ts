@@ -17,11 +17,12 @@ import {
   ProposalAlreadyDecidedError,
 } from '../../../../../../../src/conformance/approval-service.js';
 
-const { getSignedInUser, listInstallationsForUser, getSemanticProposal, decideProposal } = vi.hoisted(() => ({
+const { getSignedInUser, listInstallationsForUser, getSemanticProposal, decideProposal, isWarranted } = vi.hoisted(() => ({
   getSignedInUser: vi.fn(),
   listInstallationsForUser: vi.fn(),
   getSemanticProposal: vi.fn(),
   decideProposal: vi.fn(),
+  isWarranted: vi.fn(),
 }));
 
 vi.mock('../../../../../../lib/env.js', () => ({ env: { appBaseUrl: () => 'https://app.example.com' } }));
@@ -29,6 +30,7 @@ vi.mock('../../../../../../lib/auth.js', () => ({ getSignedInUser }));
 vi.mock('../../../../../../lib/supabase.js', () => ({
   serviceRoleStore: () => ({ listInstallationsForUser, getSemanticProposal }),
 }));
+vi.mock('../../../../../../../src/entitlement/gate.js', () => ({ isWarranted }));
 vi.mock('../../../../../../../src/conformance/keyring.js', () => ({
   conformanceSigningConfigFromEnv: () => ({ signingKeyPem: 'pem', keyId: 'k' }),
 }));
@@ -87,6 +89,7 @@ describe('POST /api/installations/[installationId]/approvals/[proposalId]/decide
     listInstallationsForUser.mockResolvedValue([42]);
     getSemanticProposal.mockResolvedValue(proposal(42));
     decideProposal.mockResolvedValue({ status: 'approved', humanClaimId: 'h1', edited: false });
+    isWarranted.mockResolvedValue(true);
   });
   afterEach(() => vi.clearAllMocks());
 
@@ -106,6 +109,13 @@ describe('POST /api/installations/[installationId]/approvals/[proposalId]/decide
     listInstallationsForUser.mockResolvedValue([99]);
     const res = await POST(postRequest({ ...ok, fields: { decision: 'approved' } }), params('42', 'p1'));
     expect(res.status).toBe(404);
+    expect(decideProposal).not.toHaveBeenCalled();
+  });
+
+  it('returns 403 when the installation is on the free tier (warranted-tier gate)', async () => {
+    isWarranted.mockResolvedValue(false);
+    const res = await POST(postRequest({ ...ok, fields: { decision: 'approved' } }), params('42', 'p1'));
+    expect(res.status).toBe(403);
     expect(decideProposal).not.toHaveBeenCalled();
   });
 

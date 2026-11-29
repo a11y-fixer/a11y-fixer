@@ -8,6 +8,7 @@ import { serviceRoleStore } from '../../../../../../lib/supabase.js';
 import { env } from '../../../../../../lib/env.js';
 import { isSameOrigin } from '../../../../../../../src/http/same-origin.js';
 import { authorizeInstallationView } from '../../../../../../../src/auth/installations.js';
+import { isWarranted } from '../../../../../../../src/entitlement/gate.js';
 import { conformanceSigningConfigFromEnv } from '../../../../../../../src/conformance/keyring.js';
 import {
   decideProposal,
@@ -40,6 +41,12 @@ export async function POST(
   const viewableIds = await store.listInstallationsForUser(user.id);
   if (!authorizeInstallationView(viewableIds, id)) {
     return new NextResponse('Not found', { status: 404 });
+  }
+
+  // The approval queue is a warranted-tier surface — a free installation may not
+  // record decisions even though its members can view the installation.
+  if (!(await isWarranted(store, id))) {
+    return new NextResponse('Warranted tier required', { status: 403 });
   }
 
   // The proposal must belong to this installation (defense in depth over RLS).

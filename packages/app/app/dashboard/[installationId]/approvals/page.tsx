@@ -8,6 +8,8 @@ import { notFound } from 'next/navigation';
 import { getSignedInUser } from '../../../lib/auth.js';
 import { serviceRoleStore } from '../../../lib/supabase.js';
 import { authorizeInstallationView } from '../../../../src/auth/installations.js';
+import { isWarranted } from '../../../../src/entitlement/gate.js';
+import { WarrantedUpsell } from '../WarrantedUpsell.js';
 import { overrideRates } from '../../../../src/conformance/approval-service.js';
 
 export const dynamic = 'force-dynamic';
@@ -39,6 +41,10 @@ export default async function ApprovalsPage({
   const store = serviceRoleStore();
   const viewableIds = await store.listInstallationsForUser(user.id);
   if (!authorizeInstallationView(viewableIds, id)) notFound();
+
+  if (!(await isWarranted(store, id))) {
+    return <WarrantedUpsell installationId={id} feature="Alt-text approval queue" />;
+  }
 
   const [queued, all, repos] = await Promise.all([
     store.listSemanticProposalsByInstallation(id, 'queued'),
