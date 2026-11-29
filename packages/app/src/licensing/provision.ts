@@ -6,7 +6,9 @@
 // no webhook replay or backfill job. Idempotent: once stored, the same token is
 // returned until it nears expiry.
 import type { LicenseRecord, Store } from '../db/store.js';
-import { issueFreeLicense } from './issue.js';
+import { installationTier } from '../entitlement/gate.js';
+import { tierFromToken } from '../entitlement/tier.js';
+import { issueLicense } from './issue.js';
 
 export interface ProvisionLicenseOptions {
   installationId: number;
@@ -24,18 +26,22 @@ export const RENEW_WITHIN_DAYS = 30;
 
 /**
  * Returns a valid license for the installation, minting + persisting one if none
- * exists or the stored one is within `renewWithinDays` of expiry.
+ * exists, the stored one is within `renewWithinDays` of expiry, or its stamped
+ * tier no longer matches the installation's current entitlement (so an upgrade
+ * or downgrade is reflected on the next read without waiting for expiry).
  */
 export async function getOrCreateInstallationLicense(
   store: Store,
   { installationId, account, signingKeyPem, renewWithinDays = RENEW_WITHIN_DAYS, now = new Date() }: ProvisionLicenseOptions,
 ): Promise<LicenseRecord> {
+  const tier = await installationTier(store, installationId, now);
+
   const existing = await store.getLicense(installationId);
-  if (existing && !isExpiringSoon(existing, renewWithinDays, now)) {
+  if (existing && !isExpiringSoon(existing, renewWithinDays, now) && tierFromToken(existing.token) === tier) {
     return existing;
   }
 
-  const record = issueFreeLicense({ account, installationId, signingKeyPem, now });
+  const record = issueLicense({ account, installationId, signingKeyPem, tier, now });
   await store.upsertLicense(record);
   return record;
 }

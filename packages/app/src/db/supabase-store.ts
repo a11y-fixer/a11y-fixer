@@ -452,6 +452,28 @@ export class SupabaseStore implements Store {
     throwOn(error, 'cancelSubscription');
   }
 
+  async getSubscription(accountId: number): Promise<SubscriptionRecord | null> {
+    const { data, error } = await this.db
+      .from('subscriptions')
+      .select()
+      .eq('account_id', accountId);
+    throwOn(error, 'getSubscription');
+    const row = (data ?? [])[0] as Record<string, unknown> | undefined;
+    if (!row) return null;
+    return {
+      accountId: row.account_id as number,
+      account: row.account as string,
+      planId: row.plan_id as number,
+      planName: row.plan_name as string,
+      monthlyPriceInCents: row.monthly_price_in_cents as number,
+      unitCount: row.unit_count as number,
+      onFreeTrial: row.on_free_trial as boolean,
+      freeTrialEndsOn: (row.free_trial_ends_on as string | null) ?? null,
+      nextBillingDate: (row.next_billing_date as string | null) ?? null,
+      cancelledAt: (row.cancelled_at as string | null) ?? null,
+    };
+  }
+
   async getLicense(installationId: number): Promise<LicenseRecord | null> {
     const { data, error } = await this.db
       .from('licenses')

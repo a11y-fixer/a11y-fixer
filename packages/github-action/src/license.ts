@@ -29,19 +29,34 @@ export interface LicenseResult {
   subject?: string;
   /** Expiry as a unix timestamp (seconds) when present. */
   expires?: number;
+  /**
+   * Entitlement tier from the token payload, when present. Read-through only:
+   * the Action is free for everyone (open-core), so it never gates behavior on
+   * this — it's surfaced for diagnostics/telemetry. A token minted before tiers
+   * existed, or a free-tier token, has no `tier` field and this is undefined.
+   */
+  tier?: string;
 }
 
 interface LicensePayload {
   v: number;
   sub: string;
   exp: number;
+  /** Optional entitlement tier; absent on free-tier and pre-tier tokens. */
+  tier?: string;
 }
 
 /**
  * Verifies a license key against the embedded public key and expiry.
- * `now` is injectable for testing; defaults to the current time.
+ * `now` is injectable for testing; defaults to the current time. `publicKeyPem`
+ * is an injection seam for tests only — production always verifies against the
+ * embedded key; the Action never passes it.
  */
-export function verifyLicenseKey(key: string | undefined, now: Date = new Date()): LicenseResult {
+export function verifyLicenseKey(
+  key: string | undefined,
+  now: Date = new Date(),
+  publicKeyPem: string = LICENSE_PUBLIC_KEY_PEM,
+): LicenseResult {
   if (!key || !key.trim()) {
     return { valid: false, reason: 'No license key provided' };
   }
@@ -54,7 +69,7 @@ export function verifyLicenseKey(key: string | undefined, now: Date = new Date()
 
   let signatureOk: boolean;
   try {
-    const publicKey = createPublicKey(LICENSE_PUBLIC_KEY_PEM);
+    const publicKey = createPublicKey(publicKeyPem);
     signatureOk = cryptoVerify(
       null,
       Buffer.from(payloadB64, 'ascii'),
@@ -85,5 +100,11 @@ export function verifyLicenseKey(key: string | undefined, now: Date = new Date()
     return { valid: false, reason: `License key expired on ${when}`, subject: payload.sub, expires: payload.exp };
   }
 
-  return { valid: true, subject: payload.sub, expires: payload.exp };
+  const result: LicenseResult = { valid: true, subject: payload.sub, expires: payload.exp };
+  // Surface the tier only when the payload carries a non-empty string; absence
+  // means free tier. Never affects `valid` — unknown fields are ignored.
+  if (typeof payload.tier === 'string' && payload.tier) {
+    result.tier = payload.tier;
+  }
+  return result;
 }

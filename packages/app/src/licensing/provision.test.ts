@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { generateKeyPairSync } from 'node:crypto';
 import { MemoryStore } from '../db/memory-store.js';
 import { getOrCreateInstallationLicense, RENEW_WITHIN_DAYS } from './provision.js';
+import { tierFromToken, WARRANTED_PLAN_IDS } from '../entitlement/tier.js';
+import type { SubscriptionRecord } from '../db/store.js';
 
 const { privateKey: signingKeyPem } = generateKeyPairSync('ed25519', {
   privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
@@ -42,5 +44,41 @@ describe('getOrCreateInstallationLicense', () => {
     expect(renewed.token).not.toBe(first.token);
     expect(renewed.issuedAt).toBe(nearExpiry.toISOString());
     expect(await store.getLicense(7)).toEqual(renewed);
+  });
+
+  const WARRANTED_PLAN = 9001;
+  function warrantedSub(accountId: number): SubscriptionRecord {
+    return {
+      accountId,
+      account: 'acme',
+      planId: WARRANTED_PLAN,
+      planName: 'Warranted SLA',
+      monthlyPriceInCents: 50000,
+      unitCount: 1,
+      onFreeTrial: false,
+      freeTrialEndsOn: null,
+      nextBillingDate: null,
+      cancelledAt: null,
+    };
+  }
+
+  it('mints a warranted token for a warranted installation, and re-mints to free when the subscription lapses', async () => {
+    const store = new MemoryStore();
+    await store.upsertInstallation({ installationId: 7, account: 'acme', accountId: 100, suspendedAt: null });
+    await store.upsertSubscription(warrantedSub(100));
+    (WARRANTED_PLAN_IDS as Set<number>).add(WARRANTED_PLAN);
+    try {
+      const warranted = await getOrCreateInstallationLicense(store, { installationId: 7, account: 'acme', signingKeyPem });
+      expect(tierFromToken(warranted.token)).toBe('warranted');
+
+      // Cancel the subscription: the stored token is nowhere near expiry, but its
+      // stamped tier no longer matches the resolved (free) tier, so it re-mints.
+      await store.cancelSubscription(100, '2000-01-01T00:00:00.000Z');
+      const downgraded = await getOrCreateInstallationLicense(store, { installationId: 7, account: 'acme', signingKeyPem });
+      expect(tierFromToken(downgraded.token)).toBe('free');
+      expect(downgraded.token).not.toBe(warranted.token);
+    } finally {
+      (WARRANTED_PLAN_IDS as Set<number>).delete(WARRANTED_PLAN);
+    }
   });
 });

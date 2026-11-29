@@ -44,4 +44,23 @@ describe('minting ↔ Action verify contract', () => {
     const { token } = signLicense({ sub: 'customer@example.com', days: 365, pem });
     expect(verifyLicenseKey(token).valid).toBe(false);
   });
+
+  it('round-trips the entitlement tier: a warranted token verifies and surfaces tier', () => {
+    const { token } = signLicense({ sub: 'customer@example.com', days: 365, pem, tier: 'warranted' });
+    const res = verifyLicenseKey(token, undefined, publicPem);
+    expect(res.valid).toBe(true);
+    expect(res.tier).toBe('warranted');
+  });
+
+  it('keeps free-tier and pre-tier tokens accepted with no tier field', () => {
+    // A free-tier mint (tier omitted) must stay byte-identical to a pre-tier
+    // token: same structural gates pass, and the verifier reports no tier.
+    const now = new Date('2026-01-01T00:00:00.000Z');
+    const free = signLicense({ sub: 'customer@example.com', days: 365, pem, now }).token;
+    const alsoFree = signLicense({ sub: 'customer@example.com', days: 365, pem, now, tier: 'free' }).token;
+    expect(free).toBe(alsoFree);
+    const res = verifyLicenseKey(free, now, publicPem);
+    expect(res.valid).toBe(true);
+    expect(res.tier).toBeUndefined();
+  });
 });
