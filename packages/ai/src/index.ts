@@ -49,5 +49,7 @@ export { MarkdownAltTextFixer } from './fixers/markdown-alt-text.js';
 export { MarkdownLinkTextFixer } from './fixers/markdown-link-text.js';
 
 export { buildFullRegistry } from './fixers/registry.js';
+export { generateAltTextProposals } from './fixers/alt-text-proposal.js';
+export type { ProposalDeps } from './fixers/alt-text-proposal.js';
 
 export { scanMarkdown } from '@a11y-fixer/core';

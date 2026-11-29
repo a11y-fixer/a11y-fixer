@@ -2,11 +2,12 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { generateKeyPairSync } from 'node:crypto';
 import { MemoryStore } from '../db/memory-store.js';
 import { writeClaims } from './ledger.js';
-import { auditSubjectKey, type PublicKeyring } from './claim.js';
+import { auditSubjectKey, componentSubjectKey, type PublicKeyring } from './claim.js';
 import type { ReconciledCriterion } from './reconcile.js';
 import type { VerdictValue, VerdictSource } from '../db/store.js';
 import {
   claimStateForVerdict,
+  isWarrantableMethod,
   reconciledToClaimDrafts,
   verifyAuditWarranty,
   type WarrantyBacking,
@@ -98,6 +99,69 @@ describe('reconciledToClaimDrafts', () => {
       PUBLISHED_AT,
     );
     expect(drafts.map(d => d.body.criterion)).toEqual(['1.3.1']);
+  });
+
+  it('only ever emits human-method warranty drafts', () => {
+    const drafts = reconciledToClaimDrafts(
+      REPO,
+      'abc123',
+      [rc('1.1.1', 'supports', 'human'), rc('1.3.1', 'supports', 'human')],
+      PUBLISHED_AT,
+    );
+    expect(drafts.length).toBeGreaterThan(0);
+    expect(drafts.every(d => d.body.method === 'human')).toBe(true);
+  });
+});
+
+describe('isWarrantableMethod — the F=1.0 enforcement', () => {
+  it('admits only human-attested claims directly into warranty scope', () => {
+    expect(isWarrantableMethod('human')).toBe(true);
+    expect(isWarrantableMethod('semantic')).toBe(false);
+    expect(isWarrantableMethod('deterministic')).toBe(false);
+    expect(isWarrantableMethod('runtime')).toBe(false);
+  });
+});
+
+describe('semantic claims never enter the warranted set directly', () => {
+  it('keeps a semantic component claim off the audit (warranty) subject chain', async () => {
+    const store = new MemoryStore();
+    // A semantic agent proposal on a component subject (confidence < 1).
+    await writeClaims({
+      store,
+      drafts: [
+        {
+          body: {
+            subjectKind: 'component',
+            subjectKey: componentSubjectKey(REPO, 'src/Product.tsx', 'line:12'),
+            criterion: '1.1.1',
+            wcagVersion: '2.2',
+            level: 'A',
+            state: 'pass',
+            method: 'semantic',
+            confidence: 0.82,
+            assertedBy: 'alt-text-agent@1',
+            assertedAt: PUBLISHED_AT,
+          },
+          evidence: { type: 'agent-rationale', producerVersion: 'alt-text-agent@1', blob: { altText: 'x' } },
+        },
+      ],
+      signingKeyPem: PEM,
+      keyId: KEY_ID,
+    });
+    // A published audit's human warranty claims on the audit subject.
+    await writeClaims({
+      store,
+      drafts: reconciledToClaimDrafts(REPO, 'abc123', [rc('1.1.1', 'supports', 'human')], PUBLISHED_AT),
+      signingKeyPem: PEM,
+      keyId: KEY_ID,
+    });
+
+    const warranted = await store.listClaims(SUBJECT);
+    // The warranty subject carries only human claims — the semantic one is on a
+    // different (component) subject and never warrants on its own.
+    expect(warranted.every(c => c.method === 'human')).toBe(true);
+    const semantic = await store.listClaims(componentSubjectKey(REPO, 'src/Product.tsx', 'line:12'));
+    expect(semantic.map(c => c.method)).toEqual(['semantic']);
   });
 });
 

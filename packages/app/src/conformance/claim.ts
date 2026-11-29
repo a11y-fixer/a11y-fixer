@@ -166,6 +166,14 @@ function assertWellFormed(body: ClaimBody): void {
   if (body.method === 'semantic' && body.state === 'human-reviewed') {
     throw new Error('claim: semantic method cannot assert human-reviewed.');
   }
+  // Invariant (semantic producer): a semantic judgment is probabilistic — it must
+  // assert confidence < 1, the symmetric counterpart to the deterministic pin. This
+  // makes the semantic producer STRUCTURALLY unable to mint a certain-looking machine
+  // claim: a semantic claim is categorically below the warranty floor (F = 1.0) and
+  // reaches warranted state only through a superseding `human` claim, never on its own.
+  if (body.method === 'semantic' && body.confidence >= 1) {
+    throw new Error('claim: semantic method must assert confidence < 1.');
+  }
   // Invariant (runtime producer): a runtime claim that DIRECTLY observes an
   // outcome (pass/fail) asserts full confidence — the sensor saw the DOM change
   // or it did not; there is no partial belief. Sampled inference (anything other

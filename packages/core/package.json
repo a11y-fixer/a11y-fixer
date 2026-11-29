@@ -18,6 +18,10 @@
     "./sensor": {
       "import": "./dist/sensor/index.js",
       "types": "./dist/sensor/index.d.ts"
+    },
+    "./semantic": {
+      "import": "./dist/semantic/index.js",
+      "types": "./dist/semantic/index.d.ts"
     }
   },
   "files": [

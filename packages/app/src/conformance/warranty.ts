@@ -12,7 +12,7 @@
 //     the frozen snapshot still agrees with the signed claims, so tampering
 //     either the snapshot or a claim voids the warranty.
 // Design: docs/conformance/phase-1-ledger-plan.md.
-import type { ClaimState, PublicKeyring, SignedClaim } from './claim.js';
+import type { ClaimMethod, ClaimState, PublicKeyring, SignedClaim } from './claim.js';
 import { auditSubjectKey } from './claim.js';
 import type { Store, VerdictValue } from '../db/store.js';
 import type { ReconciledCriterion } from './reconcile.js';
@@ -48,11 +48,30 @@ export function claimStateForVerdict(verdict: VerdictValue): ClaimState | null {
 /** Fixed producer id for warranty claims (the reviewed audit, not the scanner). */
 export const WARRANTY_ASSERTED_BY = 'conformance-audit';
 
+/** The only claim method that enters the published/warranted state directly. */
+export const WARRANTABLE_METHOD: ClaimMethod = 'human';
+
+/**
+ * Is a claim method directly eligible for the published/warranted state? Only
+ * `human` is. A probabilistic `semantic` judgment — and, at the PUBLISH layer, a
+ * `deterministic`/`runtime` machine fact — never warrants on its own: a semantic
+ * `pass` reaches warranty scope ONLY through the `human` claim that supersedes it
+ * (per the warranty floor F = 1.0; see docs/conformance/phase-3-agent-plan.md).
+ * This is the reconcile/warranty-layer enforcement the Phase 3 spike requires —
+ * NOT an entry in `evaluated-set.ts`'s pass-eligibility allowlists.
+ */
+export function isWarrantableMethod(method: ClaimMethod): boolean {
+  return method === WARRANTABLE_METHOD;
+}
+
 /**
  * Derive the signed-claim drafts that back a published audit: one `human`-method
  * claim per human-reviewed criterion with a warrantable verdict. Machine-sourced
  * rows are intentionally excluded — the warranty covers only what a person
  * attested; the scanner's own per-page claims already record the automated layer.
+ * A `semantic` agent proposal is categorically excluded here: it lives on a
+ * `component` subject with `method:'semantic'`, so it can only reach the warranted
+ * state as the `human` claim a reviewer writes to supersede it (the approval queue).
  */
 export function reconciledToClaimDrafts(
   repoId: number,
@@ -69,6 +88,12 @@ export function reconciledToClaimDrafts(
     if (r.level !== 'A' && r.level !== 'AA') continue;
     const state = claimStateForVerdict(r.verdict);
     if (!state) continue;
+    const method: ClaimMethod = 'human';
+    // Defensive: the warranted set is human-attested ONLY. Guard the invariant
+    // here so a future edit can't silently warrant a semantic/machine verdict.
+    if (!isWarrantableMethod(method)) {
+      throw new Error('warranty: only human-attested verdicts are directly warrantable.');
+    }
     drafts.push({
       body: {
         subjectKind: 'flow',
@@ -77,7 +102,7 @@ export function reconciledToClaimDrafts(
         wcagVersion: '2.2',
         level: r.level,
         state,
-        method: 'human',
+        method,
         confidence: 1,
         assertedBy: WARRANTY_ASSERTED_BY,
         assertedAt: publishedAt,

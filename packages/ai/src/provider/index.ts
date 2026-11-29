@@ -1,3 +1,5 @@
+import type { AltTextProposalDraft } from '@a11y-fixer/core/semantic';
+
 export interface AIProvider {
   available(): boolean;
   describeImage(imageBuffer: Buffer, context: string): Promise<string>;
@@ -6,4 +8,13 @@ export interface AIProvider {
   rewriteLinkText(current: string, context: string): Promise<string>;
   /** A short accessible name (for aria-label) for a control, from markup + context. */
   suggestAccessibleName(element: string, context: string): Promise<string>;
+  /**
+   * Structured alt-text PROPOSAL: `{ altText, confidence, rationale }` via the
+   * model's structured-output path, for the Phase 3 semantic producer. Optional —
+   * only the real SDK provider (and its wrappers) implement it; the string
+   * generators above are unaffected. The returned `confidence` is the model's
+   * UNTRUSTED self-report; the deterministic veto floor + backend gate decide the
+   * authoritative value (see `@a11y-fixer/core/semantic`).
+   */
+  proposeAltText?(context: string): Promise<AltTextProposalDraft>;
 }

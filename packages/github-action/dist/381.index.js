@@ -73,6 +73,7 @@ __webpack_require__.d(__webpack_exports__, {
   J6: () => (/* binding */ isSameOrigin),
   mg: () => (/* binding */ isUint8Array),
   qs: () => (/* binding */ isUrlSupported),
+  Og: () => (/* binding */ jsonSchema),
   ID: () => (/* binding */ lazySchema),
   WL: () => (/* binding */ loadApiKey),
   x3: () => (/* binding */ loadOptionalSetting),
@@ -112,7 +113,7 @@ __webpack_require__.d(__webpack_exports__, {
   C_: () => (/* binding */ zodSchema)
 });
 
-// UNUSED EXPORTS: DelayedPromise, EventSourceParserStream, SerializationError, VERSION, WORKFLOW_DESERIALIZE, WORKFLOW_SERIALIZE, convertImageModelFileToDataUri, createStatusCodeErrorResponseHandler, createTextOutputCapture, dynamicTool, experimental_parseSpeechStreamClientFrame, experimental_parseTranscriptionStreamClientFrame, experimental_serializeSpeechStreamPart, experimental_serializeTranscriptionStreamPart, extractLines, extractResponseHeaders, fetchWithValidatedEndpoint, fetchWithValidatedRedirects, getErrorMessage, getWebSocketConstructor, injectJsonInstructionIntoMessages, isBrowserRuntime, isParsableJson, isValidHostnamePart, jsonSchema, loadSetting, readWebSocketMessageText, stripFileExtension, tool, validateDownloadUrl
+// UNUSED EXPORTS: DelayedPromise, EventSourceParserStream, SerializationError, VERSION, WORKFLOW_DESERIALIZE, WORKFLOW_SERIALIZE, convertImageModelFileToDataUri, createStatusCodeErrorResponseHandler, createTextOutputCapture, dynamicTool, experimental_parseSpeechStreamClientFrame, experimental_parseTranscriptionStreamClientFrame, experimental_serializeSpeechStreamPart, experimental_serializeTranscriptionStreamPart, extractLines, extractResponseHeaders, fetchWithValidatedEndpoint, fetchWithValidatedRedirects, getErrorMessage, getWebSocketConstructor, injectJsonInstructionIntoMessages, isBrowserRuntime, isParsableJson, isValidHostnamePart, loadSetting, readWebSocketMessageText, stripFileExtension, tool, validateDownloadUrl
 
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.39/node_modules/@ai-sdk/provider/dist/index.js
 var dist = __webpack_require__(30647);
@@ -5681,6 +5682,7 @@ function stringifyWithBigIntAndCycles(value) {
 /* harmony export */   Uc: () => (/* binding */ ExtractionUnsupportedFieldTypeError),
 /* harmony export */   b8: () => (/* binding */ UnsupportedFunctionalityError),
 /* harmony export */   bD: () => (/* binding */ AISDKError),
+/* harmony export */   cj: () => (/* binding */ isJSONArray),
 /* harmony export */   eM: () => (/* binding */ NoSuchModelError),
 /* harmony export */   hL: () => (/* binding */ APICallError),
 /* harmony export */   iM: () => (/* binding */ TypeValidationError),
@@ -5690,7 +5692,7 @@ function stringifyWithBigIntAndCycles(value) {
 /* harmony export */   vb: () => (/* binding */ NoSuchProviderReferenceError),
 /* harmony export */   xn: () => (/* binding */ InvalidResponseDataError)
 /* harmony export */ });
-/* unused harmony exports Experimental_DecisionRefusalError, Experimental_EvaluationUnsupportedQuestionTypeError, Experimental_ExtractionRefusalError, LoadSettingError, NoContentGeneratedError, isJSONArray, isJSONValue */
+/* unused harmony exports Experimental_DecisionRefusalError, Experimental_EvaluationUnsupportedQuestionTypeError, Experimental_ExtractionRefusalError, LoadSettingError, NoContentGeneratedError, isJSONValue */
 //#region src/errors/ai-sdk-error.ts
 /**
 * Symbol used for identifying AI SDK Error instances.

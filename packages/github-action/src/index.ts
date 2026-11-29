@@ -9,7 +9,7 @@ import {
   runRouteSensor,
 } from '@a11y-fixer/core';
 import type { A11yViolation, FixResult } from '@a11y-fixer/core';
-import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown } from '@a11y-fixer/ai';
+import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, generateAltTextProposals } from '@a11y-fixer/ai';
 import type { CookieParam } from 'puppeteer-core';
 import { scanWithCookies } from './cookies-scanner.js';
 import { verifyLicenseKey } from './license.js';
@@ -35,6 +35,7 @@ import {
 } from './report.js';
 import { uploadSarif, type SarifOctokitLike } from './sarif.js';
 import { postSensorCheckRun } from './sensor-report.js';
+import { postSemanticCheckRun } from './semantic-report.js';
 import { sendTelemetry, runtimeContext } from './telemetry.js';
 import path from 'node:path';
 import { stat } from 'node:fs/promises';
@@ -506,6 +507,31 @@ export async function run(): Promise<void> {
       const registry = buildFullRegistry(aiProvider, rootDir);
 
       const before = await scanAll(rootDir, { html, markdown, components });
+
+      // Phase 3 governed path: emit confidence-scored alt-text PROPOSALS for human
+      // approval. Unlike the auto-applying AltTextFixer, these are NEVER written to
+      // the warranted state here — they go to the dashboard approval queue, and the
+      // backend mints a `semantic` claim a human must supersede. Runs BEFORE applyAll
+      // mutates source (so it reads the original markup) and is fully best-effort:
+      // a failure never affects the fix run. See docs/conformance/phase-3-agent-plan.md.
+      if (githubToken) {
+        try {
+          const proposals = await generateAltTextProposals(before, aiProvider);
+          if (proposals.length > 0) {
+            const octokit = github.getOctokit(githubToken) as unknown as OctokitLike;
+            const { owner, repo } = github.context.repo;
+            await postSemanticCheckRun(octokit, { owner, repo, sha: reportHeadSha() }, proposals, {
+              prNumber: pullRequestNumber() ?? null,
+            });
+            core.info(`Alt-text agent: ${proposals.length} proposal(s) posted for human review.`);
+          }
+        } catch (err) {
+          core.warning(
+            `Alt-text proposal emission failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+      }
+
       // Capture pre-fix file contents so any fix we can't verify is reverted
       // cleanly rather than shipped. Must happen before applyAll mutates disk.
       const snapshot = await snapshotFiles(before);

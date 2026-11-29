@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import {
   AISDKProvider,
   type AIConfig,
+  type GenerateObjectArgs,
   type GenerateTextArgs,
 } from './ai-sdk.js';
 
@@ -94,5 +95,33 @@ describe('AISDKProvider', () => {
     await provider.suggestAltText('b');
 
     expect(modelFactory).toHaveBeenCalledTimes(1);
+  });
+
+  it('proposeAltText returns the structured {altText, confidence, rationale} via generateObject', async () => {
+    const generateObject = vi.fn(async (_a: GenerateObjectArgs) => ({
+      object: { altText: 'A model wearing the jacket', confidence: 0.82, rationale: 'The surrounding section is a product listing.' },
+    }));
+    const provider = new AISDKProvider(cfg(), { modelFactory: async () => FAKE_MODEL, generateObject });
+
+    const proposal = await provider.proposeAltText('<section class="product"><img src="m.jpg"></section>');
+
+    expect(proposal).toEqual({
+      altText: 'A model wearing the jacket',
+      confidence: 0.82,
+      rationale: 'The surrounding section is a product listing.',
+    });
+    const args = generateObject.mock.calls[0][0];
+    expect(args.model).toBe(FAKE_MODEL);
+    expect(args.maxOutputTokens).toBe(200);
+    expect(args.prompt).toContain('Context: <section');
+    // A plain JSON schema is passed (not a zod schema), keeping the SDK out of the test graph.
+    expect((args.schema as { required: string[] }).required).toEqual(['altText', 'confidence', 'rationale']);
+  });
+
+  it('proposeAltText defensively coerces a malformed model object to a veto-able proposal', async () => {
+    const generateObject = vi.fn(async () => ({ object: { altText: 123, confidence: 'high' } }));
+    const provider = new AISDKProvider(cfg(), { modelFactory: async () => FAKE_MODEL, generateObject });
+
+    expect(await provider.proposeAltText('ctx')).toEqual({ altText: '', confidence: 0, rationale: '' });
   });
 });

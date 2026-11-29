@@ -724,10 +724,12 @@ function isExpired(token, bufferMs = 0) {
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
-  generateText: () => (/* binding */ generateText)
+  generateObject: () => (/* binding */ generateObject),
+  generateText: () => (/* binding */ generateText),
+  jsonSchema: () => (/* reexport */ dist/* jsonSchema */.Og)
 });
 
-// UNUSED EXPORTS: AISDKError, AI_SDK_TELEMETRY_TRACING_CHANNEL, APICallError, AbstractChat, DefaultChatTransport, DefaultGeneratedFile, DirectChatTransport, DownloadError, EmptyResponseBodyError, Experimental_AbstractRealtimeSession, Experimental_Agent, Experimental_DecisionRefusalError, Experimental_DecisionUnsupportedQuestionTypeError, Experimental_EvaluationUnsupportedQuestionTypeError, Experimental_ExtractionRefusalError, Experimental_ExtractionUnsupportedFieldTypeError, HttpChatTransport, InvalidArgumentError, InvalidDataContentError, InvalidMessageRoleError, InvalidPromptError, InvalidResponseDataError, InvalidStreamPartError, InvalidToolApprovalError, InvalidToolApprovalSignatureError, InvalidToolInputError, JSONParseError, JsonToSseTransformStream, LoadAPIKeyError, LoadSettingError, MessageConversionError, MissingToolResultsError, NoContentGeneratedError, NoImageGeneratedError, NoObjectGeneratedError, NoOutputGeneratedError, NoSpeechGeneratedError, NoSuchModelError, NoSuchProviderError, NoSuchProviderReferenceError, NoSuchToolError, NoTranscriptGeneratedError, NoTranslationGeneratedError, NoVideoGeneratedError, Output, RetryError, SerialJobExecutor, StreamProviderError, TextStreamChatTransport, TooManyEmbeddingValuesForCallError, ToolCallNotFoundForApprovalError, ToolCallRepairError, ToolChoiceViolationError, ToolLoopAgent, TypeValidationError, UIMessageStreamError, UI_MESSAGE_STREAM_HEADERS, UnsupportedFunctionalityError, UnsupportedModelVersionError, WebSocketChatTransport, addToolInputExamplesMiddleware, asSchema, assistantModelMessageSchema, callCompletionApi, consumeStream, convertDataContentToBase64String, convertFileListToFileUIParts, convertToModelMessages, cosineSimilarity, createAgentUIStream, createAgentUIStreamResponse, createDownload, createGateway, createIdGenerator, createProviderRegistry, createTextStreamResponse, createUIMessageStream, createUIMessageStreamResponse, customProvider, defaultEmbeddingSettingsMiddleware, defaultInstructionsMiddleware, defaultSettingsMiddleware, detectToolDrift, dynamicTool, embed, embedMany, experimental_cancelBatch, experimental_createProviderRegistry, experimental_createSteering, experimental_decide, experimental_decodeRealtimeAudio, experimental_encodeRealtimeAudio, experimental_evaluate, experimental_extract, experimental_filterActiveTools, experimental_generateSpeech, experimental_generateVideo, experimental_getBatchResults, experimental_getBatchStatus, experimental_getRealtimeToolDefinitions, experimental_getVideoStatus, experimental_listBatches, experimental_resampleAudio, experimental_startBatch, experimental_startVideo, experimental_streamLanguageModelCall, experimental_streamSpeech, experimental_streamTextLowMemory, experimental_streamTranscribe, experimental_streamTranslate, experimental_toolCaller, experimental_transcribe, extractJsonMiddleware, extractReasoningMiddleware, filterActiveTools, fingerprintTools, gateway, generateId, generateImage, generateObject, generateSpeech, getChunkTimeoutMs, getFirstChunkTimeoutMs, getStaticToolName, getStepTimeoutMs, getTextFromDataUrl, getToolName, getToolOrDynamicToolName, getToolTimeoutMs, getTotalTimeoutMs, hasToolCall, isCustomContentUIPart, isDataUIPart, isDeepEqualData, isDynamicToolUIPart, isFileUIPart, isLoopFinished, isReasoningFileUIPart, isReasoningUIPart, isStaticToolUIPart, isStepCount, isTextUIPart, isToolOutputErrorUIPart, isToolUIPart, jsonSchema, lastAssistantMessageIsCompleteWithApprovalResponses, lastAssistantMessageIsCompleteWithToolCalls, modelMessageSchema, parseJsonEventStream, parsePartialJson, pipeAgentUIStreamToResponse, pipeTextStreamToResponse, pipeUIMessageStreamToResponse, pruneMessages, readUIMessageStream, registerTelemetry, rerank, safeValidateUIMessages, safeValidateWebSocketChatTransportRequest, simulateReadableStream, simulateStreamingMiddleware, smoothStream, stepCountIs, streamObject, streamText, systemModelMessageSchema, toTextStream, toUIMessageChunk, toUIMessageStream, tool, toolModelMessageSchema, toolSearch, transcribe, uiMessageChunkSchema, uploadFile, uploadSkill, userModelMessageSchema, validateUIMessages, wrapEmbeddingModel, wrapImageModel, wrapLanguageModel, wrapProvider, zodSchema
+// UNUSED EXPORTS: AISDKError, AI_SDK_TELEMETRY_TRACING_CHANNEL, APICallError, AbstractChat, DefaultChatTransport, DefaultGeneratedFile, DirectChatTransport, DownloadError, EmptyResponseBodyError, Experimental_AbstractRealtimeSession, Experimental_Agent, Experimental_DecisionRefusalError, Experimental_DecisionUnsupportedQuestionTypeError, Experimental_EvaluationUnsupportedQuestionTypeError, Experimental_ExtractionRefusalError, Experimental_ExtractionUnsupportedFieldTypeError, HttpChatTransport, InvalidArgumentError, InvalidDataContentError, InvalidMessageRoleError, InvalidPromptError, InvalidResponseDataError, InvalidStreamPartError, InvalidToolApprovalError, InvalidToolApprovalSignatureError, InvalidToolInputError, JSONParseError, JsonToSseTransformStream, LoadAPIKeyError, LoadSettingError, MessageConversionError, MissingToolResultsError, NoContentGeneratedError, NoImageGeneratedError, NoObjectGeneratedError, NoOutputGeneratedError, NoSpeechGeneratedError, NoSuchModelError, NoSuchProviderError, NoSuchProviderReferenceError, NoSuchToolError, NoTranscriptGeneratedError, NoTranslationGeneratedError, NoVideoGeneratedError, Output, RetryError, SerialJobExecutor, StreamProviderError, TextStreamChatTransport, TooManyEmbeddingValuesForCallError, ToolCallNotFoundForApprovalError, ToolCallRepairError, ToolChoiceViolationError, ToolLoopAgent, TypeValidationError, UIMessageStreamError, UI_MESSAGE_STREAM_HEADERS, UnsupportedFunctionalityError, UnsupportedModelVersionError, WebSocketChatTransport, addToolInputExamplesMiddleware, asSchema, assistantModelMessageSchema, callCompletionApi, consumeStream, convertDataContentToBase64String, convertFileListToFileUIParts, convertToModelMessages, cosineSimilarity, createAgentUIStream, createAgentUIStreamResponse, createDownload, createGateway, createIdGenerator, createProviderRegistry, createTextStreamResponse, createUIMessageStream, createUIMessageStreamResponse, customProvider, defaultEmbeddingSettingsMiddleware, defaultInstructionsMiddleware, defaultSettingsMiddleware, detectToolDrift, dynamicTool, embed, embedMany, experimental_cancelBatch, experimental_createProviderRegistry, experimental_createSteering, experimental_decide, experimental_decodeRealtimeAudio, experimental_encodeRealtimeAudio, experimental_evaluate, experimental_extract, experimental_filterActiveTools, experimental_generateSpeech, experimental_generateVideo, experimental_getBatchResults, experimental_getBatchStatus, experimental_getRealtimeToolDefinitions, experimental_getVideoStatus, experimental_listBatches, experimental_resampleAudio, experimental_startBatch, experimental_startVideo, experimental_streamLanguageModelCall, experimental_streamSpeech, experimental_streamTextLowMemory, experimental_streamTranscribe, experimental_streamTranslate, experimental_toolCaller, experimental_transcribe, extractJsonMiddleware, extractReasoningMiddleware, filterActiveTools, fingerprintTools, gateway, generateId, generateImage, generateSpeech, getChunkTimeoutMs, getFirstChunkTimeoutMs, getStaticToolName, getStepTimeoutMs, getTextFromDataUrl, getToolName, getToolOrDynamicToolName, getToolTimeoutMs, getTotalTimeoutMs, hasToolCall, isCustomContentUIPart, isDataUIPart, isDeepEqualData, isDynamicToolUIPart, isFileUIPart, isLoopFinished, isReasoningFileUIPart, isReasoningUIPart, isStaticToolUIPart, isStepCount, isTextUIPart, isToolOutputErrorUIPart, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses, lastAssistantMessageIsCompleteWithToolCalls, modelMessageSchema, parseJsonEventStream, parsePartialJson, pipeAgentUIStreamToResponse, pipeTextStreamToResponse, pipeUIMessageStreamToResponse, pruneMessages, readUIMessageStream, registerTelemetry, rerank, safeValidateUIMessages, safeValidateWebSocketChatTransportRequest, simulateReadableStream, simulateStreamingMiddleware, smoothStream, stepCountIs, streamObject, streamText, systemModelMessageSchema, toTextStream, toUIMessageChunk, toUIMessageStream, tool, toolModelMessageSchema, toolSearch, transcribe, uiMessageChunkSchema, uploadFile, uploadSkill, userModelMessageSchema, validateUIMessages, wrapEmbeddingModel, wrapImageModel, wrapLanguageModel, wrapProvider, zodSchema
 
 ;// CONCATENATED MODULE: ../../node_modules/.pnpm/ai@7.0.181_zod@4.6.7/node_modules/ai/dist/rolldown-runtime-D7D4PA-g.js
 //#region \0rolldown/runtime.js
@@ -20904,13 +20906,13 @@ const objectOutputStrategy = (schema) => ({
 		};
 	},
 	async validateFinalResult(value) {
-		return safeValidateTypes({
+		return (0,dist/* safeValidateTypes */.ZZ)({
 			value,
 			schema
 		});
 	},
 	createElementStream() {
-		throw new UnsupportedFunctionalityError$1({ functionality: "element streams in object mode" });
+		throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "element streams in object mode" });
 	}
 });
 const arrayOutputStrategy = (schema) => {
@@ -20933,9 +20935,9 @@ const arrayOutputStrategy = (schema) => {
 			};
 		},
 		async validatePartialResult({ value, latestObject, isFirstDelta, isFinalDelta }) {
-			if (!isJSONObject(value) || !isJSONArray(value.elements)) return {
+			if (!(0,provider_dist/* isJSONObject */.k9)(value) || !(0,provider_dist/* isJSONArray */.cj)(value.elements)) return {
 				success: false,
-				error: new TypeValidationError$1({
+				error: new provider_dist/* TypeValidationError */.iM({
 					value,
 					cause: "value must be an object that contains an array of elements"
 				})
@@ -20944,7 +20946,7 @@ const arrayOutputStrategy = (schema) => {
 			const resultArray = [];
 			for (let i = 0; i < inputArray.length; i++) {
 				const element = inputArray[i];
-				const result = await safeValidateTypes({
+				const result = await (0,dist/* safeValidateTypes */.ZZ)({
 					value: element,
 					schema
 				});
@@ -20967,9 +20969,9 @@ const arrayOutputStrategy = (schema) => {
 			};
 		},
 		async validateFinalResult(value) {
-			if (!isJSONObject(value) || !isJSONArray(value.elements)) return {
+			if (!(0,provider_dist/* isJSONObject */.k9)(value) || !(0,provider_dist/* isJSONArray */.cj)(value.elements)) return {
 				success: false,
-				error: new TypeValidationError$1({
+				error: new provider_dist/* TypeValidationError */.iM({
 					value,
 					cause: "value must be an object that contains an array of elements"
 				})
@@ -20977,7 +20979,7 @@ const arrayOutputStrategy = (schema) => {
 			const inputArray = value.elements;
 			const resultArray = [];
 			for (const element of inputArray) {
-				const result = await safeValidateTypes({
+				const result = await (0,dist/* safeValidateTypes */.ZZ)({
 					value: element,
 					schema
 				});
@@ -20991,7 +20993,7 @@ const arrayOutputStrategy = (schema) => {
 		},
 		createElementStream(originalStream) {
 			let publishedElements = 0;
-			return createAsyncIterableStream(originalStream.pipeThrough(new TransformStream({ transform(chunk, controller) {
+			return default_stop_condition_D8PwkeWe_createAsyncIterableStream(originalStream.pipeThrough(new TransformStream({ transform(chunk, controller) {
 				switch (chunk.type) {
 					case "object": {
 						const array = chunk.object;
@@ -21021,9 +21023,9 @@ const enumOutputStrategy = (enumValues) => {
 			additionalProperties: false
 		}),
 		async validateFinalResult(value) {
-			if (!isJSONObject(value) || typeof value.result !== "string") return {
+			if (!(0,provider_dist/* isJSONObject */.k9)(value) || typeof value.result !== "string") return {
 				success: false,
-				error: new TypeValidationError$1({
+				error: new provider_dist/* TypeValidationError */.iM({
 					value,
 					cause: "value must be an object that contains a string in the \"result\" property."
 				})
@@ -21034,16 +21036,16 @@ const enumOutputStrategy = (enumValues) => {
 				value: result
 			} : {
 				success: false,
-				error: new TypeValidationError$1({
+				error: new provider_dist/* TypeValidationError */.iM({
 					value,
 					cause: "value must be a string in the enum"
 				})
 			};
 		},
 		async validatePartialResult({ value, textDelta }) {
-			if (!isJSONObject(value) || typeof value.result !== "string") return {
+			if (!(0,provider_dist/* isJSONObject */.k9)(value) || typeof value.result !== "string") return {
 				success: false,
-				error: new TypeValidationError$1({
+				error: new provider_dist/* TypeValidationError */.iM({
 					value,
 					cause: "value must be an object that contains a string in the \"result\" property."
 				})
@@ -21052,7 +21054,7 @@ const enumOutputStrategy = (enumValues) => {
 			const possibleEnumValues = enumValues.filter((enumValue) => enumValue.startsWith(result));
 			if (value.result.length === 0 || possibleEnumValues.length === 0) return {
 				success: false,
-				error: new TypeValidationError$1({
+				error: new provider_dist/* TypeValidationError */.iM({
 					value,
 					cause: "value must be a string in the enum"
 				})
@@ -21066,14 +21068,14 @@ const enumOutputStrategy = (enumValues) => {
 			};
 		},
 		createElementStream() {
-			throw new UnsupportedFunctionalityError$1({ functionality: "element streams in enum mode" });
+			throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "element streams in enum mode" });
 		}
 	};
 };
 function getOutputStrategy({ output, schema, enumValues }) {
 	switch (output) {
-		case "object": return objectOutputStrategy(asSchema$1(schema));
-		case "array": return arrayOutputStrategy(asSchema$1(schema));
+		case "object": return objectOutputStrategy((0,dist/* asSchema */.mD)(schema));
+		case "array": return arrayOutputStrategy((0,dist/* asSchema */.mD)(schema));
 		case "enum": return enumOutputStrategy(enumValues);
 		case "no-schema": return noSchemaOutputStrategy;
 		default: throw new Error(`Unsupported output: ${output}`);
@@ -21091,7 +21093,7 @@ function getOutputStrategy({ output, schema, enumValues }) {
 * @throws NoObjectGeneratedError if parsing or validation fails
 */
 async function parseAndValidateObjectResult(result, outputStrategy, context) {
-	const parseResult = await safeParseJSON({ text: result });
+	const parseResult = await (0,dist/* safeParseJSON */.N8)({ text: result });
 	if (!parseResult.success) throw new NoObjectGeneratedError({
 		message: "No object generated: could not parse the response.",
 		cause: parseResult.error,
@@ -21130,7 +21132,7 @@ async function parseAndValidateObjectResultWithRepair(result, outputStrategy, re
 	try {
 		return await parseAndValidateObjectResult(result, outputStrategy, context);
 	} catch (error) {
-		if (repairText != null && NoObjectGeneratedError.isInstance(error) && (JSONParseError$1.isInstance(error.cause) || TypeValidationError$1.isInstance(error.cause))) {
+		if (repairText != null && NoObjectGeneratedError.isInstance(error) && (provider_dist/* JSONParseError */.u6.isInstance(error.cause) || provider_dist/* TypeValidationError */.iM.isInstance(error.cause))) {
 			const repairedText = await repairText({
 				text: result,
 				error: error.cause
@@ -21145,58 +21147,58 @@ async function parseAndValidateObjectResultWithRepair(result, outputStrategy, re
 //#region src/generate-object/validate-object-generation-input.ts
 function validateObjectGenerationInput({ output, schema, schemaName, schemaDescription, enumValues }) {
 	if (output === "no-schema") {
-		if (schema != null) throw new InvalidArgumentError({
+		if (schema != null) throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "schema",
 			value: schema,
 			message: "Schema is not supported for no-schema output."
 		});
-		if (schemaDescription != null) throw new InvalidArgumentError({
+		if (schemaDescription != null) throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "schemaDescription",
 			value: schemaDescription,
 			message: "Schema description is not supported for no-schema output."
 		});
-		if (schemaName != null) throw new InvalidArgumentError({
+		if (schemaName != null) throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "schemaName",
 			value: schemaName,
 			message: "Schema name is not supported for no-schema output."
 		});
-		if (enumValues != null) throw new InvalidArgumentError({
+		if (enumValues != null) throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "enumValues",
 			value: enumValues,
 			message: "Enum values are not supported for no-schema output."
 		});
 	}
 	if (output === "object") {
-		if (enumValues != null) throw new InvalidArgumentError({
+		if (enumValues != null) throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "enumValues",
 			value: enumValues,
 			message: "Enum values are not supported for object output."
 		});
 	}
 	if (output === "array") {
-		if (enumValues != null) throw new InvalidArgumentError({
+		if (enumValues != null) throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "enumValues",
 			value: enumValues,
 			message: "Enum values are not supported for array output."
 		});
 	}
 	if (output === "enum") {
-		if (schema != null) throw new InvalidArgumentError({
+		if (schema != null) throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "schema",
 			value: schema,
 			message: "Schema is not supported for enum output."
 		});
-		if (schemaDescription != null) throw new InvalidArgumentError({
+		if (schemaDescription != null) throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "schemaDescription",
 			value: schemaDescription,
 			message: "Schema description is not supported for enum output."
 		});
-		if (schemaName != null) throw new InvalidArgumentError({
+		if (schemaName != null) throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "schemaName",
 			value: schemaName,
 			message: "Schema name is not supported for enum output."
 		});
-		for (const value of enumValues ?? []) if (typeof value !== "string") throw new InvalidArgumentError({
+		for (const value of enumValues ?? []) if (typeof value !== "string") throw new default_stop_condition_D8PwkeWe_InvalidArgumentError({
 			parameter: "enumValues",
 			value,
 			message: "Enum values must be strings."
@@ -21285,13 +21287,13 @@ const originalGenerateId$1 = (0,dist/* createIdGenerator */.hK)({
 * @deprecated Use `generateText` with an `output` setting instead.
 */
 async function generateObject(options) {
-	logWarnings({ warnings: [{
+	default_stop_condition_D8PwkeWe_logWarnings({ warnings: [{
 		type: "deprecated",
 		setting: "generateObject",
 		message: "Use generateText with an output setting instead."
 	}] });
 	const { model: modelArg, output = "object", instructions, system, prompt, messages, allowSystemInMessages, maxRetries: maxRetriesArg, abortSignal, headers, experimental_repairText, repairText = experimental_repairText, experimental_telemetry, telemetry = experimental_telemetry, experimental_download: download, providerOptions, onStart, experimental_onStart, onStepStart, experimental_onStepStart, onStepEnd, onStepFinish, onFinish, _internal: { generateId = originalGenerateId$1, currentDate = () => /* @__PURE__ */ new Date() } = {}, ...settings } = options;
-	const model = resolveLanguageModel(modelArg);
+	const model = default_stop_condition_D8PwkeWe_resolveLanguageModel(modelArg);
 	const enumValues = "enum" in options ? options.enum : void 0;
 	const { schema: inputSchema, schemaDescription, schemaName } = "schema" in options ? options : {};
 	validateObjectGenerationInput({
@@ -21301,7 +21303,7 @@ async function generateObject(options) {
 		schemaDescription,
 		enumValues
 	});
-	const { maxRetries, retry } = prepareRetries({
+	const { maxRetries, retry } = default_stop_condition_D8PwkeWe_prepareRetries({
 		maxRetries: maxRetriesArg,
 		abortSignal
 	});
@@ -21310,15 +21312,15 @@ async function generateObject(options) {
 		schema: inputSchema,
 		enumValues
 	});
-	const callSettings = prepareLanguageModelCallOptions(settings);
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${VERSION}`);
-	const telemetryDispatcher = createTelemetryDispatcher({ telemetry });
+	const callSettings = default_stop_condition_D8PwkeWe_prepareLanguageModelCallOptions(settings);
+	const headersWithUserAgent = (0,dist/* withUserAgentSuffix */.WZ)(headers ?? {}, `ai/${default_stop_condition_D8PwkeWe_VERSION}`);
+	const telemetryDispatcher = default_stop_condition_D8PwkeWe_createTelemetryDispatcher({ telemetry });
 	const resolvedOnStart = onStart ?? experimental_onStart;
 	const resolvedOnStepStart = onStepStart ?? experimental_onStepStart;
 	const resolvedOnStepEnd = onStepEnd ?? onStepFinish;
 	const jsonSchema = await outputStrategy.jsonSchema();
 	const callId = generateId();
-	await notify({
+	await default_stop_condition_D8PwkeWe_notify({
 		event: {
 			callId,
 			operationId: "ai.generateObject",
@@ -21345,21 +21347,21 @@ async function generateObject(options) {
 		callbacks: [resolvedOnStart, telemetryDispatcher.onStart]
 	});
 	try {
-		const standardizedPrompt = await standardizePrompt({
+		const standardizedPrompt = await default_stop_condition_D8PwkeWe_standardizePrompt({
 			instructions,
 			system,
 			prompt,
 			messages,
 			allowSystemInMessages
 		});
-		const promptMessages = await convertToLanguageModelPrompt({
+		const promptMessages = await default_stop_condition_D8PwkeWe_convertToLanguageModelPrompt({
 			prompt: standardizedPrompt,
 			supportedUrls: await model.supportedUrls,
 			download,
 			abortSignal,
 			provider: model.provider.split(".")[0]
 		});
-		await notify({
+		await default_stop_condition_D8PwkeWe_notify({
 			event: {
 				callId,
 				stepNumber: 0,
@@ -21378,7 +21380,7 @@ async function generateObject(options) {
 				name: schemaName,
 				description: schemaDescription
 			},
-			...prepareLanguageModelCallOptions(settings),
+			...default_stop_condition_D8PwkeWe_prepareLanguageModelCallOptions(settings),
 			prompt: promptMessages,
 			providerOptions,
 			abortSignal,
@@ -21396,16 +21398,16 @@ async function generateObject(options) {
 		if (text === void 0) throw new NoObjectGeneratedError({
 			message: "No object generated: the model did not return a response.",
 			response: responseData,
-			usage: asLanguageModelUsage(generateResult.usage),
+			usage: default_stop_condition_D8PwkeWe_asLanguageModelUsage(generateResult.usage),
 			finishReason: generateResult.finishReason.unified
 		});
 		const finishReason = generateResult.finishReason.unified;
-		const usage = asLanguageModelUsage(generateResult.usage);
+		const usage = default_stop_condition_D8PwkeWe_asLanguageModelUsage(generateResult.usage);
 		const warnings = generateResult.warnings;
 		const resultProviderMetadata = generateResult.providerMetadata;
 		const request = sanitizeRequestMetadata(generateResult.request) ?? {};
 		const response = responseData;
-		logWarnings({
+		default_stop_condition_D8PwkeWe_logWarnings({
 			warnings,
 			provider: model.provider,
 			model: model.modelId
@@ -21425,7 +21427,7 @@ async function generateObject(options) {
 			response,
 			providerMetadata: resultProviderMetadata
 		};
-		await notify({
+		await default_stop_condition_D8PwkeWe_notify({
 			event: stepFinishEvent,
 			callbacks: [resolvedOnStepEnd, telemetryDispatcher.onObjectStepEnd]
 		});
@@ -21434,7 +21436,7 @@ async function generateObject(options) {
 			usage,
 			finishReason
 		});
-		await notify({
+		await default_stop_condition_D8PwkeWe_notify({
 			event: {
 				callId,
 				object,
