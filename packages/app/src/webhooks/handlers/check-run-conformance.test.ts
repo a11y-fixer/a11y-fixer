@@ -3,7 +3,8 @@ import { generateKeyPairSync } from 'node:crypto';
 import { MemoryStore } from '../../db/memory-store.js';
 import { handleCheckRun } from './check-run.js';
 import { verifyLedger } from '../../conformance/ledger.js';
-import { pageSubjectKey, type PublicKeyring } from '../../conformance/claim.js';
+import { pageSubjectKey, componentSubjectKey, type PublicKeyring } from '../../conformance/claim.js';
+import { SEMANTIC_PROPOSAL_SCHEMA } from '@a11y-fixer/core/semantic';
 import type { CheckRunEvent } from '../events.js';
 
 const kp = generateKeyPairSync('ed25519');
@@ -102,5 +103,77 @@ describe('handleCheckRun — conformance ledger wiring', () => {
     const after = store.claims.length;
     await handleCheckRun(event(contractV2()), store, now, CONF);
     expect(store.claims.length).toBe(after); // content-addressed idempotency
+  });
+});
+
+function semanticEvent(proposals: unknown[]): CheckRunEvent {
+  return {
+    action: 'completed',
+    installation: { id: 100 },
+    repository,
+    check_run: {
+      id: 9100,
+      name: 'a11y-fixer-semantic',
+      head_sha: 'abc123',
+      status: 'completed',
+      conclusion: 'neutral',
+      completed_at: '2026-01-02T03:04:05Z',
+      output: { annotations_count: 0, text: JSON.stringify({ schema: SEMANTIC_PROPOSAL_SCHEMA, agent: 'alt-text-agent', agentVersion: '1', proposals }) },
+      pull_requests: [{ number: 7 }],
+    },
+  };
+}
+
+function altProposal(over: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    path: 'src/P.tsx',
+    locator: 'line:12',
+    altText: 'A model wearing the spring jacket outdoors',
+    confidence: 0.82,
+    rationale: 'product section',
+    context: '<section class="product"><h2>Spring jacket</h2><img src="jacket.jpg"></section>',
+    filename: 'jacket.jpg',
+    diff: '- a\n+ b',
+    ...over,
+  };
+}
+
+describe('handleCheckRun — semantic alt-text producer + approval queue', () => {
+  it('appends a semantic claim and queues a proposal that clears the threshold', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(semanticEvent([altProposal()]), store, () => new Date('2026-01-02T03:04:05Z'), CONF);
+
+    const subject = componentSubjectKey(42, 'src/P.tsx', 'line:12');
+    const claims = await store.listClaims(subject);
+    expect(claims).toHaveLength(1);
+    expect(claims[0]).toMatchObject({ method: 'semantic', state: 'pass' });
+    expect(claims[0].confidence).toBeLessThan(1);
+
+    const queued = await store.listSemanticProposalsByInstallation(100, 'queued');
+    expect(queued).toHaveLength(1);
+    expect(queued[0]).toMatchObject({ claimId: claims[0].id, altText: altProposal().altText, status: 'queued' });
+  });
+
+  it('claims a below-threshold proposal but does NOT queue it', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(semanticEvent([altProposal({ confidence: 0.2 })]), store, () => new Date(), CONF);
+    expect(store.claims.filter(c => c.method === 'semantic')).toHaveLength(1);
+    expect(await store.listSemanticProposalsByInstallation(100)).toHaveLength(0);
+  });
+
+  it('is idempotent: a redelivered report neither duplicates the claim nor the queue row', async () => {
+    const store = new MemoryStore();
+    const now = () => new Date('2026-01-02T03:04:05Z');
+    await handleCheckRun(semanticEvent([altProposal()]), store, now, CONF);
+    await handleCheckRun(semanticEvent([altProposal()]), store, now, CONF);
+    expect(store.claims.filter(c => c.method === 'semantic')).toHaveLength(1);
+    expect(await store.listSemanticProposalsByInstallation(100)).toHaveLength(1);
+  });
+
+  it('writes nothing without conformance config (no signing key)', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(semanticEvent([altProposal()]), store); // no conf arg
+    expect(store.claims).toHaveLength(0);
+    expect(await store.listSemanticProposalsByInstallation(100)).toHaveLength(0);
   });
 });

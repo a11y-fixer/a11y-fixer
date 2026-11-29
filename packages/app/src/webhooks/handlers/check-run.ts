@@ -16,8 +16,10 @@ import type { CheckRunEvent } from '../events.js';
 import { deriveClaims, type DerivableScan } from '../../conformance/ledger-derive.js';
 import { writeClaims } from '../../conformance/ledger.js';
 import type { ScanPath } from '../../conformance/evaluated-set.js';
+import { randomUUID } from 'node:crypto';
 import { parseSensorReport, sensorDerive } from '../../conformance/sensor-derive.js';
-import { parseSemanticReport, semanticDerive } from '../../conformance/semantic-derive.js';
+import { parseSemanticReport, deriveSemantic } from '../../conformance/semantic-derive.js';
+import type { SemanticProposalRecord } from '../../db/store.js';
 
 /** The Check Run name the Action posts; must match github-action `report.ts`. */
 export const A11Y_FIXER_CHECK_NAME = 'a11y-fixer';
@@ -242,14 +244,44 @@ export async function handleCheckRun(
     if (!semanticReport) return;
     try {
       const assertedAt = run.completed_at ?? now().toISOString();
-      const drafts = semanticDerive(semanticReport, event.repository.id, assertedAt);
-      if (drafts.length > 0) {
-        await writeClaims({
+      const derivations = deriveSemantic(semanticReport, event.repository.id, assertedAt);
+      if (derivations.length > 0) {
+        const signed = await writeClaims({
           store,
-          drafts,
+          drafts: derivations.map(d => d.draft),
           signingKeyPem: conformance.signingKeyPem,
           keyId: conformance.keyId,
         });
+        // Correlate each signed claim back to its proposal by (subject, criterion)
+        // — unique per image — and queue the ones that cleared the threshold T.
+        const idBySubject = new Map(signed.map(c => [`${c.subjectKey}\u0000${c.criterion}`, c.id]));
+        for (const { proposal } of derivations) {
+          if (!proposal.queued) continue; // below T: claimed but flagged, not queued
+          const claimId = idBySubject.get(`${proposal.subjectKey}\u0000${proposal.criterion}`);
+          if (!claimId) continue;
+          const record: SemanticProposalRecord = {
+            id: randomUUID(),
+            repoId: event.repository.id,
+            installationId,
+            claimId,
+            subjectKey: proposal.subjectKey,
+            criterion: proposal.criterion,
+            path: proposal.path,
+            locator: proposal.locator,
+            altText: proposal.altText,
+            rationale: proposal.rationale,
+            confidence: proposal.confidence,
+            selfReportedConfidence: proposal.selfReportedConfidence,
+            diff: proposal.diff,
+            model: proposal.model,
+            status: 'queued',
+            decidedBy: null,
+            editedValue: null,
+            createdAt: assertedAt,
+            decidedAt: null,
+          };
+          await store.insertSemanticProposal(record);
+        }
       }
     } catch (err) {
       console.error('[conformance] semantic claim append failed for check_run', run.id, err);

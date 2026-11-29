@@ -79,6 +79,7 @@ export default async function InstallationPage({
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
           <Link href={`/dashboard/${id}/ledger`}>Conformance ledger →</Link>
           <Link href={`/dashboard/${id}/audits`}>Conformance audits →</Link>
+          <Link href={`/dashboard/${id}/approvals`}>Alt-text queue →</Link>
           {!view.isEmpty && (
             <form method="post" action={`/api/installations/${id}/scan`}>
               <button type="submit">Scan all selected repos</button>

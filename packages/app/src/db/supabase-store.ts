@@ -17,6 +17,8 @@ import type {
   LicenseRecord,
   RepoRecord,
   ScanRecord,
+  SemanticProposalRecord,
+  SemanticProposalStatus,
   SignedClaimRecord,
   Store,
   SubscriptionRecord,
@@ -632,5 +634,104 @@ export class SupabaseStore implements Store {
     const { data, error } = await this.db.from('conformance_subject_head').select('subject_key');
     throwOn(error, 'listSubjectKeys');
     return ((data ?? []) as Record<string, unknown>[]).map(r => r.subject_key as string);
+  }
+
+  async insertSemanticProposal(record: SemanticProposalRecord): Promise<void> {
+    // Idempotent by claim_id (ON CONFLICT DO NOTHING): a redelivered semantic
+    // report never double-queues the same signed claim.
+    const { error } = await this.db.from('semantic_proposals').upsert(
+      {
+        id: record.id,
+        repo_id: record.repoId,
+        installation_id: record.installationId,
+        claim_id: record.claimId,
+        subject_key: record.subjectKey,
+        criterion: record.criterion,
+        path: record.path,
+        locator: record.locator,
+        alt_text: record.altText,
+        rationale: record.rationale,
+        confidence: record.confidence,
+        self_reported_confidence: record.selfReportedConfidence,
+        diff: record.diff,
+        model: record.model,
+        status: record.status,
+        decided_by: record.decidedBy,
+        edited_value: record.editedValue,
+        created_at: record.createdAt,
+        decided_at: record.decidedAt,
+      },
+      { onConflict: 'claim_id', ignoreDuplicates: true },
+    );
+    throwOn(error, 'insertSemanticProposal');
+  }
+
+  async getSemanticProposal(id: string): Promise<SemanticProposalRecord | null> {
+    const { data, error } = await this.db.from('semantic_proposals').select().eq('id', id);
+    throwOn(error, 'getSemanticProposal');
+    const row = (data ?? [])[0] as Record<string, unknown> | undefined;
+    return row ? this.toSemanticProposalRecord(row) : null;
+  }
+
+  async listSemanticProposalsByInstallation(
+    installationId: number,
+    status?: SemanticProposalStatus,
+  ): Promise<SemanticProposalRecord[]> {
+    const { data, error } = await this.db
+      .from('semantic_proposals')
+      .select()
+      .eq('installation_id', installationId)
+      .order('created_at', { ascending: false });
+    throwOn(error, 'listSemanticProposalsByInstallation');
+    const rows = ((data ?? []) as Record<string, unknown>[]).map(r => this.toSemanticProposalRecord(r));
+    return status === undefined ? rows : rows.filter(p => p.status === status);
+  }
+
+  async recordSemanticProposalDecision(
+    id: string,
+    decision: {
+      status: Exclude<SemanticProposalStatus, 'queued'>;
+      decidedBy: string;
+      editedValue: string | null;
+      decidedAt: string;
+    },
+  ): Promise<void> {
+    // A decision is final: only transition a still-queued proposal.
+    const existing = await this.getSemanticProposal(id);
+    if (!existing || existing.status !== 'queued') return;
+    const { error } = await this.db
+      .from('semantic_proposals')
+      .update({
+        status: decision.status,
+        decided_by: decision.decidedBy,
+        edited_value: decision.editedValue,
+        decided_at: decision.decidedAt,
+      })
+      .eq('id', id);
+    throwOn(error, 'recordSemanticProposalDecision');
+  }
+
+  private toSemanticProposalRecord(r: Record<string, unknown>): SemanticProposalRecord {
+    return {
+      id: r.id as string,
+      repoId: r.repo_id as number,
+      installationId: r.installation_id as number,
+      claimId: r.claim_id as string,
+      subjectKey: r.subject_key as string,
+      criterion: r.criterion as string,
+      path: r.path as string,
+      locator: r.locator as string,
+      altText: r.alt_text as string,
+      rationale: (r.rationale as string | null) ?? '',
+      confidence: r.confidence as number,
+      selfReportedConfidence: r.self_reported_confidence as number,
+      diff: (r.diff as string | null) ?? null,
+      model: (r.model as string | null) ?? '',
+      status: r.status as SemanticProposalStatus,
+      decidedBy: (r.decided_by as string | null) ?? null,
+      editedValue: (r.edited_value as string | null) ?? null,
+      createdAt: r.created_at as string,
+      decidedAt: (r.decided_at as string | null) ?? null,
+    };
   }
 }
