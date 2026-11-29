@@ -1,0 +1,41 @@
+name: Bug report
+description: Something a11y-fixer did wrong — a bad fix, a crash, a missed violation.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run, and what went wrong?
+      placeholder: "npx @a11y-fixer/cli fix ./src produced ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `npx @a11y-fixer/cli --version` (or the Action ref, e.g. @v1 / commit SHA).
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where?
+      options:
+        - CLI (@a11y-fixer/cli)
+        - GitHub Action
+        - Core engine (@a11y-fixer/core)
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal source snippet to reproduce
+      description: The smallest JSX/HTML/Markdown that triggers it.
+      render: html
