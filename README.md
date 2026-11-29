@@ -85,6 +85,41 @@ already standardized on OpenAI or Gemini:
 `anthropic-api-key` remains a shortcut for `ai-provider: anthropic`. Your key is
 sent only to the provider you choose. Model ids are provider-specific.
 
+### Scan paths
+
+Beyond JSX (default), HTML (`html: true`), and Markdown (`markdown: true`,
+covering `.md`/`.markdown`/`.mdx`), set `components: true` to also scan
+component/template markup — `.vue`/`.svelte`/`.astro`, Handlebars, Blade, and
+Angular templates (external `.component.html` and inline `template:`). The
+template markup is isolated and run through axe-core for the same rule coverage
+and fixers as the static-HTML path. It combines with the JSX or HTML path and is
+static-source only (not honored with `url`).
+
+### Runtime sensor (opt-in, WCAG 4.1.3)
+
+Static scans can't see client-side route changes. Set `runtime-sensor: true` with
+`runtime-sensor-url` pointing at your **already-running** app (start it in CI
+first) to check SPA route-change / status-message announcements:
+
+```yaml
+- uses: a11y-fixer/a11y-fixer@v1
+  with:
+    runtime-sensor: true
+    runtime-sensor-url: http://localhost:3000
+```
+
+It auto-discovers routes from a Next.js App Router (override with
+`runtime-sensor-app-dir`), drives real transitions in headless Chrome, and posts
+a separate `a11y-fixer-runtime` Check Run. It runs alongside any mode and is
+best-effort — it never fails the run.
+
+### Telemetry (opt-in, off by default)
+
+Set `telemetry: true` to send a single end-of-run ping with **non-identifying**
+signal only — run mode, violation/fix counts, whether a license key was used (not
+which), and OS/arch/Node version. It never sends your repo, owner, commit, actor,
+or license identity, and failures never affect the run.
+
 ## Security & pinning
 
 **What runs in your CI.** This is a composite Action: it executes our committed

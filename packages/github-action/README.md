@@ -22,11 +22,27 @@ runs the committed bundle `packages/github-action/dist/index.js`.
     github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-**`action.yml` is the authoritative reference for all inputs and outputs** —
-including `mode`, `dir`, `html`, `markdown`, the `ai-provider` / `ai-model` /
-`ai-api-key` BYOK trio, `cache-file`, and `learning`. See the root
-[`README.md`](../../README.md) for worked examples (permissions, LLM provider
-choice, AI cost caching, learning).
+**`action.yml` is the authoritative reference for all inputs and outputs.** The
+full input set:
+
+- **`mode`** — `check` (default) | `scan` | `fix`.
+- **`dir`** — directory to scan (default `.`).
+- **`license-key`** — required on private repos (free during early access).
+- **`github-token`** — required for `fix` mode (opens the PR).
+- Scan paths: **`html`**, **`markdown`** (`.md`/`.markdown`/`.mdx`),
+  **`components`** (`.vue`/`.svelte`/`.astro`, Handlebars, Blade, Angular
+  templates), **`url`** (+ **`cookies`** to authenticate it).
+- AI (BYOK): **`anthropic-api-key`** shortcut, or the **`ai-provider`** /
+  **`ai-model`** / **`ai-api-key`** trio.
+- **`base-branch`** — base for the `fix`-mode PR (default `main`).
+- **`cache-file`** — cross-run AI cache. **`learning`** — house-style learning
+  (on by default).
+- **`runtime-sensor`** / **`runtime-sensor-url`** / **`runtime-sensor-app-dir`** —
+  opt-in WCAG 4.1.3 sensor (below).
+- **`telemetry`** — opt-in anonymous usage ping (off by default).
+
+See the root [`README.md`](../../README.md) for worked examples (permissions, LLM
+provider choice, AI cost caching, learning).
 
 ## Modes
 
@@ -48,6 +64,22 @@ otherwise-successful run):
 - On **public repos only**, violations are also uploaded as **SARIF** to the
   Security tab (code scanning) — needs no GitHub Advanced Security. Private repos
   skip SARIF (GitHub only ingests it there with paid Code Security).
+
+## Runtime sensor (opt-in, WCAG 4.1.3)
+
+Set `runtime-sensor: true` with `runtime-sensor-url` pointing at your
+**already-running** app (start it in CI first) to check SPA route-change /
+status-message announcements. It auto-discovers routes from a Next.js App Router
+(override the path with `runtime-sensor-app-dir`), drives real client-side
+transitions in headless Chrome, and posts a separate `a11y-fixer-runtime` Check
+Run. It runs alongside any `mode` and is best-effort — it never fails the run.
+
+## Telemetry (opt-in, off by default)
+
+Set `telemetry: true` to send a single end-of-run ping with **non-identifying**
+signal only (run mode, violation/fix counts, whether a license key was used, and
+OS/arch/Node version). It never sends your repo, owner, commit, actor, or license
+identity, and failures never affect the run.
 
 ## Licensing
 

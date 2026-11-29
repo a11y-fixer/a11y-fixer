@@ -65,6 +65,24 @@ it must live, who may access it, and how to rotate or respond to compromise.
   access, backed up securely.
 - **Access:** Same restricted maintainer set as the signing key.
 
+### 1.3 Conformance ledger signing key (Ed25519 private key)
+
+- **What it is:** A **dedicated** Ed25519 private key (`CONFORMANCE_SIGNING_KEY`)
+  that signs conformance-ledger claims in the hosted app
+  (`@a11y-fixer/app`). It is **separate from the license signing key** (§1.1) by
+  decision — compromise lets an attacker forge conformance claims / warranted
+  state, so it is treated as crown-jewel material.
+- **Where it is used:** Server-side only, read from the environment by
+  `packages/app/src/conformance/keyring.ts` / `claim.ts`. It **never** runs in
+  customer CI and is set only on the hosted app environment.
+- **Public half:** Pinned for verification but **not committed**; the
+  `conformance:check-key` script (`scripts/check-conformance-key.mjs`) verifies
+  the private key matches the pinned public key before go-live.
+- **Required storage:** Secrets manager / the app host's env (e.g. Vercel project
+  env on the app only). Never a committed file.
+- **Access:** Same restricted maintainer set as §1.1; record access, review
+  quarterly. Detailed go-live handling lives in `packages/app/PROVISIONING.md`.
+
 ---
 
 ## 2. Runtime secrets (customer-supplied, handled in the Action)

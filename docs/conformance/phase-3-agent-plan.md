@@ -1,6 +1,11 @@
 # Phase 3 — The AI remediation agent: engineering plan (design spike)
 
-**Status:** design spec, no agent code yet. Phase 0 design docs + the Phase 1 ledger are the
+**Status:** first build item SHIPPED; broader agent still design-stage. The
+alt-text semantic producer + approval queue (issue #89/#83, PRs #91 and #94) are
+implemented — AI producer in `packages/ai/src/fixers/alt-text-proposal.ts`, trust
+gate/veto in `packages/core/src/semantic/alt-text.ts`, backend derive +
+approval service in `packages/app/src/conformance/`. The wider remediation agent
+beyond alt text remains a design spec. Phase 0 design docs + the Phase 1 ledger are the
 inputs: [`claim-model.md`](./claim-model.md), [`wcag-2.2-aa-matrix.md`](./wcag-2.2-aa-matrix.md),
 [`warranty-language.md`](./warranty-language.md). This spike closes issue #82 and **scopes the
 first build item** (the alt-text proof, issue #89). It is the Phase 3 analog of the Phase 2 sensor

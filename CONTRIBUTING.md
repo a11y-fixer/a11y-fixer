@@ -9,7 +9,7 @@ This is a pnpm monorepo with six packages:
 | `packages/ai` | `@a11y-fixer/ai` | BSL (private) | Multi-provider LLM layer + AI-assisted fixers |
 | `packages/github-action` | `@a11y-fixer/github-action` | BSL (private) | The composite GitHub Action |
 | `packages/licensing` | `@a11y-fixer/licensing` | MIT (private) | The single Ed25519 license-minting source of truth (`signLicense`) |
-| `packages/app` | `@a11y-fixer/app` | UNLICENSED (private) | Hosted GitHub App control plane: Check Run ingest + cross-repo dashboard + Marketplace billing |
+| `packages/app` | `@a11y-fixer/app` | UNLICENSED (private) | Hosted GitHub App control plane: Check Run ingest + cross-repo dashboard + Marketplace billing + the conformance ledger, semantic-fix approval queue, and VPAT/ACR + accessibility-statement generation |
 
 `ai` and `github-action` depend on `core` via `workspace:*`. `core` and `cli`
 are the only packages published to npm; `ai`, `github-action`, `licensing`, and
