@@ -72,6 +72,21 @@ export interface VetoResult {
 
 const NO_VETO: VetoResult = { vetoed: false, reason: null };
 
+/**
+ * Strip wrapping single/double quotes with a LINEAR scan (not a regex). A
+ * quantified-quote regex like `/^["']+|["']+$/` is polynomial under backtracking
+ * on an all-quotes string (js/polynomial-redos), and this runs on untrusted model
+ * output — so we trim the ends by hand instead.
+ */
+function stripWrappingQuotes(s: string): string {
+  let start = 0;
+  let end = s.length;
+  const isQuote = (c: string) => c === '"' || c === "'";
+  while (start < end && isQuote(s[start])) start++;
+  while (end > start && isQuote(s[end - 1])) end--;
+  return s.slice(start, end);
+}
+
 /** Lowercase alphanumeric word tokens, for the filename-only comparison. */
 function tokens(value: string): string[] {
   return value
@@ -86,7 +101,7 @@ function tokens(value: string): string[] {
  * widened for alt text's longer length budget. Pure; no model needed.
  */
 function isDegenerate(altText: string): boolean {
-  const name = altText.trim().replace(/^["']+|["']+$/g, '').trim();
+  const name = stripWrappingQuotes(altText.trim()).trim();
   if (!name) return true;
   if (/[\r\n]/.test(name)) return true;
   if (name.length > MAX_ALT_LENGTH) return true;
