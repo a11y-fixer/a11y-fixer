@@ -1,0 +1,20 @@
+name: Feature request
+description: A rule, fixer, framework, or workflow you wish a11y-fixer supported.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The accessibility problem or workflow gap, not just the proposed solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to see?
+  - type: input
+    id: wcag
+    attributes:
+      label: Related WCAG criterion or axe rule (if known)
+      placeholder: "1.1.1 / image-alt"

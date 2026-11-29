@@ -1,26 +1,65 @@
 # a11y-fixer
 
-**Source-available** tooling for [a11y-fixer](https://github.com/a11y-fixer/a11y-fixer):
-the **AI-assisted** accessibility fixes and the **GitHub Action** that ships them.
-**Free for everyone during early access.**
+> **Dependabot for accessibility** — finds and **fixes** WCAG violations in your
+> React/JSX, HTML, and Markdown source, then opens a pull request with the fix.
 
-This is a **monorepo**. The free, deterministic engine and CLI live in
-[`packages/core`](./packages/core) and [`packages/cli`](./packages/cli), are
-**MIT-licensed**, and are published to npm as
-[`@a11y-fixer/core`](https://www.npmjs.com/package/@a11y-fixer/core) and
-[`@a11y-fixer/cli`](https://www.npmjs.com/package/@a11y-fixer/cli). The
-AI-assisted fixers and the GitHub Action build on top of them (via
-`workspace:*`), add value behind a license key, and are **source-available under
-the BSL** — see [License & pricing](#license--pricing).
+[![@a11y-fixer/cli on npm](https://img.shields.io/npm/v/@a11y-fixer/cli?label=%40a11y-fixer%2Fcli)](https://www.npmjs.com/package/@a11y-fixer/cli)
+[![@a11y-fixer/core on npm](https://img.shields.io/npm/v/@a11y-fixer/core?label=%40a11y-fixer%2Fcore)](https://www.npmjs.com/package/@a11y-fixer/core)
+[![CI](https://img.shields.io/github/actions/workflow/status/a11y-fixer/a11y-fixer/ci.yml?branch=main&label=CI)](https://github.com/a11y-fixer/a11y-fixer/actions/workflows/ci.yml)
+[![core & CLI: MIT](https://img.shields.io/badge/core%20%26%20CLI-MIT-blue)](./packages/cli)
+[![Stars](https://img.shields.io/github/stars/a11y-fixer/a11y-fixer?style=social)](https://github.com/a11y-fixer/a11y-fixer/stargazers)
+
+<!-- TODO(launch): record the demo and drop it at .github/assets/demo.gif, then uncomment:
+![a11y-fixer fixing WCAG violations and opening a PR](./.github/assets/demo.gif)
+Generate it from examples/demo-site with: vhs .github/assets/demo.tape -->
+
+## Quickstart
+
+The engine and CLI are **deterministic and MIT-licensed** — no API key, no
+account, no network calls:
+
+```sh
+# Find WCAG violations
+npx @a11y-fixer/cli scan ./src
+
+# Fix them in place
+npx @a11y-fixer/cli fix ./src
+
+# Fail CI only on *new* violations
+npx @a11y-fixer/cli check ./src --baseline
+```
+
+Want it to open fix PRs automatically on every push? Add the
+[GitHub Action](#using-the-action). Optional **AI-assisted** fixes (image alt
+text, link wording, `aria-label`s) layer on top when you bring your own LLM key —
+see [Choosing an LLM provider](#choosing-an-llm-provider-bring-your-own-key).
+
+## Why
+
+Accessibility is now enforced, not aspirational: the **European Accessibility
+Act** applies to new digital products and services from **June 2025**, and U.S.
+**ADA Title II** sets WCAG 2.1 AA deadlines for public entities through
+2026–2027. Most teams find out they're non-compliant from a lawyer, not a linter.
+a11y-fixer puts the fix where the code is — it scans your source, applies
+deterministic WCAG fixes, and opens a reviewable PR, so accessibility regressions
+get caught and corrected in CI like any other bug.
 
 ## License & pricing
 
 The source here is available to read under the **Business Source License 1.1**
-(see [`LICENSE`](./LICENSE)). During early access a11y-fixer is **free for every
-repository.** Public repos run free with no key at all; private repos use a
-**free** early-access license key you can get at <https://a11y-fixer.com>. Each
-version converts to Apache-2.0 on its Change Date. Evaluation, testing, and
-development use are free. We may introduce paid tiers later, with notice.
+(see [`LICENSE`](./LICENSE)). The free, deterministic **engine and CLI**
+([`packages/core`](./packages/core) and [`packages/cli`](./packages/cli)) are
+**MIT-licensed** and published to npm as
+[`@a11y-fixer/core`](https://www.npmjs.com/package/@a11y-fixer/core) and
+[`@a11y-fixer/cli`](https://www.npmjs.com/package/@a11y-fixer/cli) — use them
+anywhere, forever. The **AI-assisted fixers** and the **GitHub Action** build on
+top of them (via `workspace:*`) and are source-available under the **BSL**.
+
+During early access a11y-fixer is **free for every repository.** Public repos run
+free with no key at all; private repos use a **free** early-access license key
+you can get at <https://a11y-fixer.com>. Each version converts to Apache-2.0 on
+its Change Date. Evaluation, testing, and development use are always free. We may
+introduce paid tiers later, with notice.
 
 ## Using the Action
 

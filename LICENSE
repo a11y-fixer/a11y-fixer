@@ -10,10 +10,15 @@ Parameters
 Licensor:             a11y-fixer
 Licensed Work:        a11y-fixer
                       The Licensed Work is (c) 2026 a11y-fixer.
-Additional Use Grant: None. Production use of the Licensed Work requires a
-                      valid commercial license key obtained from the Licensor
-                      (https://a11y-fixer.com). You may copy, modify, and use
-                      the Licensed Work for non-production purposes such as
+Additional Use Grant: During the early-access period, production use of the
+                      Licensed Work is granted free of charge. Public
+                      repositories require no license key; private repositories
+                      require a free early-access license key obtained from the
+                      Licensor (https://a11y-fixer.com). The Licensor may end the
+                      early-access period on public notice, after which new
+                      versions may require a valid commercial license key for
+                      production use. You may always copy, modify, and use the
+                      Licensed Work for non-production purposes such as
                       evaluation, testing, and development.
 Change Date:          2030-10-26
 Change License:       Apache License, Version 2.0
