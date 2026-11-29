@@ -145,6 +145,9 @@ runs:
         INPUT_MARKDOWN: ${{ inputs.markdown }}
         INPUT_COMPONENTS: ${{ inputs.components }}
         INPUT_BASE-BRANCH: ${{ inputs.base-branch }}
+        INPUT_RUNTIME-SENSOR: ${{ inputs.runtime-sensor }}
+        INPUT_RUNTIME-SENSOR-URL: ${{ inputs.runtime-sensor-url }}
+        INPUT_RUNTIME-SENSOR-APP-DIR: ${{ inputs.runtime-sensor-app-dir }}
         INPUT_CACHE-FILE: ${{ inputs.cache-file }}
         INPUT_LEARNING: ${{ inputs.learning }}
         INPUT_TELEMETRY: ${{ inputs.telemetry }}

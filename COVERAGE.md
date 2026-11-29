@@ -1,7 +1,7 @@
 # Coverage: what we fix vs. what we only detect
 
 **Scope in one line:** two fixer tiers. The paid **AI tier** targets
-**accessible-name, alt-text and title** problems (**27 AI fixers** across WCAG
+**accessible-name, alt-text and title** problems (**28 AI fixers** across WCAG
 1.1.1, 1.3.1, 1.3.5, 2.4.2, 2.4.4, 4.1.2, plus 2 Markdown rules), and the free
 **deterministic core tier** ([`@a11y-fixer/core`](https://www.npmjs.com/package/@a11y-fixer/core))
 repairs a broad set of structural, language, contrast, keyboard, timing, motion,
@@ -42,6 +42,7 @@ rule-specific; `wcagId ===` is a broad catch-all that also absorbs the
 | 1.1.1 | `AriaMeterNameFixer` | `aria-meter-name.ts` | `id === 'aria-meter-name'` | HTML |
 | 1.1.1 | `AriaProgressbarNameFixer` | `aria-progressbar-name.ts` | `id === 'aria-progressbar-name'` | HTML |
 | 1.3.1 | `FormLabelFixer` | `form-label.ts` | `id === 'label'` | HTML |
+| 1.3.1 | `InputLabelFixer` | `input-label.ts` | `id === 'a11y-custom/input-must-have-label'` | JSX |
 | 1.3.1 | `SelectNameFixer` | `select-name.ts` | `id === 'select-name'` | HTML |
 | 1.3.1 | `AriaInputFieldNameFixer` | `aria-input-field-name.ts` | `id === 'aria-input-field-name'` | HTML |
 | 1.3.1 | `AriaToggleFieldNameFixer` | `aria-toggle-field-name.ts` | `id === 'aria-toggle-field-name'` | HTML |

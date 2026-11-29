@@ -6,12 +6,24 @@ involved.
 
 ## Trust-boundary summary
 
-a11y-fixer runs **entirely inside the customer's own CI runner**. It has no
-hosted backend, database, or API that we operate. The only data that leaves the
-customer's trust boundary is sent to the **customer-selected LLM provider**
-(**Anthropic** by default; optionally **OpenAI** or **Google**), under the
-**customer's own API key**, and only when AI fixing is enabled. There is **no
-telemetry, analytics, or phone-home** — license verification is fully offline.
+a11y-fixer runs **entirely inside the customer's own CI runner**. The Action
+operates no hosted backend or database that customer source flows into; license
+verification is fully offline. Two kinds of data can leave the customer's trust
+boundary, both under customer control:
+
+1. **To the customer-selected LLM provider** (**Anthropic** by default;
+   optionally **OpenAI** or **Google**), under the **customer's own API key**,
+   and only when AI fixing is enabled.
+2. **Opt-in anonymous telemetry** (`telemetry: true`, **off by default**): a
+   single end-of-run ping carrying **non-identifying** signal only — never source,
+   repo, owner, commit, actor, or license identity (see the telemetry row below).
+
+The optional **runtime sensor** drives the customer's own running app in headless
+Chrome inside the runner; it adds no new external egress.
+
+> A separate hosted **GitHub App control plane** (`@a11y-fixer/app`) exists for
+> customers who opt into the dashboard/conformance product; it is documented
+> separately and is **not** part of the CI Action's data flow described here.
 
 ## Data-flow diagram
 
@@ -54,8 +66,12 @@ telemetry, analytics, or phone-home** — license verification is fully offline.
 | Accepted fix values (learning)         | Customer's own repo             | `.a11y-fixer/learning.jsonl`, few-shot house-style examples. `packages/github-action/src/learning-store.ts`. On by default; `learning: off` disables. |
 | Generated fixes                        | PR in customer's own repo       | `maybeOpenPR` in `packages/github-action/src/index.ts`. |
 | Session cookies (auth scans)           | Injected into the page in-runner | `packages/github-action/src/cookies-scanner.ts`; masked in logs; not persisted. |
+| Anonymous telemetry ping               | **Telemetry endpoint** (opt-in)  | Only when `telemetry: true` (off by default). Non-identifying: run mode, violation/fix counts, whether a license key was used (not which), OS/arch/Node. Never source, repo, owner, commit, actor, or license identity. `packages/github-action/src/telemetry.ts`. |
+| Runtime-sensor route drive             | Customer's own running app (in-runner) | `runtime-sensor` opt-in; drives the customer's app URL in headless Chrome locally. No external egress. |
 
-**No data is persisted to any infrastructure the maintainer operates.**
+**No customer source is persisted to any infrastructure the maintainer operates.**
+The only maintainer-operated endpoint the Action may contact is the opt-in
+telemetry sink, and only with the non-identifying signal above.
 
 ## Subprocessors / third-party services
 

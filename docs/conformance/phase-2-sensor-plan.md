@@ -1,6 +1,10 @@
 # Phase 2 — The Runtime Sensor: engineering plan (design spike)
 
-**Status:** design spec, no sensor code yet. Reviewed via `/autoplan` (CEO + eng,
+**Status:** SHIPPED (issue #81, PR #88) — this spike is implemented. The 4.1.3
+SPA route-change sensor lives in `packages/core/src/sensor/`, is wired into the
+Action behind the opt-in `runtime-sensor` inputs, and derives on the backend via
+`packages/app/src/conformance/sensor-derive.ts`. The design below is retained as
+the record of intent. Reviewed via `/autoplan` (CEO + eng,
 2026-11-27); accepted findings are folded in below. Phase 0 design docs + the Phase 1
 ledger are the inputs: [`claim-model.md`](./claim-model.md),
 [`wcag-2.2-aa-matrix.md`](./wcag-2.2-aa-matrix.md),
