@@ -8,7 +8,8 @@ implementation.** Each later phase gets its own `/autoplan` before building.
 |---|---|
 | [`claim-model.md`](./claim-model.md) | the Conformance Claim data model + ledger invariants — the contract every producer and the warranty build against |
 | [`wcag-2.2-aa-matrix.md`](./wcag-2.2-aa-matrix.md) | every WCAG 2.2 A+AA criterion classified into machine / runtime / semantic / human — the product spec for the Phase 2 sensor and Phase 3 agent |
-| [`warranty-language.md`](./warranty-language.md) | draft limited-warranty scope, strictly bounded to ledger-proven claims (⚠️ not legal text, counsel gate pending) |
+| [`warranty-language.md`](./warranty-language.md) | limited-warranty scope, strictly bounded to ledger-proven claims (⚠️ not legal text, counsel gate pending) |
+| [`phase-4-warranty-plan.md`](./phase-4-warranty-plan.md) | Phase 4 gate: counsel-ready warranty + indemnification scope, ratified floor `F = 1.0`, and the counsel sign-off record (⚠️ awaiting sign-off) |
 
 ## Phase 0 headline findings
 
@@ -23,6 +24,8 @@ implementation.** Each later phase gets its own `/autoplan` before building.
 
 ## Open Phase 0 exit items (before Phase 1 `/autoplan`)
 
-- Set the confidence floor `F` for warranty inclusion (with counsel).
-- Counsel confirms the warranty scope is draftable into enforceable language.
+- ~~Set the confidence floor `F` for warranty inclusion (with counsel).~~ **Done:**
+  ratified `F = 1.0` in [`phase-4-warranty-plan.md`](./phase-4-warranty-plan.md).
+- Counsel confirms the warranty scope is draftable into enforceable language —
+  tracked in the Phase 4 [sign-off record](./phase-4-warranty-plan.md#sign-off-record-fill-to-clear-the-gate--owner-founder--counsel).
 - Canonical signed-body serialization — deferred into the Phase 1 schema work.
