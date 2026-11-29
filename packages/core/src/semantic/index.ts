@@ -7,6 +7,7 @@ export {
   SEMANTIC_PROPOSAL_SCHEMA,
   ALT_TEXT_CRITERION,
   SEMANTIC_MAX_CONFIDENCE,
+  SEMANTIC_QUEUE_THRESHOLD,
   altTextVeto,
   gatedConfidence,
 } from './alt-text.js';

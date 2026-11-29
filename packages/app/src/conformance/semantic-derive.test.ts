@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { generateKeyPairSync } from 'node:crypto';
 import { SEMANTIC_PROPOSAL_SCHEMA, type AltTextProposal } from '@a11y-fixer/core/semantic';
-import { parseSemanticReport, semanticDerive } from './semantic-derive.js';
+import { parseSemanticReport, semanticDerive, deriveSemantic } from './semantic-derive.js';
+import { SEMANTIC_QUEUE_THRESHOLD } from '@a11y-fixer/core/semantic';
 import { componentSubjectKey } from './claim.js';
 import { MemoryStore } from '../db/memory-store.js';
 import { writeClaims } from './ledger.js';
@@ -66,6 +67,17 @@ describe('semanticDerive — the backend gate', () => {
     // degenerate refusal output → vetoed.
     const refusal = proposal({ locator: 'line:30', altText: "I'm sorry, I cannot describe this image" });
     expect(semanticDerive(report([filenameOnly, noContext, refusal]), REPO, AT)).toEqual([]);
+  });
+
+  it('marks proposals at/above the threshold T as queued, below as not', async () => {
+    const above = proposal({ locator: 'line:1', confidence: SEMANTIC_QUEUE_THRESHOLD + 0.2 });
+    const below = proposal({ locator: 'line:2', confidence: SEMANTIC_QUEUE_THRESHOLD - 0.2 });
+    const derivations = deriveSemantic(report([above, below]), REPO, AT);
+    const byLocator = new Map(derivations.map(d => [d.proposal.locator, d.proposal]));
+    expect(byLocator.get('line:1')!.queued).toBe(true);
+    expect(byLocator.get('line:2')!.queued).toBe(false);
+    // Both still mint a signed claim (below-T is claimed but flagged, not queued).
+    expect(derivations).toHaveLength(2);
   });
 
   it('a signed semantic claim is re-derivable to the same id (idempotent)', async () => {
