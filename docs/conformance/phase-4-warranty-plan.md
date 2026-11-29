@@ -88,6 +88,15 @@ The warranty is **two measurable promises**, both checkable against the ledger:
 > clock (hours/days) and is set by founder + counsel + any underwriting partner as part
 > of this gate. Placeholder until set; it does not block the scope sign-off.
 
+> **Implementation (#85).** The remediation-promise monitoring loop ships in
+> `packages/app/src/conformance/remediation-sla.ts` (`slaIncidents` / `detectSlaIncident`),
+> with the warranty floor predicate in `warranty-scope.ts` (`crossesFloor`). It is derived
+> live from the signed ledger — detection = the regressing `fail` claim's `assertedAt`, fix =
+> the superseding Covered claim's `assertedAt` — and surfaced (warranted-tier-gated) at
+> `/dashboard/<id>/sla`. `SLA_WINDOW` is a placeholder (`DEFAULT_SLA_WINDOW_DAYS`, overridable
+> via the `SLA_WINDOW_DAYS` env var) until counsel sets the real value here; the UI banner
+> says as much, so these states are not presented as warranted commitments yet.
+
 ### Draft prose stub (illustrative only — for counsel to rewrite, not to ship)
 
 > "For each web page, component, or user flow You enroll and We confirm as Covered (as
