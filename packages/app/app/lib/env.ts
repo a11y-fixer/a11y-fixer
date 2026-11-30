@@ -33,4 +33,10 @@ export const env = {
   // appends no signed claims. See src/conformance/keyring.ts for the full set.
   conformanceSigningKey: (): string | undefined => process.env.CONFORMANCE_SIGNING_KEY,
   conformanceKeyId: (): string | undefined => process.env.CONFORMANCE_KEY_ID,
+  // Shared secret gating the internal PDF-rendering function (app/api/internal/pdf),
+  // which is the ONLY function that carries the headless browser. Callers send it
+  // in the `x-internal-pdf-secret` header (see app/lib/pdf-client.ts). OPTIONAL:
+  // when unset, the PDF endpoint returns 501 and callers surface the same
+  // "PDF unavailable" path as a missing browser, so HTML/DOCX keep working.
+  internalPdfSecret: (): string | undefined => process.env.INTERNAL_PDF_SECRET,
 };

@@ -6,6 +6,7 @@
 // unknown slug is a plain 404 (no existence oracle beyond the random token).
 import { NextResponse } from 'next/server';
 import { serviceRoleStore } from '../../lib/supabase.js';
+import { renderPdfViaService, PdfUnavailableError } from '../../lib/pdf-client.js';
 import {
   buildDocumentFromRevision,
   documentFilename,
@@ -61,9 +62,11 @@ export async function GET(
   if (format === 'docx') {
     body = await renderDocumentDocx(doc);
   } else {
-    const { htmlToPdf, PdfUnavailableError } = await import('../../../src/conformance/documents/pdf.js');
+    // PDF is rendered by the internal PDF function (the one function that carries
+    // the headless browser); a missing browser or unconfigured service becomes a
+    // clean 501 rather than a crashed route.
     try {
-      body = await htmlToPdf(renderDocumentHtml(doc));
+      body = await renderPdfViaService(renderDocumentHtml(doc));
     } catch (err) {
       if (err instanceof PdfUnavailableError) {
         return new NextResponse('PDF rendering is unavailable in this environment.', { status: 501 });

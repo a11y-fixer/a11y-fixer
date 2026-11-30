@@ -103,6 +103,11 @@ log, never echo in full.
    it at `GITHUB_APP_CLIENT_ID/SECRET`; set the provider callback to
    `<SUPABASE_URL>/auth/v1/callback` and add `${APP_BASE_URL}/auth/callback` as a
    redirect URL.
+   Also set `INTERNAL_PDF_SECRET` (any long random string) for **Production +
+   Preview** — the shared secret gating the internal PDF function (`app/api/internal/pdf`),
+   the one function that carries the headless browser. When it is unset, PDF
+   downloads return 501 (HTML/DOCX still work), so it is optional for a deploy
+   that does not need PDFs.
 3. Note the deploy domain (custom `app.a11y-fixer.com` or the `*.vercel.app`). If it
    differs from the manifest, reconcile the App's webhook/callback URLs (step 2 note).
 

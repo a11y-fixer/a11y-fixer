@@ -16,21 +16,31 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConformanceDocument } from '../../../src/conformance/documents/model.js';
 
-const { getRevisionBySlug, buildDocumentFromRevision, renderDocumentHtml, renderDocumentDocx, htmlToPdf } =
-  vi.hoisted(() => ({
+const {
+  getRevisionBySlug,
+  buildDocumentFromRevision,
+  renderDocumentHtml,
+  renderDocumentDocx,
+  renderPdfViaService,
+  PdfUnavailableError,
+} = vi.hoisted(() => {
+  // Defined inside the hoisted block so the vi.mock factory below (also hoisted)
+  // can reference it — a plain top-level class would not be initialised yet.
+  class PdfUnavailableError extends Error {
+    constructor(cause: string) {
+      super(cause);
+      this.name = 'PdfUnavailableError';
+    }
+  }
+  return {
     getRevisionBySlug: vi.fn(),
     buildDocumentFromRevision: vi.fn(),
     renderDocumentHtml: vi.fn(),
     renderDocumentDocx: vi.fn(),
-    htmlToPdf: vi.fn(),
-  }));
-
-class PdfUnavailableError extends Error {
-  constructor(cause: string) {
-    super(cause);
-    this.name = 'PdfUnavailableError';
-  }
-}
+    renderPdfViaService: vi.fn(),
+    PdfUnavailableError,
+  };
+});
 
 vi.mock('../../lib/supabase.js', () => ({ serviceRoleStore: () => ({ getRevisionBySlug }) }));
 vi.mock('../../../src/conformance/documents/audit-document.js', async importOriginal => ({
@@ -39,7 +49,7 @@ vi.mock('../../../src/conformance/documents/audit-document.js', async importOrig
 }));
 vi.mock('../../../src/conformance/documents/html.js', () => ({ renderDocumentHtml }));
 vi.mock('../../../src/conformance/documents/docx.js', () => ({ renderDocumentDocx }));
-vi.mock('../../../src/conformance/documents/pdf.js', () => ({ htmlToPdf, PdfUnavailableError }));
+vi.mock('../../lib/pdf-client.js', () => ({ renderPdfViaService, PdfUnavailableError }));
 
 import { GET } from './route.js';
 
@@ -70,7 +80,7 @@ describe('GET /statement/[slug]', () => {
     buildDocumentFromRevision.mockReturnValue(DOC);
     renderDocumentHtml.mockReturnValue('<!doctype html><title>statement</title>');
     renderDocumentDocx.mockResolvedValue(Buffer.from('docx-bytes'));
-    htmlToPdf.mockRejectedValue(new PdfUnavailableError('no Chromium'));
+    renderPdfViaService.mockRejectedValue(new PdfUnavailableError('no Chromium'));
   });
   afterEach(() => vi.clearAllMocks());
 
