@@ -10,6 +10,7 @@ implementation.** Each later phase gets its own `/autoplan` before building.
 | [`wcag-2.2-aa-matrix.md`](./wcag-2.2-aa-matrix.md) | every WCAG 2.2 A+AA criterion classified into machine / runtime / semantic / human — the product spec for the Phase 2 sensor and Phase 3 agent |
 | [`warranty-language.md`](./warranty-language.md) | limited-warranty scope, strictly bounded to ledger-proven claims (⚠️ not legal text, counsel gate pending) |
 | [`phase-4-warranty-plan.md`](./phase-4-warranty-plan.md) | Phase 4 gate: counsel-ready warranty + indemnification scope, ratified floor `F = 1.0`, and the counsel sign-off record (⚠️ awaiting sign-off) |
+| [`phase-4-design-partner-onboarding.md`](./phase-4-design-partner-onboarding.md) | Phase 4 operator runbook: enroll one design partner on the warranted tier with a signed, ledger-backed conformance statement — the #85 verification bar (software shipped; go-live prereqs listed) |
 
 ## Phase 0 headline findings
 

@@ -174,3 +174,8 @@ unfilled record keeps it blocked (enforced socially by this doc, not by CI).
 - [x] **Set the confidence floor `F`** — ratified `F = 1.0` (Phase 0 open exit item closed).
 
 Everything above the floor, nothing below it.
+
+> **Onboarding (#85).** Once this gate is cleared, the repeatable enrollment of a
+> design partner on the warranted tier — and the #85 verification bar — is the
+> operator runbook in
+> [`phase-4-design-partner-onboarding.md`](./phase-4-design-partner-onboarding.md).
