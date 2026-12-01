@@ -4,11 +4,12 @@
 // guards against demoing an approval that mints no signed claim.
 //
 // protects=the page's auth/entitlement branching and the signing-config banner;
-// fails_when=an anonymous user stops seeing the sign-in link, a non-member stops
-// getting notFound(), the free tier stops showing the upsell, the warranted queue
-// or override-rate table stops rendering, or the missing-signing-key warning is
-// dropped; why_new=no page-level test existed; no_claim=does not exercise the
-// decide route or ledger writes (see route.test.ts / approval-service.test.ts).
+// fails_when=an anonymous user stops seeing the sign-in link, a not-yet-linked
+// member stops getting the "refresh installations" recovery panel, the free tier
+// stops showing the upsell, the warranted queue or override-rate table stops
+// rendering, or the missing-signing-key warning is dropped; why_new=no page-level
+// test existed; no_claim=does not exercise the decide route or ledger writes (see
+// route.test.ts / approval-service.test.ts).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -100,9 +101,13 @@ describe('ApprovalsPage', () => {
     expect(notFound).not.toHaveBeenCalled();
   });
 
-  it('calls notFound() when the user may not view the installation', async () => {
+  it('shows the "refresh installations" recovery panel for a not-yet-linked install (not a 404)', async () => {
     listInstallationsForUser.mockResolvedValue([99]);
-    await expect(render()).rejects.toThrow('NEXT_NOT_FOUND');
+    const html = await render();
+    expect(notFound).not.toHaveBeenCalled();
+    expect(html).toContain('isn’t linked to your account yet');
+    // Re-auth link preserves the return path (open-redirect-safe, encoded).
+    expect(html).toContain('href="/auth/login?redirect=%2Fdashboard%2F42%2Fapprovals"');
   });
 
   it('shows the warranted-tier upsell on the free tier', async () => {

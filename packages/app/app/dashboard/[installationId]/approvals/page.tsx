@@ -11,6 +11,7 @@ import { authorizeInstallationView } from '../../../../src/auth/installations.js
 import { isWarranted } from '../../../../src/entitlement/gate.js';
 import { conformanceSigningConfigFromEnv } from '../../../../src/conformance/keyring.js';
 import { WarrantedUpsell } from '../WarrantedUpsell.js';
+import { NotLinkedPanel } from '../../NotLinkedPanel.js';
 import {
   overrideRates,
   calibrationReadiness,
@@ -54,7 +55,9 @@ export default async function ApprovalsPage({
 
   const store = serviceRoleStore();
   const viewableIds = await store.listInstallationsForUser(user.id);
-  if (!authorizeInstallationView(viewableIds, id)) notFound();
+  if (!authorizeInstallationView(viewableIds, id)) {
+    return <NotLinkedPanel returnPath={`/dashboard/${id}/approvals`} />;
+  }
 
   if (!(await isWarranted(store, id))) {
     return <WarrantedUpsell installationId={id} feature="Alt-text approval queue" />;

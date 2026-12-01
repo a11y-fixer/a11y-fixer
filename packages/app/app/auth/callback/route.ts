@@ -6,13 +6,16 @@ import { NextResponse } from 'next/server';
 import { supabaseServer } from '../../lib/auth.js';
 import { serviceRoleStore } from '../../lib/supabase.js';
 import { env } from '../../lib/env.js';
-import { fetchUserInstallations, fetchViewer } from '../../../src/auth/installations.js';
+import { reconcileUserInstallations } from '../../../src/auth/installations.js';
+import { safeRedirectPath } from '../../lib/safe-redirect.js';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const code = url.searchParams.get('code');
+  // Where to land after login — only ever a same-site path (see safeRedirectPath).
+  const dest = safeRedirectPath(url.searchParams.get('redirect'), '/dashboard');
   if (!code) return NextResponse.redirect(`${env.appBaseUrl()}/dashboard?error=missing_code`);
 
   const supabase = await supabaseServer();
@@ -21,27 +24,14 @@ export async function GET(req: Request): Promise<Response> {
     return NextResponse.redirect(`${env.appBaseUrl()}/dashboard?error=auth_failed`);
   }
 
+  // A fresh provider token lets us reconcile the user's identity + installations.
+  // Cookie-restored sessions carry none, which is why a fresh install that landed
+  // after the last interactive login needs this path re-run (the "refresh
+  // installations" recovery link on the dashboard sends the operator back here).
   const token = data.session?.provider_token;
   if (token) {
-    const store = serviceRoleStore();
-    const viewer = await fetchViewer(token, fetch);
-    await store.upsertUser({ userId: data.user.id, ...viewer });
-    const installations = await fetchUserInstallations(token, fetch);
-    for (const installation of installations) {
-      // Upsert the installation from GitHub's own view before linking, so a
-      // fresh install is reachable immediately — without this, a sign-in that
-      // races ahead of the `installation` webhook would hit a FK violation and
-      // leave the user unlinked until some later login that happens to carry a
-      // provider token (cookie-restored sessions carry none). The webhook
-      // remains the authority for repo scope and suspend state.
-      try {
-        await store.upsertInstallation(installation);
-        await store.linkUserInstallation(data.user.id, installation.installationId);
-      } catch {
-        // Best-effort per installation; never fail the whole login.
-      }
-    }
+    await reconcileUserInstallations(serviceRoleStore(), data.user.id, token, fetch);
   }
 
-  return NextResponse.redirect(`${env.appBaseUrl()}/dashboard`);
+  return NextResponse.redirect(`${env.appBaseUrl()}${dest}`);
 }

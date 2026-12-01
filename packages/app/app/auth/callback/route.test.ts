@@ -1,53 +1,37 @@
-// Tests for the OAuth callback route shell: the reconciliation wiring above the
-// unit-tested GitHub helpers (fetchViewer / fetchUserInstallations). The fix this
-// guards is that a fresh install is linked without waiting for the `installation`
-// webhook — the callback upserts each installation from GitHub's own view BEFORE
-// linking the user, so a sign-in that races ahead of the webhook no longer hits a
-// FK violation and leaves the user unlinked.
+// Tests for the OAuth callback route shell: it delegates the GitHub reconcile to
+// reconcileUserInstallations (unit-tested in installations.test.ts) only when a
+// fresh provider token is present, and redirects to a same-site destination
+// (default /dashboard, or a safe `redirect` param — the recovery path a
+// not-yet-linked operator is sent back through).
 //
-// protects=fresh-install reachability (upsert-before-link, no webhook dependency);
-// fails_when=linking stops upserting installations first, stops iterating all
-// reported installations, or links when no provider token is present; why_new=the
-// callback's reconciliation changed on this branch; no_claim=does not exercise the
-// real Supabase/GitHub calls (mocked) — fetchUserInstallations is covered by
-// installations.test.ts.
+// protects=the callback's reconcile gating (token present/absent) and the
+// open-redirect-safe destination threading; fails_when=the route reconciles
+// without a provider token, stops reconciling with one, or honors an unsafe
+// redirect target; why_new=the callback delegates to a shared helper and threads a
+// redirect on this branch; no_claim=does not re-test the reconcile's upsert-before-
+// link ordering (installations.test.ts) or the real Supabase/GitHub calls (mocked).
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { InstallationRecord } from '../../../src/db/store.js';
 
-const { exchangeCodeForSession, upsertUser, upsertInstallation, linkUserInstallation, fetchViewer, fetchUserInstallations } =
-  vi.hoisted(() => ({
-    exchangeCodeForSession: vi.fn(),
-    upsertUser: vi.fn(),
-    upsertInstallation: vi.fn(),
-    linkUserInstallation: vi.fn(),
-    fetchViewer: vi.fn(),
-    fetchUserInstallations: vi.fn(),
-  }));
+const { exchangeCodeForSession, reconcileUserInstallations, serviceRoleStore } = vi.hoisted(() => ({
+  exchangeCodeForSession: vi.fn(),
+  reconcileUserInstallations: vi.fn(),
+  serviceRoleStore: vi.fn(() => ({ __store: true })),
+}));
 
 vi.mock('../../lib/env.js', () => ({ env: { appBaseUrl: () => 'https://app.example.com' } }));
 vi.mock('../../lib/auth.js', () => ({
   supabaseServer: async () => ({ auth: { exchangeCodeForSession } }),
 }));
-vi.mock('../../lib/supabase.js', () => ({
-  serviceRoleStore: () => ({ upsertUser, upsertInstallation, linkUserInstallation }),
-}));
-vi.mock('../../../src/auth/installations.js', () => ({ fetchViewer, fetchUserInstallations }));
+vi.mock('../../lib/supabase.js', () => ({ serviceRoleStore }));
+vi.mock('../../../src/auth/installations.js', () => ({ reconcileUserInstallations }));
 
 import { GET } from './route.js';
 
 const req = (url: string) => new Request(url);
 const CALLBACK = 'https://app.example.com/auth/callback?code=abc';
 
-const rec = (installationId: number, account: string, accountId: number): InstallationRecord => ({
-  installationId,
-  account,
-  accountId,
-  suspendedAt: null,
-});
-
 beforeEach(() => {
   vi.clearAllMocks();
-  fetchViewer.mockResolvedValue({ githubLogin: 'octocat', githubUserId: 583231 });
 });
 
 describe('auth callback', () => {
@@ -62,37 +46,17 @@ describe('auth callback', () => {
     exchangeCodeForSession.mockResolvedValue({ data: { user: null }, error: new Error('nope') });
     const res = await GET(req(CALLBACK));
     expect(res.headers.get('location')).toBe('https://app.example.com/dashboard?error=auth_failed');
-    expect(upsertUser).not.toHaveBeenCalled();
+    expect(reconcileUserInstallations).not.toHaveBeenCalled();
   });
 
-  it('upserts each installation BEFORE linking it, for every reported installation', async () => {
+  it('reconciles with the store, user id and provider token, then redirects to /dashboard', async () => {
     exchangeCodeForSession.mockResolvedValue({
       data: { user: { id: 'u1' }, session: { provider_token: 'gho_x' } },
       error: null,
     });
-    fetchUserInstallations.mockResolvedValue([rec(1, 'octo-org', 100), rec(2, 'acme', 200)]);
-
-    const order: string[] = [];
-    upsertInstallation.mockImplementation((r: InstallationRecord) => {
-      order.push(`upsert:${r.installationId}`);
-      return Promise.resolve();
-    });
-    linkUserInstallation.mockImplementation((_u: string, id: number) => {
-      order.push(`link:${id}`);
-      return Promise.resolve();
-    });
-
     const res = await GET(req(CALLBACK));
-
+    expect(reconcileUserInstallations).toHaveBeenCalledWith({ __store: true }, 'u1', 'gho_x', fetch);
     expect(res.headers.get('location')).toBe('https://app.example.com/dashboard');
-    expect(upsertUser).toHaveBeenCalledWith({ userId: 'u1', githubLogin: 'octocat', githubUserId: 583231 });
-    expect(upsertInstallation).toHaveBeenCalledTimes(2);
-    expect(linkUserInstallation.mock.calls).toEqual([
-      ['u1', 1],
-      ['u1', 2],
-    ]);
-    // Each installation is upserted before it is linked (FK satisfied).
-    expect(order).toEqual(['upsert:1', 'link:1', 'upsert:2', 'link:2']);
   });
 
   it('does not reconcile when the session carries no provider token', async () => {
@@ -102,25 +66,24 @@ describe('auth callback', () => {
     });
     const res = await GET(req(CALLBACK));
     expect(res.headers.get('location')).toBe('https://app.example.com/dashboard');
-    expect(fetchUserInstallations).not.toHaveBeenCalled();
-    expect(upsertInstallation).not.toHaveBeenCalled();
-    expect(linkUserInstallation).not.toHaveBeenCalled();
+    expect(reconcileUserInstallations).not.toHaveBeenCalled();
   });
 
-  it('never fails the login when one installation cannot be reconciled', async () => {
+  it('threads a safe same-site redirect param through to the final location', async () => {
     exchangeCodeForSession.mockResolvedValue({
       data: { user: { id: 'u1' }, session: { provider_token: 'gho_x' } },
       error: null,
     });
-    fetchUserInstallations.mockResolvedValue([rec(1, 'octo-org', 100), rec(2, 'acme', 200)]);
-    upsertInstallation.mockImplementation((r: InstallationRecord) =>
-      r.installationId === 1 ? Promise.reject(new Error('transient')) : Promise.resolve(),
-    );
+    const res = await GET(req(`${CALLBACK}&redirect=%2Fdashboard%2F42%2Fapprovals`));
+    expect(res.headers.get('location')).toBe('https://app.example.com/dashboard/42/approvals');
+  });
 
-    const res = await GET(req(CALLBACK));
-
+  it('ignores an unsafe (off-site) redirect param, falling back to /dashboard', async () => {
+    exchangeCodeForSession.mockResolvedValue({
+      data: { user: { id: 'u1' }, session: { provider_token: 'gho_x' } },
+      error: null,
+    });
+    const res = await GET(req(`${CALLBACK}&redirect=https%3A%2F%2Fevil.example.com`));
     expect(res.headers.get('location')).toBe('https://app.example.com/dashboard');
-    // The failing installation is skipped; the healthy one still links.
-    expect(linkUserInstallation.mock.calls).toEqual([['u1', 2]]);
   });
 });

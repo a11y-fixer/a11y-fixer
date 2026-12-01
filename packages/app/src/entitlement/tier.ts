@@ -15,18 +15,47 @@ import type { SubscriptionRecord } from '../db/store.js';
 export type Tier = 'free' | 'warranted';
 
 /**
- * Marketplace plan ids that map to the warranted SLA tier. Empty until the
- * Marketplace listing exists — fill in the real plan id(s) here (and only here)
- * when the paid plan is published. Until then every account resolves to `free`,
- * which is the correct, safe default.
+ * Committed Marketplace plan ids that map to the warranted SLA tier. Empty until
+ * the Marketplace listing exists — this is the go-live switch, and the default
+ * stays empty so every account resolves to `free`, which is the correct, safe
+ * default. Fill in the real plan id(s) here (and only here) when the paid plan is
+ * published for all environments.
+ *
+ * To enable a plan id in a single environment (a demo or preview) WITHOUT
+ * flipping this committed default, set the `WARRANTED_PLAN_IDS` env var to a
+ * comma-separated list of ids — see `envWarrantedPlanIds`.
  */
 export const WARRANTED_PLAN_IDS: ReadonlySet<number> = new Set<number>([
   // e.g. 12345, // "Warranted SLA" Marketplace plan
 ]);
 
+/**
+ * Warranted plan ids supplied by the `WARRANTED_PLAN_IDS` env var (comma- or
+ * space-separated integers). This is the per-environment override that lets a
+ * demo/preview enable the warranted tier for a specific Marketplace plan without
+ * a code change or deploy. Non-integer entries are ignored. Read on each call so
+ * a test or a changed env is reflected without caching surprises.
+ */
+export function envWarrantedPlanIds(): ReadonlySet<number> {
+  const raw = process.env.WARRANTED_PLAN_IDS;
+  if (!raw) return new Set<number>();
+  const ids = new Set<number>();
+  for (const part of raw.split(/[,\s]+/)) {
+    if (part === '') continue;
+    const n = Number(part);
+    if (Number.isInteger(n)) ids.add(n);
+  }
+  return ids;
+}
+
+/** The effective set of warranted plan ids: committed ids ∪ env override. */
+export function warrantedPlanIds(): ReadonlySet<number> {
+  return new Set<number>([...WARRANTED_PLAN_IDS, ...envWarrantedPlanIds()]);
+}
+
 /** True when `planId` is one of the warranted-tier Marketplace plans. */
 export function isWarrantedPlan(planId: number): boolean {
-  return WARRANTED_PLAN_IDS.has(planId);
+  return WARRANTED_PLAN_IDS.has(planId) || envWarrantedPlanIds().has(planId);
 }
 
 /**

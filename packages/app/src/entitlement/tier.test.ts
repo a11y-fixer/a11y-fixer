@@ -1,6 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import type { SubscriptionRecord } from '../db/store.js';
-import { resolveTier, tierFromToken, WARRANTED_PLAN_IDS } from './tier.js';
+import {
+  envWarrantedPlanIds,
+  isWarrantedPlan,
+  resolveTier,
+  tierFromToken,
+  warrantedPlanIds,
+  WARRANTED_PLAN_IDS,
+} from './tier.js';
 
 const NOW = new Date('2026-06-01T00:00:00.000Z');
 // A warranted plan id for the test; the real id lands in WARRANTED_PLAN_IDS when
@@ -71,6 +78,39 @@ describe('resolveTier', () => {
     asWarranted(() =>
       expect(resolveTier(sub({ onFreeTrial: true, freeTrialEndsOn: '2026-07-01' }), NOW)).toBe('warranted'),
     );
+  });
+});
+
+describe('env-overridable warranted plan ids', () => {
+  afterEach(() => {
+    delete process.env.WARRANTED_PLAN_IDS;
+  });
+
+  it('is empty when the env var is unset', () => {
+    delete process.env.WARRANTED_PLAN_IDS;
+    expect(envWarrantedPlanIds().size).toBe(0);
+  });
+
+  it('parses comma- and space-separated integers, ignoring junk', () => {
+    process.env.WARRANTED_PLAN_IDS = '42, 67 abc, , 99';
+    expect([...envWarrantedPlanIds()].sort((a, b) => a - b)).toEqual([42, 67, 99]);
+  });
+
+  it('isWarrantedPlan honors an env-only plan id (no code change)', () => {
+    expect(isWarrantedPlan(777)).toBe(false);
+    process.env.WARRANTED_PLAN_IDS = '777';
+    expect(isWarrantedPlan(777)).toBe(true);
+  });
+
+  it('env id makes an active subscription resolve to warranted', () => {
+    process.env.WARRANTED_PLAN_IDS = '55';
+    expect(resolveTier(sub({ planId: 55 }), NOW)).toBe('warranted');
+  });
+
+  it('warrantedPlanIds unions the committed set with the env override', () => {
+    process.env.WARRANTED_PLAN_IDS = '1234';
+    expect(warrantedPlanIds().has(1234)).toBe(true);
+    for (const id of WARRANTED_PLAN_IDS) expect(warrantedPlanIds().has(id)).toBe(true);
   });
 });
 

@@ -36,7 +36,7 @@ operator's setup.
 | 3 | `GITHUB_APP_ID` / `GITHUB_APP_CLIENT_ID` / `GITHUB_APP_CLIENT_SECRET` / `GITHUB_APP_PRIVATE_KEY` | app env — OAuth sign-in + webhook ingestion |
 | 4 | `CONFORMANCE_SIGNING_KEY` **and** `CONFORMANCE_KEY_ID` | app env — without **both**, approve records a decision but mints **no** human claim, so the "fix reaches warranted" half silently no-ops (verify with `pnpm --filter @a11y-fixer/app conformance:check-key`) |
 | 5 | A resolvable AI key for the Action's `proposeAltText` | repo/org secret — see [`../ops/demo-ai-key.md`](../ops/demo-ai-key.md). No key ⇒ the Action emits no proposals (honest `[]`, never a guess) |
-| 6 | The demo installation entitled to the **warranted** tier | a `subscriptions` row + a plan id in `WARRANTED_PLAN_IDS` — see step 5 below |
+| 6 | The demo installation entitled to the **warranted** tier | a `subscriptions` row + a warranted plan id — either in the `WARRANTED_PLAN_IDS` env var (per-environment) or committed in `tier.ts` — see step 5 below |
 
 ## The loop (steps)
 
@@ -74,6 +74,14 @@ how the backend ingests the Action's output). The `installation` webhook upserts
 the installation; sign-in links it to the operator (reconciled at sign-in from
 GitHub's own `/user/installations`, so a fresh install is reachable immediately —
 no webhook-ordering race).
+
+> **If the install landed *after* your last sign-in** (your session is restored
+> from a cookie, which carries no GitHub provider token), it won't be linked yet
+> and `/dashboard/<id>/approvals` shows a **"This installation isn't linked to
+> your account yet"** panel instead of a 404. Click **"Refresh installations —
+> re-authenticate with GitHub"** on that panel (it returns you to the same page);
+> the OAuth round-trip re-runs the reconcile and links the fresh install. Linking
+> only happens with a fresh provider token, which is why a re-auth is needed here.
 
 ### 3. Run the Action in `fix` mode
 
@@ -115,20 +123,30 @@ install shows the upsell, not the queue. For a demo, cross the gate exactly the
 way the design-partner runbook's dry-run does — **no demo-only bypass, signing
 stays server-gated**:
 
-1. Put a demo plan id into `WARRANTED_PLAN_IDS` in
-   `packages/app/src/entitlement/tier.ts` (empty by default — this is the
-   go-live switch; until the real Marketplace listing lands, every account is
-   `free`) and deploy. This is a one-time step, not per-install.
+1. Make a demo plan id resolve to the warranted tier. Two ways:
+   - **Per-environment (demo/preview, no code change):** set the
+     `WARRANTED_PLAN_IDS` env var on the app deployment to a comma-separated list
+     of plan ids (e.g. `WARRANTED_PLAN_IDS=42`). This union's with the committed
+     set at runtime, so a single environment can be entitled without touching the
+     go-live switch. Set the **same** value for the seed script's process (below).
+   - **Go-live everywhere (committed):** add the real plan id to
+     `WARRANTED_PLAN_IDS` in `packages/app/src/entitlement/tier.ts` (empty by
+     default — the go-live switch; until the Marketplace listing lands, every
+     account is `free`) and deploy. One-time, not per-install.
 2. Seed the `subscriptions` row for the installation with the script — it reads
    the installation's `account_id`, upserts an active (uncancelled, no-trial) row
    on that account, and refuses with guidance if the plan id is not yet in
    `WARRANTED_PLAN_IDS` (so the tier can't silently stay `free`):
 
    ```
-   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... \
+   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... WARRANTED_PLAN_IDS=<planId> \
    pnpm --filter @a11y-fixer/app conformance:seed-warranted -- \
      --installation <installationId> --plan <planId> --plan-name "Warranted SLA (demo)"
    ```
+
+   (`WARRANTED_PLAN_IDS` here must include the same `<planId>`, or the script
+   refuses — it verifies the plan actually resolves to warranted. Omit it only if
+   the id is already committed to `tier.ts`.)
 
    Undo after the demo with `--unseed` (soft-cancels, keeps history). The script
    confirms `isWarranted(store, installationId) === true` on success; a raw SQL
@@ -157,11 +175,11 @@ Edited approvals are flagged as overrides and feed the override-rate table.
 A demo is "live" when a cold operator can, with only this doc:
 
 - [ ] Seed/pick a repo and see `1.1.1` violations.
-- [ ] Install the App and sign in; `/dashboard/<id>/approvals` is reachable (not a 404) and the queue shows no missing-signing-key warning.
+- [ ] Install the App and sign in; `/dashboard/<id>/approvals` is reachable and the queue shows no missing-signing-key warning. (If the install post-dates your session, use the "refresh installations" re-auth panel from step 2 first.)
 - [ ] Run the Action in `fix` mode and see the `a11y-fixer-semantic` check run appear (neutral).
 - [ ] See queued proposals in the approvals surface after the webhook is ingested.
 - [ ] Approve a proposal → 303 back to the queue; a signed `human` claim supersedes the semantic claim in the ledger.
-- [ ] The override-rate table renders.
+- [ ] The override-rate table renders. (It only appears once the install has proposals — a truly empty queue shows "No proposals awaiting review" and no tables, so ensure steps 3–4 produced queued proposals first.)
 
 ## What is explicitly NOT in this runbook
 
