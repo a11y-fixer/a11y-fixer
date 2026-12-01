@@ -135,6 +135,15 @@ export function deriveSemantic(
   const level = levelOf(ALT_TEXT_CRITERION);
   if (!level) return []; // criterion not in the 2.2 catalog: can't type a claim
   const out: SemanticDerivation[] = [];
+  // A single node (path+locator → subjectKey) can hold exactly ONE alt-text claim.
+  // An untrusted report (A9) may carry two proposals for the same node; a second
+  // would mint a duplicate subject that collapses claim→proposal correlation in the
+  // ingest Map (check-run.ts) and self-supersedes in the chain (ledger.ts). Drop the
+  // later duplicate INDIVIDUALLY (first-wins), like parseProposal drops malformed
+  // ones — one forged/duplicate proposal can't poison the rest. Tracked only among
+  // CLAIM-PRODUCING proposals (after the veto `continue`), so a valid proposal for a
+  // node whose earlier proposal was vetoed to 0 is never lost.
+  const seen = new Set<string>();
 
   for (const proposal of report.proposals) {
     const veto = altTextVeto({
@@ -148,6 +157,8 @@ export function deriveSemantic(
     if (confidence <= 0) continue;
 
     const subjectKey = componentSubjectKey(repoId, proposal.path, proposal.locator);
+    if (seen.has(subjectKey)) continue; // duplicate node in one report: first-wins
+    seen.add(subjectKey);
     out.push({
       draft: {
         body: {
@@ -215,6 +226,13 @@ export interface SemanticTelemetry {
   admitted: number;
   /** Admitted proposals that also cleared the admission threshold T. */
   queued: number;
+  /**
+   * Admitted proposals DROPPED as duplicates because an earlier admitted proposal
+   * already claimed the same node (path+locator). The number of claims actually
+   * emitted is `admitted - duplicateSubjects` (see {@link deriveSemantic} first-wins
+   * dedup). A non-zero value flags a malformed/forged report (A9) or a producer bug.
+   */
+  duplicateSubjects: number;
   /** Per-reason veto counts (dense; every reason present, zero-filled). */
   vetoReasons: Record<VetoReason, number>;
   /**
@@ -244,8 +262,14 @@ export function semanticTelemetry(
   let vetoed = 0;
   let admitted = 0;
   let queued = 0;
+  let duplicateSubjects = 0;
   let driftSum = 0;
   let driftMax = 0;
+  // subjectKeys of admitted proposals, to count the node collisions deriveSemantic
+  // drops. Reuse componentSubjectKey (fixed repoId) so this key can NEVER drift from
+  // the real dedup key — a crafted path/locator (e.g. a locator containing '|node:')
+  // that collides under componentSubjectKey must collide here too (A9).
+  const seen = new Set<string>();
 
   for (const proposal of report.proposals) {
     const veto = altTextVeto({
@@ -259,7 +283,12 @@ export function semanticTelemetry(
       vetoReasons[veto.reason] += 1;
     } else if (confidence > 0) {
       admitted += 1;
-      if (confidence >= threshold) queued += 1;
+      const node = componentSubjectKey(0, proposal.path, proposal.locator);
+      if (seen.has(node)) duplicateSubjects += 1;
+      else {
+        seen.add(node);
+        if (confidence >= threshold) queued += 1;
+      }
     }
     // Drift is the self-report the VETO floor threw away: a proposal the model was
     // sure of but the floor rejected is the miscalibration we most want to watch.
@@ -280,6 +309,7 @@ export function semanticTelemetry(
     vetoed,
     admitted,
     queued,
+    duplicateSubjects,
     vetoReasons,
     drift: {
       count: total,
