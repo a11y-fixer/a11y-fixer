@@ -154,6 +154,31 @@ describe('handleCheckRun — semantic alt-text producer + approval queue', () =>
     expect(queued[0]).toMatchObject({ claimId: claims[0].id, altText: altProposal().altText, status: 'queued' });
   });
 
+  it('collapses two proposals for the same (path,locator) node into one claim + one queue row', async () => {
+    // An untrusted report (A9) carries two claim-producing proposals for the SAME node.
+    // Pre-fix this collapsed last-wins: proposal A's queue row was stamped with claim B's
+    // id. First-wins dedup emits exactly one claim and one correctly-correlated queue row.
+    const store = new MemoryStore();
+    await handleCheckRun(
+      semanticEvent([
+        altProposal({ altText: 'First description', confidence: 0.8 }),
+        altProposal({ altText: 'Second description, same node', confidence: 0.9 }),
+      ]),
+      store,
+      () => new Date('2026-01-02T03:04:05Z'),
+      CONF,
+    );
+
+    const subject = componentSubjectKey(42, 'src/P.tsx', 'line:12');
+    const claims = await store.listClaims(subject);
+    expect(claims).toHaveLength(1);
+
+    const queued = await store.listSemanticProposalsByInstallation(100, 'queued');
+    expect(queued).toHaveLength(1);
+    expect(queued[0].claimId).toBe(claims[0].id); // correctly correlated, not mis-stamped
+    expect(queued[0].altText).toBe('First description'); // first-wins
+  });
+
   it('claims a below-threshold proposal but does NOT queue it', async () => {
     const store = new MemoryStore();
     await handleCheckRun(semanticEvent([altProposal({ confidence: 0.2 })]), store, () => new Date(), CONF);

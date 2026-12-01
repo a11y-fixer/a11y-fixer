@@ -103,6 +103,7 @@ describe('semanticTelemetry — veto + drift observability', () => {
       vetoed: 0,
       admitted: 0,
       queued: 0,
+      duplicateSubjects: 0,
       vetoReasons: { 'empty-context': 0, 'degenerate-output': 0, 'low-signal': 0, 'filename-only': 0 },
       drift: { count: 0, mean: 0, max: 0 },
     });
@@ -148,13 +149,77 @@ describe('semanticTelemetry — veto + drift observability', () => {
     expect(t.drift).toEqual({ count: 1, mean: 0, max: 0 });
   });
 
-  it('matches the backend gate: admitted count equals deriveSemantic claim count', () => {
+  it('matches the backend gate: emitted claims equal admitted minus dropped duplicates', () => {
     const r = report([
       proposal({ locator: 'a', confidence: 0.8 }),
       proposal({ locator: 'b', altText: 'image' }), // low-signal → declined
       proposal({ locator: 'c', confidence: 0.3, altText: 'A red bicycle on a wall' }),
     ]);
-    expect(semanticTelemetry(r).admitted).toBe(deriveSemantic(r, REPO, AT).length);
+    const t = semanticTelemetry(r);
+    expect(t.duplicateSubjects).toBe(0);
+    expect(t.admitted - t.duplicateSubjects).toBe(deriveSemantic(r, REPO, AT).length);
+  });
+
+  it('counts a duplicate (path,locator) admitted proposal as a dropped subject', () => {
+    // Two claim-producing proposals for the SAME node — the invariant that keeps the
+    // telemetry honest with what deriveSemantic actually claims (first-wins dedup).
+    const r = report([
+      proposal({ locator: 'line:12', confidence: 0.8 }),
+      proposal({ locator: 'line:12', confidence: 0.9, altText: 'A different description' }),
+    ]);
+    const t = semanticTelemetry(r);
+    expect(t.admitted).toBe(2);
+    expect(t.duplicateSubjects).toBe(1);
+    expect(t.queued).toBe(1); // only the surviving (first) claim is queued
+    expect(t.admitted - t.duplicateSubjects).toBe(deriveSemantic(r, REPO, AT).length);
+  });
+});
+
+describe('deriveSemantic — duplicate (path,locator) proposals (A9)', () => {
+  it('drops a later duplicate node, keeping the first claim-producing proposal', () => {
+    const derivations = deriveSemantic(
+      report([
+        proposal({ path: 'src/P.tsx', locator: 'line:12', altText: 'First description of the image' }),
+        proposal({ path: 'src/P.tsx', locator: 'line:12', altText: 'Second description, same node' }),
+      ]),
+      REPO,
+      AT,
+    );
+    expect(derivations).toHaveLength(1);
+    expect(derivations[0].proposal.subjectKey).toBe(
+      componentSubjectKey(REPO, 'src/P.tsx', 'line:12'),
+    );
+    expect(derivations[0].proposal.altText).toBe('First description of the image');
+    // Unique subjectKeys in the batch → the ingest correlation Map is lossless.
+    const subjects = derivations.map(d => d.proposal.subjectKey);
+    expect(new Set(subjects).size).toBe(subjects.length);
+  });
+
+  it('does not let an earlier VETOED proposal consume the node\'s single claim slot', () => {
+    // First proposal for the node is vetoed (empty context → no claim); the second,
+    // valid proposal for the same node must still be emitted.
+    const derivations = deriveSemantic(
+      report([
+        proposal({ path: 'src/P.tsx', locator: 'line:12', context: '   ' }),
+        proposal({ path: 'src/P.tsx', locator: 'line:12', altText: 'A valid description', confidence: 0.8 }),
+      ]),
+      REPO,
+      AT,
+    );
+    expect(derivations).toHaveLength(1);
+    expect(derivations[0].proposal.altText).toBe('A valid description');
+  });
+
+  it('keeps distinct nodes (regression: dedup is scoped to true collisions)', () => {
+    const derivations = deriveSemantic(
+      report([
+        proposal({ locator: 'line:1', confidence: 0.8 }),
+        proposal({ locator: 'line:2', confidence: 0.8 }),
+      ]),
+      REPO,
+      AT,
+    );
+    expect(derivations).toHaveLength(2);
   });
 });
 
