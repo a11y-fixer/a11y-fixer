@@ -319,6 +319,28 @@ create index if not exists semantic_proposals_installation_idx
 create index if not exists semantic_proposals_model_idx
   on semantic_proposals (criterion, model);
 
+-- #106: personal access tokens for machine clients (the MCP server). Scoped to a
+-- USER, not an installation: at read time the token resolves to its user, then
+-- the same user_installations visibility (authorizeInstallationView) applies, so
+-- a token never widens access beyond what its owner can already see in the
+-- dashboard. Only a SHA-256 hash of the token is stored; the plaintext is shown
+-- once, at mint time. The read API (GET conformance / approvals) authenticates by
+-- this hash via the service-role key, and enforces ownership in code. The RLS
+-- policy below governs only the dashboard's user-scoped mint/list/revoke path.
+create table if not exists api_tokens (
+  id            uuid primary key default gen_random_uuid(),
+  user_id       uuid not null references users(id) on delete cascade,
+  name          text not null,
+  token_prefix  text not null,            -- e.g. 'a11y_pat_AbCd', for display + support
+  token_hash    text not null unique,     -- sha256(plaintext), hex
+  created_at    timestamptz not null default now(),
+  last_used_at  timestamptz,
+  expires_at    timestamptz,
+  revoked_at    timestamptz
+);
+
+create index if not exists api_tokens_user_id_idx on api_tokens (user_id);
+
 -- Append-only enforcement at the DB, not just the app: block UPDATE/DELETE on the
 -- claim log. A correction is a NEW claim that supersedes the old one.
 create or replace function conformance_claim_append_only()
@@ -358,6 +380,7 @@ alter table conformance_evidence enable row level security;
 alter table conformance_claim enable row level security;
 alter table conformance_subject_head enable row level security;
 alter table semantic_proposals enable row level security;
+alter table api_tokens enable row level security;
 
 -- A user sees only their own row and their own installation links.
 create policy users_self_select on users
@@ -445,3 +468,10 @@ create policy semantic_proposals_member_select on semantic_proposals
   for select using (
     installation_id in (select installation_id from user_installations where user_id = auth.uid())
   );
+
+-- A user manages ONLY their own API tokens from the dashboard. The read API
+-- authenticates tokens via the service-role key (which bypasses RLS), so this
+-- owner-only policy governs the mint/list/revoke UI path, not the machine reads.
+drop policy if exists api_tokens_self on api_tokens;
+create policy api_tokens_self on api_tokens
+  for all using (user_id = auth.uid()) with check (user_id = auth.uid());

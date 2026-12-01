@@ -19,6 +19,7 @@ interface RecordedCall {
   selectColumns?: string;
   orderColumn?: string;
   orderAscending?: boolean;
+  extraFilters?: { column: string; value: unknown; is?: boolean }[];
 }
 
 class FakeSupabase implements SupabaseLike {
@@ -39,12 +40,38 @@ class FakeSupabase implements SupabaseLike {
         record({ op: 'insert', values });
         return { error: this.error };
       },
-      update: (values: unknown) => ({
-        eq: async (column: string, value: unknown) => {
-          record({ op: 'update', values, filterColumn: column, filterValue: value });
-          return { error: this.error };
-        },
-      }),
+      update: (values: unknown) => {
+        // A PostgREST-style mutation filter: awaitable for `{ error }`, and
+        // chainable via eq/is (each annotates the one recorded call and returns
+        // the same builder), so `update().eq()` and `update().eq().eq().is()`
+        // both work (revokeApiToken scopes by id + user_id + revoked_at is null).
+        let call: RecordedCall | null = null;
+        const self: {
+          eq: (c: string, v: unknown) => typeof self;
+          is: (c: string, v: unknown) => typeof self;
+          then: <T>(onFulfilled: (v: { error: unknown }) => T) => Promise<T>;
+        } = {
+          eq: (column: string, value: unknown) => {
+            if (!call) {
+              record({ op: 'update', values, filterColumn: column, filterValue: value });
+              call = this.calls[this.calls.length - 1];
+            } else {
+              (call.extraFilters ??= []).push({ column, value });
+            }
+            return self;
+          },
+          is: (column: string, value: unknown) => {
+            (call ??= (() => {
+              record({ op: 'update', values });
+              return this.calls[this.calls.length - 1];
+            })()).extraFilters = [...(call.extraFilters ?? []), { column, value, is: true }];
+            return self;
+          },
+          then: <T>(onFulfilled: (v: { error: unknown }) => T) =>
+            Promise.resolve({ error: this.error }).then(onFulfilled),
+        };
+        return self;
+      },
       delete: () => ({
         eq: async (column: string, value: unknown) => {
           record({ op: 'delete', filterColumn: column, filterValue: value });
@@ -717,6 +744,83 @@ describe('SupabaseStore audit revisions', () => {
       filterValue: 10,
       orderColumn: 'version',
       orderAscending: false,
+    });
+  });
+});
+
+describe('SupabaseStore API tokens (#106)', () => {
+  const row = {
+    id: 't1',
+    user_id: 'u1',
+    name: 'MCP',
+    token_prefix: 'a11y_pat_abcd',
+    token_hash: 'deadbeef',
+    created_at: '2026-11-01T00:00:00.000Z',
+    last_used_at: null,
+    expires_at: null,
+    revoked_at: null,
+  };
+
+  it('insertApiToken maps camelCase to snake_case columns', async () => {
+    const db = new FakeSupabase();
+    await new SupabaseStore(db).insertApiToken({
+      id: 't1', userId: 'u1', name: 'MCP', tokenPrefix: 'a11y_pat_abcd', tokenHash: 'deadbeef',
+      createdAt: '2026-11-01T00:00:00.000Z', lastUsedAt: null, expiresAt: null, revokedAt: null,
+    });
+    expect(db.only()).toMatchObject({
+      table: 'api_tokens',
+      op: 'insert',
+      values: { id: 't1', user_id: 'u1', token_prefix: 'a11y_pat_abcd', token_hash: 'deadbeef' },
+    });
+  });
+
+  it('findApiTokenByHash returns the mapped record or null', async () => {
+    const db = new FakeSupabase();
+    db.selectData = [row];
+    const found = await new SupabaseStore(db).findApiTokenByHash('deadbeef');
+    expect(found).toMatchObject({ id: 't1', userId: 'u1', tokenHash: 'deadbeef', revokedAt: null });
+    expect(db.only()).toMatchObject({ table: 'api_tokens', filterColumn: 'token_hash', filterValue: 'deadbeef' });
+
+    const db2 = new FakeSupabase();
+    db2.selectData = [];
+    expect(await new SupabaseStore(db2).findApiTokenByHash('nope')).toBeNull();
+  });
+
+  it('listApiTokensForUser filters by user and orders newest first', async () => {
+    const db = new FakeSupabase();
+    db.selectData = [row];
+    const list = await new SupabaseStore(db).listApiTokensForUser('u1');
+    expect(list).toHaveLength(1);
+    expect(db.only()).toMatchObject({
+      table: 'api_tokens',
+      filterColumn: 'user_id',
+      filterValue: 'u1',
+      orderColumn: 'created_at',
+      orderAscending: false,
+    });
+  });
+
+  it('revokeApiToken scopes the update by id + user_id + revoked_at is null', async () => {
+    const db = new FakeSupabase();
+    await new SupabaseStore(db).revokeApiToken('t1', 'u1');
+    const call = db.only();
+    expect(call).toMatchObject({ table: 'api_tokens', op: 'update', filterColumn: 'id', filterValue: 't1' });
+    expect(call.values).toHaveProperty('revoked_at');
+    expect(call.extraFilters).toEqual([
+      { column: 'user_id', value: 'u1' },
+      { column: 'revoked_at', value: null, is: true },
+    ]);
+  });
+
+  it('touchApiTokenLastUsed updates last_used_at by id', async () => {
+    const db = new FakeSupabase();
+    await new SupabaseStore(db).touchApiTokenLastUsed('t1', '2026-12-01T00:00:00.000Z');
+    expect(db.only()).toMatchObject({
+      table: 'api_tokens',
+      op: 'update',
+      values: { last_used_at: '2026-12-01T00:00:00.000Z' },
+      filterColumn: 'id',
+      filterValue: 't1',
     });
   });
 });

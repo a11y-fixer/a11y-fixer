@@ -1,0 +1,53 @@
+{
+  "name": "@a11y-fixer/mcp",
+  "version": "0.1.0",
+  "description": "MCP (stdio) server exposing a11y-fixer scan + alt-text proposals and read-only conformance state to coding agents.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "a11y-fixer-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "mcp",
+    "model-context-protocol"
+  ],
+  "homepage": "https://github.com/a11y-fixer/a11y-fixer#readme",
+  "bugs": "https://github.com/a11y-fixer/a11y-fixer/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a11y-fixer/a11y-fixer.git",
+    "directory": "packages/mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "node --loader ts-node/esm src/index.ts",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@a11y-fixer/core": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.1"
+  },
+  "optionalDependencies": {
+    "@a11y-fixer/ai": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.7",
+    "@vitest/coverage-v8": "^5.1.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  }
+}

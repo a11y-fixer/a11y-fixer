@@ -229,6 +229,33 @@ export interface LicenseRecord {
 }
 
 /**
+ * A personal access token for a machine client (the MCP server). Scoped to a
+ * user: at read time the token resolves to its owner, then the owner's
+ * installation visibility applies. Only the SHA-256 hash is stored — the
+ * plaintext is shown once at mint time and never persisted. See issue #106.
+ */
+export interface ApiTokenRecord {
+  /** Primary key (uuid). */
+  id: string;
+  /** Owning user's Supabase Auth id. */
+  userId: string;
+  /** Human label the user gave the token. */
+  name: string;
+  /** Leading characters of the plaintext (e.g. `a11y_pat_AbCd`), for display. */
+  tokenPrefix: string;
+  /** SHA-256 hex of the plaintext; the lookup key for authentication. */
+  tokenHash: string;
+  /** ISO-8601 creation time. */
+  createdAt: string;
+  /** ISO-8601 time of last successful auth, or null if never used. */
+  lastUsedAt: string | null;
+  /** ISO-8601 expiry, or null for a non-expiring token. */
+  expiresAt: string | null;
+  /** ISO-8601 revocation time, or null if active. */
+  revokedAt: string | null;
+}
+
+/**
  * One anonymous usage event emitted by the GitHub Action when a caller opts in
  * (`telemetry: on`). Deliberately carries NO repo/account/actor/commit identity —
  * only coarse, non-identifying signal so the author can count runs and see broad
@@ -432,6 +459,19 @@ export interface Store {
   linkUserInstallation(userId: string, installationId: number): Promise<void>;
   /** The installation ids a user is allowed to view. */
   listInstallationsForUser(userId: string): Promise<number[]>;
+
+  // --- API tokens (#106: machine clients, e.g. the MCP server) ------------
+
+  /** Store a freshly minted API token (hash only). */
+  insertApiToken(record: ApiTokenRecord): Promise<void>;
+  /** Look up a token by its SHA-256 hash, or null. The auth lookup. */
+  findApiTokenByHash(hash: string): Promise<ApiTokenRecord | null>;
+  /** A user's tokens, newest first, for the dashboard (never exposes the hash to the UI). */
+  listApiTokensForUser(userId: string): Promise<ApiTokenRecord[]>;
+  /** Revoke a token the user owns (sets revoked_at). A no-op if it isn't theirs. */
+  revokeApiToken(id: string, userId: string): Promise<void>;
+  /** Record a successful authentication (sets last_used_at). */
+  touchApiTokenLastUsed(id: string, when: string): Promise<void>;
 
   // --- Conformance ledger (Phase 1) ---------------------------------------
 
