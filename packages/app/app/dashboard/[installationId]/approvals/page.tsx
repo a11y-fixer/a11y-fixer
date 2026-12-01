@@ -9,6 +9,7 @@ import { getSignedInUser } from '../../../lib/auth.js';
 import { serviceRoleStore } from '../../../lib/supabase.js';
 import { authorizeInstallationView } from '../../../../src/auth/installations.js';
 import { isWarranted } from '../../../../src/entitlement/gate.js';
+import { conformanceSigningConfigFromEnv } from '../../../../src/conformance/keyring.js';
 import { WarrantedUpsell } from '../WarrantedUpsell.js';
 import {
   overrideRates,
@@ -67,6 +68,11 @@ export default async function ApprovalsPage({
   const repoName = new Map(repos.map(r => [r.repoId, r.fullName]));
   const rates = overrideRates(all);
   const calibration = calibrationReadiness(all);
+  // When no conformance signing key is configured, an approval still records the
+  // decision and redirects, but mints NO signed `human` claim — so the fix never
+  // reaches the warranted state. Surface that loudly rather than let an operator
+  // demo an approval that quietly warrants nothing (see approval-service.ts).
+  const signingConfigured = conformanceSigningConfigFromEnv() !== undefined;
 
   return (
     <main className="container">
@@ -79,6 +85,16 @@ export default async function ApprovalsPage({
         never applied on its own — approving it records a human-attested claim that supersedes the
         machine proposal, which is what the warranty stands on.
       </p>
+
+      {!signingConfigured && (
+        <p className="panel tone-warn" role="alert">
+          <strong>No conformance signing key is configured.</strong> Approvals will be recorded, but no
+          signed <code>human</code> claim is minted — so an approved fix does <em>not</em> reach the
+          warranted state. Set <code>CONFORMANCE_SIGNING_KEY</code> and <code>CONFORMANCE_KEY_ID</code>{' '}
+          (verify with <code>pnpm --filter @a11y-fixer/app conformance:check-key</code>) before relying
+          on an approval here.
+        </p>
+      )}
 
       {rates.length > 0 && (
         <section className="panel">
