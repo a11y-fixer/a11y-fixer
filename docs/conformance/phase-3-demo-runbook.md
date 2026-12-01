@@ -118,15 +118,28 @@ stays server-gated**:
 1. Put a demo plan id into `WARRANTED_PLAN_IDS` in
    `packages/app/src/entitlement/tier.ts` (empty by default — this is the
    go-live switch; until the real Marketplace listing lands, every account is
-   `free`).
-2. Seed a `subscriptions` row for the installation's **account id** (the
-   `account_id` from the `installations` row) with that `plan_id`,
-   `cancelled_at = null`, and `on_free_trial = false`, so `resolveTier` returns
-   `warranted`. Insert via SQL against the `subscriptions` table (schema:
-   `packages/app/db/schema.sql`) or `store.upsertSubscription(...)`.
+   `free`) and deploy. This is a one-time step, not per-install.
+2. Seed the `subscriptions` row for the installation with the script — it reads
+   the installation's `account_id`, upserts an active (uncancelled, no-trial) row
+   on that account, and refuses with guidance if the plan id is not yet in
+   `WARRANTED_PLAN_IDS` (so the tier can't silently stay `free`):
 
-Confirm with `isWarranted(store, installationId) === true` (resolves
-installation → account → subscription → tier).
+   ```
+   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... \
+   pnpm --filter @a11y-fixer/app conformance:seed-warranted -- \
+     --installation <installationId> --plan <planId> --plan-name "Warranted SLA (demo)"
+   ```
+
+   Undo after the demo with `--unseed` (soft-cancels, keeps history). The script
+   confirms `isWarranted(store, installationId) === true` on success; a raw SQL
+   insert against the `subscriptions` table (schema: `packages/app/db/schema.sql`)
+   still works if you prefer.
+
+Also make sure the conformance signing key is set (prerequisite 4) — the approvals
+page shows a visible warning when `CONFORMANCE_SIGNING_KEY` / `CONFORMANCE_KEY_ID`
+are absent, because an approval then records the decision but mints **no** signed
+`human` claim and the fix never reaches the warranted state. Verify the key with
+`pnpm --filter @a11y-fixer/app conformance:check-key`.
 
 ### 6. Review and approve
 
@@ -144,7 +157,7 @@ Edited approvals are flagged as overrides and feed the override-rate table.
 A demo is "live" when a cold operator can, with only this doc:
 
 - [ ] Seed/pick a repo and see `1.1.1` violations.
-- [ ] Install the App and sign in; `/dashboard/<id>/approvals` is reachable (not a 404).
+- [ ] Install the App and sign in; `/dashboard/<id>/approvals` is reachable (not a 404) and the queue shows no missing-signing-key warning.
 - [ ] Run the Action in `fix` mode and see the `a11y-fixer-semantic` check run appear (neutral).
 - [ ] See queued proposals in the approvals surface after the webhook is ingested.
 - [ ] Approve a proposal → 303 back to the queue; a signed `human` claim supersedes the semantic claim in the ledger.

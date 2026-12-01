@@ -13,7 +13,8 @@
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "ledger:verify": "tsx scripts/ledger-verify.ts",
-    "conformance:check-key": "node scripts/check-conformance-key.mjs"
+    "conformance:check-key": "node scripts/check-conformance-key.mjs",
+    "conformance:seed-warranted": "tsx scripts/seed-warranted-install.ts"
   },
   "dependencies": {
     "@a11y-fixer/core": "workspace:*",
