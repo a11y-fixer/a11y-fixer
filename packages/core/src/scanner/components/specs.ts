@@ -39,6 +39,18 @@ async function locateVueTemplate(content: string): Promise<Range | null> {
  *   `{!! !!}`, and `@directives` are left inert.
  * - **Angular** — external `.component.html` is a plain HTML fragment; inline
  *   `.component.ts` keeps only the `template:` string literal's interior.
+ * - **Nunjucks / Twig** — pure HTML; blank `{# … #}` comments (whose body may
+ *   hold decoy markup). `{{ … }}`/`{% … %}` are left inert.
+ * - **Liquid** — pure HTML; blank `{% comment %}…{% endcomment %}` and
+ *   `{% raw %}…{% endraw %}`. Other `{{ }}`/`{% %}` tags are inert.
+ * - **ERB** — blank `<% … %>` (covers `<%=`/`<%#`/`<%-`, which share the `%>`
+ *   closer); the surrounding HTML is the template.
+ * - **PHP** (non-Blade) — blank `<?php … ?>` / `<?= … ?>` / `<? … ?>` islands
+ *   (all share the `?>` closer). Ordered AFTER Blade so `.blade.php` wins.
+ *
+ * Note: raw-island delimiters are matched literally, so whitespace-control or
+ * spacing variants a templating engine also accepts (`{%- comment -%}`,
+ * `{#- -#}`) are not recognised in v1; such a comment's body stays inert text.
  */
 export const FRAMEWORK_SPECS: FrameworkSpec[] = [
   { name: 'Vue SFC', match: /\.vue$/i, rootElementOnly: { block: 'template', locate: locateVueTemplate } },
@@ -48,4 +60,16 @@ export const FRAMEWORK_SPECS: FrameworkSpec[] = [
   { name: 'Blade', match: /\.blade\.php$/i, extract: extractBlade },
   { name: 'Angular template', match: /\.component\.html$/i },
   { name: 'Angular inline', match: /\.component\.ts$/i, extract: extractAngularInline },
+  { name: 'Nunjucks', match: /\.njk$/i, rawIslands: [{ open: '{#', close: '#}' }] },
+  { name: 'Twig', match: /\.twig$/i, rawIslands: [{ open: '{#', close: '#}' }] },
+  {
+    name: 'Liquid',
+    match: /\.liquid$/i,
+    rawIslands: [
+      { open: '{% comment %}', close: '{% endcomment %}' },
+      { open: '{% raw %}', close: '{% endraw %}' },
+    ],
+  },
+  { name: 'ERB', match: /\.erb$/i, rawIslands: [{ open: '<%', close: '%>' }] },
+  { name: 'PHP', match: /\.php$/i, rawIslands: [{ open: '<?', close: '?>' }] },
 ];

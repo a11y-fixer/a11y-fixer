@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { TabindexFixer, normalizeTabindex } from './tabindex.js';
+import { TabindexFixer, normalizeTabindex, fixTabindexOnLine } from './tabindex.js';
 import type { A11yViolation } from '../../detector/index.js';
 
 function violation(file?: string, line?: number, id = 'tabindex'): A11yViolation {
@@ -49,9 +49,10 @@ describe('TabindexFixer', () => {
   beforeEach(async () => { dir = await mkdtemp(path.join(tmpdir(), 'tabindex-')); });
   afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
-  it('canFix matches axe tabindex, not other ids', () => {
+  it('canFix matches axe tabindex and the jsx-a11y id, not other ids', () => {
     const fixer = new TabindexFixer(dir);
     expect(fixer.canFix(violation('x.html', 1))).toBe(true);
+    expect(fixer.canFix(violation('x.tsx', 1, 'jsx-a11y/tabindex-no-positive'))).toBe(true);
     expect(fixer.canFix(violation('x.html', 1, 'meta-viewport'))).toBe(false);
   });
 
@@ -107,5 +108,48 @@ describe('TabindexFixer', () => {
     const result = await fixer.fix(violation(file, 1));
     expect(result.applied).toBe(false);
     expect(result.bucket).toBe('human-flagged');
+  });
+
+  it('fixes a JSX tabIndex={3} expression container, preserving casing', async () => {
+    const file = path.join(dir, 'App.tsx');
+    await writeFile(file, '<button tabIndex={3}>Save</button>');
+    const fixer = new TabindexFixer(dir);
+
+    const result = await fixer.fix(violation(file, 1, 'jsx-a11y/tabindex-no-positive'));
+    expect(result.applied).toBe(true);
+    expect(await readFile(file, 'utf8')).toBe('<button tabIndex={0}>Save</button>');
+  });
+
+  it('fixes a JSX tabIndex="3" string value, preserving casing', async () => {
+    const file = path.join(dir, 'App.tsx');
+    await writeFile(file, '<button tabIndex="3">Save</button>');
+    const fixer = new TabindexFixer(dir);
+
+    const result = await fixer.fix(violation(file, 1, 'jsx-a11y/tabindex-no-positive'));
+    expect(result.applied).toBe(true);
+    expect(await readFile(file, 'utf8')).toBe('<button tabIndex="0">Save</button>');
+  });
+});
+
+describe('fixTabindexOnLine', () => {
+  it('rewrites a positive quoted tabindex to 0', () => {
+    expect(fixTabindexOnLine('<a tabindex="4">x</a>')).toBe('<a tabindex="0">x</a>');
+  });
+
+  it('rewrites a positive JSX brace literal to {0}', () => {
+    expect(fixTabindexOnLine('<a tabIndex={4}>x</a>')).toBe('<a tabIndex={0}>x</a>');
+  });
+
+  it('leaves a dynamic JSX brace value untouched (not a positive literal)', () => {
+    expect(fixTabindexOnLine('<a tabIndex={order}>x</a>')).toBeNull();
+  });
+
+  it('returns null when already compliant (0 / negative)', () => {
+    expect(fixTabindexOnLine('<a tabIndex={0}>x</a>')).toBeNull();
+    expect(fixTabindexOnLine('<a tabindex="-1">x</a>')).toBeNull();
+  });
+
+  it('returns null when there is no tabindex', () => {
+    expect(fixTabindexOnLine('<a href="#">x</a>')).toBeNull();
   });
 });

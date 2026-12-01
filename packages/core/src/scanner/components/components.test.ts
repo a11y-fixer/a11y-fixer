@@ -277,6 +277,79 @@ describe('maskNonTemplate', () => {
     expect(masked!.split('\n')[3]).toContain('<img src="real.png">');
   });
 
+  it('Nunjucks (.njk): blanks {# … #} comments, keeps HTML; {{ }}/{% %} inert', async () => {
+    const njk = '{# <img src=decoyComment> #}\n{% if show %}<img src="logo.png">{% endif %}\n<a href="{{ url }}">{{ label }}</a>';
+    const masked = await maskNonTemplate('/c/card.njk', njk);
+    expect(masked).not.toContain('decoyComment');
+    expect(masked!.split('\n')[1]).toContain('<img src="logo.png">');
+    expect(masked!.split('\n')[2]).toContain('<a href="{{ url }}">');
+    expect(masked!.split('\n')).toHaveLength(3);
+  });
+
+  it('Twig (.twig): blanks {# … #} comments', async () => {
+    const twig = '{# <img src=decoyTwig> #}\n<img src="logo.png">';
+    const masked = await maskNonTemplate('/c/card.twig', twig);
+    expect(masked).not.toContain('decoyTwig');
+    expect(masked!.split('\n')[1]).toContain('<img src="logo.png">');
+  });
+
+  it('Liquid (.liquid): blanks {% comment %}/{% raw %} blocks, keeps HTML', async () => {
+    const liquid = [
+      '{% comment %}<img src=decoyComment>{% endcomment %}',
+      '{% raw %}<img src=decoyRaw>{% endraw %}',
+      '<img src="logo.png">',
+    ].join('\n');
+    const masked = await maskNonTemplate('/c/card.liquid', liquid);
+    expect(masked).not.toContain('decoyComment');
+    expect(masked).not.toContain('decoyRaw');
+    expect(masked!.split('\n')[2]).toContain('<img src="logo.png">');
+    expect(masked!.split('\n')).toHaveLength(3);
+  });
+
+  it('ERB (.erb): blanks <% %> incl. the <%=/<%# variants (shared %> closer)', async () => {
+    const erb = [
+      '<% x = "<img src=decoyScriptlet>" %>',
+      '<%= "<img src=decoyEcho>" %>',
+      '<%# <img src=decoyComment> %>',
+      '<img src="logo.png">',
+    ].join('\n');
+    const masked = await maskNonTemplate('/c/card.erb', erb);
+    expect(masked).not.toContain('decoyScriptlet');
+    expect(masked).not.toContain('decoyEcho');
+    expect(masked).not.toContain('decoyComment');
+    expect(masked!.split('\n')[3]).toContain('<img src="logo.png">');
+    expect(masked!.split('\n')).toHaveLength(4);
+  });
+
+  it('ERB (.html.erb): basename ending in .erb is recognised', async () => {
+    const masked = await maskNonTemplate('/c/show.html.erb', '<% y = 1 %>\n<img src="logo.png">');
+    expect(masked).not.toContain('y = 1');
+    expect(masked!.split('\n')[1]).toContain('<img src="logo.png">');
+  });
+
+  it('PHP (.php, non-Blade): blanks <?php ?>/<?= ?>/<? ?> islands', async () => {
+    const php = [
+      '<?php $a = "<img src=decoyLong>"; ?>',
+      '<?= "<img src=decoyEcho>" ?>',
+      '<? $b = "<img src=decoyShort>"; ?>',
+      '<img src="logo.png">',
+    ].join('\n');
+    const masked = await maskNonTemplate('/c/card.php', php);
+    expect(masked).not.toContain('decoyLong');
+    expect(masked).not.toContain('decoyEcho');
+    expect(masked).not.toContain('decoyShort');
+    expect(masked!.split('\n')[3]).toContain('<img src="logo.png">');
+    expect(masked!.split('\n')).toHaveLength(4);
+  });
+
+  it('PHP: a .blade.php still routes to the Blade spec, not raw PHP', async () => {
+    // {{-- --}} is a Blade comment the raw-PHP spec would not blank.
+    const blade = '{{-- <img src=decoyBlade> --}}\n<img src="logo.png">';
+    const masked = await maskNonTemplate('/c/card.blade.php', blade);
+    expect(masked).not.toContain('decoyBlade');
+    expect(masked!.split('\n')[1]).toContain('<img src="logo.png">');
+  });
+
   // VALUE CARD
   // Behavior: maskRanges indexes by UTF-16 code unit, matching the offset space of
   //   parse5/indexOf, so an astral character before a masked region does not shift
