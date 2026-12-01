@@ -245,7 +245,9 @@ later rises is grounds to tighten `T` back, on the same manual path.
 - **An LLM tool-calling / multi-tool agent loop** — v1 governs the single alt-text tool; the
   loop that reasons across the fixer registry is later breadth.
 - **The other `S` criteria** (1.3.3, 1.4.5, 2.4.4, 3.2.4, 3.3.3) — chosen next by **liability
-  weight**, not tractability.
+  weight**, not tractability. **Update (#102):** the next criterion is now decided and built —
+  **2.4.4 Link Purpose**; see [`phase-3-next-semantic-criterion.md`](./phase-3-next-semantic-criterion.md)
+  for the ranking and the producer. The remaining four stay deferred.
 - **Any `claim.ts` sign/verify, `ledger.ts`, schema, or verifier change** beyond the two named
   additions.
 - **Auto-applying any semantic fix to the warranted/published state** — structurally

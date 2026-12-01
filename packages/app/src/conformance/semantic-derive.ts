@@ -1,29 +1,32 @@
-// Turn an AI alt-text PROPOSAL report into conformance claim drafts — the
+// Turn an AI semantic PROPOSAL report into conformance claim drafts — the
 // `semantic`-method analog of ledger-derive.ts (deterministic) and
 // sensor-derive.ts (runtime). The generator (an AI model in the Action) is
 // UNTRUSTED: its report carries a proposal and a SELF-REPORTED confidence, never
 // a verdict the backend must honor. This module is the backend trust gate:
 //   1. it re-validates the proposal shape (rejecting malformed/forged proposals, A9);
 //   2. it RE-APPLIES the deterministic veto floor server-side (the same pure
-//      `altTextVeto` the Action ran), so a confidently-wrong model cannot talk its
-//      way past "it had nothing to go on" — the veto only ever lowers confidence;
+//      per-criterion veto the Action ran), so a confidently-wrong model cannot talk
+//      its way past "it had nothing to go on" — the veto only ever lowers confidence;
 //   3. it emits `semantic` claims with confidence < 1 (claim.ts invariant), which
 //      are categorically below the warranty floor and reach warranted state ONLY
-//      through a superseding `human` claim from the approval queue (PR2).
+//      through a superseding `human` claim from the approval queue.
 //
-// A semantic claim is emitted at (page path, image locator, criterion) granularity
-// on `component:` subjects. See docs/conformance/phase-3-agent-plan.md.
-// Import the proposal contract + veto floor from the PURE `@a11y-fixer/core/semantic`
-// subpath, NOT the main barrel (which pulls in the component scanner a Next.js
-// server bundle can't resolve) — same discipline as sensor-derive.ts.
+// This gate is CRITERION-AGNOSTIC: one path serves 1.1.1 (meaningful alt text) and
+// 2.4.4 (link purpose), routing each proposal to its criterion's veto floor via the
+// shared dispatchers in `@a11y-fixer/core/semantic`. A semantic claim is emitted at
+// (page path, node locator, criterion) granularity on `component:` subjects. The
+// claim/ledger/approval spine is unchanged — only this derive module is multi-criterion.
+// See docs/conformance/phase-3-agent-plan.md + phase-3-next-semantic-criterion.md.
 import {
-  altTextVeto,
+  semanticVeto,
+  semanticValue,
+  semanticCriterionOf,
   gatedConfidence,
   ALT_TEXT_CRITERION,
+  LINK_PURPOSE_CRITERION,
   SEMANTIC_PROPOSAL_SCHEMA,
   SEMANTIC_QUEUE_THRESHOLD,
-  type AltTextProposal,
-  type AltTextProposalReport,
+  type SemanticProposal,
   type VetoReason,
 } from '@a11y-fixer/core/semantic';
 import { componentSubjectKey } from './claim.js';
@@ -34,27 +37,67 @@ function isObject(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null;
 }
 
-/** Strictly validate one proposal (A9). Returns the typed proposal, or null. */
-function parseProposal(v: unknown): AltTextProposal | null {
+/**
+ * Strictly validate one proposal (A9), routed by its (optional) `criterion`.
+ * Absent `criterion` ⇒ 1.1.1 alt text (back-compat with pre-2.4.4 reports). A
+ * proposal whose criterion is unknown, or whose criterion-specific fields are
+ * malformed/missing, is dropped. Returns the typed proposal, or null.
+ */
+function parseProposal(v: unknown): SemanticProposal | null {
   if (!isObject(v)) return null;
+  const criterion = typeof v.criterion === 'string' && v.criterion ? v.criterion : ALT_TEXT_CRITERION;
+  // Fields common to every semantic proposal.
   if (typeof v.path !== 'string' || !v.path) return null;
   if (typeof v.locator !== 'string' || !v.locator) return null;
-  if (typeof v.altText !== 'string') return null;
   if (typeof v.confidence !== 'number') return null;
   if (typeof v.rationale !== 'string') return null;
   if (typeof v.context !== 'string') return null;
-  if (!(v.filename === null || typeof v.filename === 'string')) return null;
   const diff = typeof v.diff === 'string' ? v.diff : null;
-  return {
-    path: v.path,
-    locator: v.locator,
-    altText: v.altText,
-    confidence: v.confidence,
-    rationale: v.rationale,
-    context: v.context,
-    filename: v.filename as string | null,
-    diff,
-  };
+
+  if (criterion === LINK_PURPOSE_CRITERION) {
+    if (typeof v.linkText !== 'string') return null;
+    if (!(v.href === null || typeof v.href === 'string')) return null;
+    return {
+      criterion,
+      path: v.path,
+      locator: v.locator,
+      linkText: v.linkText,
+      confidence: v.confidence,
+      rationale: v.rationale,
+      context: v.context,
+      href: v.href as string | null,
+      diff,
+    };
+  }
+
+  if (criterion === ALT_TEXT_CRITERION) {
+    if (typeof v.altText !== 'string') return null;
+    if (!(v.filename === null || typeof v.filename === 'string')) return null;
+    return {
+      // Preserve the historical absence of an explicit `criterion` on alt-text
+      // proposals so legacy reports round-trip byte-identically; the gate reads it
+      // via semanticCriterionOf (⇒ 1.1.1) either way.
+      path: v.path,
+      locator: v.locator,
+      altText: v.altText,
+      confidence: v.confidence,
+      rationale: v.rationale,
+      context: v.context,
+      filename: v.filename as string | null,
+      diff,
+    };
+  }
+
+  return null; // unknown criterion: cannot type a veto floor for it
+}
+
+/** The parsed report envelope. */
+export interface SemanticProposalReport {
+  schema: string;
+  /** Producing agent + version, e.g. `alt-text-agent` / `1`. */
+  agent: string | null;
+  agentVersion: string | null;
+  proposals: SemanticProposal[];
 }
 
 /**
@@ -63,7 +106,7 @@ function parseProposal(v: unknown): AltTextProposal | null {
  * shape validation are dropped individually so one forged proposal can't poison
  * the rest.
  */
-export function parseSemanticReport(text: string | null | undefined): AltTextProposalReport | null {
+export function parseSemanticReport(text: string | null | undefined): SemanticProposalReport | null {
   if (!text) return null;
   let raw: unknown;
   try {
@@ -73,7 +116,7 @@ export function parseSemanticReport(text: string | null | undefined): AltTextPro
   }
   if (!isObject(raw) || raw.schema !== SEMANTIC_PROPOSAL_SCHEMA) return null;
   const proposalsRaw = Array.isArray(raw.proposals) ? raw.proposals : [];
-  const proposals: AltTextProposal[] = [];
+  const proposals: SemanticProposal[] = [];
   for (const p of proposalsRaw) {
     const parsed = parseProposal(p);
     if (parsed) proposals.push(parsed);
@@ -86,12 +129,18 @@ export function parseSemanticReport(text: string | null | undefined): AltTextPro
   };
 }
 
-/** The human-facing view of one gated proposal, for the approval queue (PR2). */
+/** The human-facing view of one gated proposal, for the approval queue. */
 export interface SemanticProposalDraft {
   subjectKey: string;
   criterion: string;
   path: string;
   locator: string;
+  /**
+   * The proposed accessible value — alt text for 1.1.1, link text for 2.4.4. The
+   * field name is historical (alt text was the first criterion); it is the generic
+   * "proposed value" the reviewer approves. Kept as `altText` so the approval-queue
+   * store/UI need no schema change.
+   */
   altText: string;
   rationale: string;
   /** Backend-gated confidence (authoritative, in [0,1)). */
@@ -111,60 +160,77 @@ export interface SemanticDerivation {
   proposal: SemanticProposalDraft;
 }
 
+/** The `agent-rationale` evidence blob for one proposal (criterion-shaped). */
+function evidenceBlob(proposal: SemanticProposal): Record<string, unknown> {
+  const base = {
+    rationale: proposal.rationale,
+    selfReportedConfidence: proposal.confidence,
+    diff: proposal.diff ?? null,
+  };
+  if ('linkText' in proposal) {
+    return { linkText: proposal.linkText, href: proposal.href, ...base };
+  }
+  // Alt text — keep the exact historical key order/shape for byte-identical claims.
+  return { altText: proposal.altText, ...base };
+}
+
 /**
  * Derive claim drafts + their human-facing proposals from a validated report.
  * `repoId` is the TRUSTED webhook repo id (never the report); `assertedAt` is the
  * check-run completion time so a redelivered report produces byte-identical claims.
  *
- * Per proposal the backend re-runs the veto floor and gates the confidence. A
- * vetoed or zero-belief proposal produces NO claim — the agent declines and the
- * scanner's deterministic `fail` stands (honest "found, not guessed"). A proposal
- * the agent positively believes resolves 1.1.1 becomes a `semantic` `pass` claim
- * at the gated confidence (< 1), never warranted until a human supersedes it. The
- * `queued` flag marks whether it clears the admission threshold T (>= T → shown in
- * the approval queue; below T → claimed but flagged, not queued).
+ * Per proposal the backend re-runs the criterion's veto floor and gates the
+ * confidence. A vetoed or zero-belief proposal produces NO claim — the agent
+ * declines and the scanner's deterministic `fail` stands (honest "found, not
+ * guessed"). A proposal the agent positively believes resolves its criterion
+ * becomes a `semantic` `pass` claim at the gated confidence (< 1), never warranted
+ * until a human supersedes it. The `queued` flag marks whether it clears the
+ * admission threshold T (>= T → shown in the approval queue; below T → claimed but
+ * flagged, not queued).
  */
 export function deriveSemantic(
-  report: AltTextProposalReport,
+  report: SemanticProposalReport,
   repoId: number,
   assertedAt: string,
   threshold: number = SEMANTIC_QUEUE_THRESHOLD,
 ): SemanticDerivation[] {
   const assertedBy =
     report.agent && report.agentVersion ? `${report.agent}/${report.agentVersion}` : 'alt-text-agent';
-  const level = levelOf(ALT_TEXT_CRITERION);
-  if (!level) return []; // criterion not in the 2.2 catalog: can't type a claim
   const out: SemanticDerivation[] = [];
-  // A single node (path+locator → subjectKey) can hold exactly ONE alt-text claim.
-  // An untrusted report (A9) may carry two proposals for the same node; a second
-  // would mint a duplicate subject that collapses claim→proposal correlation in the
-  // ingest Map (check-run.ts) and self-supersedes in the chain (ledger.ts). Drop the
-  // later duplicate INDIVIDUALLY (first-wins), like parseProposal drops malformed
-  // ones — one forged/duplicate proposal can't poison the rest. Tracked only among
-  // CLAIM-PRODUCING proposals (after the veto `continue`), so a valid proposal for a
-  // node whose earlier proposal was vetoed to 0 is never lost.
+  // A single node (path+locator → subjectKey) can hold exactly ONE claim per
+  // criterion. An untrusted report (A9) may carry two proposals for the same
+  // (node, criterion); a second would mint a duplicate subject that collapses
+  // claim→proposal correlation in the ingest Map (check-run.ts) and self-supersedes
+  // in the chain (ledger.ts). Drop the later duplicate INDIVIDUALLY (first-wins),
+  // like parseProposal drops malformed ones. Tracked only among CLAIM-PRODUCING
+  // proposals (after the veto `continue`), so a valid proposal for a node whose
+  // earlier proposal was vetoed to 0 is never lost. Scoped by (subject, criterion)
+  // so an alt-text and a link claim on the same node never collide.
   const seen = new Set<string>();
 
   for (const proposal of report.proposals) {
-    const veto = altTextVeto({
-      altText: proposal.altText,
-      context: proposal.context,
-      filename: proposal.filename,
-    });
+    const criterion = semanticCriterionOf(proposal);
+    const level = levelOf(criterion);
+    if (!level) continue; // criterion not in the 2.2 catalog: can't type a claim
+
+    const veto = semanticVeto(proposal);
     const confidence = gatedConfidence(proposal.confidence, veto);
     // No positive belief after the veto floor → decline; the deterministic
     // violation stands, flagged not guessed.
     if (confidence <= 0) continue;
 
     const subjectKey = componentSubjectKey(repoId, proposal.path, proposal.locator);
-    if (seen.has(subjectKey)) continue; // duplicate node in one report: first-wins
-    seen.add(subjectKey);
+    const dedupKey = `${subjectKey}\u0000${criterion}`;
+    if (seen.has(dedupKey)) continue; // duplicate (node, criterion) in one report: first-wins
+    seen.add(dedupKey);
+
+    const value = semanticValue(proposal);
     out.push({
       draft: {
         body: {
           subjectKind: 'component',
           subjectKey,
-          criterion: ALT_TEXT_CRITERION,
+          criterion,
           wcagVersion: '2.2',
           level,
           state: 'pass',
@@ -176,20 +242,15 @@ export function deriveSemantic(
         evidence: {
           type: 'agent-rationale',
           producerVersion: assertedBy,
-          blob: {
-            altText: proposal.altText,
-            rationale: proposal.rationale,
-            selfReportedConfidence: proposal.confidence,
-            diff: proposal.diff ?? null,
-          },
+          blob: evidenceBlob(proposal),
         },
       },
       proposal: {
         subjectKey,
-        criterion: ALT_TEXT_CRITERION,
+        criterion,
         path: proposal.path,
         locator: proposal.locator,
-        altText: proposal.altText,
+        altText: value,
         rationale: proposal.rationale,
         confidence,
         selfReportedConfidence: proposal.confidence,
@@ -203,19 +264,20 @@ export function deriveSemantic(
   return out;
 }
 
-/** All veto reasons, for a dense zero-filled telemetry histogram. */
+/** All veto reasons, for a dense zero-filled telemetry histogram (every criterion). */
 const VETO_REASONS: readonly VetoReason[] = [
   'empty-context',
   'degenerate-output',
   'low-signal',
   'filename-only',
+  'href-only',
 ];
 
 /**
  * Observability over one proposal report: how often the veto floor fired and on
  * what, and how far the model's UNTRUSTED self-reported confidence drifted above
- * the backend-gated value. Feeds the override-rate calibration signal (#103) and
- * surfaces miscalibration without trusting the model's own number.
+ * the backend-gated value. Feeds the override-rate calibration signal and surfaces
+ * miscalibration without trusting the model's own number.
  */
 export interface SemanticTelemetry {
   /** Proposals in the report. */
@@ -228,7 +290,7 @@ export interface SemanticTelemetry {
   queued: number;
   /**
    * Admitted proposals DROPPED as duplicates because an earlier admitted proposal
-   * already claimed the same node (path+locator). The number of claims actually
+   * already claimed the same (node, criterion). The number of claims actually
    * emitted is `admitted - duplicateSubjects` (see {@link deriveSemantic} first-wins
    * dedup). A non-zero value flags a malformed/forged report (A9) or a producer bug.
    */
@@ -247,12 +309,12 @@ export interface SemanticTelemetry {
 
 /**
  * Aggregate veto + confidence-drift telemetry for a report. PURE — re-runs the
- * SAME `altTextVeto` + `gatedConfidence` the backend gate ({@link deriveSemantic})
+ * SAME per-criterion veto + `gatedConfidence` the backend gate ({@link deriveSemantic})
  * uses, so the numbers can never diverge from what was actually claimed. Does not
  * read or write the ledger; the caller decides where to emit it.
  */
 export function semanticTelemetry(
-  report: AltTextProposalReport,
+  report: SemanticProposalReport,
   threshold: number = SEMANTIC_QUEUE_THRESHOLD,
 ): SemanticTelemetry {
   const vetoReasons = Object.fromEntries(VETO_REASONS.map(r => [r, 0])) as Record<
@@ -265,25 +327,21 @@ export function semanticTelemetry(
   let duplicateSubjects = 0;
   let driftSum = 0;
   let driftMax = 0;
-  // subjectKeys of admitted proposals, to count the node collisions deriveSemantic
-  // drops. Reuse componentSubjectKey (fixed repoId) so this key can NEVER drift from
-  // the real dedup key — a crafted path/locator (e.g. a locator containing '|node:')
-  // that collides under componentSubjectKey must collide here too (A9).
+  // (subject, criterion) keys of admitted proposals, to count the node collisions
+  // deriveSemantic drops. Reuse componentSubjectKey (fixed repoId) + criterion so
+  // this key can NEVER drift from the real dedup key (A9).
   const seen = new Set<string>();
 
   for (const proposal of report.proposals) {
-    const veto = altTextVeto({
-      altText: proposal.altText,
-      context: proposal.context,
-      filename: proposal.filename,
-    });
+    const criterion = semanticCriterionOf(proposal);
+    const veto = semanticVeto(proposal);
     const confidence = gatedConfidence(proposal.confidence, veto);
     if (veto.vetoed && veto.reason) {
       vetoed += 1;
       vetoReasons[veto.reason] += 1;
     } else if (confidence > 0) {
       admitted += 1;
-      const node = componentSubjectKey(0, proposal.path, proposal.locator);
+      const node = `${componentSubjectKey(0, proposal.path, proposal.locator)}\u0000${criterion}`;
       if (seen.has(node)) duplicateSubjects += 1;
       else {
         seen.add(node);
@@ -320,11 +378,11 @@ export function semanticTelemetry(
 }
 
 /**
- * The claim drafts alone (back-compat with the PR1 producer wiring). A thin view
- * over {@link deriveSemantic}.
+ * The claim drafts alone (back-compat with the producer wiring). A thin view over
+ * {@link deriveSemantic}.
  */
 export function semanticDerive(
-  report: AltTextProposalReport,
+  report: SemanticProposalReport,
   repoId: number,
   assertedAt: string,
 ): ClaimDraft[] {

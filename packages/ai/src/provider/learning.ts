@@ -1,4 +1,4 @@
-import type { AltTextProposalDraft } from '@a11y-fixer/core/semantic';
+import type { AltTextProposalDraft, LinkNameProposalDraft } from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 import {
   buildExamplePreamble,
@@ -65,6 +65,19 @@ export class LearningProvider implements AIProvider {
       throw new Error('LearningProvider: delegate does not support proposeAltText.');
     }
     return this.delegate.proposeAltText(this.enrich('alt', context));
+  }
+
+  /**
+   * Structured link-purpose proposal (WCAG 2.4.4). Enriches context with the
+   * repo's house-style link examples (the `link` bucket, shared with
+   * {@link rewriteLinkText}) like the string path. Throws if the underlying
+   * provider has no structured path.
+   */
+  async proposeLinkName(context: string): Promise<LinkNameProposalDraft> {
+    if (!this.delegate.proposeLinkName) {
+      throw new Error('LearningProvider: delegate does not support proposeLinkName.');
+    }
+    return this.delegate.proposeLinkName(this.enrich('link', context));
   }
 
   /** Generations observed so far this run, for correlation with verified fixes. */

@@ -1,4 +1,4 @@
-import type { AltTextProposalDraft } from '@a11y-fixer/core/semantic';
+import type { AltTextProposalDraft, LinkNameProposalDraft } from '@a11y-fixer/core/semantic';
 
 export interface AIProvider {
   available(): boolean;
@@ -17,4 +17,12 @@ export interface AIProvider {
    * authoritative value (see `@a11y-fixer/core/semantic`).
    */
   proposeAltText?(context: string): Promise<AltTextProposalDraft>;
+  /**
+   * Structured link-purpose PROPOSAL: `{ linkText, confidence, rationale }` via the
+   * model's structured-output path, for the Phase 3 semantic producer (WCAG 2.4.4).
+   * Optional — same shape and trust model as {@link proposeAltText}: the returned
+   * `confidence` is UNTRUSTED; the deterministic veto floor + backend gate decide
+   * the authoritative value (see `@a11y-fixer/core/semantic`).
+   */
+  proposeLinkName?(context: string): Promise<LinkNameProposalDraft>;
 }

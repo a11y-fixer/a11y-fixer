@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { generateKeyPairSync } from 'node:crypto';
-import { SEMANTIC_PROPOSAL_SCHEMA, type AltTextProposal } from '@a11y-fixer/core/semantic';
+import {
+  SEMANTIC_PROPOSAL_SCHEMA,
+  type AltTextProposal,
+  type LinkNameProposal,
+} from '@a11y-fixer/core/semantic';
 import {
   parseSemanticReport,
   semanticDerive,
@@ -104,7 +108,13 @@ describe('semanticTelemetry — veto + drift observability', () => {
       admitted: 0,
       queued: 0,
       duplicateSubjects: 0,
-      vetoReasons: { 'empty-context': 0, 'degenerate-output': 0, 'low-signal': 0, 'filename-only': 0 },
+      vetoReasons: {
+        'empty-context': 0,
+        'degenerate-output': 0,
+        'low-signal': 0,
+        'filename-only': 0,
+        'href-only': 0,
+      },
       drift: { count: 0, mean: 0, max: 0 },
     });
   });
@@ -133,6 +143,7 @@ describe('semanticTelemetry — veto + drift observability', () => {
       'degenerate-output': 0,
       'low-signal': 1,
       'filename-only': 1,
+      'href-only': 0,
     });
     expect(t.drift.count).toBe(5);
     expect(t.drift.max).toBeCloseTo(0.82); // a vetoed 0.82 self-report gated to 0
@@ -223,7 +234,110 @@ describe('deriveSemantic — duplicate (path,locator) proposals (A9)', () => {
   });
 });
 
+const LINK_CONTEXT = '<nav><a href="/pricing">read more</a> about our Enterprise plans</nav>';
+
+function linkProposal(over: Partial<LinkNameProposal> = {}): LinkNameProposal {
+  return {
+    criterion: '2.4.4',
+    path: 'src/Nav.tsx',
+    locator: 'line:8',
+    linkText: 'See Enterprise pricing plans',
+    confidence: 0.78,
+    rationale: 'The surrounding nav is about Enterprise plans and the href is /pricing.',
+    context: LINK_CONTEXT,
+    href: '/pricing',
+    diff: '- <a href="/pricing">read more</a>\n+ <a href="/pricing">See Enterprise pricing plans</a>',
+    ...over,
+  };
+}
+
+function linkReport(proposals: LinkNameProposal[]) {
+  return { schema: SEMANTIC_PROPOSAL_SCHEMA, agent: 'link-name-agent', agentVersion: '1', proposals };
+}
+
+describe('semanticDerive — 2.4.4 link purpose (criterion routing)', () => {
+  it('emits a semantic 2.4.4 pass claim with linkText/href evidence', () => {
+    const derivations = deriveSemantic(linkReport([linkProposal()]), REPO, AT);
+    expect(derivations).toHaveLength(1);
+    const { draft, proposal } = derivations[0];
+    expect(draft.body).toMatchObject({
+      subjectKind: 'component',
+      subjectKey: componentSubjectKey(REPO, 'src/Nav.tsx', 'line:8'),
+      criterion: '2.4.4',
+      method: 'semantic',
+      state: 'pass',
+      level: 'A',
+      assertedBy: 'link-name-agent/1',
+    });
+    expect(draft.body.confidence).toBeCloseTo(0.78);
+    const blob = draft.evidence?.blob as { linkText: string; href: string | null };
+    expect(blob.linkText).toBe('See Enterprise pricing plans');
+    expect(blob.href).toBe('/pricing');
+    // The human-facing value rides the generic `altText` field.
+    expect(proposal.altText).toBe('See Enterprise pricing plans');
+    expect(proposal.criterion).toBe('2.4.4');
+  });
+
+  it('declines (no claim) when the link veto floor fires', () => {
+    const empty = linkProposal({ locator: 'line:1', context: '   ' }); // empty-context
+    const stillGeneric = linkProposal({ locator: 'line:2', linkText: 'read more' }); // low-signal
+    const slugEcho = linkProposal({ locator: 'line:3', linkText: 'pricing', href: '/pricing' }); // href-only
+    expect(semanticDerive(linkReport([empty, stillGeneric, slugEcho]), REPO, AT)).toEqual([]);
+  });
+
+  it('counts href-only vetoes in telemetry and keeps alt-text + link claims on the same node distinct', () => {
+    const t = semanticTelemetry(linkReport([linkProposal({ linkText: 'pricing', href: '/pricing' })]));
+    expect(t.vetoed).toBe(1);
+    expect(t.vetoReasons['href-only']).toBe(1);
+
+    // An alt-text and a link proposal sharing (path, locator) are different subjects
+    // (criterion-scoped dedup) — both produce a claim.
+    const mixed = {
+      schema: SEMANTIC_PROPOSAL_SCHEMA,
+      agent: 'mixed',
+      agentVersion: '1',
+      proposals: [
+        proposal({ path: 'src/X.tsx', locator: 'line:3' }),
+        linkProposal({ path: 'src/X.tsx', locator: 'line:3' }),
+      ],
+    };
+    const derivations = deriveSemantic(mixed as never, REPO, AT);
+    expect(derivations.map(d => d.proposal.criterion).sort()).toEqual(['1.1.1', '2.4.4']);
+  });
+});
+
 describe('parseSemanticReport — untrusted input', () => {
+  it('validates and routes a 2.4.4 proposal by its criterion field', () => {
+    const text = JSON.stringify(linkReport([linkProposal()]));
+    const parsed = parseSemanticReport(text);
+    expect(parsed?.proposals).toHaveLength(1);
+    const p = parsed!.proposals[0] as LinkNameProposal;
+    expect(p.criterion).toBe('2.4.4');
+    expect(p.linkText).toBe('See Enterprise pricing plans');
+  });
+
+  it('drops a 2.4.4 proposal missing its linkText/href fields', () => {
+    const text = JSON.stringify({
+      schema: SEMANTIC_PROPOSAL_SCHEMA,
+      agent: 'link-name-agent',
+      agentVersion: '1',
+      proposals: [{ criterion: '2.4.4', path: 'x', locator: 'y', confidence: 0.8, rationale: 'r', context: 'c' }],
+    });
+    expect(parseSemanticReport(text)?.proposals).toHaveLength(0);
+  });
+
+  it('drops a proposal with an unknown criterion', () => {
+    const text = JSON.stringify({
+      schema: SEMANTIC_PROPOSAL_SCHEMA,
+      agent: 'x',
+      agentVersion: '1',
+      proposals: [{ criterion: '9.9.9', path: 'x', locator: 'y', confidence: 0.8, rationale: 'r', context: 'c' }],
+    });
+    expect(parseSemanticReport(text)?.proposals).toHaveLength(0);
+  });
+});
+
+describe('parseSemanticReport — untrusted input (alt text)', () => {
   it('returns null for absent / non-JSON / wrong-schema text', () => {
     expect(parseSemanticReport(null)).toBeNull();
     expect(parseSemanticReport('not json')).toBeNull();

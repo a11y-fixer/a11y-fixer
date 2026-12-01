@@ -1,4 +1,4 @@
-import type { AltTextProposalDraft } from '@a11y-fixer/core/semantic';
+import type { AltTextProposalDraft, LinkNameProposalDraft } from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 
 /**
@@ -92,6 +92,32 @@ const ALT_TEXT_PROPOSAL_SCHEMA = {
     rationale: {
       type: 'string',
       description: 'One sentence: what in the context supports this alt text (or why you are unsure).',
+    },
+  },
+} as const;
+
+/**
+ * JSON schema for the structured link-purpose proposal (WCAG 2.4.4). Mirrors
+ * {@link ALT_TEXT_PROPOSAL_SCHEMA}; kept a plain object for the same reason.
+ */
+const LINK_NAME_PROPOSAL_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['linkText', 'confidence', 'rationale'],
+  properties: {
+    linkText: {
+      type: 'string',
+      description:
+        'Concise, descriptive link text that conveys THIS link\'s purpose/destination from the context — never generic ("click here", "read more").',
+    },
+    confidence: {
+      type: 'number',
+      description:
+        'Your confidence in [0,1] that this link text accurately conveys the link\'s purpose, scored against: (a) context sufficiency, (b) specificity to this destination rather than a generic guess, (c) no filler or hedging. Low when the context is thin.',
+    },
+    rationale: {
+      type: 'string',
+      description: 'One sentence: what in the context supports this link text (or why you are unsure).',
     },
   },
 } as const;
@@ -227,6 +253,34 @@ export class AISDKProvider implements AIProvider {
     });
     return narrowAltTextProposal(object);
   }
+
+  async proposeLinkName(context: string): Promise<LinkNameProposalDraft> {
+    const model = await this.getModel();
+    const { object } = await this.generateObj({
+      model,
+      maxOutputTokens: 200,
+      schema: LINK_NAME_PROPOSAL_SCHEMA,
+      prompt:
+        `Propose descriptive link text for a link whose current text is generic or empty, ` +
+        `from the link's href and surrounding code/context. ` +
+        `Score your own confidence honestly: low when the context does not tell you where the link goes. ` +
+        `Context: ${context}.`,
+    });
+    return narrowLinkNameProposal(object);
+  }
+}
+
+/**
+ * Narrow the model's structured link-purpose output into a well-typed proposal.
+ * Defensive like {@link narrowAltTextProposal}: a bad shape yields an empty/zero
+ * proposal the veto floor rejects, never a thrown error that loses the batch.
+ */
+function narrowLinkNameProposal(object: unknown): LinkNameProposalDraft {
+  const o = (object ?? {}) as Record<string, unknown>;
+  const linkText = typeof o.linkText === 'string' ? o.linkText : '';
+  const rationale = typeof o.rationale === 'string' ? o.rationale : '';
+  const confidence = typeof o.confidence === 'number' && Number.isFinite(o.confidence) ? o.confidence : 0;
+  return { linkText, confidence, rationale };
 }
 
 /**
