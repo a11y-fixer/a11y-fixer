@@ -124,4 +124,31 @@ describe('AISDKProvider', () => {
 
     expect(await provider.proposeAltText('ctx')).toEqual({ altText: '', confidence: 0, rationale: '' });
   });
+
+  it('proposeLinkName returns the structured {linkText, confidence, rationale} via generateObject', async () => {
+    const generateObject = vi.fn(async (_a: GenerateObjectArgs) => ({
+      object: { linkText: 'See Enterprise pricing', confidence: 0.78, rationale: 'The nav is about pricing.' },
+    }));
+    const provider = new AISDKProvider(cfg(), { modelFactory: async () => FAKE_MODEL, generateObject });
+
+    const proposal = await provider.proposeLinkName('<nav><a href="/pricing">read more</a></nav>');
+
+    expect(proposal).toEqual({
+      linkText: 'See Enterprise pricing',
+      confidence: 0.78,
+      rationale: 'The nav is about pricing.',
+    });
+    const args = generateObject.mock.calls[0][0];
+    expect(args.model).toBe(FAKE_MODEL);
+    expect(args.maxOutputTokens).toBe(200);
+    expect(args.prompt).toContain('Context: <nav>');
+    expect((args.schema as { required: string[] }).required).toEqual(['linkText', 'confidence', 'rationale']);
+  });
+
+  it('proposeLinkName defensively coerces a malformed model object to a veto-able proposal', async () => {
+    const generateObject = vi.fn(async () => ({ object: { linkText: 42, confidence: null } }));
+    const provider = new AISDKProvider(cfg(), { modelFactory: async () => FAKE_MODEL, generateObject });
+
+    expect(await provider.proposeLinkName('ctx')).toEqual({ linkText: '', confidence: 0, rationale: '' });
+  });
 });

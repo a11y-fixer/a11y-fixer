@@ -153,4 +153,22 @@ describe('CachingProvider', () => {
     await expect(cache.save()).resolves.toBeUndefined();
     expect(warn).toHaveBeenCalled();
   });
+
+  it('proposeAltText / proposeLinkName forward to a structured delegate, else throw', async () => {
+    const base = new CountingProvider();
+    const structured = Object.assign(new CountingProvider(), {
+      proposeAltText: vi.fn(async () => ({ altText: 'a', confidence: 0.7, rationale: 'r' })),
+      proposeLinkName: vi.fn(async () => ({ linkText: 'See pricing', confidence: 0.8, rationale: 'r' })),
+    });
+
+    const withStructured = new CachingProvider(structured);
+    expect(await withStructured.proposeAltText('ctx')).toMatchObject({ altText: 'a' });
+    expect(await withStructured.proposeLinkName('ctx')).toMatchObject({ linkText: 'See pricing' });
+
+    // The caching wrappers throw synchronously (they are not `async`) when the
+    // delegate has no structured path.
+    const withoutStructured = new CachingProvider(base);
+    expect(() => withoutStructured.proposeLinkName('ctx')).toThrow(/does not support proposeLinkName/);
+    expect(() => withoutStructured.proposeAltText('ctx')).toThrow(/does not support proposeAltText/);
+  });
 });
