@@ -226,3 +226,38 @@ Mint a new key with a new `CONFORMANCE_KEY_ID` (e.g. `conformance-2027`), add it
 half to `CONFORMANCE_KEYRING` **alongside** the old one, and point `CONFORMANCE_SIGNING_KEY`
 at the new private key. New claims sign with the new id; historical claims still verify
 against the retained old public key. History is never rewritten.
+
+---
+
+## 6. Applying a schema delta to an existing prod DB
+
+§1/§4 apply the whole of `db/schema.sql` when **provisioning** a database. Once prod
+is live, an additive schema change is applied as a scoped, idempotent delta from
+`db/migrations/` (see `db/migrations/README.md`) — a verbatim subset of `schema.sql`,
+so the two never diverge and re-running is a no-op.
+
+### `semantic_proposals` (issue #98)
+
+The semantic alt-text proposal queue. The check-run webhook signs claims but cannot
+queue proposals, and `/dashboard/<installationId>/approvals` shows nothing, until this
+table exists in the live `a11y-fixer-app` database. It FKs `conformance_claim(id)`
+(from §5 / the #97 conformance go-live), so apply it only after that table exists.
+
+1. Apply `packages/app/db/migrations/0001_semantic_proposals.sql` to the
+   `a11y-fixer-app` project — Supabase connector `apply_migration` / SQL exec, or
+   paste into the SQL editor. Safe to re-run.
+2. Confirm RLS + indexes match `schema.sql`:
+
+   ```sql
+   -- table present + RLS on (expect relrowsecurity = true)
+   select relname, relrowsecurity from pg_class where relname = 'semantic_proposals';
+   -- indexes present (expect the _installation_idx, _model_idx, pkey, claim_id unique)
+   select indexname from pg_indexes where tablename = 'semantic_proposals';
+   -- member-select policy present (expect semantic_proposals_member_select)
+   select polname from pg_policy where polrelid = 'semantic_proposals'::regclass;
+   ```
+
+3. Acceptance (end-to-end): ingest an `a11y-fixer-semantic` check run on a test
+   install whose proposals clear `T = 0.5` → `status:queued` rows appear
+   (`select status, count(*) from semantic_proposals group by status;`), and
+   `/dashboard/<installationId>/approvals` lists them for an installation member.
