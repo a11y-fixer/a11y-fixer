@@ -55,6 +55,74 @@ describe('altTextVeto — the deterministic veto floor', () => {
       }).vetoed,
     ).toBe(false);
   });
+
+  it('vetoes extra degenerate tells (hedge, echoed markup, pasted URL)', () => {
+    for (const altText of [
+      "I don't have enough information",
+      'Unfortunately this image is not clear',
+      'Insufficient context',
+      // new alternatives #105 added, each phrased to isolate it from the pre-existing
+      // tells (e.g. "Can't tell" without a leading "I" that the old `i can'?t` caught).
+      'Placeholder image for now',
+      "Can't tell what this shows",
+      'Describes the image',
+      '<img src="model.jpg" alt="">',
+      'See https://example.com/model.jpg',
+      'photo at www.example.com',
+    ]) {
+      expect(altTextVeto({ altText, context: GOOD_CONTEXT, filename: 'a.png' }).reason).toBe(
+        'degenerate-output',
+      );
+    }
+  });
+
+  it('vetoes low-signal placeholder-only alt text', () => {
+    for (const altText of [
+      'image',
+      'An image',
+      'a photo',
+      'logo',
+      'icon',
+      'the screenshot',
+      // a bare numeral is not real content, so placeholder + digit is still low-signal
+      'Image 1',
+      'logo 2',
+    ]) {
+      expect(altTextVeto({ altText, context: GOOD_CONTEXT, filename: 'a.png' }).reason).toBe(
+        'low-signal',
+      );
+    }
+  });
+
+  it('does NOT veto a generic word paired with real description', () => {
+    expect(
+      altTextVeto({
+        altText: 'Photo of a red bicycle leaning on a brick wall',
+        context: GOOD_CONTEXT,
+        filename: 'a.png',
+      }).vetoed,
+    ).toBe(false);
+  });
+
+  it('does NOT veto a real description that opens with "the image shows"', () => {
+    // The veto floor targets refusals/meta, not usable descriptions that happen to
+    // start this way (recall guard — see review finding).
+    expect(
+      altTextVeto({
+        altText: 'The image shows a bar chart of Q3 revenue by region',
+        context: GOOD_CONTEXT,
+        filename: 'a.png',
+      }).vetoed,
+    ).toBe(false);
+  });
+
+  it('handles adversarial input without catastrophic backtracking', () => {
+    const start = Date.now();
+    for (const altText of ['"'.repeat(5000), '!'.repeat(5000), 'ab'.repeat(5000)]) {
+      altTextVeto({ altText, context: GOOD_CONTEXT, filename: 'a.png' });
+    }
+    expect(Date.now() - start).toBeLessThan(1000);
+  });
 });
 
 describe('gatedConfidence — one-way clamp', () => {

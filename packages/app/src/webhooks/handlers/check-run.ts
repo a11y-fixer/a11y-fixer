@@ -18,7 +18,11 @@ import { writeClaims } from '../../conformance/ledger.js';
 import type { ScanPath } from '../../conformance/evaluated-set.js';
 import { randomUUID } from 'node:crypto';
 import { parseSensorReport, sensorDerive } from '../../conformance/sensor-derive.js';
-import { parseSemanticReport, deriveSemantic } from '../../conformance/semantic-derive.js';
+import {
+  parseSemanticReport,
+  deriveSemantic,
+  semanticTelemetry,
+} from '../../conformance/semantic-derive.js';
 import type { SemanticProposalRecord } from '../../db/store.js';
 
 /** The Check Run name the Action posts; must match github-action `report.ts`. */
@@ -242,6 +246,17 @@ export async function handleCheckRun(
     if (!conformance) return;
     const semanticReport = parseSemanticReport(run.output?.text);
     if (!semanticReport) return;
+    // Veto-reason distribution + self-reported-vs-gated confidence drift, observable
+    // per report in logs (no schema change). Feeds the override-rate calibration (#103).
+    console.info(
+      '[semantic-telemetry]',
+      JSON.stringify({
+        repoId: event.repository.id,
+        installationId,
+        runId: run.id,
+        ...semanticTelemetry(semanticReport),
+      }),
+    );
     try {
       const assertedAt = run.completed_at ?? now().toISOString();
       const derivations = deriveSemantic(semanticReport, event.repository.id, assertedAt);

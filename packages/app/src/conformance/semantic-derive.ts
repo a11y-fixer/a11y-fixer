@@ -24,6 +24,7 @@ import {
   SEMANTIC_QUEUE_THRESHOLD,
   type AltTextProposal,
   type AltTextProposalReport,
+  type VetoReason,
 } from '@a11y-fixer/core/semantic';
 import { componentSubjectKey } from './claim.js';
 import type { ClaimDraft } from './ledger.js';
@@ -189,6 +190,103 @@ export function deriveSemantic(
   }
 
   return out;
+}
+
+/** All veto reasons, for a dense zero-filled telemetry histogram. */
+const VETO_REASONS: readonly VetoReason[] = [
+  'empty-context',
+  'degenerate-output',
+  'low-signal',
+  'filename-only',
+];
+
+/**
+ * Observability over one proposal report: how often the veto floor fired and on
+ * what, and how far the model's UNTRUSTED self-reported confidence drifted above
+ * the backend-gated value. Feeds the override-rate calibration signal (#103) and
+ * surfaces miscalibration without trusting the model's own number.
+ */
+export interface SemanticTelemetry {
+  /** Proposals in the report. */
+  total: number;
+  /** Proposals the veto floor rejected. */
+  vetoed: number;
+  /** Proposals that produced a claim (gated confidence > 0). */
+  admitted: number;
+  /** Admitted proposals that also cleared the admission threshold T. */
+  queued: number;
+  /** Per-reason veto counts (dense; every reason present, zero-filled). */
+  vetoReasons: Record<VetoReason, number>;
+  /**
+   * The self-reported confidence the veto floor discarded, over ALL proposals — the
+   * miscalibration signal. A vetoed proposal contributes its full self-report (the
+   * "confidently-wrong" tell); an admitted one contributes 0, so the 0.99 warranty
+   * ceiling that `gatedConfidence` clamps to never shows up as drift. `count` is the
+   * number of proposals the drift is averaged over (`total`).
+   */
+  drift: { count: number; mean: number; max: number };
+}
+
+/**
+ * Aggregate veto + confidence-drift telemetry for a report. PURE — re-runs the
+ * SAME `altTextVeto` + `gatedConfidence` the backend gate ({@link deriveSemantic})
+ * uses, so the numbers can never diverge from what was actually claimed. Does not
+ * read or write the ledger; the caller decides where to emit it.
+ */
+export function semanticTelemetry(
+  report: AltTextProposalReport,
+  threshold: number = SEMANTIC_QUEUE_THRESHOLD,
+): SemanticTelemetry {
+  const vetoReasons = Object.fromEntries(VETO_REASONS.map(r => [r, 0])) as Record<
+    VetoReason,
+    number
+  >;
+  let vetoed = 0;
+  let admitted = 0;
+  let queued = 0;
+  let driftSum = 0;
+  let driftMax = 0;
+
+  for (const proposal of report.proposals) {
+    const veto = altTextVeto({
+      altText: proposal.altText,
+      context: proposal.context,
+      filename: proposal.filename,
+    });
+    const confidence = gatedConfidence(proposal.confidence, veto);
+    if (veto.vetoed && veto.reason) {
+      vetoed += 1;
+      vetoReasons[veto.reason] += 1;
+    } else if (confidence > 0) {
+      admitted += 1;
+      if (confidence >= threshold) queued += 1;
+    }
+    // Drift is the self-report the VETO floor threw away: a proposal the model was
+    // sure of but the floor rejected is the miscalibration we most want to watch.
+    // Measured against the veto decision ALONE — the 0.99 warranty-ceiling clamp
+    // inside gatedConfidence is not miscalibration, so an admitted proposal
+    // contributes 0 even when it self-reported above the ceiling.
+    const self = Number.isFinite(proposal.confidence)
+      ? Math.min(1, Math.max(0, proposal.confidence))
+      : 0;
+    const drift = veto.vetoed ? self : 0;
+    driftSum += drift;
+    if (drift > driftMax) driftMax = drift;
+  }
+
+  const total = report.proposals.length;
+  return {
+    total,
+    vetoed,
+    admitted,
+    queued,
+    vetoReasons,
+    drift: {
+      count: total,
+      mean: total > 0 ? driftSum / total : 0,
+      max: driftMax,
+    },
+  };
 }
 
 /**
