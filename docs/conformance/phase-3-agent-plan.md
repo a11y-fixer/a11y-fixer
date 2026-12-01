@@ -138,7 +138,8 @@ the ordered [`buildFullRegistry`](../../packages/ai/src/fixers/registry.ts). The
 
 v1 does **not** build an LLM tool-calling loop. The governance rails around a *single* existing
 tool (the alt-text fixer) are the proof; the multi-tool agent loop that reasons across the
-registry is Phase 3's later breadth, an explicit non-goal for the first build item.
+registry is Phase 3's [later breadth](./phase-3-agent-loop-plan.md) (issue #104), an explicit
+non-goal for the first build item.
 
 ## Reuse, not rebuild (the AI layer)
 
@@ -239,11 +240,13 @@ later rises is grounds to tighten `T` back, on the same manual path.
    proposals are flagged, not queued, so reviewers see only proposals worth their time; the
    override rate tells us when `T` is set wrong.
 5. **Scope creep into a full agent loop.** Explicit non-goal; v1 governs one tool end-to-end.
+   The multi-tool loop is scoped separately in [`phase-3-agent-loop-plan.md`](./phase-3-agent-loop-plan.md) (issue #104).
 
 ## Non-goals (explicitly deferred)
 
 - **An LLM tool-calling / multi-tool agent loop** — v1 governs the single alt-text tool; the
-  loop that reasons across the fixer registry is later breadth.
+  loop that reasons across the fixer registry is [later breadth](./phase-3-agent-loop-plan.md)
+  (issue #104).
 - **The other `S` criteria** (1.3.3, 1.4.5, 2.4.4, 3.2.4, 3.3.3) — chosen next by **liability
   weight**, not tractability.
 - **Any `claim.ts` sign/verify, `ledger.ts`, schema, or verifier change** beyond the two named
