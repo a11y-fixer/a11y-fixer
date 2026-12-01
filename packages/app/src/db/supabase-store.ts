@@ -8,6 +8,7 @@
 // client returned by `createClient()` satisfies this shape.
 import type {
   ActionRunRecord,
+  ApiTokenRecord,
   AuditRecord,
   AuditRevisionRecord,
   AuditStatus,
@@ -28,6 +29,17 @@ import type {
 import { RevisionVersionConflictError } from './store.js';
 
 /** The slice of the supabase-js client this store uses. */
+/**
+ * A PostgREST-style mutation filter: awaitable for its `{ error }`, and
+ * chainable via `eq`/`is` (each returns the same builder). Mirrors the supabase
+ * client so `update(...).eq(...)` and `update(...).eq(...).eq(...).is(...)` both
+ * typecheck.
+ */
+export type MutationFilter = Promise<{ error: unknown }> & {
+  eq(column: string, value: unknown): MutationFilter;
+  is(column: string, value: unknown): MutationFilter;
+};
+
 export interface SupabaseLike {
   from(table: string): {
     upsert(
@@ -38,9 +50,7 @@ export interface SupabaseLike {
       eq(column: string, value: unknown): Promise<{ error: unknown }>;
       in(column: string, values: unknown[]): Promise<{ error: unknown }>;
     };
-    update(values: unknown): {
-      eq(column: string, value: unknown): Promise<{ error: unknown }>;
-    };
+    update(values: unknown): MutationFilter;
     insert(values: unknown): Promise<{ error: unknown }>;
     select(columns?: string): Promise<{ data: unknown[] | null; error: unknown }> & {
       eq(column: string, value: unknown): Promise<{ data: unknown[] | null; error: unknown }> & {
@@ -55,6 +65,20 @@ export interface SupabaseLike {
 
 function throwOn(error: unknown, context: string): void {
   if (error) throw new Error(`supabase ${context} failed: ${JSON.stringify(error)}`);
+}
+
+function apiTokenFromRow(row: Record<string, unknown>): ApiTokenRecord {
+  return {
+    id: row.id as string,
+    userId: row.user_id as string,
+    name: row.name as string,
+    tokenPrefix: row.token_prefix as string,
+    tokenHash: row.token_hash as string,
+    createdAt: row.created_at as string,
+    lastUsedAt: (row.last_used_at as string | null) ?? null,
+    expiresAt: (row.expires_at as string | null) ?? null,
+    revokedAt: (row.revoked_at as string | null) ?? null,
+  };
 }
 
 export class SupabaseStore implements Store {
@@ -541,6 +565,57 @@ export class SupabaseStore implements Store {
     const { data, error } = await this.db.from('user_installations').select('installation_id').eq('user_id', userId);
     throwOn(error, 'listInstallationsForUser');
     return (data ?? []).map(row => (row as Record<string, unknown>).installation_id as number);
+  }
+
+  // --- API tokens (#106) --------------------------------------------------
+
+  async insertApiToken(record: ApiTokenRecord): Promise<void> {
+    const { error } = await this.db.from('api_tokens').insert({
+      id: record.id,
+      user_id: record.userId,
+      name: record.name,
+      token_prefix: record.tokenPrefix,
+      token_hash: record.tokenHash,
+      created_at: record.createdAt,
+      last_used_at: record.lastUsedAt,
+      expires_at: record.expiresAt,
+      revoked_at: record.revokedAt,
+    });
+    throwOn(error, 'insertApiToken');
+  }
+
+  async findApiTokenByHash(hash: string): Promise<ApiTokenRecord | null> {
+    const { data, error } = await this.db.from('api_tokens').select().eq('token_hash', hash);
+    throwOn(error, 'findApiTokenByHash');
+    const row = (data ?? [])[0] as Record<string, unknown> | undefined;
+    return row ? apiTokenFromRow(row) : null;
+  }
+
+  async listApiTokensForUser(userId: string): Promise<ApiTokenRecord[]> {
+    const { data, error } = await this.db
+      .from('api_tokens')
+      .select()
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false });
+    throwOn(error, 'listApiTokensForUser');
+    return (data ?? []).map(row => apiTokenFromRow(row as Record<string, unknown>));
+  }
+
+  async revokeApiToken(id: string, userId: string): Promise<void> {
+    // Scope the update to the owner so a crafted id can't revoke another user's
+    // token; also skip already-revoked rows so last-revoker time is stable.
+    const { error } = await this.db
+      .from('api_tokens')
+      .update({ revoked_at: new Date().toISOString() })
+      .eq('id', id)
+      .eq('user_id', userId)
+      .is('revoked_at', null);
+    throwOn(error, 'revokeApiToken');
+  }
+
+  async touchApiTokenLastUsed(id: string, when: string): Promise<void> {
+    const { error } = await this.db.from('api_tokens').update({ last_used_at: when }).eq('id', id);
+    throwOn(error, 'touchApiTokenLastUsed');
   }
 
   // --- Conformance ledger (Phase 1) ---------------------------------------

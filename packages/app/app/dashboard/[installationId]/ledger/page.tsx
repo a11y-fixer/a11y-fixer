@@ -13,6 +13,7 @@ import { conformanceKeyringFromEnv } from '../../../../src/conformance/keyring.j
 import { buildLedgerReadModel } from '../../../../src/conformance/ledger-verify.js';
 import { flowRegressions } from '../../../../src/conformance/flow-regression.js';
 import { repoIdOfSubjectKey, pathOfSubjectKey } from '../../../../src/conformance/claim.js';
+import { installationSubjectKeys } from '../../../../src/conformance/installation-ledger.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -62,13 +63,8 @@ export default async function LedgerPage({
 
   const repos = await store.listRepos(id);
   const repoName = new Map(repos.map(r => [r.repoId, r.fullName]));
-  const owned = new Set(repos.map(r => r.repoId));
 
-  const allKeys = await store.listSubjectKeys();
-  const keys = allKeys.filter(k => {
-    const rid = repoIdOfSubjectKey(k);
-    return rid !== null && owned.has(rid);
-  });
+  const keys = await installationSubjectKeys(store, id);
 
   const model = await buildLedgerReadModel(store, keyring, keys);
   const regressions = await flowRegressions(store, keyring, keys);

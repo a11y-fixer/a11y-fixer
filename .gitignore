@@ -11,6 +11,7 @@ packages/app/next-env.d.ts
 packages/ai/dist/
 packages/core/dist/
 packages/cli/dist/
+packages/mcp/dist/
 
 # NOTE: packages/github-action/dist is intentionally committed — it is the
 # bundled runtime the composite action executes (action.yml runs dist/index.js).

@@ -2,6 +2,7 @@
 import { RevisionVersionConflictError } from './store.js';
 import type {
   ActionRunRecord,
+  ApiTokenRecord,
   AuditRecord,
   AuditRevisionRecord,
   AuditStatus,
@@ -30,6 +31,8 @@ export class MemoryStore implements Store {
   readonly licenses = new Map<number, LicenseRecord>();
   readonly users = new Map<string, UserRecord>();
   readonly userInstallations = new Map<string, Set<number>>();
+  /** #106 API tokens keyed by id. */
+  readonly apiTokens = new Map<string, ApiTokenRecord>();
   readonly audits = new Map<string, AuditRecord>();
   /** Verdicts keyed by audit id. */
   readonly verdicts = new Map<string, CriterionVerdictRecord[]>();
@@ -230,6 +233,36 @@ export class MemoryStore implements Store {
 
   async listInstallationsForUser(userId: string): Promise<number[]> {
     return [...(this.userInstallations.get(userId) ?? [])];
+  }
+
+  async insertApiToken(record: ApiTokenRecord): Promise<void> {
+    this.apiTokens.set(record.id, { ...record });
+  }
+
+  async findApiTokenByHash(hash: string): Promise<ApiTokenRecord | null> {
+    for (const t of this.apiTokens.values()) {
+      if (t.tokenHash === hash) return { ...t };
+    }
+    return null;
+  }
+
+  async listApiTokensForUser(userId: string): Promise<ApiTokenRecord[]> {
+    return [...this.apiTokens.values()]
+      .filter(t => t.userId === userId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map(t => ({ ...t }));
+  }
+
+  async revokeApiToken(id: string, userId: string): Promise<void> {
+    const t = this.apiTokens.get(id);
+    if (!t || t.userId !== userId || t.revokedAt) return;
+    this.apiTokens.set(id, { ...t, revokedAt: new Date().toISOString() });
+  }
+
+  async touchApiTokenLastUsed(id: string, when: string): Promise<void> {
+    const t = this.apiTokens.get(id);
+    if (!t) return;
+    this.apiTokens.set(id, { ...t, lastUsedAt: when });
   }
 
   async putEvidence(record: EvidenceBlobRecord): Promise<void> {
