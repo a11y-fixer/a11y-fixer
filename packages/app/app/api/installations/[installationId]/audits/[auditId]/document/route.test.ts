@@ -20,24 +20,34 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConformanceDocument } from '../../../../../../../src/conformance/documents/model.js';
 
-const { getSignedInUser, listInstallationsForUser, buildAuditDocument, renderDocumentHtml, renderDocumentDocx, htmlToPdf } =
-  vi.hoisted(() => ({
+const {
+  getSignedInUser,
+  listInstallationsForUser,
+  buildAuditDocument,
+  renderDocumentHtml,
+  renderDocumentDocx,
+  renderPdfViaService,
+  // A PdfUnavailableError whose identity the route's `instanceof` check (against
+  // the same mocked module) will recognise. Defined inside the hoisted block so
+  // the vi.mock factory below (also hoisted) can reference it.
+  PdfUnavailableError,
+} = vi.hoisted(() => {
+  class PdfUnavailableError extends Error {
+    constructor(cause: string) {
+      super(cause);
+      this.name = 'PdfUnavailableError';
+    }
+  }
+  return {
     getSignedInUser: vi.fn(),
     listInstallationsForUser: vi.fn(),
     buildAuditDocument: vi.fn(),
     renderDocumentHtml: vi.fn(),
     renderDocumentDocx: vi.fn(),
-    htmlToPdf: vi.fn(),
-  }));
-
-// A PdfUnavailableError whose identity the route's `instanceof` check (against
-// the same mocked module) will recognise.
-class PdfUnavailableError extends Error {
-  constructor(cause: string) {
-    super(cause);
-    this.name = 'PdfUnavailableError';
-  }
-}
+    renderPdfViaService: vi.fn(),
+    PdfUnavailableError,
+  };
+});
 
 vi.mock('../../../../../../lib/auth.js', () => ({ getSignedInUser }));
 vi.mock('../../../../../../lib/supabase.js', () => ({
@@ -51,7 +61,7 @@ vi.mock('../../../../../../../src/conformance/documents/audit-document.js', asyn
 }));
 vi.mock('../../../../../../../src/conformance/documents/html.js', () => ({ renderDocumentHtml }));
 vi.mock('../../../../../../../src/conformance/documents/docx.js', () => ({ renderDocumentDocx }));
-vi.mock('../../../../../../../src/conformance/documents/pdf.js', () => ({ htmlToPdf, PdfUnavailableError }));
+vi.mock('../../../../../../lib/pdf-client.js', () => ({ renderPdfViaService, PdfUnavailableError }));
 
 import { GET } from './route.js';
 
@@ -85,7 +95,7 @@ describe('GET /api/installations/[installationId]/audits/[auditId]/document', ()
     buildAuditDocument.mockResolvedValue(DOC);
     renderDocumentHtml.mockReturnValue('<!doctype html><title>doc</title>');
     renderDocumentDocx.mockResolvedValue(Buffer.from('docx-bytes'));
-    htmlToPdf.mockRejectedValue(new PdfUnavailableError('no Chromium'));
+    renderPdfViaService.mockRejectedValue(new PdfUnavailableError('no Chromium'));
   });
   afterEach(() => vi.clearAllMocks());
 
