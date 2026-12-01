@@ -169,3 +169,106 @@ export function overrideRates(proposals: readonly SemanticProposalRecord[]): Ove
     a.criterion === b.criterion ? a.model.localeCompare(b.model) : a.criterion.localeCompare(b.criterion),
   );
 }
+
+/**
+ * The calibration bar for loosening the queue-admission threshold `T`. These are
+ * the DATA conditions under which a human may PROPOSE a looser `T`; they never
+ * loosen it themselves. A change to `T` additionally requires counsel sign-off and
+ * is applied by hand (see docs/conformance/phase-3-agent-plan.md#t-calibration).
+ * The warranty floor `F` is NOT a subject of this loop and stays 1.0.
+ */
+export const T_CALIBRATION_BAR = {
+  /** Override rate at or below this counts as "low". */
+  maxOverrideRate: 0.1,
+  /** Minimum decided proposals before the rate is trustworthy. */
+  minDecided: 50,
+  /** Minimum span, in days, between the first and last decision — the "durably". */
+  minSpanDays: 30,
+} as const;
+
+/**
+ * The documented single conservative step a loosening applies, by hand, when a
+ * `(criterion, model)` is `eligible` and counsel has signed off. Never applied
+ * automatically; surfaced for the dashboard copy only.
+ */
+export const T_LOOSEN_STEP = { from: 0.5, to: 0.4 } as const;
+
+export type CalibrationReadiness =
+  | 'insufficient-sample'
+  | 'insufficient-span'
+  | 'rate-too-high'
+  | 'eligible';
+
+export interface CalibrationStatus {
+  criterion: string;
+  model: string;
+  /** Decided proposals (approved or rejected) for this (criterion, model). */
+  decided: number;
+  /** Rejections + edited approvals among them. */
+  overrides: number;
+  /** overrides / decided (0 when nothing is decided). */
+  rate: number;
+  /** Whole days between the first and last decision — the durability window. */
+  spanDays: number;
+  /** Whether the DATA bar is met; never a decision to change `T`. */
+  readiness: CalibrationReadiness;
+}
+
+const MS_PER_DAY = 86_400_000;
+
+/**
+ * Per `(criterion, model)`, the empirical readiness to PROPOSE loosening `T`,
+ * judged over the decision history: a low override rate (`<= maxOverrideRate`)
+ * sustained across enough decisions (`>= minDecided`) over a long enough span
+ * (`>= minSpanDays`). This is the "over time" view of the override-rate signal —
+ * it reports eligibility only; loosening `T` stays manual and counsel-gated, and
+ * `F` is untouched. Pure over the decision records (no clock; the span comes from
+ * the records' own `decidedAt`). Undecided (`queued`) proposals are ignored.
+ */
+export function calibrationReadiness(
+  proposals: readonly SemanticProposalRecord[],
+  bar: { maxOverrideRate: number; minDecided: number; minSpanDays: number } = T_CALIBRATION_BAR,
+): CalibrationStatus[] {
+  interface Acc {
+    criterion: string;
+    model: string;
+    decided: number;
+    overrides: number;
+    firstMs: number;
+    lastMs: number;
+  }
+  const groups = new Map<string, Acc>();
+  for (const p of proposals) {
+    if (p.status === 'queued' || !p.decidedAt) continue; // only decided proposals calibrate
+    const t = Date.parse(p.decidedAt);
+    if (Number.isNaN(t)) continue; // a malformed timestamp can't anchor the span
+    const key = `${p.criterion}\u0000${p.model}`;
+    let g = groups.get(key);
+    if (!g) {
+      g = { criterion: p.criterion, model: p.model, decided: 0, overrides: 0, firstMs: t, lastMs: t };
+      groups.set(key, g);
+    }
+    g.decided += 1;
+    if (p.status === 'rejected' || (p.status === 'approved' && p.editedValue !== null)) {
+      g.overrides += 1;
+    }
+    if (t < g.firstMs) g.firstMs = t;
+    if (t > g.lastMs) g.lastMs = t;
+  }
+
+  const out: CalibrationStatus[] = [];
+  for (const g of groups.values()) {
+    const rate = g.decided === 0 ? 0 : g.overrides / g.decided;
+    const spanDays = Math.floor((g.lastMs - g.firstMs) / MS_PER_DAY);
+    // A group exists only once it has a decided proposal, so decided >= 1 here.
+    let readiness: CalibrationReadiness;
+    if (g.decided < bar.minDecided) readiness = 'insufficient-sample';
+    else if (spanDays < bar.minSpanDays) readiness = 'insufficient-span';
+    else if (rate > bar.maxOverrideRate) readiness = 'rate-too-high';
+    else readiness = 'eligible';
+    out.push({ criterion: g.criterion, model: g.model, decided: g.decided, overrides: g.overrides, rate, spanDays, readiness });
+  }
+  return out.sort((a, b) =>
+    a.criterion === b.criterion ? a.model.localeCompare(b.model) : a.criterion.localeCompare(b.criterion),
+  );
+}

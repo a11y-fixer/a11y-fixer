@@ -10,13 +10,26 @@ import { serviceRoleStore } from '../../../lib/supabase.js';
 import { authorizeInstallationView } from '../../../../src/auth/installations.js';
 import { isWarranted } from '../../../../src/entitlement/gate.js';
 import { WarrantedUpsell } from '../WarrantedUpsell.js';
-import { overrideRates } from '../../../../src/conformance/approval-service.js';
+import {
+  overrideRates,
+  calibrationReadiness,
+  T_CALIBRATION_BAR,
+  T_LOOSEN_STEP,
+  type CalibrationReadiness,
+} from '../../../../src/conformance/approval-service.js';
 
 export const dynamic = 'force-dynamic';
 
 function pct(n: number): string {
   return `${Math.round(n * 100)}%`;
 }
+
+const READINESS_LABEL: Record<CalibrationReadiness, string> = {
+  'insufficient-sample': 'Gathering data',
+  'insufficient-span': 'Too recent',
+  'rate-too-high': 'Rate too high',
+  eligible: 'Eligible to propose (needs counsel sign-off)',
+};
 
 export default async function ApprovalsPage({
   params,
@@ -53,6 +66,7 @@ export default async function ApprovalsPage({
   ]);
   const repoName = new Map(repos.map(r => [r.repoId, r.fullName]));
   const rates = overrideRates(all);
+  const calibration = calibrationReadiness(all);
 
   return (
     <main className="container">
@@ -93,6 +107,44 @@ export default async function ApprovalsPage({
                   <td>{r.decided}</td>
                   <td>{r.overrides}</td>
                   <td>{pct(r.rate)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {calibration.length > 0 && (
+        <section className="panel">
+          <h2>Threshold calibration</h2>
+          <p className="muted">
+            Whether the override rate has been durably low enough to <em>propose</em> loosening the
+            queue threshold <code>T</code> from {T_LOOSEN_STEP.from} to {T_LOOSEN_STEP.to}. The bar:
+            rate ≤ {pct(T_CALIBRATION_BAR.maxOverrideRate)} over ≥ {T_CALIBRATION_BAR.minDecided}{' '}
+            decisions spanning ≥ {T_CALIBRATION_BAR.minSpanDays} days. Eligibility is a signal, not an
+            action — loosening <code>T</code> is done by hand and requires counsel sign-off. The
+            warranty floor <code>F</code> stays 1.0 and is never part of this.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th>Model</th>
+                <th>Decided</th>
+                <th>Rate</th>
+                <th>Span (days)</th>
+                <th>Readiness</th>
+              </tr>
+            </thead>
+            <tbody>
+              {calibration.map(c => (
+                <tr key={`cal-${c.criterion}-${c.model}`}>
+                  <td>{c.criterion}</td>
+                  <td className="muted">{c.model}</td>
+                  <td>{c.decided}</td>
+                  <td>{pct(c.rate)}</td>
+                  <td>{c.spanDays}</td>
+                  <td>{READINESS_LABEL[c.readiness]}</td>
                 </tr>
               ))}
             </tbody>

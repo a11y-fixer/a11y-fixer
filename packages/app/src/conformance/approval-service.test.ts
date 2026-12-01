@@ -7,6 +7,8 @@ import type { SemanticProposalRecord } from '../db/store.js';
 import {
   decideProposal,
   overrideRates,
+  calibrationReadiness,
+  T_CALIBRATION_BAR,
   ProposalNotFoundError,
   ProposalAlreadyDecidedError,
 } from './approval-service.js';
@@ -196,5 +198,74 @@ describe('overrideRates', () => {
     const [r] = overrideRates(rows);
     expect(r).toMatchObject({ criterion: '1.1.1', model: 'alt-text-agent/1', queued: 4, decided: 3, overrides: 2 });
     expect(r.rate).toBeCloseTo(0.5);
+  });
+});
+
+describe('calibrationReadiness', () => {
+  const BASE: SemanticProposalRecord = {
+    id: '',
+    repoId: REPO,
+    installationId: 7,
+    claimId: '',
+    subjectKey: SUBJECT,
+    criterion: '1.1.1',
+    path: 'p',
+    locator: 'l',
+    altText: 'a',
+    rationale: '',
+    confidence: 0.8,
+    selfReportedConfidence: 0.8,
+    diff: null,
+    model: 'alt-text-agent/1',
+    status: 'approved',
+    decidedBy: 'u',
+    editedValue: null,
+    createdAt: AT,
+    decidedAt: AT,
+  };
+  const dayMs = 86_400_000;
+  // Build `n` decided proposals spanning `spanDays`, the first `overrides` of them rejections.
+  function decisions(n: number, overrides: number, spanDays: number): SemanticProposalRecord[] {
+    const start = Date.parse('2026-01-01T00:00:00Z');
+    return Array.from({ length: n }, (_, i) => ({
+      ...BASE,
+      id: `d${i}`,
+      status: i < overrides ? ('rejected' as const) : ('approved' as const),
+      decidedAt: new Date(start + (n <= 1 ? 0 : Math.round((i * spanDays * dayMs) / (n - 1)))).toISOString(),
+    }));
+  }
+
+  it('is eligible when the rate is durably low over enough decisions and span', () => {
+    const [c] = calibrationReadiness(decisions(60, 3, 40)); // 5% over 60 decisions, 40 days
+    expect(c).toMatchObject({ criterion: '1.1.1', model: 'alt-text-agent/1', decided: 60, overrides: 3 });
+    expect(c.rate).toBeCloseTo(0.05);
+    expect(c.spanDays).toBe(40);
+    expect(c.readiness).toBe('eligible');
+  });
+
+  it('flags insufficient sample below the decision floor', () => {
+    expect(calibrationReadiness(decisions(10, 0, 40))[0].readiness).toBe('insufficient-sample');
+  });
+
+  it('flags insufficient span when enough decisions land too close together', () => {
+    expect(calibrationReadiness(decisions(60, 0, 5))[0].readiness).toBe('insufficient-span');
+  });
+
+  it('flags rate-too-high when the override rate clears the bar', () => {
+    // 12 overrides / 60 = 20% > 10%, with enough sample and span
+    expect(calibrationReadiness(decisions(60, 12, 40))[0].readiness).toBe('rate-too-high');
+  });
+
+  it('ignores still-queued proposals and needs no clock', () => {
+    const rows = [...decisions(60, 3, 40), { ...BASE, id: 'q', status: 'queued' as const, decidedAt: null }];
+    const [c] = calibrationReadiness(rows);
+    expect(c.decided).toBe(60); // the queued one does not count
+    expect(c.readiness).toBe('eligible');
+  });
+
+  it('honors an injected bar', () => {
+    const bar = { maxOverrideRate: 0.5, minDecided: 2, minSpanDays: 0 };
+    expect(calibrationReadiness(decisions(2, 1, 0), bar)[0].readiness).toBe('eligible');
+    expect(T_CALIBRATION_BAR.minDecided).toBe(50); // default stays conservative
   });
 });

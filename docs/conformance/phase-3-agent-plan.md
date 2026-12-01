@@ -186,6 +186,34 @@ rate on a criterion is durably low. The existing `LearningProvider.record` /
 `drainGenerations` plumbing is the natural capture point — a rejected or edited proposal is a
 negative/corrected learning signal as well as a metric input.
 
+## T calibration
+
+**The protocol for loosening `T` — data-gated, human-applied, counsel-signed.** `T`
+(queue admission, 0.5) is deliberately conservative. The override rate is the empirical
+signal for loosening it; this is how that signal is read and acted on. `F` (the warranty
+floor, 1.0) is **not** a subject of this protocol and never moves here.
+
+**The data bar (necessary, not sufficient).** Per `(criterion, model)`, over the decision
+history — not a point-in-time snapshot — a loosening may be *proposed* only when all three hold:
+
+| condition | default | why |
+|---|---|---|
+| override rate ≤ `maxOverrideRate` | 10% | the model's queued proposals are rarely corrected |
+| decisions ≥ `minDecided` | 50 | enough samples that the rate is not noise |
+| span ≥ `minSpanDays` | 30 days | "durably" low, not a lucky week |
+
+These are `T_CALIBRATION_BAR` in `packages/app/src/conformance/approval-service.ts`;
+`calibrationReadiness()` computes each group's `readiness`
+(`eligible` / `rate-too-high` / `insufficient-sample` / `insufficient-span` / `no-decisions`)
+and the approval dashboard's **Threshold calibration** panel shows it per criterion+model.
+
+**The action (manual, gated).** `eligible` is a *signal to open the conversation*, never an
+automatic change. Loosening is applied by hand in one documented step — `T_LOOSEN_STEP`, 0.5 →
+0.4 — and only after **counsel sign-off**, recorded alongside the change. There is no
+auto-tuner: nothing in the code path reads `calibrationReadiness()` and writes `T`. After a
+step, the same bar must be re-cleared at the new `T` before any further loosening. A rate that
+later rises is grounds to tighten `T` back, on the same manual path.
+
 ## Edge cases (locked)
 
 | case | handling |
