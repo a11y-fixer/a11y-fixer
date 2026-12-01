@@ -144,7 +144,8 @@ registry is Phase 3's later breadth, an explicit non-goal for the first build it
 
 The BYOK multi-provider layer is already wired
 ([`ai-sdk.ts`](../../packages/ai/src/provider/ai-sdk.ts): Anthropic/OpenAI/Google via the Vercel
-AI SDK, key precedence in [`config.ts`](../../packages/ai/src/provider/config.ts)). v1 reuses:
+AI SDK, key precedence in [`config.ts`](../../packages/ai/src/provider/config.ts)). For supplying
+that key on a demo install, see [`docs/ops/demo-ai-key.md`](../ops/demo-ai-key.md). v1 reuses:
 
 - `AIProvider.suggestAltText` / `suggestAccessibleName` — the generation methods.
 - [`sanitizeAccessibleName`](../../packages/ai/src/fixers/sanitize-name.ts) — the output guard
