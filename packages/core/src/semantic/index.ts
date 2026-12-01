@@ -16,4 +16,5 @@ export type {
   AltTextProposal,
   AltTextProposalReport,
   VetoResult,
+  VetoReason,
 } from './alt-text.js';

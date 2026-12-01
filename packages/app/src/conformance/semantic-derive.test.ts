@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { generateKeyPairSync } from 'node:crypto';
 import { SEMANTIC_PROPOSAL_SCHEMA, type AltTextProposal } from '@a11y-fixer/core/semantic';
-import { parseSemanticReport, semanticDerive, deriveSemantic } from './semantic-derive.js';
+import {
+  parseSemanticReport,
+  semanticDerive,
+  deriveSemantic,
+  semanticTelemetry,
+} from './semantic-derive.js';
 import { SEMANTIC_QUEUE_THRESHOLD } from '@a11y-fixer/core/semantic';
 import { componentSubjectKey } from './claim.js';
 import { MemoryStore } from '../db/memory-store.js';
@@ -88,6 +93,68 @@ describe('semanticDerive — the backend gate', () => {
       return signed.id;
     };
     expect(await run()).toBe(await run());
+  });
+});
+
+describe('semanticTelemetry — veto + drift observability', () => {
+  it('guards an empty report', () => {
+    expect(semanticTelemetry(report([]))).toEqual({
+      total: 0,
+      vetoed: 0,
+      admitted: 0,
+      queued: 0,
+      vetoReasons: { 'empty-context': 0, 'degenerate-output': 0, 'low-signal': 0, 'filename-only': 0 },
+      drift: { count: 0, mean: 0, max: 0 },
+    });
+  });
+
+  it('counts totals, per-reason vetoes, queued, and drift over all proposals', () => {
+    const t = semanticTelemetry(
+      report([
+        // admitted + queued: gated 0.8, self 0.8 → drift 0
+        proposal({ locator: 'a', confidence: 0.8 }),
+        // admitted + not queued: gated 0.3 (< T), self 0.3 → drift 0
+        proposal({ locator: 'b', confidence: 0.3, altText: 'A red bicycle on a wall' }),
+        // vetoed empty-context: self 0.82 gated to 0 → drift 0.82 (confidently-wrong)
+        proposal({ locator: 'c', context: '  ' }),
+        // vetoed low-signal: self 0.82 → drift 0.82
+        proposal({ locator: 'd', altText: 'image' }),
+        // vetoed filename-only: self 0.82 → drift 0.82
+        proposal({ locator: 'e', altText: 'jacket', filename: 'jacket.jpg' }),
+      ]),
+    );
+    expect(t.total).toBe(5);
+    expect(t.vetoed).toBe(3);
+    expect(t.admitted).toBe(2);
+    expect(t.queued).toBe(1);
+    expect(t.vetoReasons).toEqual({
+      'empty-context': 1,
+      'degenerate-output': 0,
+      'low-signal': 1,
+      'filename-only': 1,
+    });
+    expect(t.drift.count).toBe(5);
+    expect(t.drift.max).toBeCloseTo(0.82); // a vetoed 0.82 self-report gated to 0
+    expect(t.drift.mean).toBeCloseTo((0.82 * 3) / 5); // three vetoed @0.82, two @0
+  });
+
+  it('does not count the 0.99 warranty-ceiling clamp as drift', () => {
+    // An admitted proposal self-reporting 1.0 is gated to 0.99 (the ceiling), but
+    // that clamp is not miscalibration — drift must stay 0. Only the veto floor
+    // produces drift.
+    const t = semanticTelemetry(report([proposal({ locator: 'a', confidence: 1 })]));
+    expect(t.admitted).toBe(1);
+    expect(t.vetoed).toBe(0);
+    expect(t.drift).toEqual({ count: 1, mean: 0, max: 0 });
+  });
+
+  it('matches the backend gate: admitted count equals deriveSemantic claim count', () => {
+    const r = report([
+      proposal({ locator: 'a', confidence: 0.8 }),
+      proposal({ locator: 'b', altText: 'image' }), // low-signal → declined
+      proposal({ locator: 'c', confidence: 0.3, altText: 'A red bicycle on a wall' }),
+    ]);
+    expect(semanticTelemetry(r).admitted).toBe(deriveSemantic(r, REPO, AT).length);
   });
 });
 

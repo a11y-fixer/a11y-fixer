@@ -72,11 +72,18 @@ export interface AltTextProposalReport {
   proposals: AltTextProposal[];
 }
 
+/** Which deterministic signal forced a proposal below the floor, or null. */
+export type VetoReason =
+  | 'empty-context'
+  | 'degenerate-output'
+  | 'low-signal'
+  | 'filename-only';
+
 export interface VetoResult {
   /** True when a deterministic signal forces the proposal below any threshold. */
   vetoed: boolean;
   /** Which deterministic signal fired, or null when nothing vetoed. */
-  reason: 'empty-context' | 'degenerate-output' | 'filename-only' | null;
+  reason: VetoReason | null;
 }
 
 const NO_VETO: VetoResult = { vetoed: false, reason: null };
@@ -116,15 +123,67 @@ function isDegenerate(altText: string): boolean {
   if (name.length > MAX_ALT_LENGTH) return true;
   // Echoed JSX/template interpolation would ship braces as visible alt text.
   if (/[{}]/.test(name)) return true;
-  // Refusal / "I need more context" tells that never occur in real descriptions.
+  // Echoed source/markup: a model that pasted back the surrounding code rather
+  // than describing the image. Literal substring checks (no quantified regex).
+  const lower = name.toLowerCase();
+  if (lower.includes('</') || lower.includes('src=') || lower.includes('alt=')) return true;
+  // An opening tag like `<img` / `<div` (a `<` immediately followed by a letter).
+  if (/<[a-z]/i.test(name)) return true;
+  // A URL pasted as the description is never meaningful alt text.
+  if (lower.includes('http://') || lower.includes('https://') || lower.includes('www.')) return true;
+  // Refusal / hedge / meta-commentary tells that never occur in real descriptions.
+  // Flat literal alternation anchored on `\b` — linear, ReDoS-safe on untrusted input.
   if (
-    /\b(i need|i cannot|i can'?t|unable to|i'?m sorry|sorry|unfortunately|as an ai|context clues?|no visual|based on (typical|the)|for example|i would|please provide|here (are|is))\b/i.test(
+    /\b(i need|i cannot|i can'?t|i don'?t have|unable to|i'?m sorry|sorry|unfortunately|as an ai|cannot determine|can'?t tell|not (clear|sure|enough)|insufficient|placeholder|context clues?|no visual|based on (typical|the)|for example|i would|please provide|here (are|is)|describe[sd]? (the|an?) image)\b/i.test(
       name,
     )
   ) {
     return true;
   }
   return false;
+}
+
+/**
+ * Generic placeholder words that describe nothing on their own — alt text made up
+ * entirely of these adds no information beyond "there is an image here". Lowercase
+ * token set, compared via the shared {@link tokens} splitter.
+ */
+const LOW_SIGNAL_WORDS = new Set([
+  'image',
+  'images',
+  'img',
+  'photo',
+  'photos',
+  'picture',
+  'pictures',
+  'pic',
+  'graphic',
+  'graphics',
+  'icon',
+  'logo',
+  'banner',
+  'thumbnail',
+  'screenshot',
+  'figure',
+  'illustration',
+  'a',
+  'an',
+  'the',
+  'of',
+]);
+
+/**
+ * Low-signal when the alt text is made up solely of generic placeholder words
+ * (e.g. "image", "a photo", "logo") — a non-description that carries no more than
+ * the bare presence of an image. Requires at least one real content token to pass.
+ */
+function isLowSignal(altText: string): boolean {
+  const alt = tokens(stripWrappingQuotes(altText.trim()));
+  if (alt.length === 0) return false; // empty is caught by the degenerate check
+  // A bare number carries no description either ("Image 1", "logo 2"), and `tokens`
+  // keeps digits — so a lone numeral must not count as the real content token that
+  // lets placeholder-only alt text slip the floor.
+  return alt.every(t => LOW_SIGNAL_WORDS.has(t) || /^[0-9]+$/.test(t));
 }
 
 /** Strip a filename to its lowercase stem tokens (no dir, no extension). */
@@ -138,7 +197,10 @@ function filenameStemTokens(filename: string): string[] {
  * The deterministic veto floor. Returns a veto when a structural signal proves
  * the proposal cannot be trusted regardless of the model's self-reported number:
  *   - empty-context:   the model was given no surrounding context to describe from;
- *   - degenerate-output: the text is empty / overlong / a refusal / echoed JSX;
+ *   - degenerate-output: the text is empty / overlong / a refusal / hedge / echoed
+ *                      JSX / echoed markup / a pasted URL;
+ *   - low-signal:      the alt is only generic placeholder words (e.g. "image",
+ *                      "a photo", "logo") — the presence of an image, not a description;
  *   - filename-only:   the alt adds no information beyond the image filename
  *                      (e.g. alt="hero image" for hero-image.png) — a guess, not a
  *                      description.
@@ -151,6 +213,7 @@ export function altTextVeto(input: {
 }): VetoResult {
   if (!input.context.trim()) return { vetoed: true, reason: 'empty-context' };
   if (isDegenerate(input.altText)) return { vetoed: true, reason: 'degenerate-output' };
+  if (isLowSignal(input.altText)) return { vetoed: true, reason: 'low-signal' };
 
   if (input.filename) {
     const stem = filenameStemTokens(input.filename);
