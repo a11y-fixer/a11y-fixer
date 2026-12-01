@@ -5,7 +5,7 @@
 // real global `fetch` and the OAuth access token; the result is persisted via
 // the Store (`upsertUser` + `linkUserInstallation`) and enforced again at the
 // database by RLS keyed on `auth.uid()`.
-import type { UserRecord } from '../db/store.js';
+import type { InstallationRecord, UserRecord } from '../db/store.js';
 
 /** A fetch with just the surface we use, so tests can inject a stub. */
 export type FetchLike = (url: string, init?: { headers?: Record<string, string> }) => Promise<{
@@ -36,18 +36,32 @@ export async function fetchViewer(token: string, fetchImpl: FetchLike): Promise<
 }
 
 /**
- * The installation ids the user can access, from `GET /user/installations`. Only
+ * The installations the user can access, from `GET /user/installations`. Only
  * installations of THIS App are returned by that endpoint (user-to-server token),
- * so the result is already scoped; we just extract the ids.
+ * so the result is already scoped. Each row carries enough of the account to
+ * upsert an `installations` record directly, so sign-in can link the user
+ * without waiting for the `installation` webhook to land (which otherwise races
+ * the OAuth callback and leaves a fresh install unlinked). Rows missing a numeric
+ * id or a well-formed account are skipped rather than failing the whole login.
  */
-export async function fetchUserInstallationIds(token: string, fetchImpl: FetchLike): Promise<number[]> {
+export async function fetchUserInstallations(token: string, fetchImpl: FetchLike): Promise<InstallationRecord[]> {
   const res = await fetchImpl(`${GITHUB_API}/user/installations`, { headers: authHeaders(token) });
   if (!res.ok) throw new Error(`GitHub GET /user/installations failed: ${res.status}`);
   const body = (await res.json()) as { installations?: unknown };
   if (!Array.isArray(body.installations)) return [];
-  return body.installations
-    .map(row => (row as { id?: unknown }).id)
-    .filter((id): id is number => typeof id === 'number');
+  const records: InstallationRecord[] = [];
+  for (const row of body.installations) {
+    const r = row as { id?: unknown; account?: { login?: unknown; id?: unknown }; suspended_at?: unknown };
+    if (typeof r.id !== 'number') continue;
+    if (typeof r.account?.login !== 'string' || typeof r.account?.id !== 'number') continue;
+    records.push({
+      installationId: r.id,
+      account: r.account.login,
+      accountId: r.account.id,
+      suspendedAt: typeof r.suspended_at === 'string' ? r.suspended_at : null,
+    });
+  }
+  return records;
 }
 
 /**
