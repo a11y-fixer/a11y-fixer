@@ -6,7 +6,7 @@ import { NextResponse } from 'next/server';
 import { supabaseServer } from '../../lib/auth.js';
 import { serviceRoleStore } from '../../lib/supabase.js';
 import { env } from '../../lib/env.js';
-import { fetchUserInstallationIds, fetchViewer } from '../../../src/auth/installations.js';
+import { fetchUserInstallations, fetchViewer } from '../../../src/auth/installations.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,16 +26,19 @@ export async function GET(req: Request): Promise<Response> {
     const store = serviceRoleStore();
     const viewer = await fetchViewer(token, fetch);
     await store.upsertUser({ userId: data.user.id, ...viewer });
-    const installationIds = await fetchUserInstallationIds(token, fetch);
-    for (const id of installationIds) {
-      // An installation GitHub reports may not be in our `installations` table
-      // yet (the `installation` webhook can arrive after this sign-in). Skip it
-      // rather than fail the whole login on the FK violation — the link is
-      // reconciled on the next sign-in once the webhook has landed.
+    const installations = await fetchUserInstallations(token, fetch);
+    for (const installation of installations) {
+      // Upsert the installation from GitHub's own view before linking, so a
+      // fresh install is reachable immediately — without this, a sign-in that
+      // races ahead of the `installation` webhook would hit a FK violation and
+      // leave the user unlinked until some later login that happens to carry a
+      // provider token (cookie-restored sessions carry none). The webhook
+      // remains the authority for repo scope and suspend state.
       try {
-        await store.linkUserInstallation(data.user.id, id);
+        await store.upsertInstallation(installation);
+        await store.linkUserInstallation(data.user.id, installation.installationId);
       } catch {
-        // not-yet-synced installation; ignore.
+        // Best-effort per installation; never fail the whole login.
       }
     }
   }

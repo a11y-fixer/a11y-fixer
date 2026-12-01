@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   authorizeInstallationView,
-  fetchUserInstallationIds,
+  fetchUserInstallations,
   fetchViewer,
   type FetchLike,
 } from './installations.js';
@@ -37,26 +37,37 @@ describe('fetchViewer', () => {
   });
 });
 
-describe('fetchUserInstallationIds', () => {
-  it('extracts numeric ids', async () => {
+describe('fetchUserInstallations', () => {
+  it('maps full installation records and skips malformed rows', async () => {
     const fetchImpl = stubFetch({
       'https://api.github.com/user/installations': {
-        body: { installations: [{ id: 1 }, { id: 2 }, { id: 'skip' }, {}] },
+        body: {
+          installations: [
+            { id: 1, account: { login: 'octo-org', id: 100 }, suspended_at: null },
+            { id: 2, account: { login: 'acme', id: 200 }, suspended_at: '2026-01-01T00:00:00Z' },
+            { id: 3 }, // no account — skipped
+            { id: 'x', account: { login: 'bad', id: 300 } }, // non-numeric id — skipped
+            { account: { login: 'noid', id: 400 } }, // no id — skipped
+          ],
+        },
       },
     });
-    expect(await fetchUserInstallationIds('tok', fetchImpl)).toEqual([1, 2]);
+    expect(await fetchUserInstallations('tok', fetchImpl)).toEqual([
+      { installationId: 1, account: 'octo-org', accountId: 100, suspendedAt: null },
+      { installationId: 2, account: 'acme', accountId: 200, suspendedAt: '2026-01-01T00:00:00Z' },
+    ]);
   });
 
   it('returns [] when installations is absent', async () => {
     const fetchImpl = stubFetch({ 'https://api.github.com/user/installations': { body: {} } });
-    expect(await fetchUserInstallationIds('tok', fetchImpl)).toEqual([]);
+    expect(await fetchUserInstallations('tok', fetchImpl)).toEqual([]);
   });
 
   it('throws on a non-ok response', async () => {
     const fetchImpl = stubFetch({
       'https://api.github.com/user/installations': { ok: false, status: 403, body: {} },
     });
-    await expect(fetchUserInstallationIds('tok', fetchImpl)).rejects.toThrow(/403/);
+    await expect(fetchUserInstallations('tok', fetchImpl)).rejects.toThrow(/403/);
   });
 });
 
