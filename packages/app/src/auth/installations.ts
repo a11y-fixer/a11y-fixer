@@ -72,3 +72,42 @@ export async function fetchUserInstallations(token: string, fetchImpl: FetchLike
 export function authorizeInstallationView(viewableIds: number[], requestedId: number): boolean {
   return viewableIds.includes(requestedId);
 }
+
+/** The Store surface the reconcile needs — narrow so it stays easy to test. */
+export interface InstallationLinkStore {
+  upsertUser(record: UserRecord): Promise<void>;
+  upsertInstallation(record: InstallationRecord): Promise<void>;
+  linkUserInstallation(userId: string, installationId: number): Promise<void>;
+}
+
+/**
+ * Reconcile the signed-in user's GitHub identity and visible installations into
+ * our tables, given a fresh provider (user-to-server) token: upsert the user,
+ * then per installation upsert it from GitHub's own view BEFORE linking, so a
+ * fresh install is reachable immediately without waiting for the `installation`
+ * webhook (which otherwise races the OAuth callback and leaves a fresh install
+ * unlinked). Per-installation failures are best-effort and never abort the whole
+ * reconcile. The webhook remains the authority for repo scope and suspend state.
+ *
+ * Shared by the OAuth callback (first sign-in) and the "refresh installations"
+ * recovery path a signed-in operator hits when an install landed after their last
+ * interactive login — the only times we hold a fresh provider token.
+ */
+export async function reconcileUserInstallations(
+  store: InstallationLinkStore,
+  userId: string,
+  token: string,
+  fetchImpl: FetchLike,
+): Promise<void> {
+  const viewer = await fetchViewer(token, fetchImpl);
+  await store.upsertUser({ userId, ...viewer });
+  const installations = await fetchUserInstallations(token, fetchImpl);
+  for (const installation of installations) {
+    try {
+      await store.upsertInstallation(installation);
+      await store.linkUserInstallation(userId, installation.installationId);
+    } catch {
+      // Best-effort per installation; never fail the whole reconcile.
+    }
+  }
+}

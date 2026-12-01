@@ -9,6 +9,7 @@ import { env } from '../../lib/env.js';
 import { summarizeInstallation } from '../../../src/dashboard/aggregate.js';
 import { installationView, setupView, type SetupView } from '../../../src/dashboard/view-model.js';
 import { authorizeInstallationView } from '../../../src/auth/installations.js';
+import { NotLinkedPanel } from '../NotLinkedPanel.js';
 import { getOrCreateInstallationLicense } from '../../../src/licensing/provision.js';
 import type { Store } from '../../../src/db/store.js';
 import { CopyButton } from '../CopyButton.js';
@@ -60,7 +61,9 @@ export default async function InstallationPage({
 
   const store = serviceRoleStore();
   const viewableIds = await store.listInstallationsForUser(user.id);
-  if (!authorizeInstallationView(viewableIds, id)) notFound();
+  if (!authorizeInstallationView(viewableIds, id)) {
+    return <NotLinkedPanel returnPath={`/dashboard/${id}`} />;
+  }
 
   const [repos, scans, setup] = await Promise.all([
     store.listRepos(id),

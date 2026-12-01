@@ -8,10 +8,12 @@
 // gate reads, keyed on the installation's own account id.
 //
 // It deliberately does NOT touch entitlement code: resolveTier only treats a plan
-// as warranted when its id is in WARRANTED_PLAN_IDS (src/entitlement/tier.ts,
-// "and only here"). So the one-time go-live step is still to add the demo plan id
-// there and deploy; after that this script is all you run per fresh install. If
-// the plan id you pass is not yet warranted, the script says so and exits 1.
+// as warranted when its id is warranted (src/entitlement/tier.ts). For a demo,
+// enable the plan id WITHOUT a deploy by exporting the WARRANTED_PLAN_IDS env var
+// (comma-separated) in this process and the app's environment — e.g.
+// `WARRANTED_PLAN_IDS=42`. (The committed go-live switch is still adding the id to
+// WARRANTED_PLAN_IDS in tier.ts, for all environments at once.) If the plan id you
+// pass is not warranted by either path, the script says so and exits 1.
 //
 //   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... \
 //   pnpm --filter @a11y-fixer/app conformance:seed-warranted -- \
@@ -101,8 +103,9 @@ async function main(): Promise<void> {
 
   if (!isWarrantedPlan(planId)) {
     console.error(
-      `❌  Plan id ${planId} is NOT in WARRANTED_PLAN_IDS, so the tier still resolves to "free".\n` +
-        `    Add ${planId} to WARRANTED_PLAN_IDS in src/entitlement/tier.ts and deploy, then re-run (or restart) — this is the one-time go-live switch.`,
+      `❌  Plan id ${planId} is not warranted, so the tier still resolves to "free".\n` +
+        `    For a demo: export WARRANTED_PLAN_IDS=${planId} for this process AND the app's environment, then re-run.\n` +
+        `    For go-live everywhere: add ${planId} to WARRANTED_PLAN_IDS in src/entitlement/tier.ts and deploy.`,
     );
     process.exit(1);
   }
