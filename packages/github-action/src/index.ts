@@ -9,7 +9,7 @@ import {
   runRouteSensor,
 } from '@a11y-fixer/core';
 import type { A11yViolation, FixResult } from '@a11y-fixer/core';
-import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, generateAltTextProposals } from '@a11y-fixer/ai';
+import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, generateAltTextProposals, generateLinkNameProposals } from '@a11y-fixer/ai';
 import type { CookieParam } from 'puppeteer-core';
 import { scanWithCookies } from './cookies-scanner.js';
 import { verifyLicenseKey } from './license.js';
@@ -35,7 +35,7 @@ import {
 } from './report.js';
 import { uploadSarif, type SarifOctokitLike } from './sarif.js';
 import { postSensorCheckRun } from './sensor-report.js';
-import { postSemanticCheckRun } from './semantic-report.js';
+import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT } from './semantic-report.js';
 import { sendTelemetry, runtimeContext } from './telemetry.js';
 import path from 'node:path';
 import { stat } from 'node:fs/promises';
@@ -515,19 +515,32 @@ export async function run(): Promise<void> {
       // mutates source (so it reads the original markup) and is fully best-effort:
       // a failure never affects the fix run. See docs/conformance/phase-3-agent-plan.md.
       if (githubToken) {
+        const octokit = github.getOctokit(githubToken) as unknown as OctokitLike;
+        const { owner, repo } = github.context.repo;
+        const target = { owner, repo, sha: reportHeadSha() };
+        const prNumber = pullRequestNumber() ?? null;
+
         try {
           const proposals = await generateAltTextProposals(before, aiProvider);
           if (proposals.length > 0) {
-            const octokit = github.getOctokit(githubToken) as unknown as OctokitLike;
-            const { owner, repo } = github.context.repo;
-            await postSemanticCheckRun(octokit, { owner, repo, sha: reportHeadSha() }, proposals, {
-              prNumber: pullRequestNumber() ?? null,
-            });
+            await postSemanticCheckRun(octokit, target, proposals, { prNumber, agent: ALT_TEXT_AGENT });
             core.info(`Alt-text agent: ${proposals.length} proposal(s) posted for human review.`);
           }
         } catch (err) {
           core.warning(
             `Alt-text proposal emission failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+
+        try {
+          const linkProposals = await generateLinkNameProposals(before, aiProvider);
+          if (linkProposals.length > 0) {
+            await postSemanticCheckRun(octokit, target, linkProposals, { prNumber, agent: LINK_NAME_AGENT });
+            core.info(`Link-purpose agent: ${linkProposals.length} proposal(s) posted for human review.`);
+          }
+        } catch (err) {
+          core.warning(
+            `Link-purpose proposal emission failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`,
           );
         }
       }

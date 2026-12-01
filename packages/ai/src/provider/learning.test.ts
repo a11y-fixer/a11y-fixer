@@ -63,4 +63,24 @@ describe('LearningProvider', () => {
   it('passes through availability', () => {
     expect(new LearningProvider(new SpyProvider()).available()).toBe(true);
   });
+
+  it('proposeLinkName enriches the link bucket and forwards to a structured delegate', async () => {
+    const spy = Object.assign(new SpyProvider(), {
+      proposeLinkName: async (context: string) => {
+        (spy as SpyProvider).seen['proposeLinkName'] = context;
+        return { linkText: 'See Enterprise pricing', confidence: 0.8, rationale: 'r' };
+      },
+    });
+    const lp = new LearningProvider(spy, { link: ['View the Q3 report'] });
+
+    const proposal = await lp.proposeLinkName('Current link text: read more');
+    expect(proposal).toMatchObject({ linkText: 'See Enterprise pricing' });
+    expect(spy.seen['proposeLinkName']).toContain('View the Q3 report');
+  });
+
+  it('proposeAltText / proposeLinkName throw when the delegate lacks the structured path', async () => {
+    const lp = new LearningProvider(new SpyProvider());
+    await expect(lp.proposeAltText('ctx')).rejects.toThrow(/does not support proposeAltText/);
+    await expect(lp.proposeLinkName('ctx')).rejects.toThrow(/does not support proposeLinkName/);
+  });
 });

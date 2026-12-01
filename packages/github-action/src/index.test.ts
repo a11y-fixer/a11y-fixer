@@ -19,6 +19,7 @@ const h = vi.hoisted(() => ({
   writeStore: vi.fn(async (..._a: unknown[]) => {}),
   scanMarkdown: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
   generateAltTextProposals: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
+  generateLinkNameProposals: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
   // Mutable GitHub context: tests set `ctx.payload` to flip repo visibility or
   // supply a PR. Reset in beforeEach.
   ctx: { repo: { owner: 'o', repo: 'r' }, sha: 'deadbeef', ref: 'refs/heads/main', payload: {} as Record<string, unknown> },
@@ -95,6 +96,7 @@ vi.mock('@a11y-fixer/ai', () => ({
   // Phase 3 governed alt-text proposals — stubbed to none so the best-effort
   // emission path is a clean no-op in these fix-mode tests.
   generateAltTextProposals: (...a: unknown[]) => h.generateAltTextProposals(...a),
+  generateLinkNameProposals: (...a: unknown[]) => h.generateLinkNameProposals(...a),
   // The action's `scanAll` wrapper concatenates these onto core's scanSource
   // output only when the `markdown` input is set.
   scanMarkdown: (...a: unknown[]) => h.scanMarkdown(...a),
