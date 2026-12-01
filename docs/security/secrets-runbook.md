@@ -102,6 +102,10 @@ Guidance for customers (document in README/usage): store these as encrypted
 GitHub secrets, grant the Action least-privilege token scopes, and prefer
 fine-grained PATs or the built-in `GITHUB_TOKEN`.
 
+For **demo** repos, the recommended way to supply the AI key — org-level vs
+per-repo secret, the key flow, and cost/scoping (and why there is no app-side
+fallback key) — is documented in [`../ops/demo-ai-key.md`](../ops/demo-ai-key.md).
+
 ---
 
 ## 3. Incident response — signing key compromise

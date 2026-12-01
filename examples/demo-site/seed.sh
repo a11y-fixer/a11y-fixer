@@ -49,6 +49,8 @@ Done. Next steps (one time):
   1. Add the two secrets the workflow needs:
        gh secret set A11Y_FIXER_LICENSE_KEY --repo "$REPO" --body '<your license key>'
        gh secret set ANTHROPIC_API_KEY     --repo "$REPO" --body '<your anthropic key>'
+     (For several demo repos, set ANTHROPIC_API_KEY once as an org secret scoped
+      to them instead — see docs/ops/demo-ai-key.md.)
 
   2. Allow the Action to open PRs:
        Repo Settings → Actions → General → Workflow permissions →

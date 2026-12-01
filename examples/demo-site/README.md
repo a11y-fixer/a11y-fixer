@@ -75,6 +75,11 @@ Descriptive links and images that already have alt text are left untouched.
    `ANTHROPIC_API_KEY` secrets, and enable "Read and write permissions" +
    "Allow GitHub Actions to create and approve pull requests" under
    Settings → Actions → General.
+
+   For more than one demo repo, prefer a single org-level `ANTHROPIC_API_KEY`
+   secret (maintainer-held, scoped to the demo repos) over a per-repo secret —
+   see [`docs/ops/demo-ai-key.md`](../../docs/ops/demo-ai-key.md) for the key
+   flow, model override, and cost/scoping.
 3. (Optional) To view the broken site in a browser, enable Pages:
    Settings → Pages → Build and deployment → Source = "GitHub Actions". The
    `pages.yml` workflow then publishes `site-html/` to
