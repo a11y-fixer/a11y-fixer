@@ -40,7 +40,10 @@ export function passEligibleCriteria(scanPath: ScanPath): ReadonlySet<string> {
 // observation genuinely proves conformance for the observed flow. First (and only)
 // entry: 4.1.3 Status Messages — a route change that announces (live-region text
 // delta or focus into the new subtree) is directly observable as conforming.
-const RUNTIME_PASS_ELIGIBLE: readonly string[] = ['4.1.3'];
+//  2.4.7 Focus Visible — every keyboard-focusable element observed on a page
+//  showed a visible focus-indicator delta; directly observable as conforming for
+//  the observed page.
+const RUNTIME_PASS_ELIGIBLE: readonly string[] = ['4.1.3', '2.4.7'];
 
 /**
  * The criteria a runtime sensor run may assert a `pass` for. Returns a Set for
