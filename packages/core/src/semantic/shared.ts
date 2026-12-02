@@ -38,7 +38,8 @@ export type VetoReason =
   | 'degenerate-output'
   | 'low-signal'
   | 'filename-only'
-  | 'href-only';
+  | 'href-only'
+  | 'sensory-only';
 
 export interface VetoResult {
   /** True when a deterministic signal forces the proposal below any threshold. */

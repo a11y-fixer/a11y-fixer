@@ -1,4 +1,8 @@
-import type { AltTextProposalDraft, LinkNameProposalDraft } from '@a11y-fixer/core/semantic';
+import type {
+  AltTextProposalDraft,
+  LinkNameProposalDraft,
+  SensoryInstructionProposalDraft,
+} from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 import {
   buildExamplePreamble,
@@ -78,6 +82,19 @@ export class LearningProvider implements AIProvider {
       throw new Error('LearningProvider: delegate does not support proposeLinkName.');
     }
     return this.delegate.proposeLinkName(this.enrich('link', context));
+  }
+
+  /**
+   * Structured sensory-characteristics proposal (WCAG 1.3.3). There is no
+   * house-style example bucket for instruction rewrites yet, so the context is
+   * forwarded unenriched; the proposal still rides the same trust model. Throws
+   * if the underlying provider has no structured path.
+   */
+  async proposeSensoryInstruction(context: string): Promise<SensoryInstructionProposalDraft> {
+    if (!this.delegate.proposeSensoryInstruction) {
+      throw new Error('LearningProvider: delegate does not support proposeSensoryInstruction.');
+    }
+    return this.delegate.proposeSensoryInstruction(context);
   }
 
   /** Generations observed so far this run, for correlation with verified fixes. */

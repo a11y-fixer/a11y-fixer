@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import type { AltTextProposalDraft, LinkNameProposalDraft } from '@a11y-fixer/core/semantic';
+import type {
+  AltTextProposalDraft,
+  LinkNameProposalDraft,
+  SensoryInstructionProposalDraft,
+} from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 
 export interface CachingProviderOptions {
@@ -85,6 +89,18 @@ export class CachingProvider implements AIProvider {
       throw new Error('CachingProvider: delegate does not support proposeLinkName.');
     }
     return this.delegate.proposeLinkName(context);
+  }
+
+  /**
+   * Structured sensory-characteristics proposal — forwarded to the delegate,
+   * string-only memoize does not cache it (same as {@link proposeAltText}).
+   * Throws if the delegate has no structured path.
+   */
+  proposeSensoryInstruction(context: string): Promise<SensoryInstructionProposalDraft> {
+    if (!this.delegate.proposeSensoryInstruction) {
+      throw new Error('CachingProvider: delegate does not support proposeSensoryInstruction.');
+    }
+    return this.delegate.proposeSensoryInstruction(context);
   }
 
   /**

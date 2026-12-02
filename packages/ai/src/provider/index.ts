@@ -1,4 +1,8 @@
-import type { AltTextProposalDraft, LinkNameProposalDraft } from '@a11y-fixer/core/semantic';
+import type {
+  AltTextProposalDraft,
+  LinkNameProposalDraft,
+  SensoryInstructionProposalDraft,
+} from '@a11y-fixer/core/semantic';
 
 export interface AIProvider {
   available(): boolean;
@@ -25,4 +29,13 @@ export interface AIProvider {
    * the authoritative value (see `@a11y-fixer/core/semantic`).
    */
   proposeLinkName?(context: string): Promise<LinkNameProposalDraft>;
+  /**
+   * Structured sensory-characteristics PROPOSAL: `{ instructionText, confidence,
+   * rationale }` via the model's structured-output path, for the Phase 3 semantic
+   * producer (WCAG 1.3.3). Optional — same shape and trust model as
+   * {@link proposeAltText}: the returned `confidence` is UNTRUSTED; the
+   * deterministic veto floor + backend gate decide the authoritative value (see
+   * `@a11y-fixer/core/semantic`).
+   */
+  proposeSensoryInstruction?(context: string): Promise<SensoryInstructionProposalDraft>;
 }
