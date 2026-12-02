@@ -44,6 +44,7 @@ import { TdHeadersAttrFixer } from './rule-based/td-headers-attr.js';
 import { MetaRefreshNoExceptionsFixer } from './rule-based/meta-refresh-no-exceptions.js';
 import { AvoidInlineSpacingFixer } from './rule-based/avoid-inline-spacing.js';
 import { AccesskeysFixer } from './rule-based/accesskeys.js';
+import { BypassBlocksFixer } from './rule-based/bypass-blocks.js';
 
 /** WCAG ids whose ESLint rules eslint-plugin-jsx-a11y can auto-fix with --fix. */
 const ESLINT_FIXABLE_WCAG_IDS = ['3.1.1', '4.1.2', '1.3.1', '2.4.6', '2.4.4'];
@@ -120,6 +121,7 @@ export function registerCoreFixers(
   // rule id, so position among the core fixers is free.
   registry.register(new AvoidInlineSpacingFixer(rootDir));
   registry.register(new AccesskeysFixer(rootDir));
+  registry.register(new BypassBlocksFixer(rootDir));
 
   for (const wcagId of ESLINT_FIXABLE_WCAG_IDS) {
     registry.register(new EslintFixer(wcagId, rootDir));

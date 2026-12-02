@@ -62,6 +62,8 @@ export const AXE_WCAG_MAP: Record<string, string> = {
   'meta-refresh-no-exceptions': '2.2.4',
   'avoid-inline-spacing': '1.4.12',
   'accesskeys': '2.1.1',
+  'bypass': '2.4.1',
+  'skip-link': '2.4.1',
 };
 
 export function toWcagId(axeRuleId: string): string {
