@@ -1,4 +1,4 @@
-export type { Detector, DetectorOptions, A11yViolation, A11yNode } from './detector/index.js';
+export type { Detector, DetectorOptions, A11yViolation, A11yNode, PdfRef } from './detector/index.js';
 export { AxeDetector } from './detector/axe.js';
 
 export type { SourceMapper, SourceLocation } from './mapper/index.js';

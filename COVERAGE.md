@@ -123,6 +123,39 @@ When a fixer can't safely apply a change — no source location, a conflicting
 **human-flags** the violation instead of guessing. A human-flag still counts the
 rule as "covered"; it just routes that instance to a person.
 
+## What we can fix — PDF path (`packages/core/src/pdf/`)
+
+PDF accessibility is a **separate engine**: there is no DOM and no axe. Detection
+(`detectPdf`) analyzes the PDF/UA (ISO 14289) object model with `pdf-lib` and
+emits the same `A11yViolation` shape; remediation (`remediatePdf`) mutates the
+binary object model rather than rewriting source lines, so it uses the parallel
+`PdfRemediator` interface, not `Fixer`. Surfaced by `scan --pdf <file>` /
+`fix --pdf <file>` in the CLI. Mechanical (free, deterministic) tier:
+
+Mechanical (free, deterministic core) tier:
+
+| WCAG | PDF/UA | Rule id | Remediator | Action |
+|---|---|---|---|---|
+| 2.4.2 | 7.1 | `pdf-document-title` | `PdfTitleRemediator` | Set a title derived from the filename and turn on `DisplayDocTitle` (or just enable display when a title exists) |
+| 3.1.1 | 7.2 | `pdf-lang` | `PdfLangRemediator` | Stamp a canonical `/Lang` from the supplied `--lang` (human-flags without one — never guesses the language) |
+| 1.3.1 | 7.1 | `pdf-untagged` | **detect-only** | Generating the structure/tag tree and reading order is out of scope; always human-flagged |
+
+AI tier (`packages/ai/src/pdf/`, paid — reuses the shared semantic veto floors):
+
+| WCAG | PDF/UA | Rule id | Remediator | Action |
+|---|---|---|---|---|
+| 1.1.1 | 7.3 | `pdf-figure-alt` | `PdfFigureAltRemediator` | Propose alt text for an unnamed tagged `/Figure`, write `/Alt` only if it survives `altTextVeto` + the queue threshold |
+| 2.4.4 | 7.18 | `pdf-link-name` | `PdfLinkNameRemediator` | Propose an accessible name for an unnamed `/Link` (destination URI resolved for context), gated by `linkNameVeto` |
+
+PDF semantic claims thread through the SAME producer → veto → signed-ledger path
+as the web flow: a PDF is a `page` conformance subject and its figures/links are
+`component` subjects; `packages/app/src/conformance/pdf-derive.ts` emits the
+deterministic document claims (title/lang pass, untagged `fail` as the honest
+known-gap) and routes the figure/link proposals through `deriveSemantic`.
+
+Remediation **refuses to touch a digitally signed PDF** (pdf-lib's full-rewrite
+save would invalidate the signature) and writes nothing when no fix applies.
+
 ## Detected but not fixable
 
 Detection runs the real scanner, `scanSource()` from `@a11y-fixer/core`, over one

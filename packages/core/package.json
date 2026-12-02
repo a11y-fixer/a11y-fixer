@@ -22,6 +22,10 @@
     "./semantic": {
       "import": "./dist/semantic/index.js",
       "types": "./dist/semantic/index.d.ts"
+    },
+    "./pdf": {
+      "import": "./dist/pdf/index.js",
+      "types": "./dist/pdf/index.d.ts"
     }
   },
   "files": [
@@ -61,6 +65,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "mdast-util-to-string": "^4.0.0",
     "parse5": "^8.1.1",
+    "pdf-lib": "^1.17.1",
     "remark-gfm": "^4.0.1",
     "remark-mdx": "^3.1.1",
     "remark-parse": "^11.0.0",

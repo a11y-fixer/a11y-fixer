@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.7",
+    "pdf-lib": "^1.17.1",
     "typescript": "^5.9.3",
     "vitest": "^5.1.1"
   }

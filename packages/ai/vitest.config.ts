@@ -8,7 +8,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],
-      exclude: ['src/**/*.test.ts', 'src/**/index.ts', '**/vitest.config.ts'],
+      exclude: ['src/**/*.test.ts', 'src/**/index.ts', 'src/pdf/test-fixtures.ts', '**/vitest.config.ts'],
       reporter: ['text', 'html'],
       // Branches sit lower by design: the uncovered ones are defensive type
       // guards and input-default fallbacks, not untested logic.

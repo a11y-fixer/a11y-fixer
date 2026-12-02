@@ -1,19 +1,39 @@
 import { Command } from 'commander';
 import { scanSource, scanMarkdown, scanComponents } from '@a11y-fixer/core';
+import { scanPdf } from '@a11y-fixer/core/pdf';
 import path from 'node:path';
 import { printViolations } from './report.js';
 
 export function scanCommand(): Command {
   return new Command('scan')
-    .description('Scan a directory for accessibility violations')
-    .argument('<dir>', 'Directory to scan')
+    .description('Scan a directory (or a PDF) for accessibility violations')
+    .argument('[dir]', 'Directory to scan (omit when using --pdf)')
     .option('--static', 'Static JSX scan only (no browser required)', false)
     .option('--html', 'Scan static .html/.htm files with axe-core (requires puppeteer)', false)
     .option('--markdown', 'Also scan .md/.markdown/.mdx files (static source; no browser required)', false)
     .option('--components', 'Also scan component/template markup (.vue/.svelte/.astro, .hbs, .blade.php, Angular .component.html/.component.ts) with axe-core (requires puppeteer)', false)
     .option('--url <url>', 'URL to scan with axe-core (requires puppeteer)')
+    .option('--pdf <file>', 'Scan a PDF file for PDF/UA accessibility violations (no browser required)')
     .option('--concurrency <n>', 'Parallel scan concurrency', '4')
-    .action(async (dir: string, opts: { static: boolean; html: boolean; markdown: boolean; components: boolean; url?: string; concurrency: string }) => {
+    .action(async (dir: string | undefined, opts: { static: boolean; html: boolean; markdown: boolean; components: boolean; url?: string; pdf?: string; concurrency: string }) => {
+      if (opts.pdf) {
+        const pdfPath = path.resolve(opts.pdf);
+        console.log(`Scanning ${pdfPath} (PDF)...`);
+        const violations = await scanPdf(pdfPath);
+        if (violations.length === 0) {
+          console.log('No accessibility violations found.');
+          return;
+        }
+        console.log(`Found ${violations.length} violation type(s):\n`);
+        printViolations(violations, { showHelpUrl: true });
+        return;
+      }
+
+      if (!dir) {
+        console.error('Provide a directory to scan, or use --pdf <file>.');
+        process.exitCode = 1;
+        return;
+      }
       const rootDir = path.resolve(dir);
       // --static forces the offline JSX path even when a --url is given.
       const url = opts.static ? undefined : opts.url;
