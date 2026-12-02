@@ -69,4 +69,20 @@ describe('EslintRunner', () => {
       expect((await scan(src)).length).toBeGreaterThan(0);
     });
   });
+
+  describe('tabindex-no-positive (WCAG 2.4.3)', () => {
+    let dir: string;
+    beforeEach(async () => { dir = await mkdtemp(path.join(tmpdir(), 'eslint-tab-')); });
+    afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
+
+    it('detects a positive tabIndex and maps it to WCAG 2.4.3', async () => {
+      const file = path.join(dir, 'C.tsx');
+      await writeFile(file, 'export const C = () => <div tabIndex={3}>x</div>;', 'utf8');
+      const violations = await new EslintRunner(dir).scan([file]);
+      const v = violations.find(x => x.id === 'jsx-a11y/tabindex-no-positive');
+      expect(v).toBeDefined();
+      expect(v!.wcagId).toBe('2.4.3');
+      expect(v!.nodes[0].sourceFile).toBe(file);
+    });
+  });
 });

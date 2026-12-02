@@ -222,6 +222,9 @@ export class EslintRunner {
             'jsx-a11y/aria-props': 'error',
             'jsx-a11y/aria-activedescendant-has-tabindex': 'error',
             'jsx-a11y/interactive-supports-focus': 'error',
+            // WCAG 2.4.3 — a positive tabIndex forces an element ahead of the
+            // natural focus order. Detected here, fixed by TabindexFixer (→ 0).
+            'jsx-a11y/tabindex-no-positive': 'error',
             'a11y-custom/button-must-have-label': 'error',
             'a11y-custom/input-must-have-label': 'error',
             'a11y-custom/no-generic-link-text': 'error',

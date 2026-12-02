@@ -12,8 +12,10 @@ import type { FrameworkSpec } from './spec.js';
 /**
  * Accessibility scanner for component/template formats whose markup is HTML-shaped:
  * **Vue SFC** (`.vue`), **Svelte** (`.svelte`), **Astro** (`.astro`), **Handlebars**
- * (`.hbs`/`.handlebars`), **Blade** (`.blade.php`), and **Angular** (`.component.html`
- * external templates + inline `template:` literals in `.component.ts`).
+ * (`.hbs`/`.handlebars`), **Blade** (`.blade.php`), **Angular** (`.component.html`
+ * external templates + inline `template:` literals in `.component.ts`), **Nunjucks**
+ * (`.njk`), **Twig** (`.twig`), **Liquid** (`.liquid`), **ERB** (`.erb`), and plain
+ * **PHP** templates (`.php`).
  *
  * Each file's template region is isolated by blanking its non-template parts
  * (`<script>`/`<style>`/frontmatter/PHP islands) *in place* — newlines preserved,
@@ -29,8 +31,12 @@ import type { FrameworkSpec } from './spec.js';
  * MDX is *not* here — it's a Markdown superset handled by the Markdown scanner.
  */
 
-/** Union matcher for traversal; per-file format is resolved by {@link specFor}. */
-const COMPONENT_FILE = /\.(vue|svelte|astro|hbs|handlebars)$|\.component\.ts$|\.component\.html$|\.blade\.php$/i;
+/**
+ * Union matcher for traversal; per-file format is resolved by {@link specFor}.
+ * `\.php$` covers both `.blade.php` and plain `.php` — `specFor` routes `.blade.php`
+ * to the earlier Blade spec and everything else to the raw-PHP spec.
+ */
+const COMPONENT_FILE = /\.(vue|svelte|astro|hbs|handlebars|njk|twig|liquid|erb)$|\.component\.ts$|\.component\.html$|\.php$/i;
 
 /**
  * Axe rules that describe a *whole page/document* and are meaningless for a

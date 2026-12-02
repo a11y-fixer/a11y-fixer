@@ -124,11 +124,14 @@ only to the provider you choose. Model ids are provider-specific.
 
 The default is JSX. Add HTML with `html: true` and Markdown with `markdown: true`
 (covers `.md`/`.markdown`/`.mdx`). Set `components: true` to also scan
-component/template markup: `.vue`/`.svelte`/`.astro`, Handlebars, Blade, and
-Angular templates (external `.component.html` and inline `template:`). The template
-markup is isolated and run through axe-core, so it gets the same rule coverage and
-fixers as the static-HTML path. It combines with the JSX or HTML path and works on
-static source only (not with `url`).
+component/template markup: `.vue`/`.svelte`/`.astro`, Handlebars, Blade, Angular
+templates (external `.component.html` and inline `template:`), Nunjucks (`.njk`),
+Twig (`.twig`), Liquid (`.liquid`), ERB (`.erb`), and plain PHP (`.php`). The
+template markup is isolated and run through axe-core, so it gets the same rule
+coverage and fixers as the static-HTML path. It combines with the JSX or HTML path
+and works on static source only (not with `url`). Expression- or directive-bound
+attributes (`{{ x }}`, `:src`, `<%= %>`) are left inert, so only statically-present
+markup is scanned.
 
 ### Runtime sensor (opt-in, WCAG 4.1.3)
 

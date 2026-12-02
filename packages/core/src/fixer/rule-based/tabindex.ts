@@ -1,6 +1,6 @@
-import { readFile, writeFile } from 'node:fs/promises';
 import type { Fixer, FixResult } from '../index.js';
 import type { A11yViolation } from '../../detector/index.js';
+import { editRecordedLine } from '../shared/line-edit.js';
 
 /**
  * Normalizes a `tabindex` value for axe `tabindex` (WCAG 2.4.3). A positive
@@ -17,11 +17,44 @@ export function normalizeTabindex(value: string): string | null {
 }
 
 /**
- * Fixes axe `tabindex` (WCAG 2.4.3) by rewriting a positive `tabindex` value to
- * `0` on the recorded source line. Deterministic, so it lives in the rule-based
- * bucket alongside {@link MetaViewportFixer}.
+ * Rewrites a positive `tabindex`/`tabIndex` on `line` to `0`, handling both the
+ * quoted HTML/JSX form (`tabindex="3"`) and the JSX expression-container form
+ * with a numeric literal (`tabIndex={3}` → `tabIndex={0}`). Returns the rewritten
+ * line, or `null` when there is no positive tabindex to normalize.
  *
- * Claims only the axe id; a jsx-a11y equivalent, if any, stays with EslintFixer.
+ * A dynamic JSX value (`tabIndex={someVar}`) is intentionally left untouched —
+ * eslint-plugin-jsx-a11y's `tabindex-no-positive` only fires when it can prove the
+ * value is a positive literal, so a brace value we can't read is not ours to edit.
+ */
+export function fixTabindexOnLine(line: string): string | null {
+  // Quoted form (HTML and JSX string values), case-insensitive attribute name.
+  const quoted = /tabindex(\s*=\s*)(["'])([^"']*)\2/i;
+  const qm = line.match(quoted);
+  if (qm && normalizeTabindex(qm[3]) !== null) {
+    const name = line.slice(qm.index!, qm.index! + 'tabindex'.length);
+    return line.replace(quoted, `${name}$1${qm[2]}0${qm[2]}`);
+  }
+
+  // JSX expression-container form with a numeric literal: tabIndex={3}.
+  const brace = /tabindex(\s*=\s*)\{\s*(-?\d+)\s*\}/i;
+  const bm = line.match(brace);
+  if (bm && normalizeTabindex(bm[2]) !== null) {
+    // Preserve the original attribute-name casing (tabIndex in JSX).
+    const name = line.slice(bm.index!, bm.index! + 'tabindex'.length);
+    return line.replace(brace, `${name}$1{0}`);
+  }
+
+  return null;
+}
+
+/**
+ * Fixes a positive `tabindex`/`tabIndex` (WCAG 2.4.3) by rewriting it to `0` on
+ * the recorded source line. Deterministic, so it lives in the rule-based bucket
+ * alongside {@link MetaViewportFixer}.
+ *
+ * Claims both the axe id (`tabindex`, HTML/component path) and the ESLint id
+ * (`jsx-a11y/tabindex-no-positive`, static-JSX path) — the same line rewrite
+ * fixes either, and `fixTabindexOnLine` handles the JSX `tabIndex={3}` form.
  */
 export class TabindexFixer implements Fixer {
   readonly wcagId = '2.4.3';
@@ -30,53 +63,19 @@ export class TabindexFixer implements Fixer {
   constructor(private readonly rootDir: string) {}
 
   canFix(violation: A11yViolation): boolean {
-    return violation.id === 'tabindex';
+    return violation.id === 'tabindex' || violation.id === 'jsx-a11y/tabindex-no-positive';
   }
 
   async fix(violation: A11yViolation): Promise<FixResult> {
     const node = violation.nodes[0];
     if (!node) return this.humanFlag(violation, 'No node data');
 
-    if (!node.sourceFile || !node.sourceLine) {
-      // URL scans often can't map the element back to a component; flag it.
-      return this.humanFlag(violation, 'No source location to fix the tabindex');
-    }
-
-    let content: string;
-    try {
-      content = await readFile(node.sourceFile, 'utf8');
-    } catch {
-      return this.humanFlag(violation, 'Could not read source file');
-    }
-
-    const lines = content.split('\n');
-    const idx = node.sourceLine - 1;
-    const original = lines[idx];
-    if (original === undefined) {
-      return this.humanFlag(violation, 'Recorded line is out of range');
-    }
-
-    // Match the tabindex attribute (single- or double-quoted) on the line.
-    const tabindexRe = /tabindex\s*=\s*(["'])([^"']*)\1/i;
-    const match = original.match(tabindexRe);
-    if (!match) {
-      return this.humanFlag(violation, 'No tabindex attribute on the recorded line');
-    }
-
-    const normalized = normalizeTabindex(match[2]);
-    if (normalized === null) {
-      return this.humanFlag(violation, 'tabindex is already in natural order');
-    }
-
-    const quote = match[1];
-    const updated = original.replace(tabindexRe, `tabindex=${quote}${normalized}${quote}`);
-    lines[idx] = updated;
-
-    try {
-      await writeFile(node.sourceFile, lines.join('\n'), 'utf8');
-    } catch {
-      return this.humanFlag(violation, 'Could not write the fixed tabindex');
-    }
+    const result = await editRecordedLine(
+      node,
+      fixTabindexOnLine,
+      'No positive tabindex to normalize on the recorded line',
+    );
+    if (result.status === 'flag') return this.humanFlag(violation, result.note);
 
     return {
       wcagId: this.wcagId,
@@ -84,8 +83,8 @@ export class TabindexFixer implements Fixer {
       applied: true,
       description: 'Rewrote positive tabindex to 0 to restore natural focus order',
       before: node.html,
-      after: updated.trim(),
-      sourceLocation: { file: node.sourceFile, line: node.sourceLine, column: node.sourceColumn ?? 1 },
+      after: result.updated.trim(),
+      sourceLocation: { file: node.sourceFile!, line: node.sourceLine!, column: node.sourceColumn ?? 1 },
     };
   }
 

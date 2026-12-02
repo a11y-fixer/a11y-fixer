@@ -149,12 +149,21 @@ of two **disjoint** core paths per run, plus two optional source-tree paths
   - Angular — external `.component.html` templates (routed here as fragments, *not*
     through the `--html` document path, to avoid false document-level findings) and
     inline `template:` string literals in `.component.ts`.
+  - Nunjucks (`.njk`) / Twig (`.twig`) — pure HTML; blank `{# … #}` comments.
+    `{{ … }}`/`{% … %}` tags are inert.
+  - Liquid (`.liquid`) — pure HTML; blank `{% comment %}…{% endcomment %}` and
+    `{% raw %}…{% endraw %}` blocks.
+  - ERB (`.erb`) — blank `<% … %>` islands (covers `<%=`/`<%#`/`<%-`, which share
+    the `%>` closer).
+  - Plain PHP (`.php`, non-Blade) — blank `<?php ?>` / `<?= ?>` / `<? ?>` islands.
+    Routed as a fragment like the rest; `.blade.php` still routes to the Blade spec.
 
   Masking preserves `\n`/`\r` so lines map 1:1 to source. Whole-document rules
   (`document-title`, `html-has-lang`, `region`, `landmark-one-main`,
   `page-has-heading-one`, …) are dropped, since a component fragment doesn't own
-  them. Requires puppeteer. Raw non-Blade `.php` is **not** supported (such files
-  are often whole documents, not fragments).
+  them. Requires puppeteer. Raw-island delimiters are matched literally, so
+  whitespace-control variants (`{%- comment -%}`, `{#- -#}`) are not recognised in
+  v1 and such a comment's body stays inert text.
 
 So the tool *detects* far more than it fixes. The two tiers above now cover
 accessible names, alt/title text, page and element language, contrast,
@@ -198,16 +207,22 @@ component paths are independent and **layer onto** whichever core path you pick
 Practically:
 
 - **HTML/axe path** auto-fixes the full HTML set above.
-- **JSX path** effectively only auto-fixes **alt-text**, and human-flags most of
-  the rest (no source-level markup to edit deterministically).
+- **JSX path** auto-fixes **alt-text** and **positive `tabIndex`** (`tabIndex={3}`
+  / `tabIndex="3"` → `0`, WCAG 2.4.3), and human-flags most of the rest. The
+  broader element-level fixers the HTML/component path runs (ARIA/role hygiene,
+  labels) are not yet bridged to JSX: those fixers read the offending attribute
+  from axe's failure summary, but the JSX detector (ESLint) records only a source
+  location, not element markup — so bridging them needs the JSX detector enriched
+  to emit the element's attributes first (tracked as follow-up).
 - **Markdown path** auto-fixes image alt, link text, heading order, and empty
   table headers in `.md`/`.markdown`/`.mdx` source, independent of the core path.
 - **Component path** reuses axe + the HTML fixers against component/template
-  markup (`.vue`/`.svelte`/`.astro`, Handlebars, Blade, Angular), so it auto-fixes
-  the same element-level set as the HTML path (e.g. `image-alt` → `<img alt>`)
-  directly in the source. Directive-/expression-bound attributes are skipped for
-  v1: `:src`/`v-if` (Vue), Svelte/Astro expressions, Angular `[attr]`/`*ngIf`/
-  `(event)` bindings, and Blade `{{ }}`/`{!! !!}` echoes.
+  markup (`.vue`/`.svelte`/`.astro`, Handlebars, Blade, Angular, Nunjucks, Twig,
+  Liquid, ERB, plain PHP), so it auto-fixes the same element-level set as the HTML
+  path (e.g. `image-alt` → `<img alt>`) directly in the source. Directive-/
+  expression-bound attributes are skipped for v1: `:src`/`v-if` (Vue), Svelte/Astro
+  expressions, Angular `[attr]`/`*ngIf`/`(event)` bindings, Blade `{{ }}`/`{!! !!}`
+  echoes, and Nunjucks/Twig/Liquid/ERB/PHP `{{ }}`/`{% %}`/`<%= %>`/`<?= ?>` output.
 
 So the fixable coverage on any given repo is **whichever core path you ran**
 (optionally plus Markdown and/or components), not the union. The

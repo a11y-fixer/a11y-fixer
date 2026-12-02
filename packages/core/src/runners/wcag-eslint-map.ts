@@ -18,6 +18,7 @@ export const WCAG_TO_ESLINT: Record<string, string> = {
   '2.4.4': 'jsx-a11y/anchor-has-content',
   '4.1.3': 'jsx-a11y/aria-activedescendant-has-tabindex',
   '2.1.1': 'jsx-a11y/interactive-supports-focus',
+  '2.4.3': 'jsx-a11y/tabindex-no-positive',
 };
 
 export const ESLINT_TO_WCAG: Record<string, string> = {
