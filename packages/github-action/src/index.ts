@@ -7,6 +7,7 @@ import {
   dedupeFixFiles,
   NextAppRouterDiscovery,
   runRouteSensor,
+  runFocusVisibleSensor,
 } from '@a11y-fixer/core';
 import type { A11yViolation, FixResult } from '@a11y-fixer/core';
 import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, scanSensoryInstructions, generateAltTextProposals, generateLinkNameProposals, generateSensoryInstructionProposals } from '@a11y-fixer/ai';
@@ -35,6 +36,7 @@ import {
 } from './report.js';
 import { uploadSarif, type SarifOctokitLike } from './sarif.js';
 import { postSensorCheckRun } from './sensor-report.js';
+import { postFocusVisibleCheckRun } from './focus-visible-report.js';
 import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT, SENSORY_AGENT } from './semantic-report.js';
 import { sendTelemetry, runtimeContext } from './telemetry.js';
 import path from 'node:path';
@@ -277,20 +279,30 @@ async function maybeRunRuntimeSensor(
       return;
     }
     const observations = await runRouteSensor({ baseUrl: opts.url, routes });
-    if (observations.length === 0) {
-      core.info('Runtime sensor: no route transitions observed.');
+    // The focus-visible (2.4.7) sensor rides the same opt-in, URL, and discovered
+    // routes — it walks each page's keyboard focus order. Independent of the
+    // route-change sensor, so an empty route-transition run still observes focus.
+    const focusObservations = await runFocusVisibleSensor({ baseUrl: opts.url, routes });
+    if (observations.length === 0 && focusObservations.length === 0) {
+      core.info('Runtime sensor: nothing observed.');
       return;
     }
     if (!opts.githubToken) {
-      core.info(`Runtime sensor: observed ${observations.length} transition(s), but no github-token — skipping Check Run.`);
+      core.info('Runtime sensor: observed results, but no github-token — skipping Check Run.');
       return;
     }
     const octokit = github.getOctokit(opts.githubToken) as unknown as OctokitLike;
     const { owner, repo } = github.context.repo;
-    await postSensorCheckRun(octokit, { owner, repo, sha: reportHeadSha() }, observations, {
-      prNumber: pullRequestNumber() ?? null,
-    });
-    core.info(`Runtime sensor: posted ${observations.length} route transition(s).`);
+    const sha = reportHeadSha();
+    const prNumber = pullRequestNumber() ?? null;
+    if (observations.length > 0) {
+      await postSensorCheckRun(octokit, { owner, repo, sha }, observations, { prNumber });
+      core.info(`Runtime sensor: posted ${observations.length} route transition(s).`);
+    }
+    if (focusObservations.length > 0) {
+      await postFocusVisibleCheckRun(octokit, { owner, repo, sha }, focusObservations, { prNumber });
+      core.info(`Focus-visible sensor: posted ${focusObservations.length} page(s).`);
+    }
   } catch (err) {
     core.warning(`Runtime sensor skipped: ${err instanceof Error ? err.message : String(err)}`);
   }

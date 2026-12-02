@@ -19,6 +19,10 @@ import type { ScanPath } from '../../conformance/evaluated-set.js';
 import { randomUUID } from 'node:crypto';
 import { parseSensorReport, sensorDerive } from '../../conformance/sensor-derive.js';
 import {
+  parseFocusVisibleReport,
+  focusVisibleDerive,
+} from '../../conformance/focus-visible-derive.js';
+import {
   parseSemanticReport,
   deriveSemantic,
   semanticTelemetry,
@@ -30,6 +34,8 @@ export const A11Y_FIXER_CHECK_NAME = 'a11y-fixer';
 
 /** The Check Run name the runtime sensor posts; must match github-action `sensor-report.ts`. */
 export const A11Y_FIXER_SENSOR_CHECK_NAME = 'a11y-fixer-runtime';
+/** The Check Run name the focus-visible sensor posts; must match github-action `focus-visible-report.ts`. */
+export const A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME = 'a11y-fixer-focus-visible';
 
 /** The Check Run name the alt-text agent posts; must match github-action `semantic-report.ts`. */
 export const A11Y_FIXER_SEMANTIC_CHECK_NAME = 'a11y-fixer-semantic';
@@ -206,6 +212,7 @@ export async function handleCheckRun(
   if (
     run.name !== A11Y_FIXER_CHECK_NAME &&
     run.name !== A11Y_FIXER_SENSOR_CHECK_NAME &&
+    run.name !== A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME &&
     run.name !== A11Y_FIXER_SEMANTIC_CHECK_NAME
   ) {
     return;
@@ -234,6 +241,30 @@ export async function handleCheckRun(
       }
     } catch (err) {
       console.error('[conformance] runtime claim append failed for check_run', run.id, err);
+    }
+    return;
+  }
+
+  // The focus-visible sensor posts a separate check carrying raw per-page focus
+  // facts (2.4.7). Re-judge and append `runtime` claims; no scans/violations row.
+  // Fatal-safe like the route sensor path.
+  if (run.name === A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME) {
+    if (!conformance) return;
+    const report = parseFocusVisibleReport(run.output?.text);
+    if (!report) return;
+    try {
+      const assertedAt = run.completed_at ?? now().toISOString();
+      const drafts = focusVisibleDerive(report, event.repository.id, assertedAt);
+      if (drafts.length > 0) {
+        await writeClaims({
+          store,
+          drafts,
+          signingKeyPem: conformance.signingKeyPem,
+          keyId: conformance.keyId,
+        });
+      }
+    } catch (err) {
+      console.error('[conformance] focus-visible claim append failed for check_run', run.id, err);
     }
     return;
   }
