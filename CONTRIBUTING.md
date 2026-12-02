@@ -16,6 +16,29 @@ are the only packages published to npm; `ai`, `github-action`, `licensing`, and
 `app` are `private`. (`benchmarks/*` are workspace packages too, but they are
 test harnesses, not shipped code.)
 
+Every package carries its own `LICENSE` file, and the root
+[`LICENSE`](./LICENSE) maps each directory to its license. Third-party
+components bundled into shipped artifacts are attributed in [`NOTICE`](./NOTICE).
+
+## Sign your commits (DCO)
+
+Contributions are accepted under the [Developer Certificate of Origin](./DCO)
+(DCO 1.1) — a lightweight, per-commit alternative to a CLA that keeps copyright
+with you, the author. By signing off you certify that you wrote the change (or
+otherwise have the right to submit it) under this repository's licenses.
+
+Add a `Signed-off-by` trailer to every commit with your real name and email:
+
+```sh
+git commit -s -m "feat: your change"
+# produces a trailer like:
+# Signed-off-by: Your Name <you@example.com>
+```
+
+CI rejects any commit in a pull request that is missing a valid `Signed-off-by`
+trailer. To fix an existing branch, amend (`git commit --amend -s`) or rebase
+with `git rebase --signoff main`. See <https://developercertificate.org/>.
+
 ## Setup
 
 ```sh
@@ -74,3 +97,8 @@ bundle whenever you touch `github-action` or anything it bundles (including
 then publishing a GitHub Release runs `.github/workflows/release.yml`, which
 publishes both to npm via OIDC Trusted Publishing and moves the Action's floating
 `v1` tag. Each publish step is idempotent (skips a version already on npm).
+
+Before cutting a release, move the entries under `## [Unreleased]` in
+[`CHANGELOG.md`](./CHANGELOG.md) into a new dated version section and update the
+comparison links at the bottom. Keep user-facing changes in the changelog as you
+land them, so the release notes are a quick copy.

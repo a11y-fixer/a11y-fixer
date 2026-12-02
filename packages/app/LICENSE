@@ -1,0 +1,19 @@
+Proprietary — All Rights Reserved
+
+Copyright (c) 2026 a11y-fixer
+
+The contents of the "packages/app/" directory (@a11y-fixer/app) are the
+proprietary a11y-fixer control plane (the hosted GitHub App, webhook sink,
+dashboard, conformance ledger, and document generation). This code is NOT open
+source and is NOT covered by the Business Source License 1.1 that governs the
+rest of this repository.
+
+No license or right is granted to any person to use, copy, modify, merge,
+publish, distribute, sublicense, sell, or create derivative works of this code,
+in whole or in part, except under a separate written agreement with a11y-fixer.
+It is published in this repository for transparency and development convenience
+only.
+
+SPDX-License-Identifier: LicenseRef-a11y-fixer-Proprietary
+
+For licensing inquiries, contact the Licensor (https://a11y-fixer.com).

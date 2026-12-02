@@ -1,3 +1,35 @@
+a11y-fixer — licensing overview
+
+This repository is a single distribution governed by more than one license. The
+Business Source License 1.1 below applies to the repository as a whole, EXCEPT
+for the directories listed here, which are licensed under their own terms:
+
+  - All content under the "packages/core/" directory is licensed under the MIT
+    license defined in "packages/core/LICENSE".
+  - All content under the "packages/cli/" directory is licensed under the MIT
+    license defined in "packages/cli/LICENSE".
+  - All content under the "packages/mcp/" directory is licensed under the MIT
+    license defined in "packages/mcp/LICENSE".
+  - All content under the "packages/licensing/" directory is licensed under the
+    MIT license defined in "packages/licensing/LICENSE".
+  - All content under the "packages/ai/" directory is licensed under the
+    Business Source License 1.1 defined in "packages/ai/LICENSE".
+  - All content under the "packages/github-action/" directory is licensed under
+    the Business Source License 1.1 defined in "packages/github-action/LICENSE".
+  - All content under the "packages/app/" directory is proprietary and NOT open
+    source; see "packages/app/LICENSE".
+
+Third-party components bundled into any distributed artifact (for example the
+committed "packages/github-action/dist/" bundle) remain under their original
+licenses; see the NOTICE file at the repository root.
+
+Each directory above that contains a LICENSE file is governed by that file. If a
+directory listed above does not exist, its clause has no effect. Everything not
+covered by one of the clauses above is governed by the Business Source License
+1.1 that follows.
+
+-----------------------------------------------------------------------------
+
 Business Source License 1.1
 
 License text copyright (c) 2023 MariaDB plc, All Rights Reserved.
