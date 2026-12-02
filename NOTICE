@@ -1,0 +1,33 @@
+a11y-fixer
+Copyright (c) 2026 a11y-fixer
+
+This product includes third-party open source software. The components below are
+bundled into, or distributed with, a11y-fixer artifacts — in particular the
+committed GitHub Action bundle at "packages/github-action/dist/index.js"
+(produced by @vercel/ncc). Each component remains the property of its respective
+authors and is licensed under its own terms; this NOTICE does not alter those
+terms. The list is maintained from the dependency tree and may not be
+exhaustive; the authoritative source is each dependency's own LICENSE as resolved
+in the lockfile (pnpm-lock.yaml).
+
+Primary bundled / distributed components and their licenses:
+
+  axe-core                       — Mozilla Public License 2.0
+  eslint-plugin-jsx-a11y         — MIT
+  @actions/core, @actions/github — MIT
+  puppeteer-core                 — Apache License 2.0
+  @axe-core/puppeteer            — Mozilla Public License 2.0
+  ai (Vercel AI SDK)             — Apache License 2.0
+  @ai-sdk/anthropic, @ai-sdk/openai, @ai-sdk/google — Apache License 2.0
+  @anthropic-ai/sdk              — MIT
+  @modelcontextprotocol/sdk      — MIT
+  zod                            — MIT
+
+For the complete set of transitive dependencies and their license texts, inspect
+the installed packages under node_modules or the resolved entries in
+pnpm-lock.yaml. To regenerate an attribution report, a tool such as
+`license-checker` or `pnpm licenses list` can be run against the workspace.
+
+The license that governs a11y-fixer's own source is described in the LICENSE file
+at the repository root (and per-package LICENSE files). This NOTICE concerns only
+the third-party components listed above.
