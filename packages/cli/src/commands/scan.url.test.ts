@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import path from 'node:path';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import type { A11yViolation } from '@a11y-fixer/core';
 
 const cwdResolved = path.resolve('.');
@@ -77,5 +79,30 @@ describe('scan command --url (axe path)', () => {
 
     // --static suppresses the URL, so scanSource is invoked without one.
     expect(scanSourceMock).toHaveBeenCalledWith(cwdResolved, expect.objectContaining({ url: undefined }));
+  });
+});
+
+describe('scan command --sensory (1.3.3 candidate detector)', () => {
+  let dir: string;
+  beforeEach(async () => {
+    scanSourceMock.mockReset();
+    scanSourceMock.mockResolvedValue([]); // isolate the sensory path (real scanSensoryInstructions)
+    dir = await mkdtemp(path.join(tmpdir(), 'cli-sensory-'));
+  });
+  afterEach(async () => {
+    vi.clearAllMocks();
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  it('also scans text files and reports a 1.3.3 sensory-instruction violation', async () => {
+    await writeFile(
+      path.join(dir, 'help.html'),
+      '<html><body><p>To save, click the green button on the right.</p></body></html>',
+    );
+    const out = await captureOutput(() =>
+      scanCommand().parseAsync([dir, '--sensory'], { from: 'user' }),
+    );
+    expect(out).toContain('sensory-characteristics instructions');
+    expect(out).toMatch(/WCAG 1\.3\.3/);
   });
 });
