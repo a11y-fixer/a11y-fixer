@@ -24,6 +24,7 @@ import {
   gatedConfidence,
   ALT_TEXT_CRITERION,
   LINK_PURPOSE_CRITERION,
+  SENSORY_CHARACTERISTICS_CRITERION,
   SEMANTIC_PROPOSAL_SCHEMA,
   SEMANTIC_QUEUE_THRESHOLD,
   type SemanticProposal,
@@ -66,6 +67,22 @@ function parseProposal(v: unknown): SemanticProposal | null {
       rationale: v.rationale,
       context: v.context,
       href: v.href as string | null,
+      diff,
+    };
+  }
+
+  if (criterion === SENSORY_CHARACTERISTICS_CRITERION) {
+    if (typeof v.instructionText !== 'string') return null;
+    if (typeof v.original !== 'string') return null;
+    return {
+      criterion,
+      path: v.path,
+      locator: v.locator,
+      instructionText: v.instructionText,
+      original: v.original,
+      confidence: v.confidence,
+      rationale: v.rationale,
+      context: v.context,
       diff,
     };
   }
@@ -170,6 +187,9 @@ function evidenceBlob(proposal: SemanticProposal): Record<string, unknown> {
   if ('linkText' in proposal) {
     return { linkText: proposal.linkText, href: proposal.href, ...base };
   }
+  if ('instructionText' in proposal) {
+    return { instructionText: proposal.instructionText, original: proposal.original, ...base };
+  }
   // Alt text — keep the exact historical key order/shape for byte-identical claims.
   return { altText: proposal.altText, ...base };
 }
@@ -271,6 +291,7 @@ const VETO_REASONS: readonly VetoReason[] = [
   'low-signal',
   'filename-only',
   'href-only',
+  'sensory-only',
 ];
 
 /**

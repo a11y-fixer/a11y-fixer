@@ -44,6 +44,13 @@ export const LINK_NAME_AGENT: SemanticAgent = {
   label: '2.4.4 link purpose (in context)',
 };
 
+/** The sensory-characteristics agent (WCAG 1.3.3). */
+export const SENSORY_AGENT: SemanticAgent = {
+  id: 'sensory-characteristics-agent',
+  version: '1',
+  label: '1.3.3 sensory characteristics',
+};
+
 /** Back-compat aliases (the alt-text agent was the only one when these were added). */
 export const SEMANTIC_AGENT = ALT_TEXT_AGENT.id;
 export const SEMANTIC_AGENT_VERSION = ALT_TEXT_AGENT.version;

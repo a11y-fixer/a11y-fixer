@@ -4,6 +4,7 @@ import {
   SEMANTIC_PROPOSAL_SCHEMA,
   type AltTextProposal,
   type LinkNameProposal,
+  type SensoryInstructionProposal,
 } from '@a11y-fixer/core/semantic';
 import {
   parseSemanticReport,
@@ -114,6 +115,7 @@ describe('semanticTelemetry — veto + drift observability', () => {
         'low-signal': 0,
         'filename-only': 0,
         'href-only': 0,
+        'sensory-only': 0,
       },
       drift: { count: 0, mean: 0, max: 0 },
     });
@@ -144,6 +146,7 @@ describe('semanticTelemetry — veto + drift observability', () => {
       'low-signal': 1,
       'filename-only': 1,
       'href-only': 0,
+      'sensory-only': 0,
     });
     expect(t.drift.count).toBe(5);
     expect(t.drift.max).toBeCloseTo(0.82); // a vetoed 0.82 self-report gated to 0
@@ -303,6 +306,89 @@ describe('semanticDerive — 2.4.4 link purpose (criterion routing)', () => {
     };
     const derivations = deriveSemantic(mixed as never, REPO, AT);
     expect(derivations.map(d => d.proposal.criterion).sort()).toEqual(['1.1.1', '2.4.4']);
+  });
+});
+
+const SENSORY_CONTEXT = '<main>A toolbar with a Save button on the right.</main>';
+
+function sensoryProposal(over: Partial<SensoryInstructionProposal> = {}): SensoryInstructionProposal {
+  return {
+    criterion: '1.3.3',
+    path: 'docs/help.html',
+    locator: 'line:5',
+    instructionText: 'Click the "Save" button to continue',
+    original: 'Click the green button on the right to continue',
+    confidence: 0.74,
+    rationale: 'The toolbar names a Save button.',
+    context: SENSORY_CONTEXT,
+    diff: '- Click the green button on the right\n+ Click the "Save" button',
+    ...over,
+  };
+}
+
+function sensoryReport(proposals: SensoryInstructionProposal[]) {
+  return { schema: SEMANTIC_PROPOSAL_SCHEMA, agent: 'sensory-characteristics-agent', agentVersion: '1', proposals };
+}
+
+describe('semanticDerive — 1.3.3 sensory characteristics (criterion routing)', () => {
+  it('emits a semantic 1.3.3 pass claim with instructionText evidence', () => {
+    const derivations = deriveSemantic(sensoryReport([sensoryProposal()]), REPO, AT);
+    expect(derivations).toHaveLength(1);
+    const { draft, proposal } = derivations[0];
+    expect(draft.body).toMatchObject({
+      subjectKind: 'component',
+      subjectKey: componentSubjectKey(REPO, 'docs/help.html', 'line:5'),
+      criterion: '1.3.3',
+      method: 'semantic',
+      state: 'pass',
+      level: 'A',
+      assertedBy: 'sensory-characteristics-agent/1',
+    });
+    expect(draft.body.confidence).toBeCloseTo(0.74);
+    const blob = draft.evidence?.blob as { instructionText: string; original: string };
+    expect(blob.instructionText).toBe('Click the "Save" button to continue');
+    expect(blob.original).toBe('Click the green button on the right to continue');
+    // The human-facing value rides the generic `altText` field.
+    expect(proposal.altText).toBe('Click the "Save" button to continue');
+    expect(proposal.criterion).toBe('1.3.3');
+  });
+
+  it('declines (no claim) when the sensory veto floor fires', () => {
+    const empty = sensoryProposal({ locator: 'line:1', context: '   ' }); // empty-context
+    const stillSensory = sensoryProposal({
+      locator: 'line:2',
+      instructionText: 'Click the green button on the right',
+    }); // sensory-only
+    expect(semanticDerive(sensoryReport([empty, stillSensory]), REPO, AT)).toEqual([]);
+  });
+
+  it('counts sensory-only vetoes in telemetry', () => {
+    const t = semanticTelemetry(
+      sensoryReport([sensoryProposal({ instructionText: 'Click the green button on the right' })]),
+    );
+    expect(t.vetoed).toBe(1);
+    expect(t.vetoReasons['sensory-only']).toBe(1);
+  });
+});
+
+describe('parseSemanticReport — 1.3.3 sensory characteristics', () => {
+  it('validates and routes a 1.3.3 proposal by its criterion field', () => {
+    const parsed = parseSemanticReport(JSON.stringify(sensoryReport([sensoryProposal()])));
+    expect(parsed?.proposals).toHaveLength(1);
+    const p = parsed!.proposals[0] as SensoryInstructionProposal;
+    expect(p.criterion).toBe('1.3.3');
+    expect(p.instructionText).toBe('Click the "Save" button to continue');
+    expect(p.original).toBe('Click the green button on the right to continue');
+  });
+
+  it('drops a 1.3.3 proposal missing its instructionText/original fields', () => {
+    const text = JSON.stringify({
+      schema: SEMANTIC_PROPOSAL_SCHEMA,
+      agent: 'sensory-characteristics-agent',
+      agentVersion: '1',
+      proposals: [{ criterion: '1.3.3', path: 'x', locator: 'y', confidence: 0.8, rationale: 'r', context: 'c' }],
+    });
+    expect(parseSemanticReport(text)?.proposals).toHaveLength(0);
   });
 });
 

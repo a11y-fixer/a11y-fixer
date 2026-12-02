@@ -98,6 +98,8 @@ export type { LineEdit } from './fixer/shared/line-edit.js';
 export { scanMarkdown, scanContent, collectMarkdownHeadings, GENERIC_LINK_PATTERNS } from './scanner/markdown.js';
 export type { MarkdownHeading } from './scanner/markdown.js';
 export { scanComponents, maskNonTemplate } from './scanner/components/index.js';
+export { scanSensoryInstructions, detectSensoryInstruction, SENSORY_INSTRUCTION_RULE } from './scanner/sensory-instructions.js';
+export { stripTags } from './fixer/shared/strip-tags.js';
 export { scanHtmlContent } from './runners/render-locate.js';
 export {
   sanitizeInlineLabel,

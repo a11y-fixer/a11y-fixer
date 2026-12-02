@@ -9,7 +9,7 @@ import {
   runRouteSensor,
 } from '@a11y-fixer/core';
 import type { A11yViolation, FixResult } from '@a11y-fixer/core';
-import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, generateAltTextProposals, generateLinkNameProposals } from '@a11y-fixer/ai';
+import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, scanSensoryInstructions, generateAltTextProposals, generateLinkNameProposals, generateSensoryInstructionProposals } from '@a11y-fixer/ai';
 import type { CookieParam } from 'puppeteer-core';
 import { scanWithCookies } from './cookies-scanner.js';
 import { verifyLicenseKey } from './license.js';
@@ -35,7 +35,7 @@ import {
 } from './report.js';
 import { uploadSarif, type SarifOctokitLike } from './sarif.js';
 import { postSensorCheckRun } from './sensor-report.js';
-import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT } from './semantic-report.js';
+import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT, SENSORY_AGENT } from './semantic-report.js';
 import { sendTelemetry, runtimeContext } from './telemetry.js';
 import path from 'node:path';
 import { stat } from 'node:fs/promises';
@@ -80,8 +80,8 @@ function reportHeadSha(): string {
  * A URL-only scan yields no repo-relative locations, so it produces no pass claims
  * regardless; requiring `html` keeps the rule simple and conservative.
  */
-function scanContextFor(flags: { html: boolean; markdown: boolean; components: boolean }): ScanContext {
-  if (flags.html && !flags.markdown && !flags.components) {
+function scanContextFor(flags: { html: boolean; markdown: boolean; components: boolean; sensory: boolean }): ScanContext {
+  if (flags.html && !flags.markdown && !flags.components && !flags.sensory) {
     return { engine: 'axe-core', engineVersion: AXE_CORE_VERSION, scanPath: 'html' };
   }
   return NO_SCAN_CONTEXT;
@@ -177,7 +177,7 @@ async function reportToGitHub(
  */
 async function scanAll(
   rootDir: string,
-  opts: { url?: string; html?: boolean; markdown?: boolean; components?: boolean; cookies?: CookieParam[] },
+  opts: { url?: string; html?: boolean; markdown?: boolean; components?: boolean; sensory?: boolean; cookies?: CookieParam[] },
 ): Promise<A11yViolation[]> {
   const base = opts.url && opts.cookies
     ? await scanWithCookies(rootDir, { url: opts.url, cookies: opts.cookies })
@@ -186,6 +186,7 @@ async function scanAll(
     ...base,
     ...(opts.markdown ? await scanMarkdown(rootDir) : []),
     ...(opts.components ? await scanComponents(rootDir) : []),
+    ...(opts.sensory ? await scanSensoryInstructions(rootDir) : []),
   ];
 }
 
@@ -329,6 +330,10 @@ export async function run(): Promise<void> {
   // Component template path: scan/fix .vue/.svelte/.astro markup via axe. Like
   // `html`, getInput (not getBooleanInput) so an absent input doesn't throw.
   const components = core.getInput('components').toLowerCase() === 'true';
+  // Opt-in sensory-characteristics candidate detector (WCAG 1.3.3) over text-
+  // bearing files. Like `html`, getInput (not getBooleanInput) so an absent
+  // input doesn't throw.
+  const sensory = core.getInput('sensory').toLowerCase() === 'true';
   const baseBranch = core.getInput('base-branch') || 'main';
 
   // Opt-in runtime sensor (WCAG 4.1.3 SPA route-change). Needs a running app URL
@@ -452,12 +457,12 @@ export async function run(): Promise<void> {
     });
 
     if (mode === 'check') {
-      const violations = await scanAll(rootDir, { url, html, markdown, components, cookies });
+      const violations = await scanAll(rootDir, { url, html, markdown, components, sensory, cookies });
 
       // Surface results on the PR (Check Run + inline annotations + sticky
       // comment) before deciding the job outcome. Best-effort, never fails here.
       await reportToGitHub(violations, githubToken, summaryMarkdown(violations), {
-        context: scanContextFor({ html, markdown, components }),
+        context: scanContextFor({ html, markdown, components, sensory }),
       });
 
       await reportTelemetry({ violationsBefore: violations.length, violationsAfter: violations.length });
@@ -471,7 +476,7 @@ export async function run(): Promise<void> {
         core.info('No accessibility violations found. ✓');
       }
     } else if (mode === 'scan') {
-      const violations = await scanAll(rootDir, { url, html, markdown, components, cookies });
+      const violations = await scanAll(rootDir, { url, html, markdown, components, sensory, cookies });
       core.setOutput('violations', JSON.stringify(violations));
       core.info(`Found ${violations.length} violation(s).`);
       await reportTelemetry({ violationsBefore: violations.length, violationsAfter: violations.length });
@@ -506,7 +511,7 @@ export async function run(): Promise<void> {
       // only for URL scans, which fix mode does not support.
       const registry = buildFullRegistry(aiProvider, rootDir);
 
-      const before = await scanAll(rootDir, { html, markdown, components });
+      const before = await scanAll(rootDir, { html, markdown, components, sensory });
 
       // Phase 3 governed path: emit confidence-scored alt-text PROPOSALS for human
       // approval. Unlike the auto-applying AltTextFixer, these are NEVER written to
@@ -543,6 +548,18 @@ export async function run(): Promise<void> {
             `Link-purpose proposal emission failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`,
           );
         }
+
+        try {
+          const sensoryProposals = await generateSensoryInstructionProposals(before, aiProvider);
+          if (sensoryProposals.length > 0) {
+            await postSemanticCheckRun(octokit, target, sensoryProposals, { prNumber, agent: SENSORY_AGENT });
+            core.info(`Sensory-characteristics agent: ${sensoryProposals.length} proposal(s) posted for human review.`);
+          }
+        } catch (err) {
+          core.warning(
+            `Sensory-characteristics proposal emission failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
       }
 
       // Capture pre-fix file contents so any fix we can't verify is reverted
@@ -550,7 +567,7 @@ export async function run(): Promise<void> {
       const snapshot = await snapshotFiles(before);
       const fixes = await registry.applyAll(before);
       await aiProvider.save();
-      const after = await scanAll(rootDir, { html, markdown, components });
+      const after = await scanAll(rootDir, { html, markdown, components, sensory });
 
       // Gate the re-scan: confirm each edited file's violations net-decreased and
       // that no fix introduced a new one. Files that fail are restored to their
@@ -561,7 +578,7 @@ export async function run(): Promise<void> {
         fixes,
         changedFiles: dedupeFixFiles(fixes),
         snapshot,
-        rescan: () => scanAll(rootDir, { html, markdown, components }),
+        rescan: () => scanAll(rootDir, { html, markdown, components, sensory }),
       });
       const applied = report.verifiedFixes;
 
@@ -591,7 +608,7 @@ export async function run(): Promise<void> {
       // required `check`-mode gate would. Best-effort; never fails the run.
       await reportToGitHub(report.finalAfter, githubToken, summaryMarkdown(before, report.finalAfter), {
         neutral: true,
-        context: scanContextFor({ html, markdown, components }),
+        context: scanContextFor({ html, markdown, components, sensory }),
       });
 
       await reportTelemetry({

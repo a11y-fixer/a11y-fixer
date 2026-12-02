@@ -51,6 +51,7 @@ export { MarkdownLinkTextFixer } from './fixers/markdown-link-text.js';
 export { buildFullRegistry } from './fixers/registry.js';
 export { generateAltTextProposals } from './fixers/alt-text-proposal.js';
 export { generateLinkNameProposals } from './fixers/link-name-proposal.js';
+export { generateSensoryInstructionProposals } from './fixers/sensory-characteristics-proposal.js';
 export type { ProposalDeps } from './fixers/alt-text-proposal.js';
 
 // PDF semantic remediation (1.1.1 figure alt, 2.4.4 link purpose) — threads the
@@ -63,4 +64,4 @@ export type { PdfProposalOptions } from './pdf/proposals.js';
 export { PdfFigureAltRemediator, PdfLinkNameRemediator } from './pdf/remediators.js';
 export { buildFullPdfRegistry } from './pdf/registry.js';
 
-export { scanMarkdown } from '@a11y-fixer/core';
+export { scanMarkdown, scanSensoryInstructions } from '@a11y-fixer/core';

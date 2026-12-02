@@ -56,6 +56,10 @@ inputs:
     description: 'Also scan/fix component/template markup (.vue/.svelte/.astro, Handlebars .hbs/.handlebars, Blade .blade.php, Angular external .component.html + inline template: in .component.ts, Nunjucks .njk, Twig .twig, Liquid .liquid, ERB .erb, and plain PHP .php): the template markup is isolated and run through axe-core, giving the same rule coverage (and fixers) as the static-HTML path. Expression/directive-bound attributes ({{ x }}, :src, <%= %>) are left inert, so only statically-present markup is scanned. Requires puppeteer. Combines with the JSX or HTML path. Static source only (not honored with url).'
     required: false
     default: 'false'
+  sensory:
+    description: 'Also flag instructions that rely solely on sensory characteristics (WCAG 1.3.3): visible prose in .html/.md files that points at a UI target by shape, color, size, or visual position with no label ("click the green button on the right"). With an AI key, emits confidence-scored reworded-instruction PROPOSALS to the approval queue (a separate "a11y-fixer-semantic" Check Run); never auto-applied. Conservative detector (low false-positive). Static source only (not honored with url).'
+    required: false
+    default: 'false'
   base-branch:
     description: 'Base branch for the fix-mode PR (default: main)'
     required: false

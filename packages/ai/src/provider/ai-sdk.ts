@@ -1,4 +1,8 @@
-import type { AltTextProposalDraft, LinkNameProposalDraft } from '@a11y-fixer/core/semantic';
+import type {
+  AltTextProposalDraft,
+  LinkNameProposalDraft,
+  SensoryInstructionProposalDraft,
+} from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 
 /**
@@ -118,6 +122,32 @@ const LINK_NAME_PROPOSAL_SCHEMA = {
     rationale: {
       type: 'string',
       description: 'One sentence: what in the context supports this link text (or why you are unsure).',
+    },
+  },
+} as const;
+
+/**
+ * JSON schema for the structured sensory-characteristics proposal (WCAG 1.3.3).
+ * Mirrors {@link ALT_TEXT_PROPOSAL_SCHEMA}; kept a plain object for the same reason.
+ */
+const SENSORY_INSTRUCTION_PROPOSAL_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['instructionText', 'confidence', 'rationale'],
+  properties: {
+    instructionText: {
+      type: 'string',
+      description:
+        'Reworded instruction that identifies the target by its programmatic name/label — never SOLELY by a sensory cue (shape, color, size, position, sound). Keep any sensory cue only ALONGSIDE a real identifier.',
+    },
+    confidence: {
+      type: 'number',
+      description:
+        'Your confidence in [0,1] that the rewrite names the target non-sensorially and preserves the instruction, scored against: (a) context sufficiency to identify the control, (b) a real identifier (label/name) now present, (c) no filler or hedging. Low when the context does not reveal the target\'s name.',
+    },
+    rationale: {
+      type: 'string',
+      description: 'One sentence: what in the context names the target (or why you are unsure).',
     },
   },
 } as const;
@@ -268,6 +298,35 @@ export class AISDKProvider implements AIProvider {
     });
     return narrowLinkNameProposal(object);
   }
+
+  async proposeSensoryInstruction(context: string): Promise<SensoryInstructionProposalDraft> {
+    const model = await this.getModel();
+    const { object } = await this.generateObj({
+      model,
+      maxOutputTokens: 200,
+      schema: SENSORY_INSTRUCTION_PROPOSAL_SCHEMA,
+      prompt:
+        `Rewrite an instruction that currently identifies its target only by a sensory ` +
+        `characteristic (shape, color, size, position, or sound), so it names the target by its ` +
+        `label/text instead — keep any sensory cue only alongside a real identifier. ` +
+        `Score your own confidence honestly: low when the context does not reveal the target's name. ` +
+        `Context: ${context}.`,
+    });
+    return narrowSensoryInstructionProposal(object);
+  }
+}
+
+/**
+ * Narrow the model's structured sensory-characteristics output into a well-typed
+ * proposal. Defensive like {@link narrowAltTextProposal}: a bad shape yields an
+ * empty/zero proposal the veto floor rejects, never a thrown error.
+ */
+function narrowSensoryInstructionProposal(object: unknown): SensoryInstructionProposalDraft {
+  const o = (object ?? {}) as Record<string, unknown>;
+  const instructionText = typeof o.instructionText === 'string' ? o.instructionText : '';
+  const rationale = typeof o.rationale === 'string' ? o.rationale : '';
+  const confidence = typeof o.confidence === 'number' && Number.isFinite(o.confidence) ? o.confidence : 0;
+  return { instructionText, confidence, rationale };
 }
 
 /**
