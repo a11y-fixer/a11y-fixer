@@ -18,7 +18,7 @@ encouraged to pin to a full commit SHA for tamper-evidence (see the README).
 
 Report privately via GitHub's **"Report a vulnerability"** button on the
 repository's **Security** tab (GitHub Private Vulnerability Reporting), or email
-**security@a11y-fixer.com**.
+**a11yfixer@gmail.com**.
 
 Please include:
 
