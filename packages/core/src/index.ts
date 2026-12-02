@@ -39,6 +39,7 @@ export {
 export type { RegionFingerprint, RouteChangeFacts } from './sensor/facts.js';
 export { judgeObservation } from './sensor/judge.js';
 export type { Observation } from './sensor/judge.js';
+export { judgeFocusVisible } from './sensor/focus-visible-judge.js';
 export {
   NextAppRouterDiscovery,
   resolveFlowName,
@@ -46,6 +47,11 @@ export {
 export type { RouteDiscovery, DiscoveredRoute } from './sensor/route-discovery.js';
 export { runRouteSensor } from './sensor/observer.js';
 export type { RunSensorOptions, SensorObservation } from './sensor/observer.js';
+export { runFocusVisibleSensor } from './sensor/observer-focus-visible.js';
+export type {
+  RunFocusVisibleSensorOptions,
+  FocusVisibleObservation,
+} from './sensor/observer-focus-visible.js';
 
 export {
   SUCCESS_CRITERIA,

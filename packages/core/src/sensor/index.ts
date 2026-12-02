@@ -16,5 +16,16 @@ export {
 export type { RegionFingerprint, RouteChangeFacts } from './facts.js';
 export { judgeObservation } from './judge.js';
 export type { Observation } from './judge.js';
+export {
+  hasVisibleIndicatorDelta,
+  canonicalizeFocusVisibleFacts,
+} from './focus-visible-facts.js';
+export type {
+  FocusStyleProps,
+  FocusTarget,
+  FocusVisibleFacts,
+} from './focus-visible-facts.js';
+export { judgeFocusVisible } from './focus-visible-judge.js';
+export type { FocusVisibleObservation as FocusVisibleVerdict } from './focus-visible-judge.js';
 export { NextAppRouterDiscovery, resolveFlowName } from './route-discovery.js';
 export type { RouteDiscovery, DiscoveredRoute } from './route-discovery.js';
