@@ -26,9 +26,15 @@ export function printViolations(
     write(`  WCAG ${v.wcagId} [${v.impact}] ${v.description}`);
 
     const nodes = maxNodes != null ? v.nodes.slice(0, maxNodes) : v.nodes;
-    const located = nodes.filter(n => n.sourceFile);
+    // A node is "located" if it has a text source (JSX/HTML/Markdown) or a PDF
+    // object locator (PDF path); PDF nodes carry no file/line.
+    const located = nodes.filter(n => n.sourceFile || n.pdfRef);
     for (const node of located) {
-      write(`    → ${node.sourceFile}:${node.sourceLine ?? '?'}`);
+      if (node.sourceFile) {
+        write(`    → ${node.sourceFile}:${node.sourceLine ?? '?'}`);
+      } else if (node.pdfRef) {
+        write(`    → ${node.pdfRef.structPath ?? node.target[0] ?? 'document'}`);
+      }
     }
 
     if (showHelpUrl && located.length === 0) {
