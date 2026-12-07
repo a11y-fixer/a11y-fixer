@@ -20,6 +20,8 @@ const h = vi.hoisted(() => ({
   scanMarkdown: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
   generateAltTextProposals: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
   generateLinkNameProposals: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
+  generateSensoryInstructionProposals: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
+  scanSensoryInstructions: vi.fn(async (..._a: unknown[]) => [] as unknown[]),
   // Mutable GitHub context: tests set `ctx.payload` to flip repo visibility or
   // supply a PR. Reset in beforeEach.
   ctx: { repo: { owner: 'o', repo: 'r' }, sha: 'deadbeef', ref: 'refs/heads/main', payload: {} as Record<string, unknown> },
@@ -97,9 +99,11 @@ vi.mock('@a11y-fixer/ai', () => ({
   // emission path is a clean no-op in these fix-mode tests.
   generateAltTextProposals: (...a: unknown[]) => h.generateAltTextProposals(...a),
   generateLinkNameProposals: (...a: unknown[]) => h.generateLinkNameProposals(...a),
+  generateSensoryInstructionProposals: (...a: unknown[]) => h.generateSensoryInstructionProposals(...a),
   // The action's `scanAll` wrapper concatenates these onto core's scanSource
-  // output only when the `markdown` input is set.
+  // output only when the `markdown`/`sensory` input is set.
   scanMarkdown: (...a: unknown[]) => h.scanMarkdown(...a),
+  scanSensoryInstructions: (...a: unknown[]) => h.scanSensoryInstructions(...a),
 }));
 
 vi.mock('@a11y-fixer/core', () => {

@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { scanSource, scanMarkdown, scanComponents } from '@a11y-fixer/core';
+import { scanSource, scanMarkdown, scanComponents, scanSensoryInstructions } from '@a11y-fixer/core';
 import { scanPdf } from '@a11y-fixer/core/pdf';
 import path from 'node:path';
 import { printViolations } from './report.js';
@@ -12,10 +12,11 @@ export function scanCommand(): Command {
     .option('--html', 'Scan static .html/.htm files with axe-core (requires puppeteer)', false)
     .option('--markdown', 'Also scan .md/.markdown/.mdx files (static source; no browser required)', false)
     .option('--components', 'Also scan component/template markup (.vue/.svelte/.astro, .hbs, .blade.php, Angular .component.html/.component.ts) with axe-core (requires puppeteer)', false)
+    .option('--sensory', 'Also flag instructions relying solely on sensory characteristics (WCAG 1.3.3) in .html/.md files (static source; no browser required)', false)
     .option('--url <url>', 'URL to scan with axe-core (requires puppeteer)')
     .option('--pdf <file>', 'Scan a PDF file for PDF/UA accessibility violations (no browser required)')
     .option('--concurrency <n>', 'Parallel scan concurrency', '4')
-    .action(async (dir: string | undefined, opts: { static: boolean; html: boolean; markdown: boolean; components: boolean; url?: string; pdf?: string; concurrency: string }) => {
+    .action(async (dir: string | undefined, opts: { static: boolean; html: boolean; markdown: boolean; components: boolean; sensory: boolean; url?: string; pdf?: string; concurrency: string }) => {
       if (opts.pdf) {
         const pdfPath = path.resolve(opts.pdf);
         console.log(`Scanning ${pdfPath} (PDF)...`);
@@ -51,12 +52,16 @@ export function scanCommand(): Command {
       if (opts.components) {
         console.log(`Also scanning ${rootDir} (Vue/Svelte/Astro/Handlebars/Blade/Angular)...`);
       }
+      if (opts.sensory) {
+        console.log(`Also scanning ${rootDir} (sensory-characteristics instructions)...`);
+      }
 
       const base = await scanSource(rootDir, { url, html: opts.html });
       const violations = [
         ...base,
         ...(opts.markdown ? await scanMarkdown(rootDir) : []),
         ...(opts.components ? await scanComponents(rootDir) : []),
+        ...(opts.sensory ? await scanSensoryInstructions(rootDir) : []),
       ];
 
       if (violations.length === 0) {
