@@ -45,14 +45,21 @@ caught in CI like any other bug.
 
 ## License & pricing
 
-The source in this repo is available to read under the Business Source License 1.1
-(see [`LICENSE`](./LICENSE)). The deterministic engine and CLI
-([`packages/core`](./packages/core) and [`packages/cli`](./packages/cli)) are
-MIT-licensed and published to npm as
-[`@a11y-fixer/core`](https://www.npmjs.com/package/@a11y-fixer/core) and
-[`@a11y-fixer/cli`](https://www.npmjs.com/package/@a11y-fixer/cli). Use them
+This is a single distribution governed by more than one license. The root
+[`LICENSE`](./LICENSE) is the Business Source License 1.1 and carries a
+directory→license map; each package also ships its own `LICENSE` file, and
+bundled third-party components are attributed in [`NOTICE`](./NOTICE).
+
+The deterministic engine, CLI, and MCP server
+([`packages/core`](./packages/core), [`packages/cli`](./packages/cli), and
+[`packages/mcp`](./packages/mcp)) are MIT-licensed and published to npm as
+[`@a11y-fixer/core`](https://www.npmjs.com/package/@a11y-fixer/core),
+[`@a11y-fixer/cli`](https://www.npmjs.com/package/@a11y-fixer/cli), and
+[`@a11y-fixer/mcp`](https://www.npmjs.com/package/@a11y-fixer/mcp). Use them
 anywhere, forever. The AI-assisted fixers and the GitHub Action build on top of
-them (via `workspace:*`) and are source-available under the BSL.
+them (via `workspace:*`) and are source-available under the BSL. The hosted
+control plane ([`packages/app`](./packages/app)) is proprietary and not open
+source.
 
 During early access, a11y-fixer is free for every repository. Public repos run
 free with no key. Private repos use a free early-access license key from

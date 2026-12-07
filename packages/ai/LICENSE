@@ -1,0 +1,12 @@
+Business Source License 1.1
+
+The contents of the "packages/ai/" directory (@a11y-fixer/ai) are source-
+available and licensed under the Business Source License 1.1, on the same
+Parameters (Licensor, Additional Use Grant, Change Date 2030-10-26, Change
+License Apache 2.0) as the repository root. The authoritative, full license
+text — including those Parameters — is the LICENSE file at the repository root.
+
+SPDX-License-Identifier: BUSL-1.1
+
+See <../../LICENSE> for the complete terms. This package is not published to a
+public registry; it builds on the MIT-licensed @a11y-fixer/core.

@@ -1,0 +1,34 @@
+# Code owners for a11y-fixer.
+#
+# Each line maps a path to the owner(s) GitHub requests for review when a pull
+# request touches it. The owner must be a GitHub user or team with access to
+# this repository. Replace the @a11y-fixer/maintainers team below (and the
+# per-area owners) with real handles once the org teams exist — an owner that
+# does not exist is silently ignored by GitHub.
+#
+# See MAINTAINERS.md for who the maintainers are and GOVERNANCE.md for how
+# review and decisions work.
+
+# Default owner for everything not matched more specifically.
+*                               @a11y-fixer/maintainers
+
+# Open-core (MIT) packages.
+/packages/core/                 @a11y-fixer/maintainers
+/packages/cli/                  @a11y-fixer/maintainers
+/packages/mcp/                  @a11y-fixer/maintainers
+
+# Source-available (BSL) packages.
+/packages/ai/                   @a11y-fixer/maintainers
+/packages/github-action/        @a11y-fixer/maintainers
+
+# Sensitive: licensing + proprietary control plane.
+/packages/licensing/            @a11y-fixer/maintainers
+/packages/app/                  @a11y-fixer/maintainers
+
+# Licensing, governance, and security-critical files.
+/LICENSE                        @a11y-fixer/maintainers
+/NOTICE                         @a11y-fixer/maintainers
+/GOVERNANCE.md                  @a11y-fixer/maintainers
+/SECURITY.md                    @a11y-fixer/maintainers
+/TRADEMARK.md                   @a11y-fixer/maintainers
+/.github/                       @a11y-fixer/maintainers
