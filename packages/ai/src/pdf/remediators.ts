@@ -13,8 +13,7 @@ import {
   type PdfEditSession,
 } from '@a11y-fixer/core/pdf';
 import {
-  altTextVeto,
-  linkNameVeto,
+  semanticVeto,
   gatedConfidence,
   semanticValue,
   SEMANTIC_QUEUE_THRESHOLD,
@@ -32,11 +31,9 @@ type Proposal = AltTextProposal | LinkNameProposal;
 
 /** Veto + gate a proposal; `true` when it may be written to the PDF. */
 function survives(p: Proposal): boolean {
-  const veto =
-    'linkText' in p
-      ? linkNameVeto({ linkText: p.linkText, context: p.context, href: p.href })
-      : altTextVeto({ altText: p.altText, context: p.context, filename: p.filename });
-  return gatedConfidence(p.confidence, veto) >= SEMANTIC_QUEUE_THRESHOLD;
+  // Route through the shared criterion dispatcher so this stays in lockstep with
+  // the Action generator and the backend gate (no hand-rolled per-criterion branch).
+  return gatedConfidence(p.confidence, semanticVeto(p)) >= SEMANTIC_QUEUE_THRESHOLD;
 }
 
 /** Apply surviving proposals into the session, returning per-criterion counts. */

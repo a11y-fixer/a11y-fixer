@@ -13,11 +13,10 @@
 // Trust model is identical to alt text: the model's self-reported `confidence` is
 // UNTRUSTED; `linkNameVeto` is a one-way deterministic floor that only lowers it.
 import {
-  NO_VETO,
   stripWrappingQuotes,
   tokens,
   stemTokens,
-  isDegenerate,
+  semanticFloor,
   type VetoResult,
 } from './shared.js';
 
@@ -115,22 +114,20 @@ export function linkNameVeto(input: {
   context: string;
   href: string | null;
 }): VetoResult {
-  if (!input.context.trim()) return { vetoed: true, reason: 'empty-context' };
-  if (isDegenerate(input.linkText, MAX_LINK_NAME_LENGTH)) {
-    return { vetoed: true, reason: 'degenerate-output' };
-  }
-  if (isLowSignal(input.linkText)) return { vetoed: true, reason: 'low-signal' };
-
-  if (input.href) {
-    const stem = stemTokens(input.href);
-    const text = tokens(input.linkText);
-    // href-only when every text token comes from the href slug (the text carries
-    // no word the URL didn't already give). A genuine purpose adds a word — the
-    // href's last segment is a machine slug, not the link's meaning.
-    if (stem.length > 0 && text.length > 0 && text.every(t => stem.includes(t))) {
-      return { vetoed: true, reason: 'href-only' };
-    }
-  }
-
-  return NO_VETO;
+  return semanticFloor(input.linkText, input.context, {
+    maxLength: MAX_LINK_NAME_LENGTH,
+    contentVeto: linkText => (isLowSignal(linkText) ? 'low-signal' : null),
+    derivationVeto: linkText => {
+      if (!input.href) return null;
+      const stem = stemTokens(input.href);
+      const text = tokens(linkText);
+      // href-only when every text token comes from the href slug (the text carries
+      // no word the URL didn't already give). A genuine purpose adds a word — the
+      // href's last segment is a machine slug, not the link's meaning.
+      if (stem.length > 0 && text.length > 0 && text.every(t => stem.includes(t))) {
+        return 'href-only';
+      }
+      return null;
+    },
+  });
 }

@@ -18,10 +18,9 @@
 // is UNTRUSTED; `sensoryCharacteristicsVeto` is a one-way deterministic floor that
 // only lowers it.
 import {
-  NO_VETO,
   stripWrappingQuotes,
   tokens,
-  isDegenerate,
+  semanticFloor,
   type VetoResult,
 } from './shared.js';
 
@@ -143,10 +142,8 @@ export function sensoryCharacteristicsVeto(input: {
   instructionText: string;
   context: string;
 }): VetoResult {
-  if (!input.context.trim()) return { vetoed: true, reason: 'empty-context' };
-  if (isDegenerate(input.instructionText, MAX_INSTRUCTION_LENGTH)) {
-    return { vetoed: true, reason: 'degenerate-output' };
-  }
-  if (isSensoryOnly(input.instructionText)) return { vetoed: true, reason: 'sensory-only' };
-  return NO_VETO;
+  return semanticFloor(input.instructionText, input.context, {
+    maxLength: MAX_INSTRUCTION_LENGTH,
+    contentVeto: instructionText => (isSensoryOnly(instructionText) ? 'sensory-only' : null),
+  });
 }

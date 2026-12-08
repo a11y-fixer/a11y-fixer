@@ -10,7 +10,7 @@ import {
   runFocusVisibleSensor,
 } from '@a11y-fixer/core';
 import type { A11yViolation, FixResult } from '@a11y-fixer/core';
-import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, scanSensoryInstructions, generateAltTextProposals, generateLinkNameProposals, generateSensoryInstructionProposals } from '@a11y-fixer/ai';
+import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, scanSensoryInstructions, generateSemanticProposals, PRODUCER_TOOLS } from '@a11y-fixer/ai';
 import type { CookieParam } from 'puppeteer-core';
 import { scanWithCookies } from './cookies-scanner.js';
 import { verifyLicenseKey } from './license.js';
@@ -37,7 +37,7 @@ import {
 import { uploadSarif, type SarifOctokitLike } from './sarif.js';
 import { postSensorCheckRun } from './sensor-report.js';
 import { postFocusVisibleCheckRun } from './focus-visible-report.js';
-import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT, SENSORY_AGENT } from './semantic-report.js';
+import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT, SENSORY_AGENT, type SemanticAgent } from './semantic-report.js';
 import { sendTelemetry, runtimeContext } from './telemetry.js';
 import path from 'node:path';
 import { stat } from 'node:fs/promises';
@@ -537,40 +537,31 @@ export async function run(): Promise<void> {
         const target = { owner, repo, sha: reportHeadSha() };
         const prNumber = pullRequestNumber() ?? null;
 
-        try {
-          const proposals = await generateAltTextProposals(before, aiProvider);
-          if (proposals.length > 0) {
-            await postSemanticCheckRun(octokit, target, proposals, { prNumber, agent: ALT_TEXT_AGENT });
-            core.info(`Alt-text agent: ${proposals.length} proposal(s) posted for human review.`);
+        // The semantic agent loop: fan each governed producer tool out through ONE
+        // generator, posting its own `a11y-fixer-semantic` check-run (one criterion
+        // per run, so claim provenance stays clean). Each criterion is independently
+        // best-effort — a failure never affects the others or the fix run. Adding a
+        // governed criterion = add its tool to PRODUCER_TOOLS and its agent here.
+        const AGENT_BY_CRITERION: Record<string, SemanticAgent> = {
+          '1.1.1': ALT_TEXT_AGENT,
+          '2.4.4': LINK_NAME_AGENT,
+          '1.3.3': SENSORY_AGENT,
+        };
+        for (const tool of PRODUCER_TOOLS) {
+          const agent = AGENT_BY_CRITERION[tool.criterion];
+          if (!agent) continue; // no agent descriptor for this criterion → don't post
+          try {
+            const grouped = await generateSemanticProposals(before, aiProvider, [tool]);
+            const proposals = grouped.get(tool.criterion) ?? [];
+            if (proposals.length > 0) {
+              await postSemanticCheckRun(octokit, target, proposals, { prNumber, agent });
+              core.info(`${agent.label}: ${proposals.length} proposal(s) posted for human review.`);
+            }
+          } catch (err) {
+            core.warning(
+              `${agent.label} proposal emission failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`,
+            );
           }
-        } catch (err) {
-          core.warning(
-            `Alt-text proposal emission failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`,
-          );
-        }
-
-        try {
-          const linkProposals = await generateLinkNameProposals(before, aiProvider);
-          if (linkProposals.length > 0) {
-            await postSemanticCheckRun(octokit, target, linkProposals, { prNumber, agent: LINK_NAME_AGENT });
-            core.info(`Link-purpose agent: ${linkProposals.length} proposal(s) posted for human review.`);
-          }
-        } catch (err) {
-          core.warning(
-            `Link-purpose proposal emission failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`,
-          );
-        }
-
-        try {
-          const sensoryProposals = await generateSensoryInstructionProposals(before, aiProvider);
-          if (sensoryProposals.length > 0) {
-            await postSemanticCheckRun(octokit, target, sensoryProposals, { prNumber, agent: SENSORY_AGENT });
-            core.info(`Sensory-characteristics agent: ${sensoryProposals.length} proposal(s) posted for human review.`);
-          }
-        } catch (err) {
-          core.warning(
-            `Sensory-characteristics proposal emission failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`,
-          );
         }
       }
 

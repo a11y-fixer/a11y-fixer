@@ -19,11 +19,10 @@
 // with the 2.4.4 link-purpose producer; they are re-exported here so this
 // module's long-standing public API is unchanged.
 import {
-  NO_VETO,
   stripWrappingQuotes,
   tokens,
   stemTokens,
-  isDegenerate,
+  semanticFloor,
   type VetoResult,
 } from './shared.js';
 
@@ -140,20 +139,20 @@ export function altTextVeto(input: {
   context: string;
   filename: string | null;
 }): VetoResult {
-  if (!input.context.trim()) return { vetoed: true, reason: 'empty-context' };
-  if (isDegenerate(input.altText, MAX_ALT_LENGTH)) return { vetoed: true, reason: 'degenerate-output' };
-  if (isLowSignal(input.altText)) return { vetoed: true, reason: 'low-signal' };
-
-  if (input.filename) {
-    const stem = stemTokens(input.filename);
-    const alt = tokens(input.altText);
-    // Filename-only when every alt token comes from the filename stem (the alt
-    // carries no word the filename didn't already give) and there is a stem to
-    // derive from. A genuinely descriptive alt introduces at least one new word.
-    if (stem.length > 0 && alt.length > 0 && alt.every(t => stem.includes(t))) {
-      return { vetoed: true, reason: 'filename-only' };
-    }
-  }
-
-  return NO_VETO;
+  return semanticFloor(input.altText, input.context, {
+    maxLength: MAX_ALT_LENGTH,
+    contentVeto: altText => (isLowSignal(altText) ? 'low-signal' : null),
+    derivationVeto: altText => {
+      if (!input.filename) return null;
+      const stem = stemTokens(input.filename);
+      const alt = tokens(altText);
+      // Filename-only when every alt token comes from the filename stem (the alt
+      // carries no word the filename didn't already give) and there is a stem to
+      // derive from. A genuinely descriptive alt introduces at least one new word.
+      if (stem.length > 0 && alt.length > 0 && alt.every(t => stem.includes(t))) {
+        return 'filename-only';
+      }
+      return null;
+    },
+  });
 }

@@ -52,7 +52,11 @@ export { buildFullRegistry } from './fixers/registry.js';
 export { generateAltTextProposals } from './fixers/alt-text-proposal.js';
 export { generateLinkNameProposals } from './fixers/link-name-proposal.js';
 export { generateSensoryInstructionProposals } from './fixers/sensory-characteristics-proposal.js';
-export type { ProposalDeps } from './fixers/alt-text-proposal.js';
+// The Phase 3 semantic agent loop: the table-driven generalization of the three
+// generators above, plus the registry of governed producer tools the Action fans out.
+export { generateSemanticProposals } from './fixers/semantic-loop.js';
+export type { ProducerTool, ProposalDeps, PreparedCandidate, ViolationNode } from './fixers/semantic-loop.js';
+export { PRODUCER_TOOLS } from './fixers/producers.js';
 
 // PDF semantic remediation (1.1.1 figure alt, 2.4.4 link purpose) — threads the
 // tagged-PDF path through the same producer → veto → ledger spine as the web flow.

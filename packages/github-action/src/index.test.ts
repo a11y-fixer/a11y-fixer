@@ -95,11 +95,33 @@ vi.mock('@a11y-fixer/ai', () => ({
     }
   },
   buildFullRegistry: () => ({ register() {}, applyAll: () => h.applyAll() }),
-  // Phase 3 governed alt-text proposals — stubbed to none so the best-effort
+  // Phase 3 governed semantic proposals — stubbed to none so the best-effort
   // emission path is a clean no-op in these fix-mode tests.
   generateAltTextProposals: (...a: unknown[]) => h.generateAltTextProposals(...a),
   generateLinkNameProposals: (...a: unknown[]) => h.generateLinkNameProposals(...a),
   generateSensoryInstructionProposals: (...a: unknown[]) => h.generateSensoryInstructionProposals(...a),
+  // The semantic agent loop: `PRODUCER_TOOLS` is the per-criterion tool table the
+  // Action fans out; `generateSemanticProposals([tool])` delegates to the matching
+  // per-criterion spy above and returns the proposals grouped by criterion, mirroring
+  // the real loop so these fix-mode tests keep driving the same spies.
+  PRODUCER_TOOLS: [{ criterion: '1.1.1' }, { criterion: '2.4.4' }, { criterion: '1.3.3' }],
+  generateSemanticProposals: async (
+    violations: unknown,
+    ai: unknown,
+    tools: Array<{ criterion: string }>,
+  ) => {
+    const spyFor: Record<string, (...a: unknown[]) => Promise<unknown[]>> = {
+      '1.1.1': h.generateAltTextProposals,
+      '2.4.4': h.generateLinkNameProposals,
+      '1.3.3': h.generateSensoryInstructionProposals,
+    };
+    const grouped = new Map<string, unknown[]>();
+    for (const t of tools) {
+      const proposals = (await spyFor[t.criterion]?.(violations, ai)) ?? [];
+      if (proposals.length > 0) grouped.set(t.criterion, proposals);
+    }
+    return grouped;
+  },
   // The action's `scanAll` wrapper concatenates these onto core's scanSource
   // output only when the `markdown`/`sensory` input is set.
   scanMarkdown: (...a: unknown[]) => h.scanMarkdown(...a),
