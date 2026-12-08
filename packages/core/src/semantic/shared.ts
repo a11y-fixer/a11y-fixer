@@ -133,3 +133,38 @@ export function gatedConfidence(selfReported: number, veto: VetoResult): number 
   if (veto.vetoed) return 0;
   return Math.min(clamp01(selfReported), SEMANTIC_MAX_CONFIDENCE);
 }
+
+/**
+ * The shared veto-floor skeleton every semantic criterion runs, in one place so
+ * `altTextVeto`, `linkNameVeto`, and `sensoryCharacteristicsVeto` stay byte-for-byte
+ * identical in shape and can never drift. The five steps, in order:
+ *   1. empty-context     — the model had no surrounding context to work from;
+ *   2. degenerate-output — the value is empty / overlong / a refusal / hedge /
+ *                          echoed JSX / echoed markup / a pasted URL ({@link isDegenerate});
+ *   3. contentVeto       — the criterion's own "still says nothing" check (alt/link
+ *                          low-signal, sensory still-sensory); returns its reason or null;
+ *   4. derivationVeto    — the optional "only echoes the source" check (alt filename-only,
+ *                          link href-only); returns its reason or null; sensory omits it;
+ *   5. NO_VETO.
+ * One-way: it can only lower confidence, never raise it. Each `spec` callback is
+ * pure and must stay ReDoS-safe (set lookups / literal substring / `\b` anchors).
+ */
+export function semanticFloor(
+  value: string,
+  context: string,
+  spec: {
+    maxLength: number;
+    contentVeto: (value: string) => VetoReason | null;
+    derivationVeto?: (value: string) => VetoReason | null;
+  },
+): VetoResult {
+  if (!context.trim()) return { vetoed: true, reason: 'empty-context' };
+  if (isDegenerate(value, spec.maxLength)) return { vetoed: true, reason: 'degenerate-output' };
+  const content = spec.contentVeto(value);
+  if (content) return { vetoed: true, reason: content };
+  if (spec.derivationVeto) {
+    const derived = spec.derivationVeto(value);
+    if (derived) return { vetoed: true, reason: derived };
+  }
+  return NO_VETO;
+}

@@ -5,17 +5,28 @@
 // generic/empty link for a human to approve. It ships FACTS (the proposal + the
 // context/href the backend needs to re-judge), never a verdict — the backend
 // re-applies the deterministic veto floor and signs the `semantic` claim.
-// See docs/conformance/phase-3-next-semantic-criterion.md.
+//
+// Expressed as a `ProducerTool` over the shared semantic loop (semantic-loop.ts);
+// the loop owns the WCAG filter, source read, and flag-never-guess try/catch, and
+// this file supplies the link-specific text extraction, generic-text skip rule,
+// href derivation, and proposal assembly. See
+// docs/conformance/phase-3-next-semantic-criterion.md.
 import type { A11yViolation } from '@a11y-fixer/core';
 import { GENERIC_LINK_PATTERNS } from '@a11y-fixer/core';
-import { LINK_PURPOSE_CRITERION, type LinkNameProposal } from '@a11y-fixer/core/semantic';
+import {
+  LINK_PURPOSE_CRITERION,
+  type LinkNameProposal,
+  type LinkNameProposalDraft,
+} from '@a11y-fixer/core/semantic';
 import type { AIProvider } from '../provider/index.js';
-import { readSourceLine, type SourceLineContext } from './source-line.js';
+import {
+  defineProducerTool,
+  generateSemanticProposals,
+  type PreparedCandidate,
+  type ProposalDeps,
+} from './semantic-loop.js';
 
-export interface LinkProposalDeps {
-  /** Source-line reader (injected for tests); defaults to the real filesystem read. */
-  readLine?: (file: string, line: number) => Promise<SourceLineContext | null>;
-}
+export type { ProposalDeps as LinkProposalDeps };
 
 /**
  * Extract the link's visible text, handling BOTH HTML (`<a …>text</a>`) and
@@ -56,69 +67,63 @@ function buildLinkDiff(markup: string, currentText: string, linkText: string): s
   return `- ${markup}\n+ ${after}`;
 }
 
+interface LinkPrepared extends PreparedCandidate {
+  /** The link `href`, if any — for the href-only derivation veto. */
+  href: string | null;
+  /** The current (generic/empty) link text, for the display diff. */
+  currentText: string;
+}
+
 /**
- * Generate link-purpose proposals for every generic/empty-text (2.4.4) link with
- * a known source location. Returns `[]` when the provider is unavailable or lacks
- * the structured path — a missing key yields an honest flagged violation
- * elsewhere, never a guess. A link whose current text is NOT generic is skipped
- * (nothing to propose). The `confidence` carried is the model's UNTRUSTED
- * self-report; the backend re-gates it with the shared veto floor.
+ * The link-purpose (WCAG 2.4.4) producer tool. A link whose current text is NOT
+ * generic is skipped (nothing to propose — flagged for manual review elsewhere).
+ * The model's `confidence` is UNTRUSTED; the backend re-gates it.
+ */
+export const linkNameProducerTool = defineProducerTool({
+  criterion: LINK_PURPOSE_CRITERION,
+  provider: (ai: AIProvider) => ai.proposeLinkName?.bind(ai),
+  prepare: (markup, node, source): LinkPrepared | null => {
+    const currentText = extractLinkText(markup);
+    // Only generic/empty link text is safe to rewrite; a non-generic current text
+    // is flagged for manual review elsewhere, never auto-proposed.
+    if (currentText && !GENERIC_LINK_PATTERNS.test(currentText)) return null;
+
+    const href = extractHref(markup);
+    const baseContext = source?.context
+      ? `Link element: ${source.line}\nSurrounding code:\n${source.context}`
+      : `Link element: ${node.html}`;
+    const context = [
+      baseContext,
+      `Current link text: ${currentText || '(empty)'}`,
+      href ? `Link href: ${href}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return { context, href, currentText };
+  },
+  assemble: (node, markup, draft: LinkNameProposalDraft, prep): LinkNameProposal => ({
+    criterion: LINK_PURPOSE_CRITERION,
+    path: node.sourceFile!,
+    locator: `line:${node.sourceLine!}`,
+    linkText: draft.linkText,
+    confidence: draft.confidence,
+    rationale: draft.rationale,
+    context: prep.context,
+    href: prep.href,
+    diff: buildLinkDiff(markup, prep.currentText, draft.linkText),
+  }),
+});
+
+/**
+ * Generate link-purpose proposals for every generic/empty-text (2.4.4) link with a
+ * known source location. Back-compat single-criterion wrapper over the semantic
+ * loop; returns `[]` when the provider is unavailable or lacks the structured path.
  */
 export async function generateLinkNameProposals(
   violations: readonly A11yViolation[],
   aiProvider: AIProvider,
-  deps: LinkProposalDeps = {},
+  deps: ProposalDeps = {},
 ): Promise<LinkNameProposal[]> {
-  if (!aiProvider.available() || !aiProvider.proposeLinkName) return [];
-  const readLine = deps.readLine ?? readSourceLine;
-  const proposals: LinkNameProposal[] = [];
-
-  for (const v of violations) {
-    if (v.wcagId !== LINK_PURPOSE_CRITERION) continue;
-    for (const node of v.nodes) {
-      // No source location → can't propose a concrete source change; skip.
-      if (!node.sourceFile || !node.sourceLine) continue;
-
-      const source = await readLine(node.sourceFile, node.sourceLine);
-      const markup = source?.line ?? node.html;
-      const currentText = extractLinkText(markup);
-
-      // Only generic/empty link text is safe to rewrite; a non-generic current
-      // text is flagged for manual review elsewhere, never auto-proposed.
-      if (currentText && !GENERIC_LINK_PATTERNS.test(currentText)) continue;
-
-      const href = extractHref(markup);
-      const baseContext = source?.context
-        ? `Link element: ${source.line}\nSurrounding code:\n${source.context}`
-        : `Link element: ${node.html}`;
-      const context = [
-        baseContext,
-        `Current link text: ${currentText || '(empty)'}`,
-        href ? `Link href: ${href}` : null,
-      ]
-        .filter(Boolean)
-        .join('\n');
-
-      let draft;
-      try {
-        draft = await aiProvider.proposeLinkName(context);
-      } catch {
-        continue; // provider error → no proposal (flag, never guess)
-      }
-
-      proposals.push({
-        criterion: LINK_PURPOSE_CRITERION,
-        path: node.sourceFile,
-        locator: `line:${node.sourceLine}`,
-        linkText: draft.linkText,
-        confidence: draft.confidence,
-        rationale: draft.rationale,
-        context,
-        href,
-        diff: buildLinkDiff(markup, currentText, draft.linkText),
-      });
-    }
-  }
-
-  return proposals;
+  const grouped = await generateSemanticProposals(violations, aiProvider, [linkNameProducerTool], deps);
+  return (grouped.get(LINK_PURPOSE_CRITERION) ?? []) as LinkNameProposal[];
 }

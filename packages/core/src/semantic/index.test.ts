@@ -1,0 +1,96 @@
+import { describe, it, expect } from 'vitest';
+import {
+  semanticVeto,
+  semanticValue,
+  semanticCriterionOf,
+  SEMANTIC_TOOLS,
+  altTextVeto,
+  linkNameVeto,
+  sensoryCharacteristicsVeto,
+  ALT_TEXT_CRITERION,
+  LINK_PURPOSE_CRITERION,
+  SENSORY_CHARACTERISTICS_CRITERION,
+  type AltTextProposal,
+  type LinkNameProposal,
+  type SensoryInstructionProposal,
+} from './index.js';
+
+const alt: AltTextProposal = {
+  criterion: ALT_TEXT_CRITERION,
+  path: 'a.tsx',
+  locator: 'line:1',
+  altText: 'A woman riding a red bicycle downhill',
+  confidence: 0.9,
+  rationale: 'r',
+  context: '<section>cycling gear</section>',
+  filename: 'hero.jpg',
+};
+
+// A legacy alt-text proposal that predates the `criterion` field.
+const legacyAlt = { ...alt, criterion: undefined } as AltTextProposal;
+
+const link: LinkNameProposal = {
+  criterion: LINK_PURPOSE_CRITERION,
+  path: 'b.tsx',
+  locator: 'line:2',
+  linkText: 'Read our 2024 accessibility report',
+  confidence: 0.9,
+  rationale: 'r',
+  context: '<a>read more</a>',
+  href: '/report',
+};
+
+const sensory: SensoryInstructionProposal = {
+  criterion: SENSORY_CHARACTERISTICS_CRITERION,
+  path: 'c.tsx',
+  locator: 'line:3',
+  instructionText: 'Press the Submit button to continue',
+  original: 'Press the button on the right',
+  confidence: 0.9,
+  rationale: 'r',
+  context: '<p>Press the button on the right</p>',
+};
+
+describe('semantic dispatch table', () => {
+  it('SEMANTIC_TOOLS covers the three governed criteria', () => {
+    expect(SEMANTIC_TOOLS.map(t => t.criterion).sort()).toEqual(['1.1.1', '1.3.3', '2.4.4']);
+  });
+
+  it('semanticCriterionOf reads the field, defaulting legacy alt-text to 1.1.1', () => {
+    expect(semanticCriterionOf(alt)).toBe('1.1.1');
+    expect(semanticCriterionOf(link)).toBe('2.4.4');
+    expect(semanticCriterionOf(sensory)).toBe('1.3.3');
+    expect(semanticCriterionOf(legacyAlt)).toBe('1.1.1');
+  });
+
+  it('semanticValue returns the criterion-specific proposed value', () => {
+    expect(semanticValue(alt)).toBe(alt.altText);
+    expect(semanticValue(link)).toBe(link.linkText);
+    expect(semanticValue(sensory)).toBe(sensory.instructionText);
+    expect(semanticValue(legacyAlt)).toBe(legacyAlt.altText);
+  });
+
+  it('semanticVeto matches the criterion-specific veto exactly (dispatch parity)', () => {
+    expect(semanticVeto(alt)).toEqual(
+      altTextVeto({ altText: alt.altText, context: alt.context, filename: alt.filename }),
+    );
+    expect(semanticVeto(link)).toEqual(
+      linkNameVeto({ linkText: link.linkText, context: link.context, href: link.href }),
+    );
+    expect(semanticVeto(sensory)).toEqual(
+      sensoryCharacteristicsVeto({ instructionText: sensory.instructionText, context: sensory.context }),
+    );
+    // Legacy alt-text (no criterion) routes to the alt-text veto, not a mis-dispatch.
+    expect(semanticVeto(legacyAlt)).toEqual(
+      altTextVeto({ altText: legacyAlt.altText, context: legacyAlt.context, filename: legacyAlt.filename }),
+    );
+  });
+
+  it('propagates a real veto reason through the dispatcher', () => {
+    // href-only: link text that only echoes the href slug.
+    const slugEcho: LinkNameProposal = { ...link, linkText: 'report', href: '/report' };
+    expect(semanticVeto(slugEcho)).toEqual({ vetoed: true, reason: 'href-only' });
+    // empty-context vetoes regardless of criterion.
+    expect(semanticVeto({ ...alt, context: '  ' })).toEqual({ vetoed: true, reason: 'empty-context' });
+  });
+});

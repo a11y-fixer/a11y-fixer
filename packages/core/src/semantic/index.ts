@@ -57,6 +57,74 @@ import type { VetoResult } from './shared.js';
  */
 export type SemanticProposal = AltTextProposal | LinkNameProposal | SensoryInstructionProposal;
 
+/**
+ * One governed semantic criterion's pure backend contract: how to recognise a
+ * proposal as this criterion's, extract its proposed value, and re-run its
+ * deterministic veto floor. This is the single source of per-criterion truth the
+ * Action's display path and the backend gate dispatch through, so neither ever
+ * branches on criterion by hand. Adding a criterion = add one entry to
+ * {@link SEMANTIC_TOOLS} (plus its `*.ts` producer); the dispatchers below need
+ * no change.
+ */
+export interface SemanticTool {
+  /** The WCAG criterion id this tool governs (e.g. `1.1.1`). */
+  criterion: string;
+  /**
+   * Does this proposal belong to this tool? Keyed on criterion AND the shape
+   * guard the legacy hand-written dispatch used, so a malformed proposal falls
+   * through to the alt-text default exactly as before.
+   */
+  matches: (p: SemanticProposal, criterion: string) => boolean;
+  /** The proposed accessible value (alt / link text / instruction). */
+  valueOf: (p: SemanticProposal) => string;
+  /** Re-run this criterion's deterministic veto floor on the proposal. */
+  veto: (p: SemanticProposal) => VetoResult;
+}
+
+/** 1.1.1 — also the back-compat default for legacy proposals with no `criterion`. */
+const ALT_TEXT_TOOL: SemanticTool = {
+  criterion: ALT_TEXT_CRITERION,
+  matches: () => true,
+  valueOf: p => (p as AltTextProposal).altText,
+  veto: p => {
+    const alt = p as AltTextProposal;
+    return altTextVeto({ altText: alt.altText, context: alt.context, filename: alt.filename });
+  },
+};
+
+const LINK_PURPOSE_TOOL: SemanticTool = {
+  criterion: LINK_PURPOSE_CRITERION,
+  matches: (p, criterion) => criterion === LINK_PURPOSE_CRITERION && 'linkText' in p,
+  valueOf: p => (p as LinkNameProposal).linkText,
+  veto: p => {
+    const link = p as LinkNameProposal;
+    return linkNameVeto({ linkText: link.linkText, context: link.context, href: link.href });
+  },
+};
+
+const SENSORY_TOOL: SemanticTool = {
+  criterion: SENSORY_CHARACTERISTICS_CRITERION,
+  matches: (p, criterion) => criterion === SENSORY_CHARACTERISTICS_CRITERION && 'instructionText' in p,
+  valueOf: p => (p as SensoryInstructionProposal).instructionText,
+  veto: p => {
+    const s = p as SensoryInstructionProposal;
+    return sensoryCharacteristicsVeto({ instructionText: s.instructionText, context: s.context });
+  },
+};
+
+/**
+ * Every governed semantic criterion, most-specific first so the alt-text default
+ * (its `matches` always passes) is only reached when no shape-specific tool claims
+ * the proposal — reproducing the legacy `if (…) … else altText` dispatch.
+ */
+export const SEMANTIC_TOOLS: readonly SemanticTool[] = [LINK_PURPOSE_TOOL, SENSORY_TOOL, ALT_TEXT_TOOL];
+
+/** The tool that governs a proposal — the first whose `matches` passes (alt-text catches all). */
+function toolFor(p: SemanticProposal): SemanticTool {
+  const criterion = semanticCriterionOf(p);
+  return SEMANTIC_TOOLS.find(t => t.matches(p, criterion)) ?? ALT_TEXT_TOOL;
+}
+
 /** The criterion a proposal governs; absent (legacy alt-text reports) ⇒ 1.1.1. */
 export function semanticCriterionOf(p: SemanticProposal): string {
   return p.criterion ?? ALT_TEXT_CRITERION;
@@ -64,20 +132,10 @@ export function semanticCriterionOf(p: SemanticProposal): string {
 
 /** Re-run the criterion's deterministic veto floor on a proposal. */
 export function semanticVeto(p: SemanticProposal): VetoResult {
-  const criterion = semanticCriterionOf(p);
-  if (criterion === LINK_PURPOSE_CRITERION && 'linkText' in p) {
-    return linkNameVeto({ linkText: p.linkText, context: p.context, href: p.href });
-  }
-  if (criterion === SENSORY_CHARACTERISTICS_CRITERION && 'instructionText' in p) {
-    return sensoryCharacteristicsVeto({ instructionText: p.instructionText, context: p.context });
-  }
-  const alt = p as AltTextProposal;
-  return altTextVeto({ altText: alt.altText, context: alt.context, filename: alt.filename });
+  return toolFor(p).veto(p);
 }
 
 /** The proposed accessible value (alt for 1.1.1, link text for 2.4.4, instruction for 1.3.3). */
 export function semanticValue(p: SemanticProposal): string {
-  if ('linkText' in p) return p.linkText;
-  if ('instructionText' in p) return p.instructionText;
-  return p.altText;
+  return toolFor(p).valueOf(p);
 }
