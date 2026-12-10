@@ -5,6 +5,7 @@ import {
   type AltTextProposal,
   type LinkNameProposal,
   type SensoryInstructionProposal,
+  type DescriptiveTextProposal,
 } from '@a11y-fixer/core/semantic';
 import {
   parseSemanticReport,
@@ -387,6 +388,77 @@ describe('parseSemanticReport — 1.3.3 sensory characteristics', () => {
       agent: 'sensory-characteristics-agent',
       agentVersion: '1',
       proposals: [{ criterion: '1.3.3', path: 'x', locator: 'y', confidence: 0.8, rationale: 'r', context: 'c' }],
+    });
+    expect(parseSemanticReport(text)?.proposals).toHaveLength(0);
+  });
+});
+
+const DESCRIPTIVE_CONTEXT = '<section>…Enterprise pricing tiers…</section>';
+
+function descriptiveProposal(over: Partial<DescriptiveTextProposal> = {}): DescriptiveTextProposal {
+  return {
+    criterion: '2.4.6',
+    path: 'app/page.tsx',
+    locator: 'line:12',
+    descriptiveText: 'Enterprise pricing plans',
+    original: 'Section',
+    confidence: 0.72,
+    rationale: 'The section lists Enterprise pricing tiers.',
+    context: DESCRIPTIVE_CONTEXT,
+    diff: '- <h2>Section</h2>\n+ <h2>Enterprise pricing plans</h2>',
+    ...over,
+  };
+}
+
+function descriptiveReport(proposals: DescriptiveTextProposal[]) {
+  return { schema: SEMANTIC_PROPOSAL_SCHEMA, agent: 'descriptive-text-agent', agentVersion: '1', proposals };
+}
+
+describe('semanticDerive — 2.4.6 headings and labels (criterion routing)', () => {
+  it('emits a semantic 2.4.6 pass claim with descriptiveText evidence', () => {
+    const derivations = deriveSemantic(descriptiveReport([descriptiveProposal()]), REPO, AT);
+    expect(derivations).toHaveLength(1);
+    const { draft, proposal } = derivations[0];
+    expect(draft.body).toMatchObject({
+      subjectKind: 'component',
+      subjectKey: componentSubjectKey(REPO, 'app/page.tsx', 'line:12'),
+      criterion: '2.4.6',
+      method: 'semantic',
+      state: 'pass',
+      level: 'AA',
+      assertedBy: 'descriptive-text-agent/1',
+    });
+    expect(draft.body.confidence).toBeCloseTo(0.72);
+    const blob = draft.evidence?.blob as { descriptiveText: string; original: string };
+    expect(blob.descriptiveText).toBe('Enterprise pricing plans');
+    expect(blob.original).toBe('Section');
+    expect(proposal.altText).toBe('Enterprise pricing plans'); // generic value field
+    expect(proposal.criterion).toBe('2.4.6');
+  });
+
+  it('declines (no claim) when the headings/labels veto floor fires', () => {
+    const empty = descriptiveProposal({ locator: 'line:1', context: '   ' }); // empty-context
+    const stillVague = descriptiveProposal({ locator: 'line:2', descriptiveText: 'Section' }); // low-signal
+    expect(semanticDerive(descriptiveReport([empty, stillVague]), REPO, AT)).toEqual([]);
+  });
+});
+
+describe('parseSemanticReport — 2.4.6 headings and labels', () => {
+  it('validates and routes a 2.4.6 proposal by its criterion field', () => {
+    const parsed = parseSemanticReport(JSON.stringify(descriptiveReport([descriptiveProposal()])));
+    expect(parsed?.proposals).toHaveLength(1);
+    const p = parsed!.proposals[0] as DescriptiveTextProposal;
+    expect(p.criterion).toBe('2.4.6');
+    expect(p.descriptiveText).toBe('Enterprise pricing plans');
+    expect(p.original).toBe('Section');
+  });
+
+  it('drops a 2.4.6 proposal missing its descriptiveText/original fields', () => {
+    const text = JSON.stringify({
+      schema: SEMANTIC_PROPOSAL_SCHEMA,
+      agent: 'descriptive-text-agent',
+      agentVersion: '1',
+      proposals: [{ criterion: '2.4.6', path: 'x', locator: 'y', confidence: 0.8, rationale: 'r', context: 'c' }],
     });
     expect(parseSemanticReport(text)?.proposals).toHaveLength(0);
   });

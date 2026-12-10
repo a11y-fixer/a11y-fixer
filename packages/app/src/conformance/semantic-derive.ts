@@ -25,6 +25,7 @@ import {
   ALT_TEXT_CRITERION,
   LINK_PURPOSE_CRITERION,
   SENSORY_CHARACTERISTICS_CRITERION,
+  DESCRIPTIVE_TEXT_CRITERION,
   SEMANTIC_PROPOSAL_SCHEMA,
   SEMANTIC_QUEUE_THRESHOLD,
   type SemanticProposal,
@@ -79,6 +80,22 @@ function parseProposal(v: unknown): SemanticProposal | null {
       path: v.path,
       locator: v.locator,
       instructionText: v.instructionText,
+      original: v.original,
+      confidence: v.confidence,
+      rationale: v.rationale,
+      context: v.context,
+      diff,
+    };
+  }
+
+  if (criterion === DESCRIPTIVE_TEXT_CRITERION) {
+    if (typeof v.descriptiveText !== 'string') return null;
+    if (typeof v.original !== 'string') return null;
+    return {
+      criterion,
+      path: v.path,
+      locator: v.locator,
+      descriptiveText: v.descriptiveText,
       original: v.original,
       confidence: v.confidence,
       rationale: v.rationale,
@@ -189,6 +206,9 @@ function evidenceBlob(proposal: SemanticProposal): Record<string, unknown> {
   }
   if ('instructionText' in proposal) {
     return { instructionText: proposal.instructionText, original: proposal.original, ...base };
+  }
+  if ('descriptiveText' in proposal) {
+    return { descriptiveText: proposal.descriptiveText, original: proposal.original, ...base };
   }
   // Alt text — keep the exact historical key order/shape for byte-identical claims.
   return { altText: proposal.altText, ...base };
