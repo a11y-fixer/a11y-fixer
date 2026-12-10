@@ -32,13 +32,21 @@ const HEADING_RE = /<h([1-6])\b[^>]*>(.*?)<\/h\1>/i;
 /** A label element on one line: `<label ...>inner</label>`. */
 const LABEL_RE = /<label\b[^>]*>(.*?)<\/label>/i;
 /**
- * A Markdown ATX heading: `## Topic`. A single greedy capture with NO trailing
- * quantifier (the optional closing `#` run is stripped in code) — overlapping
- * `\s`/`.*?`/`\s*` quantifiers would be polynomial on a run of spaces (ReDoS).
+ * A Markdown ATX heading: `## Topic`. The capture starts with `\S` so the
+ * leading-space run `[ \t]+` and the capture can never both consume the same
+ * whitespace — adjacent quantifiers over the same class are polynomial (ReDoS),
+ * which CodeQL flags. The optional trailing closing-`#` run is stripped in code.
  */
-const MD_HEADING_RE = /^[ \t]{0,3}#{1,6}[ \t]+(.+)$/;
-/** Trailing ATX closing sequence (`## Title ##`). Disjoint classes → ReDoS-safe. */
-const MD_CLOSING_HASHES_RE = /[ \t]+#+[ \t]*$/;
+const MD_HEADING_RE = /^[ \t]{0,3}#{1,6}[ \t]+(\S.*)$/;
+/** Trailing whitespace — single quantifier, anchored: linear, ReDoS-safe. */
+const TRAILING_WS_RE = /[ \t]+$/;
+/**
+ * An ATX closing sequence: a single space/tab followed by a run of `#` at EOL
+ * (`## Title ##`). The leading `[ \t]` is one literal char (not quantified) and
+ * `#+` is the only quantifier, over a disjoint class — no ambiguous adjacency, so
+ * it is linear (ReDoS-safe). Requires the space, so a heading like `C#` is kept.
+ */
+const ATX_CLOSING_RE = /[ \t]#+$/;
 
 /**
  * Extract a heading/label's inner text from one line when it is PRESENT, carries
@@ -56,7 +64,15 @@ export function detectVagueHeading(line: string): string | null {
   }
   const md = MD_HEADING_RE.exec(line);
   if (md) {
-    const text = md[1].replace(MD_CLOSING_HASHES_RE, '').trim();
+    // Drop trailing whitespace, then an optional ATX closing sequence
+    // (`## Title ##` → `Title`). Both regexes use single, anchored quantifiers
+    // over disjoint classes — no ambiguous adjacency, so each pass is linear
+    // (ReDoS-safe). ATX_CLOSING_RE requires a space before the `#` run, so a
+    // heading like `C#` is preserved.
+    const text = md[1]
+      .replace(TRAILING_WS_RE, '')
+      .replace(ATX_CLOSING_RE, '')
+      .trim();
     return text && isVague(text) ? text : null;
   }
   return null;
