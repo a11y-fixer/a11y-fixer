@@ -45,6 +45,9 @@ import { MetaRefreshNoExceptionsFixer } from './rule-based/meta-refresh-no-excep
 import { AvoidInlineSpacingFixer } from './rule-based/avoid-inline-spacing.js';
 import { AccesskeysFixer } from './rule-based/accesskeys.js';
 import { BypassBlocksFixer } from './rule-based/bypass-blocks.js';
+import { AutocompleteValidFixer } from './rule-based/autocomplete-valid.js';
+import { FrameTitleUniqueFixer } from './rule-based/frame-title-unique.js';
+import { EmptyHeadingFixer } from './rule-based/empty-heading.js';
 
 /** WCAG ids whose ESLint rules eslint-plugin-jsx-a11y can auto-fix with --fix. */
 const ESLINT_FIXABLE_WCAG_IDS = ['3.1.1', '4.1.2', '1.3.1', '2.4.6', '2.4.4'];
@@ -122,6 +125,14 @@ export function registerCoreFixers(
   registry.register(new AvoidInlineSpacingFixer(rootDir));
   registry.register(new AccesskeysFixer(rootDir));
   registry.register(new BypassBlocksFixer(rootDir));
+  // Batch 5 — close detect-only gaps with deterministic fixers. Each is id-keyed
+  // on a unique axe rule id (`autocomplete-valid`, `frame-title-unique`,
+  // `empty-heading`), so position among the core fixers is free. In the AI path
+  // an AI fixer registered earlier may claim a shared axe id first; these run in
+  // the open-source (no-AI) path and for the mechanical cases AI declines.
+  registry.register(new AutocompleteValidFixer(rootDir));
+  registry.register(new FrameTitleUniqueFixer(rootDir));
+  registry.register(new EmptyHeadingFixer(rootDir));
 
   for (const wcagId of ESLINT_FIXABLE_WCAG_IDS) {
     registry.register(new EslintFixer(wcagId, rootDir));
