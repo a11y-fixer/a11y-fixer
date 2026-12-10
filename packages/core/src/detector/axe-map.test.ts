@@ -37,4 +37,29 @@ describe('toWcagId', () => {
       expect(wcag, rule).toMatch(/^\d+\.\d+\.\d+$/);
     }
   });
+
+  // Detection-only expansion: these axe rules run in the default ruleset and
+  // now carry a WCAG id, surfacing three criteria (2.5.3, 3.3.2, 2.5.8) that
+  // the tool previously detected under raw axe ids and never counted as covered.
+  it('maps default-on axe rules that widen criterion coverage', () => {
+    const expected: Record<string, string> = {
+      'label-content-name-mismatch': '2.5.3',
+      'form-field-multiple-labels': '3.3.2',
+      'target-size': '2.5.8',
+      'select-name': '4.1.2',
+      'svg-img-alt': '1.1.1',
+      'th-has-data-cells': '1.3.1',
+    };
+    for (const [rule, wcag] of Object.entries(expected)) {
+      expect(toWcagId(rule), rule).toBe(wcag);
+    }
+  });
+
+  // Honesty guard: experimental axe rules are NOT run by default, so they must
+  // stay unmapped — mapping them would claim coverage the scan never produces.
+  it('does not map experimental rules the default scan never runs', () => {
+    for (const rule of ['css-orientation-lock', 'p-as-heading', 'table-fake-caption', 'td-has-header']) {
+      expect(toWcagId(rule), rule).toBe(rule);
+    }
+  });
 });
