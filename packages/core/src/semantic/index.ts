@@ -40,6 +40,18 @@ export type {
   SensoryInstructionProposal,
 } from './sensory-characteristics.js';
 
+// 2.4.6 headings and labels.
+export {
+  DESCRIPTIVE_TEXT_CRITERION,
+  descriptiveTextVeto,
+  isVague,
+  VAGUE_WORDS,
+} from './descriptive-text.js';
+export type {
+  DescriptiveTextProposalDraft,
+  DescriptiveTextProposal,
+} from './descriptive-text.js';
+
 import { ALT_TEXT_CRITERION, altTextVeto, type AltTextProposal } from './alt-text.js';
 import { LINK_PURPOSE_CRITERION, linkNameVeto, type LinkNameProposal } from './link-purpose.js';
 import {
@@ -47,6 +59,11 @@ import {
   sensoryCharacteristicsVeto,
   type SensoryInstructionProposal,
 } from './sensory-characteristics.js';
+import {
+  DESCRIPTIVE_TEXT_CRITERION,
+  descriptiveTextVeto,
+  type DescriptiveTextProposal,
+} from './descriptive-text.js';
 import type { VetoResult } from './shared.js';
 
 /**
@@ -55,7 +72,11 @@ import type { VetoResult } from './shared.js';
  * route each to the right veto floor and proposed-value extractor so the Action's
  * display path and the backend gate never branch on criterion by hand.
  */
-export type SemanticProposal = AltTextProposal | LinkNameProposal | SensoryInstructionProposal;
+export type SemanticProposal =
+  | AltTextProposal
+  | LinkNameProposal
+  | SensoryInstructionProposal
+  | DescriptiveTextProposal;
 
 /**
  * One governed semantic criterion's pure backend contract: how to recognise a
@@ -112,12 +133,27 @@ const SENSORY_TOOL: SemanticTool = {
   },
 };
 
+const DESCRIPTIVE_TEXT_TOOL: SemanticTool = {
+  criterion: DESCRIPTIVE_TEXT_CRITERION,
+  matches: (p, criterion) => criterion === DESCRIPTIVE_TEXT_CRITERION && 'descriptiveText' in p,
+  valueOf: p => (p as DescriptiveTextProposal).descriptiveText,
+  veto: p => {
+    const d = p as DescriptiveTextProposal;
+    return descriptiveTextVeto({ descriptiveText: d.descriptiveText, context: d.context });
+  },
+};
+
 /**
  * Every governed semantic criterion, most-specific first so the alt-text default
  * (its `matches` always passes) is only reached when no shape-specific tool claims
  * the proposal — reproducing the legacy `if (…) … else altText` dispatch.
  */
-export const SEMANTIC_TOOLS: readonly SemanticTool[] = [LINK_PURPOSE_TOOL, SENSORY_TOOL, ALT_TEXT_TOOL];
+export const SEMANTIC_TOOLS: readonly SemanticTool[] = [
+  LINK_PURPOSE_TOOL,
+  SENSORY_TOOL,
+  DESCRIPTIVE_TEXT_TOOL,
+  ALT_TEXT_TOOL,
+];
 
 /** The tool that governs a proposal — the first whose `matches` passes (alt-text catches all). */
 function toolFor(p: SemanticProposal): SemanticTool {

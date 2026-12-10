@@ -2,6 +2,7 @@ import type {
   AltTextProposalDraft,
   LinkNameProposalDraft,
   SensoryInstructionProposalDraft,
+  DescriptiveTextProposalDraft,
 } from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 import {
@@ -95,6 +96,19 @@ export class LearningProvider implements AIProvider {
       throw new Error('LearningProvider: delegate does not support proposeSensoryInstruction.');
     }
     return this.delegate.proposeSensoryInstruction(context);
+  }
+
+  /**
+   * Structured headings-and-labels proposal (WCAG 2.4.6). There is no house-style
+   * example bucket for heading/label rewrites yet, so the context is forwarded
+   * unenriched; the proposal still rides the same trust model. Throws if the
+   * underlying provider has no structured path.
+   */
+  async proposeDescriptiveText(context: string): Promise<DescriptiveTextProposalDraft> {
+    if (!this.delegate.proposeDescriptiveText) {
+      throw new Error('LearningProvider: delegate does not support proposeDescriptiveText.');
+    }
+    return this.delegate.proposeDescriptiveText(context);
   }
 
   /** Generations observed so far this run, for correlation with verified fixes. */

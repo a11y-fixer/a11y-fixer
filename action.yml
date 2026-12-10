@@ -60,6 +60,10 @@ inputs:
     description: 'Also flag instructions that rely solely on sensory characteristics (WCAG 1.3.3): visible prose in .html/.md files that points at a UI target by shape, color, size, or visual position with no label ("click the green button on the right"). With an AI key, emits confidence-scored reworded-instruction PROPOSALS to the approval queue (a separate "a11y-fixer-semantic" Check Run); never auto-applied. Conservative detector (low false-positive). Static source only (not honored with url).'
     required: false
     default: 'false'
+  descriptive:
+    description: 'Also flag vague headings and labels (WCAG 2.4.6): a heading or <label> in .html/.jsx/.tsx/.md files that is PRESENT but names no topic or purpose ("Section", "More", "Info", "Untitled"). With an AI key, emits confidence-scored descriptive-heading/label PROPOSALS to the approval queue (a separate "a11y-fixer-semantic" Check Run); never auto-applied. Conservative detector (low false-positive). Static source only (not honored with url).'
+    required: false
+    default: 'false'
   base-branch:
     description: 'Base branch for the fix-mode PR (default: main)'
     required: false

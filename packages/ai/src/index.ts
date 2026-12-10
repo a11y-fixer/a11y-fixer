@@ -52,6 +52,7 @@ export { buildFullRegistry } from './fixers/registry.js';
 export { generateAltTextProposals } from './fixers/alt-text-proposal.js';
 export { generateLinkNameProposals } from './fixers/link-name-proposal.js';
 export { generateSensoryInstructionProposals } from './fixers/sensory-characteristics-proposal.js';
+export { generateDescriptiveTextProposals } from './fixers/descriptive-text-proposal.js';
 // The Phase 3 semantic agent loop: the table-driven generalization of the three
 // generators above, plus the registry of governed producer tools the Action fans out.
 export { generateSemanticProposals } from './fixers/semantic-loop.js';
@@ -68,4 +69,4 @@ export type { PdfProposalOptions } from './pdf/proposals.js';
 export { PdfFigureAltRemediator, PdfLinkNameRemediator } from './pdf/remediators.js';
 export { buildFullPdfRegistry } from './pdf/registry.js';
 
-export { scanMarkdown, scanSensoryInstructions } from '@a11y-fixer/core';
+export { scanMarkdown, scanSensoryInstructions, scanVagueHeadings } from '@a11y-fixer/core';
