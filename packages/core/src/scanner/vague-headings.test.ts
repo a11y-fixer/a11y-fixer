@@ -19,6 +19,11 @@ describe('detectVagueHeading', () => {
     expect(detectVagueHeading('# Untitled')).toBe('Untitled');
   });
 
+  it('strips a trailing ATX closing-hash sequence', () => {
+    expect(detectVagueHeading('## Section ##')).toBe('Section');
+    expect(detectVagueHeading('## Pricing plans ##')).toBeNull(); // descriptive, still not flagged
+  });
+
   it('passes a descriptive heading', () => {
     expect(detectVagueHeading('<h2>Shipping address</h2>')).toBeNull();
     expect(detectVagueHeading('## Pricing plans')).toBeNull();

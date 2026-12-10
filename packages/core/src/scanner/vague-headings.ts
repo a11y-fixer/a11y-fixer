@@ -31,8 +31,14 @@ export const VAGUE_HEADING_RULE = 'vague-heading-label';
 const HEADING_RE = /<h([1-6])\b[^>]*>(.*?)<\/h\1>/i;
 /** A label element on one line: `<label ...>inner</label>`. */
 const LABEL_RE = /<label\b[^>]*>(.*?)<\/label>/i;
-/** A Markdown ATX heading: `## Topic` (optional trailing `#`). */
-const MD_HEADING_RE = /^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$/;
+/**
+ * A Markdown ATX heading: `## Topic`. A single greedy capture with NO trailing
+ * quantifier (the optional closing `#` run is stripped in code) — overlapping
+ * `\s`/`.*?`/`\s*` quantifiers would be polynomial on a run of spaces (ReDoS).
+ */
+const MD_HEADING_RE = /^[ \t]{0,3}#{1,6}[ \t]+(.+)$/;
+/** Trailing ATX closing sequence (`## Title ##`). Disjoint classes → ReDoS-safe. */
+const MD_CLOSING_HASHES_RE = /[ \t]+#+[ \t]*$/;
 
 /**
  * Extract a heading/label's inner text from one line when it is PRESENT, carries
@@ -50,7 +56,7 @@ export function detectVagueHeading(line: string): string | null {
   }
   const md = MD_HEADING_RE.exec(line);
   if (md) {
-    const text = md[1].trim();
+    const text = md[1].replace(MD_CLOSING_HASHES_RE, '').trim();
     return text && isVague(text) ? text : null;
   }
   return null;
