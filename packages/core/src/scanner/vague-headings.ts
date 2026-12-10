@@ -38,15 +38,29 @@ const LABEL_RE = /<label\b[^>]*>(.*?)<\/label>/i;
  * which CodeQL flags. The optional trailing closing-`#` run is stripped in code.
  */
 const MD_HEADING_RE = /^[ \t]{0,3}#{1,6}[ \t]+(\S.*)$/;
-/** Trailing whitespace — single quantifier, anchored: linear, ReDoS-safe. */
-const TRAILING_WS_RE = /[ \t]+$/;
+
+const HASH = 0x23; // '#'
+const SPACE = 0x20; // ' '
+const TAB = 0x09; // '\t'
+
 /**
- * An ATX closing sequence: a single space/tab followed by a run of `#` at EOL
- * (`## Title ##`). The leading `[ \t]` is one literal char (not quantified) and
- * `#+` is the only quantifier, over a disjoint class — no ambiguous adjacency, so
- * it is linear (ReDoS-safe). Requires the space, so a heading like `C#` is kept.
+ * Strip an optional ATX closing sequence from a heading's text (`Title ##` →
+ * `Title`), then trailing whitespace. Done with string scans, NOT regex: a
+ * trailing-anchored quantifier like `/[ \t]+$/` or `/#+$/` is polynomial (its
+ * `+` is retried from every start position when the anchor fails), which CodeQL
+ * flags as js/polynomial-redos. A closing run counts only when a space/tab
+ * precedes it, so a heading like `C#` is preserved.
  */
-const ATX_CLOSING_RE = /[ \t]#+$/;
+function stripAtxClosing(raw: string): string {
+  const text = raw.trimEnd();
+  let end = text.length;
+  while (end > 0 && text.charCodeAt(end - 1) === HASH) end--;
+  if (end < text.length && end > 0) {
+    const before = text.charCodeAt(end - 1);
+    if (before === SPACE || before === TAB) return text.slice(0, end).trimEnd();
+  }
+  return text;
+}
 
 /**
  * Extract a heading/label's inner text from one line when it is PRESENT, carries
@@ -64,15 +78,7 @@ export function detectVagueHeading(line: string): string | null {
   }
   const md = MD_HEADING_RE.exec(line);
   if (md) {
-    // Drop trailing whitespace, then an optional ATX closing sequence
-    // (`## Title ##` → `Title`). Both regexes use single, anchored quantifiers
-    // over disjoint classes — no ambiguous adjacency, so each pass is linear
-    // (ReDoS-safe). ATX_CLOSING_RE requires a space before the `#` run, so a
-    // heading like `C#` is preserved.
-    const text = md[1]
-      .replace(TRAILING_WS_RE, '')
-      .replace(ATX_CLOSING_RE, '')
-      .trim();
+    const text = stripAtxClosing(md[1]).trim();
     return text && isVague(text) ? text : null;
   }
   return null;
