@@ -64,6 +64,41 @@ export const AXE_WCAG_MAP: Record<string, string> = {
   'accesskeys': '2.1.1',
   'bypass': '2.4.1',
   'skip-link': '2.4.1',
+
+  // Detection-only expansion: axe-core runs these WCAG A/AA rules in its default
+  // ruleset, but without an entry here their violations fell through to the raw
+  // axe id (see `toWcagId`) and did not count toward catalog coverage. Mapping
+  // them reports the real WCAG id and surfaces the criterion in the conformance
+  // record. Rules with no deterministic fixer land as human-flagged (honest).
+  // axe's own `wcagNNN` tag is used as the primary criterion for each.
+  // Experimental rules (css-orientation-lock, p-as-heading, table-fake-caption,
+  // td-has-header) are intentionally omitted: axe does not run them by default,
+  // so claiming coverage for them would be dishonest.
+  'area-alt': '2.4.4',
+  'object-alt': '1.1.1',
+  'role-img-alt': '1.1.1',
+  'svg-img-alt': '1.1.1',
+  'aria-meter-name': '1.1.1',
+  'aria-progressbar-name': '1.1.1',
+  'aria-command-name': '4.1.2',
+  'aria-input-field-name': '4.1.2',
+  'aria-toggle-field-name': '4.1.2',
+  'aria-tooltip-name': '4.1.2',
+  'aria-tab-name': '4.1.2',
+  'aria-braille-equivalent': '4.1.2',
+  'aria-required-attr': '4.1.2',
+  'input-button-name': '4.1.2',
+  'select-name': '4.1.2',
+  'summary-name': '4.1.2',
+  'nested-interactive': '4.1.2',
+  'duplicate-id-aria': '4.1.2',
+  'aria-required-children': '1.3.1',
+  'aria-required-parent': '1.3.1',
+  'th-has-data-cells': '1.3.1',
+  'frame-focusable-content': '2.1.1',
+  'form-field-multiple-labels': '3.3.2',
+  'label-content-name-mismatch': '2.5.3',
+  'target-size': '2.5.8',
 };
 
 export function toWcagId(axeRuleId: string): string {
