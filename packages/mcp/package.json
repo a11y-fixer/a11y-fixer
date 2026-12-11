@@ -39,15 +39,15 @@
   "dependencies": {
     "@a11y-fixer/core": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "zod": "^3.25.1"
+    "zod": "^4.6.7"
   },
   "optionalDependencies": {
     "@a11y-fixer/ai": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^26.6.7",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
