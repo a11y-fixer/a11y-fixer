@@ -1,9 +1,11 @@
-export const id = 707;
-export const ids = [707];
-export const modules = {
+import * as __WEBPACK_EXTERNAL_MODULE_puppeteer_core_4df23809__ from "puppeteer-core";
+import { homedir as __WEBPACK_EXTERNAL_MODULE_node_os_e12349cb_homedir__ } from "node:os";
+export const __webpack_esm_id__ = 292;
+export const __webpack_esm_ids__ = [292,856];
+export const __webpack_esm_modules__ = {
 
-/***/ 20823:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 10480
+(module, __unused_webpack_exports, __webpack_require__) {
 
 var __webpack_unused_export__;
 // @ts-check
@@ -470,18 +472,33 @@ __webpack_unused_export__ = function lilconfigSync(name, options) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 81507:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 8856
+(module) {
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   D: () => (/* binding */ getConfiguration)
-/* harmony export */ });
-/* unused harmony export getBrowserSetting */
-/* harmony import */ var node_os__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(48161);
-/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(76760);
-/* harmony import */ var lilconfig__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(20823);
+module.exports = __WEBPACK_EXTERNAL_MODULE_puppeteer_core_4df23809__;
+
+/***/ },
+
+/***/ 49823
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  D: () => (/* binding */ getConfiguration)
+});
+
+// UNUSED EXPORTS: getBrowserSetting
+
+;// external "node:os"
+
+// EXTERNAL MODULE: external "node:path"
+var external_node_path_ = __webpack_require__(75663);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/lilconfig@3.1.5/node_modules/lilconfig/src/index.js
+var src = __webpack_require__(10480);
+;// ../../node_modules/.pnpm/puppeteer@26.3.0_yauzl@2.10.0/node_modules/puppeteer/lib/puppeteer/getConfiguration.js
 /**
  * @license
  * Copyright 2023 Google Inc.
@@ -568,7 +585,7 @@ function getBrowserSetting(browser, configuration, defaultConfig = {}) {
  * @internal
  */
 const getConfiguration = async () => {
-    const result = await (0,lilconfig__WEBPACK_IMPORTED_MODULE_2__/* .lilconfig */ ._U)('puppeteer', {
+    const result = await (0,src/* lilconfig */._U)('puppeteer', {
         searchPlaces: [
             'package.json',
             '.config/puppeteer.config.cjs',
@@ -607,7 +624,7 @@ const getConfiguration = async () => {
     configuration.cacheDirectory =
         process.env['PUPPETEER_CACHE_DIR'] ??
             configuration.cacheDirectory ??
-            (0,node_path__WEBPACK_IMPORTED_MODULE_1__.join)((0,node_os__WEBPACK_IMPORTED_MODULE_0__.homedir)(), '.cache', 'puppeteer');
+            (0,external_node_path_.join)(__WEBPACK_EXTERNAL_MODULE_node_os_e12349cb_homedir__(), '.cache', 'puppeteer');
     configuration.temporaryDirectory =
         process.env['PUPPETEER_TMP_DIR'] ?? configuration.temporaryDirectory;
     configuration.experiments ??= {};
@@ -615,10 +632,10 @@ const getConfiguration = async () => {
 };
 //# sourceMappingURL=getConfiguration.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 18707:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 43292
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -634,7 +651,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (unknown) */ var __WEBPACK_REEXPORT_OBJECT__ = {};
 /* harmony reexport (unknown) */ for(const __WEBPACK_IMPORT_KEY__ in puppeteer_core__WEBPACK_IMPORTED_MODULE_0__) if(["default","connect","defaultArgs","executablePath","launch","trimCache","setFollowSymlinks"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) __WEBPACK_REEXPORT_OBJECT__[__WEBPACK_IMPORT_KEY__] = () => puppeteer_core__WEBPACK_IMPORTED_MODULE_0__[__WEBPACK_IMPORT_KEY__]
 /* harmony reexport (unknown) */ __webpack_require__.d(__webpack_exports__, __WEBPACK_REEXPORT_OBJECT__);
-/* harmony import */ var _getConfiguration_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(81507);
+/* harmony import */ var _getConfiguration_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(49823);
 /**
  * @license
  * Copyright 2017 Google Inc.
@@ -679,6 +696,6 @@ setFollowSymlinks, } = puppeteer;
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (puppeteer);
 //# sourceMappingURL=puppeteer.js.map
 
-/***/ })
+/***/ }
 
 };

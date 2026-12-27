@@ -1,72 +1,685 @@
-export const id = 731;
-export const ids = [731];
-export const modules = {
+export const __webpack_esm_id__ = 872;
+export const __webpack_esm_ids__ = [872];
+export const __webpack_esm_modules__ = {
 
-/***/ 98731:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 89872
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   createGoogleGenerativeAI: () => (/* binding */ createGoogle)
 /* harmony export */ });
-/* unused harmony exports Experimental_GoogleRealtimeModel, Experimental_GoogleSpeechTranslationModel, Experimental_GoogleTranslationModel, GoogleTranscriptionModel, VERSION, createGoogle, google */
-/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(28472);
-/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(23428);
-/* harmony import */ var _ai_sdk_provider_utils_experimental_extraction__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(21523);
-/* harmony import */ var _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(30647);
-/* harmony import */ var zod_v4__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3726);
+/* unused harmony exports Experimental_GoogleInteractionsRealtimeModel, Experimental_GoogleRealtimeModel, Experimental_GoogleSpeechTranslationModel, Experimental_GoogleTranslationModel, GoogleSpeechTranslationModel, GoogleTranscriptionModel, VERSION, createGoogle, google, googleModelCapabilities */
+/* unused harmony import specifier */ var getModelCapabilities;
+/* harmony import */ var _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(67571);
+/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1916);
+/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(66311);
+/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(33467);
+/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(97061);
+/* harmony import */ var zod_v4__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(51491);
+/* harmony import */ var _ai_sdk_provider_utils_experimental_extraction__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(3062);
 
 
 
 
+//#region src/get-model-path.ts
+function getModelPath(modelId) {
+	return modelId.includes("/") ? modelId : `models/${modelId}`;
+}
+//#endregion
+//#region src/get-realtime-base-url.ts
+/**
+* Returns the base URL for Live API (WebSocket) endpoints, stripping a
+* trailing `/v1beta` or `/v1alpha` API version segment: Live API paths carry
+* their own version and are not nested under it.
+*/
+function getRealtimeBaseURL(baseURL) {
+	const url = new URL(baseURL);
+	const pathSegments = url.pathname.split("/");
+	const version = pathSegments.at(-1);
+	if (version === "v1beta" || version === "v1alpha") {
+		pathSegments.pop();
+		url.pathname = pathSegments.join("/") || "/";
+	}
+	return url;
+}
+/**
+* Builds a `wss://` Live API WebSocket URL for the given bidi service path
+* (e.g. `google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent`).
+*/
+function getRealtimeWebSocketURL(baseURL, webSocketPath) {
+	const url = getRealtimeBaseURL(baseURL);
+	url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+	url.pathname = `${url.pathname.replace(/\/$/, "")}/ws/${webSocketPath}`;
+	return url;
+}
+//#endregion
+//#region src/speech-translation/google-speech-translation-model-options.ts
+const googleSpeechTranslationModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ 
+/**
+* Whether input audio already in the target language should be echoed
+* instead of producing silence.
+*/
+echoTargetLanguage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional() })));
+//#endregion
+//#region src/speech-translation/google-speech-translation-model.ts
+const liveWebSocketPath$1 = "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+/**
+* After the input audio has ended, finish after this much trailing output
+* silence. Live Translation is continuous and does not emit turnComplete.
+*/
+const defaultFinishGraceMs$1 = 1e3;
+const googleLiveOutputAudioRate = 24e3;
+const pcm16SilenceAmplitudeThreshold = 128;
+function getLiveWebSocketURL$1(baseURL, apiKey) {
+	const url = getRealtimeWebSocketURL(baseURL, liveWebSocketPath$1);
+	url.searchParams.set("key", apiKey);
+	return url;
+}
+var GoogleSpeechTranslationModel = class GoogleSpeechTranslationModel {
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.w)({
+			modelId: model.modelId,
+			config: model.config
+		});
+	}
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_DESERIALIZE */ .C](options) {
+		return new GoogleSpeechTranslationModel(options.modelId, options.config);
+	}
+	get provider() {
+		return this.config.provider;
+	}
+	constructor(modelId, config) {
+		this.specificationVersion = "v4";
+		this.modelId = modelId;
+		this.config = config;
+	}
+	async doStream(options) {
+		if (options.targetLanguage == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+			argument: "targetLanguage",
+			message: `targetLanguage is required for translation model '${this.modelId}'.`
+		});
+		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
+		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
+			provider: "google",
+			providerOptions: options.providerOptions,
+			schema: googleSpeechTranslationModelOptions
+		});
+		const warnings = [];
+		validateGoogleSpeechTranslationInputAudioFormat(options.inputAudioFormat);
+		if (options.sourceLanguage != null) warnings.push({
+			type: "unsupported",
+			feature: "sourceLanguage",
+			details: "The Gemini Live translation API auto-detects the source language and does not accept a source language."
+		});
+		if (options.outputAudioFormat != null) warnings.push({
+			type: "unsupported",
+			feature: "outputAudioFormat",
+			details: "The Gemini Live API always outputs 24kHz 16-bit PCM audio and does not accept an output audio format."
+		});
+		const headers = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers), options.headers);
+		let apiKey;
+		for (const [key, value] of Object.entries(headers)) if (key.toLowerCase() === "x-goog-api-key" && value != null) apiKey = value;
+		if (apiKey == null) throw new Error("Google Generative AI API key is required for streaming translation.");
+		const webSocketHeaders = Object.fromEntries(Object.entries(headers).filter(([key]) => key.toLowerCase() !== "x-goog-api-key"));
+		const setup = buildGoogleLiveSpeechTranslationSetup({
+			modelId: this.modelId,
+			targetLanguage: options.targetLanguage,
+			providerOptions: googleOptions
+		});
+		return {
+			request: { body: setup },
+			response: {
+				timestamp: currentDate,
+				modelId: this.modelId
+			},
+			stream: createGoogleLiveSpeechTranslationStream({
+				webSocket: this.config.webSocket,
+				url: getLiveWebSocketURL$1(this.config.baseURL, apiKey),
+				headers: webSocketHeaders,
+				setup,
+				inputAudioRate: options.inputAudioFormat.rate ?? 16e3,
+				finishGraceMs: this.config._internal?.finishGraceMs ?? defaultFinishGraceMs$1,
+				warnings,
+				audio: options.audio,
+				abortSignal: options.abortSignal,
+				includeRawChunks: options.includeRawChunks
+			})
+		};
+	}
+};
+function createGoogleLiveSpeechTranslationStream({ webSocket, url, headers, setup, inputAudioRate, finishGraceMs, warnings, audio, abortSignal, includeRawChunks }) {
+	let finished = false;
+	let cleanup = () => {};
+	return new ReadableStream({
+		start: (controller) => {
+			let audioReader;
+			let connection;
+			let resolveSetupComplete;
+			const setupComplete = new Promise((resolve) => {
+				resolveSetupComplete = resolve;
+			});
+			let turnCounter = 0;
+			let sourceText = "";
+			let sourceTurnBuffer = "";
+			let translationText = "";
+			let translationTurnBuffer = "";
+			let audioEnded = false;
+			let usage;
+			let openTurn = false;
+			let sawTurnComplete = false;
+			let trailingSilenceMs = 0;
+			let finishTimer;
+			const itemId = () => `google-item-${turnCounter}`;
+			const cancelPendingFinish = () => {
+				if (finishTimer != null) {
+					clearTimeout(finishTimer);
+					finishTimer = void 0;
+				}
+			};
+			const schedulePendingFinish = () => {
+				if (finished || finishTimer != null) return;
+				finishTimer = setTimeout(() => {
+					finishTimer = void 0;
+					finish();
+				}, finishGraceMs);
+			};
+			const onTurnActivity = () => {
+				openTurn = true;
+				trailingSilenceMs = 0;
+				cancelPendingFinish();
+			};
+			cleanup = (closeCode) => {
+				cancelPendingFinish();
+				if (audioReader != null) audioReader.cancel().catch(() => {});
+				else audio.cancel().catch(() => {});
+				connection?.close(closeCode);
+			};
+			const finishWithError = (error) => {
+				if (finished) return;
+				finished = true;
+				cleanup();
+				controller.error(error);
+			};
+			const finish = () => {
+				if (finished) return;
+				if (sourceTurnBuffer !== "" || translationTurnBuffer !== "") completeTurn();
+				finished = true;
+				controller.enqueue({
+					type: "finish",
+					sourceText,
+					outputText: translationText,
+					usage
+				});
+				controller.close();
+				cleanup(1e3);
+			};
+			const completeTurn = () => {
+				if (sourceTurnBuffer !== "") {
+					controller.enqueue({
+						type: "source-transcript-final",
+						id: itemId(),
+						text: sourceTurnBuffer
+					});
+					sourceText += sourceTurnBuffer;
+					sourceTurnBuffer = "";
+				}
+				if (translationTurnBuffer !== "") {
+					controller.enqueue({
+						type: "output-text-final",
+						id: itemId(),
+						text: translationTurnBuffer
+					});
+					translationText += translationTurnBuffer;
+					translationTurnBuffer = "";
+				}
+				turnCounter++;
+			};
+			const sendAudio = async (socket) => {
+				audioReader = audio.getReader();
+				try {
+					while (true) {
+						const { done, value } = await audioReader.read();
+						if (done || finished) break;
+						socket.send(JSON.stringify({ realtimeInput: { audio: {
+							data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(value),
+							mimeType: `audio/pcm;rate=${inputAudioRate}`
+						} } }));
+						await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.rn)(socket);
+					}
+				} finally {
+					audioReader.releaseLock();
+					audioReader = void 0;
+				}
+				if (!finished) {
+					socket.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
+					audioEnded = true;
+					if (sawTurnComplete && !openTurn) schedulePendingFinish();
+				}
+			};
+			connection = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$t)({
+				url,
+				headers,
+				webSocket,
+				abortSignal,
+				onAbort: finishWithError,
+				onProcessingError: finishWithError,
+				onOpen: (socket) => {
+					controller.enqueue({
+						type: "stream-start",
+						warnings
+					});
+					socket.send(JSON.stringify({ setup }));
+					setupComplete.then(() => finished ? void 0 : sendAudio(socket)).catch(finishWithError);
+				},
+				onMessageText: async (text) => {
+					if (finished) return;
+					const parsed = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.o)({ text });
+					if (!parsed.success) return;
+					const message = parsed.value;
+					if (includeRawChunks) controller.enqueue({
+						type: "raw",
+						rawValue: message
+					});
+					if (message.setupComplete != null) resolveSetupComplete();
+					if (message.usageMetadata != null) usage = accumulateGoogleLiveUsage(usage, message.usageMetadata);
+					if (message.error != null) {
+						finishWithError(new Error(message.error.message ?? "Google Live API error"));
+						return;
+					}
+					const inputTranscriptionText = message.serverContent?.inputTranscription?.text ?? message.inputTranscription?.text;
+					if (inputTranscriptionText) {
+						onTurnActivity();
+						sourceTurnBuffer += inputTranscriptionText;
+						controller.enqueue({
+							type: "source-transcript-delta",
+							id: itemId(),
+							delta: inputTranscriptionText
+						});
+					}
+					const serverContent = message.serverContent;
+					if (serverContent == null) return;
+					for (const part of serverContent.modelTurn?.parts ?? []) if (part.inlineData?.data) {
+						controller.enqueue({
+							type: "audio",
+							id: itemId(),
+							audio: part.inlineData.data
+						});
+						const silenceDurationMs = getPcm16SilenceDurationMs(part.inlineData.data);
+						if (audioEnded && silenceDurationMs != null) {
+							trailingSilenceMs += silenceDurationMs;
+							if (trailingSilenceMs >= finishGraceMs) {
+								finish();
+								return;
+							}
+						} else onTurnActivity();
+					}
+					if (serverContent.outputTranscription?.text) {
+						onTurnActivity();
+						translationTurnBuffer += serverContent.outputTranscription.text;
+						controller.enqueue({
+							type: "output-text-delta",
+							id: itemId(),
+							delta: serverContent.outputTranscription.text
+						});
+					}
+					if (serverContent.turnComplete) {
+						completeTurn();
+						openTurn = false;
+						sawTurnComplete = true;
+						if (audioEnded) schedulePendingFinish();
+					}
+				},
+				onSocketError: () => {
+					finishWithError(/* @__PURE__ */ new Error("Google Live translation error"));
+				},
+				onClose: ({ code, reason }) => {
+					if (finished) return;
+					if (finishTimer != null) {
+						finish();
+						return;
+					}
+					finishWithError(/* @__PURE__ */ new Error(`Google Live translation WebSocket closed unexpectedly before finishing (code ${code ?? "unknown"}${reason ? `, reason: ${reason}` : ""}).`));
+				}
+			});
+		},
+		cancel: () => {
+			if (finished) return;
+			finished = true;
+			cleanup();
+		}
+	});
+}
+function accumulateGoogleLiveUsage(usage, usageMetadata) {
+	let inputAudioTokens = usage?.inputAudioTokens;
+	let outputAudioTokens = usage?.outputAudioTokens;
+	for (const detail of usageMetadata.promptTokensDetails ?? []) if (detail.modality === "AUDIO" && detail.tokenCount != null) inputAudioTokens = (inputAudioTokens ?? 0) + detail.tokenCount;
+	for (const detail of usageMetadata.responseTokensDetails ?? []) if (detail.modality === "AUDIO" && detail.tokenCount != null) outputAudioTokens = (outputAudioTokens ?? 0) + detail.tokenCount;
+	if (inputAudioTokens == null && outputAudioTokens == null) return usage;
+	return {
+		...usage,
+		...inputAudioTokens != null ? { inputAudioTokens } : {},
+		...outputAudioTokens != null ? { outputAudioTokens } : {}
+	};
+}
+function getPcm16SilenceDurationMs(audio) {
+	let bytes;
+	try {
+		bytes = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.qt)(audio);
+	} catch {
+		return;
+	}
+	if (bytes.byteLength < 2) return;
+	const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+	const sampleCount = Math.floor(bytes.byteLength / 2);
+	for (let i = 0; i < sampleCount; i++) if (Math.abs(view.getInt16(i * 2, true)) > pcm16SilenceAmplitudeThreshold) return;
+	return sampleCount / googleLiveOutputAudioRate * 1e3;
+}
+function buildGoogleLiveSpeechTranslationSetup({ modelId, targetLanguage, providerOptions }) {
+	return {
+		model: getModelPath(modelId),
+		generationConfig: {
+			responseModalities: ["AUDIO"],
+			translationConfig: {
+				targetLanguageCode: targetLanguage,
+				...providerOptions?.echoTargetLanguage != null ? { echoTargetLanguage: providerOptions.echoTargetLanguage } : {}
+			}
+		},
+		inputAudioTranscription: {},
+		outputAudioTranscription: {}
+	};
+}
+function validateGoogleSpeechTranslationInputAudioFormat(inputAudioFormat) {
+	if (inputAudioFormat.type !== "audio/pcm" || inputAudioFormat.rate != null && inputAudioFormat.rate !== 16e3) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+		argument: "inputAudioFormat",
+		message: "The Gemini Live translation API only supports 16kHz 16-bit PCM input audio."
+	});
+}
+//#endregion
 //#region src/google-decision-api.ts
-const googleDecisionResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => {
-	const probability = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().min(0).max(1);
-	return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		answers: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .discriminatedUnion */ .gMt("type", [
-			zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-				type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("noul"),
+const googleDecisionResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => {
+	const probability = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().min(0).max(1);
+	return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		answers: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .discriminatedUnion */ .gMt("type", [
+			zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+				type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("noul"),
 				noul: probability,
 				confidence: probability.nullish()
 			}),
-			zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-				type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("choice"),
-				choice: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-				probabilities: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), probability),
+			zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+				type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("choice"),
+				choice: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+				probabilities: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), probability),
 				confidence: probability.nullish()
 			}),
-			zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-				type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("score"),
-				score: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig(),
-				probabilities: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), probability),
+			zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+				type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("score"),
+				score: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig(),
+				probabilities: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), probability),
 				confidence: probability.nullish(),
-				legend: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).nullish()
+				legend: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).nullish()
 			})
 		])).nullish(),
-		usage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			total_input_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-			total_output_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-			total_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-			input_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-				modality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-				tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()
+		usage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			total_input_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+			total_output_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+			total_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+			input_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+				modality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+				tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()
 			})).nullish()
 		}).nullish(),
-		prompt_feedback: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			block_reason: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			block_reason_message: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		prompt_feedback: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			block_reason: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			block_reason_message: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).nullish()
 	}));
 });
+const googleDecisionErrorSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ error: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	message: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	code: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()]).nullish(),
+	status: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	details: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J()).nullish()
+}) })));
+const googleDecisionFailedResponseHandler = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.i)({
+	errorSchema: googleDecisionErrorSchema,
+	errorToMessage: (data) => data.error.message
+});
+//#endregion
+//#region src/google-decision-model-options.ts
+const resolutionSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
+	"low",
+	"medium",
+	"high",
+	"ultra_high"
+]);
+const googleDecisionModelOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ 
+/**
+* Default visual resolution for image, PDF, and video state. A file's
+* own `resolution` takes precedence. Audio is not affected.
+*/
+mediaResolution: resolutionSchema.optional() })));
+const googleDecisionFileOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ 
+/**
+* Visual resolution for this image, PDF, or video. `ultra_high` is
+* supported for images only.
+*/
+resolution: resolutionSchema.optional() })));
+//#endregion
+//#region src/google-decision-model.ts
+var DecisionGoogleModel = class DecisionGoogleModel {
+	constructor(modelId, config) {
+		this.modelId = modelId;
+		this.config = config;
+		this.specificationVersion = "v4";
+		this.supportedQuestionTypes = [
+			"choice",
+			"score",
+			"boolean"
+		];
+	}
+	get provider() {
+		return this.config.provider;
+	}
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.w)({
+			modelId: model.modelId,
+			config: model.config
+		});
+	}
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_DESERIALIZE */ .C](options) {
+		return new DecisionGoogleModel(options.modelId, options.config);
+	}
+	/** @deprecated Use `doDecide` instead. */
+	doEvaluate(options) {
+		return this.doDecide(options);
+	}
+	async doDecide({ state, questions, maxOutputTokens, reasoning, abortSignal, headers, providerOptions }) {
+		abortSignal?.throwIfAborted();
+		const entries = Object.entries(questions);
+		if (entries.length === 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+			argument: "questions",
+			message: "Google Decisions requires at least one question."
+		});
+		const requestQuestions = Object.fromEntries(entries.map(([id, question]) => {
+			if (question.type === "box") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .Experimental_DecisionUnsupportedQuestionTypeError */ .LB({
+				questionId: id,
+				questionType: question.type,
+				provider: this.provider,
+				modelId: this.modelId
+			});
+			if (question.instructions == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+				argument: `questions.${id}.instructions`,
+				message: "Google Decisions requires instructions for every question."
+			});
+			const instructions = toText(question.instructions);
+			if (question.type === "boolean") return [id, {
+				type: "noul",
+				instructions,
+				criteria: question.criteria == null ? void 0 : {
+					true_description: question.criteria.true == null ? void 0 : toText(question.criteria.true),
+					false_description: question.criteria.false == null ? void 0 : toText(question.criteria.false)
+				}
+			}];
+			const count = Object.keys(question.criteria).length;
+			if (count < 2 || count > 255) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+				argument: `questions.${id}.criteria`,
+				message: "Google Decisions requires 2 to 255 options or score levels."
+			});
+			if (question.type === "score" && question.criteria.some((level) => level == null || level === "")) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+				argument: `questions.${id}.criteria`,
+				message: "Google Decisions requires non-empty score level descriptions."
+			});
+			return [id, {
+				type: question.type,
+				instructions,
+				criteria: question.type === "choice" ? Object.fromEntries(Object.entries(question.criteria).map(([key, value]) => [key, value == null ? null : toText(value)])) : question.criteria.map((level) => toText(level))
+			}];
+		}));
+		const providerOptionsNamespaces = this.config.provider.includes("vertex") ? [
+			"googleVertex",
+			"vertex",
+			"google"
+		] : ["google"];
+		const { options: googleOptions, namespaces: matchedNamespaces } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.t)({
+			providerOptions,
+			namespaces: providerOptionsNamespaces,
+			resolution: "first",
+			schema: googleDecisionModelOptionsSchema
+		});
+		const optionsNamespace = matchedNamespaces[0];
+		const input = [];
+		for (const [index, part] of state.entries()) {
+			if (part.type === "text") {
+				input.push({
+					type: "text",
+					text: part.text
+				});
+				continue;
+			}
+			if (part.type === "json") {
+				input.push({
+					type: "text",
+					text: JSON.stringify(part.value)
+				});
+				continue;
+			}
+			const type = part.mediaType === "application/pdf" ? "document" : part.mediaType.split("/")[0];
+			if (![
+				"image",
+				"audio",
+				"video",
+				"document"
+			].includes(type)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: `Google decision file media type: ${part.mediaType}` });
+			if (part.data.type !== "data" && part.data.type !== "url") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: `Google decision file input: ${part.data.type}` });
+			const { options: fileOptions, namespaces: fileNamespaces } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.t)({
+				providerOptions: part.providerOptions,
+				namespaces: providerOptionsNamespaces,
+				resolution: "first",
+				schema: googleDecisionFileOptionsSchema
+			});
+			if (type === "audio" && fileOptions?.resolution != null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+				argument: `state[${index}].providerOptions.${fileNamespaces[0]}.resolution`,
+				message: "Google Decisions does not support resolution for audio."
+			});
+			const resolution = type === "audio" ? void 0 : fileOptions?.resolution ?? googleOptions?.mediaResolution;
+			input.push({
+				type,
+				mime_type: part.mediaType,
+				...resolution == null ? {} : { resolution },
+				...part.data.type === "url" ? { uri: part.data.url.toString() } : { data: typeof part.data.data === "string" ? part.data.data : (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Yt)(part.data.data) }
+			});
+		}
+		const { value: response, rawValue, responseHeaders } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
+			url: `${this.config.baseURL}/decisions`,
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers), headers),
+			body: {
+				model: this.modelId,
+				input,
+				questions: requestQuestions
+			},
+			failedResponseHandler: googleDecisionFailedResponseHandler,
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleDecisionResponseSchema),
+			abortSignal,
+			fetch: this.config.fetch
+		});
+		abortSignal?.throwIfAborted();
+		const blocked = response.prompt_feedback?.block_reason != null;
+		const responseAnswers = response.answers;
+		if (!blocked && (responseAnswers == null || Object.keys(responseAnswers).length !== entries.length || entries.some(([id]) => !Object.prototype.hasOwnProperty.call(responseAnswers, id)))) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidResponseDataError */ .xn({
+			data: rawValue,
+			message: "Google Decisions must return exactly one answer for every question."
+		});
+		return {
+			answers: Object.fromEntries(entries.map(([id, question]) => {
+				if (blocked) return [id, { type: "refusal" }];
+				const answer = responseAnswers[id];
+				if (question.type === "boolean" && answer.type === "noul") return [id, {
+					type: "boolean",
+					probability: answer.noul
+				}];
+				if (question.type === "choice" && answer.type === "choice" && Object.prototype.hasOwnProperty.call(question.criteria, answer.choice)) return [id, {
+					type: "choice",
+					choice: answer.choice,
+					probabilities: answer.probabilities
+				}];
+				if (question.type === "score" && answer.type === "score" && answer.score >= 0 && answer.score <= question.criteria.length - 1) return [id, {
+					type: "score",
+					score: answer.score,
+					probabilities: answer.probabilities
+				}];
+				throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidResponseDataError */ .xn({
+					data: rawValue,
+					message: `Google Decisions returned an invalid answer for question "${id}".`
+				});
+			})),
+			usage: response.usage == null ? void 0 : {
+				inputTokens: response.usage.total_input_tokens ?? void 0,
+				outputTokens: response.usage.total_output_tokens ?? void 0
+			},
+			warnings: [
+				...maxOutputTokens != null ? [{
+					type: "unsupported",
+					feature: "maxOutputTokens"
+				}] : [],
+				...reasoning != null ? [{
+					type: "unsupported",
+					feature: "reasoning"
+				}] : [],
+				...optionsNamespace == null ? [] : Object.keys(providerOptions?.[optionsNamespace] ?? {}).filter((option) => option !== "mediaResolution").map((option) => ({
+					type: "unsupported",
+					feature: `providerOptions.${optionsNamespace}.${option}`
+				}))
+			],
+			providerMetadata: { google: {
+				...response.usage == null ? {} : { usage: response.usage },
+				...response.prompt_feedback == null ? {} : { promptFeedback: response.prompt_feedback },
+				confidence: Object.fromEntries(Object.entries(responseAnswers ?? {}).flatMap(([id, answer]) => answer.confidence == null ? [] : [[id, answer.confidence]])),
+				legend: Object.fromEntries(Object.entries(responseAnswers ?? {}).flatMap(([id, answer]) => answer.type === "score" && answer.legend != null ? [[id, answer.legend]] : []))
+			} },
+			response: {
+				modelId: this.modelId,
+				headers: responseHeaders,
+				body: rawValue
+			}
+		};
+	}
+};
+function toText(input) {
+	return typeof input === "string" ? input : JSON.stringify(input);
+}
+//#endregion
+//#region src/version.ts
+const VERSION = "4.0.146";
 //#endregion
 //#region src/google-error.ts
-const getGoogleErrorSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	code: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullable(),
-	message: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	status: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	details: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J()).nullish()
+const getGoogleErrorSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	code: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullable(),
+	message: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	status: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	details: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J()).nullish()
 });
-const googleErrorDataSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ error: getGoogleErrorSchema() })));
-const googleFailedResponseHandler = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonErrorResponseHandler */ .sl)({
+const googleErrorDataSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ error: getGoogleErrorSchema() })));
+const googleFailedResponseHandler = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.i)({
 	errorSchema: googleErrorDataSchema,
 	errorToMessage: (data) => data.error.message
 });
@@ -92,199 +705,24 @@ function mapGoogleErrorStatusToHttpStatusCode(status) {
 	}
 }
 //#endregion
-//#region src/google-decision-model.ts
-var DecisionGoogleModel = class DecisionGoogleModel {
-	constructor(modelId, config) {
-		this.modelId = modelId;
-		this.config = config;
-		this.specificationVersion = "v4";
-		this.supportedQuestionTypes = [
-			"choice",
-			"score",
-			"boolean"
-		];
-	}
-	get provider() {
-		return this.config.provider;
-	}
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_SERIALIZE */ .V](model) {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .serializeModelOptions */ .Qf)({
-			modelId: model.modelId,
-			config: model.config
-		});
-	}
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_DESERIALIZE */ .C](options) {
-		return new DecisionGoogleModel(options.modelId, options.config);
-	}
-	/** @deprecated Use `doDecide` instead. */
-	doEvaluate(options) {
-		return this.doDecide(options);
-	}
-	async doDecide({ state, questions, maxOutputTokens, reasoning, abortSignal, headers, providerOptions }) {
-		abortSignal?.throwIfAborted();
-		const entries = Object.entries(questions);
-		if (entries.length === 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
-			argument: "questions",
-			message: "Google Decisions requires at least one question."
-		});
-		const requestQuestions = Object.fromEntries(entries.map(([id, question]) => {
-			if (question.type === "box") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .Experimental_DecisionUnsupportedQuestionTypeError */ .LB({
-				questionId: id,
-				questionType: question.type,
-				provider: this.provider,
-				modelId: this.modelId
-			});
-			if (question.instructions == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
-				argument: `questions.${id}.instructions`,
-				message: "Google Decisions requires instructions for every question."
-			});
-			const instructions = toText(question.instructions);
-			if (question.type === "boolean") return [id, {
-				type: "noul",
-				instructions,
-				criteria: question.criteria == null ? void 0 : {
-					true_description: question.criteria.true == null ? void 0 : toText(question.criteria.true),
-					false_description: question.criteria.false == null ? void 0 : toText(question.criteria.false)
-				}
-			}];
-			const count = Object.keys(question.criteria).length;
-			if (count < 2 || count > 255) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
-				argument: `questions.${id}.criteria`,
-				message: "Google Decisions requires 2 to 255 options or score levels."
-			});
-			if (question.type === "score" && question.criteria.some((level) => level == null || level === "")) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
-				argument: `questions.${id}.criteria`,
-				message: "Google Decisions requires non-empty score level descriptions."
-			});
-			return [id, {
-				type: question.type,
-				instructions,
-				criteria: question.type === "choice" ? Object.fromEntries(Object.entries(question.criteria).map(([key, value]) => [key, value == null ? null : toText(value)])) : question.criteria.map((level) => toText(level))
-			}];
-		}));
-		const input = state.map((part) => {
-			if (part.type === "text") return {
-				type: "text",
-				text: part.text
-			};
-			if (part.type === "json") return {
-				type: "text",
-				text: JSON.stringify(part.value)
-			};
-			const type = part.mediaType === "application/pdf" ? "document" : part.mediaType.split("/")[0];
-			if (![
-				"image",
-				"audio",
-				"video",
-				"document"
-			].includes(type)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: `Google decision file media type: ${part.mediaType}` });
-			if (part.data.type !== "data" && part.data.type !== "url") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: `Google decision file input: ${part.data.type}` });
-			return {
-				type,
-				mime_type: part.mediaType,
-				...part.data.type === "url" ? { uri: part.data.url.toString() } : { data: typeof part.data.data === "string" ? part.data.data : (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertUint8ArrayToBase64 */ .n_)(part.data.data) }
-			};
-		});
-		const { value: response, rawValue, responseHeaders } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
-			url: `${this.config.baseURL}/decisions`,
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers), headers),
-			body: {
-				model: this.modelId,
-				input,
-				questions: requestQuestions
-			},
-			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleDecisionResponseSchema),
-			abortSignal,
-			fetch: this.config.fetch
-		});
-		abortSignal?.throwIfAborted();
-		const blocked = response.prompt_feedback?.block_reason != null;
-		const responseAnswers = response.answers;
-		if (!blocked && (responseAnswers == null || Object.keys(responseAnswers).length !== entries.length || entries.some(([id]) => !Object.prototype.hasOwnProperty.call(responseAnswers, id)))) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidResponseDataError */ .xn({
-			data: rawValue,
-			message: "Google Decisions must return exactly one answer for every question."
-		});
-		return {
-			answers: Object.fromEntries(entries.map(([id, question]) => {
-				if (blocked) return [id, { type: "refusal" }];
-				const answer = responseAnswers[id];
-				if (question.type === "boolean" && answer.type === "noul") return [id, {
-					type: "boolean",
-					probability: answer.noul
-				}];
-				if (question.type === "choice" && answer.type === "choice" && Object.prototype.hasOwnProperty.call(question.criteria, answer.choice)) return [id, {
-					type: "choice",
-					choice: answer.choice,
-					probabilities: answer.probabilities
-				}];
-				if (question.type === "score" && answer.type === "score" && answer.score >= 0 && answer.score <= question.criteria.length - 1) return [id, {
-					type: "score",
-					score: answer.score,
-					probabilities: answer.probabilities
-				}];
-				throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidResponseDataError */ .xn({
-					data: rawValue,
-					message: `Google Decisions returned an invalid answer for question "${id}".`
-				});
-			})),
-			usage: response.usage == null ? void 0 : {
-				inputTokens: response.usage.total_input_tokens ?? void 0,
-				outputTokens: response.usage.total_output_tokens ?? void 0
-			},
-			warnings: [
-				...maxOutputTokens != null ? [{
-					type: "unsupported",
-					feature: "maxOutputTokens"
-				}] : [],
-				...reasoning != null ? [{
-					type: "unsupported",
-					feature: "reasoning"
-				}] : [],
-				...Object.keys(providerOptions?.google ?? {}).map((option) => ({
-					type: "unsupported",
-					feature: `providerOptions.google.${option}`
-				}))
-			],
-			providerMetadata: { google: {
-				...response.usage == null ? {} : { usage: response.usage },
-				...response.prompt_feedback == null ? {} : { promptFeedback: response.prompt_feedback },
-				confidence: Object.fromEntries(Object.entries(responseAnswers ?? {}).flatMap(([id, answer]) => answer.confidence == null ? [] : [[id, answer.confidence]])),
-				legend: Object.fromEntries(Object.entries(responseAnswers ?? {}).flatMap(([id, answer]) => answer.type === "score" && answer.legend != null ? [[id, answer.legend]] : []))
-			} },
-			response: {
-				modelId: this.modelId,
-				headers: responseHeaders,
-				body: rawValue
-			}
-		};
-	}
-};
-function toText(input) {
-	return typeof input === "string" ? input : JSON.stringify(input);
-}
-//#endregion
-//#region src/version.ts
-const VERSION = "4.0.126";
-//#endregion
 //#region src/google-embedding-model-options.ts
-const googleEmbeddingContentPartSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([
-	zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP() }),
-	zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ inlineData: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		data: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+const googleEmbeddingContentPartSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
+	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() }),
+	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ inlineData: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		data: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 	}) }),
-	zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ fileData: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		fileUri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ fileData: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		fileUri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 	}) })
 ]);
-const googleEmbeddingModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+const googleEmbeddingModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/**
 	* Optional. Optional reduced dimension for the output embedding.
 	* If set, excessive values in the output embedding are truncated from the end.
 	*/
-	outputDimensionality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().optional(),
+	outputDimensionality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().optional(),
 	/**
 	* Optional. Specifies the task type for generating embeddings.
 	* Supported task types:
@@ -297,7 +735,7 @@ const googleEmbeddingModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_
 	* - FACT_VERIFICATION: Optimized for verifying factual information.
 	* - CODE_RETRIEVAL_QUERY: Optimized for retrieving code blocks based on natural language queries.
 	*/
-	taskType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	taskType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"SEMANTIC_SIMILARITY",
 		"CLASSIFICATION",
 		"CLUSTERING",
@@ -316,18 +754,18 @@ const googleEmbeddingModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_
 	* The array length must match the number of values being embedded. In
 	* the case of a single embedding, the array length must be 1.
 	*/
-	content: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(googleEmbeddingContentPartSchema()).min(1).nullable()).optional()
+	content: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(googleEmbeddingContentPartSchema()).min(1).nullable()).optional()
 })));
 //#endregion
 //#region src/google-embedding-model.ts
 var GoogleEmbeddingModel = class GoogleEmbeddingModel {
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_SERIALIZE */ .V](model) {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .serializeModelOptions */ .Qf)({
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
 	}
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_DESERIALIZE */ .C](options) {
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_DESERIALIZE */ .C](options) {
 		return new GoogleEmbeddingModel(options.modelId, options.config);
 	}
 	get provider() {
@@ -337,7 +775,7 @@ var GoogleEmbeddingModel = class GoogleEmbeddingModel {
 		this.specificationVersion = "v4";
 		this.maxEmbeddingsPerCall = 100;
 		this.supportsParallelCalls = true;
-		this[_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .EXPERIMENTAL_EMBEDDING_MODEL_PROVIDER_OPTIONS_TRANSFORMER */ .ao] = ({ providerOptions, values, startIndex, endIndex }) => {
+		this[_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.pt] = ({ providerOptions, values, startIndex, endIndex }) => {
 			const multimodalContent = providerOptions?.google?.content;
 			if (!Array.isArray(multimodalContent)) return providerOptions;
 			validateMultimodalContentLength({
@@ -356,18 +794,18 @@ var GoogleEmbeddingModel = class GoogleEmbeddingModel {
 		this.config = config;
 	}
 	async doEmbed({ values, dimensions, headers, abortSignal, providerOptions }) {
-		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions,
 			schema: googleEmbeddingModelOptions
 		});
-		if (values.length > this.maxEmbeddingsPerCall) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .TooManyEmbeddingValuesForCallError */ .Ch({
+		if (values.length > this.maxEmbeddingsPerCall) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .TooManyEmbeddingValuesForCallError */ .Ch({
 			provider: this.provider,
 			modelId: this.modelId,
 			maxEmbeddingsPerCall: this.maxEmbeddingsPerCall,
 			values
 		});
-		const mergedHeaders = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(this.config.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers) : void 0, headers);
+		const mergedHeaders = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(this.config.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers) : void 0, headers);
 		const multimodalContent = googleOptions?.content;
 		validateMultimodalContentLength({
 			multimodalContent,
@@ -377,7 +815,7 @@ var GoogleEmbeddingModel = class GoogleEmbeddingModel {
 			const valueParts = multimodalContent?.[0];
 			const textPart = values[0] ? [{ text: values[0] }] : [];
 			const parts = valueParts != null ? [...textPart, ...valueParts] : [{ text: values[0] }];
-			const { responseHeaders, value: response, rawValue } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+			const { responseHeaders, value: response, rawValue } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 				url: `${this.config.baseURL}/models/${this.modelId}:embedContent`,
 				headers: mergedHeaders,
 				body: {
@@ -387,7 +825,7 @@ var GoogleEmbeddingModel = class GoogleEmbeddingModel {
 					taskType: googleOptions?.taskType
 				},
 				failedResponseHandler: googleFailedResponseHandler,
-				successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleGenerativeAISingleEmbeddingResponseSchema),
+				successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleGenerativeAISingleEmbeddingResponseSchema),
 				abortSignal,
 				fetch: this.config.fetch
 			});
@@ -401,7 +839,7 @@ var GoogleEmbeddingModel = class GoogleEmbeddingModel {
 				}
 			};
 		}
-		const { responseHeaders, value: response, rawValue } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const { responseHeaders, value: response, rawValue } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url: `${this.config.baseURL}/models/${this.modelId}:batchEmbedContents`,
 			headers: mergedHeaders,
 			body: { requests: values.map((value, index) => {
@@ -418,7 +856,7 @@ var GoogleEmbeddingModel = class GoogleEmbeddingModel {
 				};
 			}) },
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleGenerativeAITextEmbeddingResponseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleGenerativeAITextEmbeddingResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
@@ -433,15 +871,10 @@ var GoogleEmbeddingModel = class GoogleEmbeddingModel {
 		};
 	}
 };
-const googleGenerativeAITextEmbeddingResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ embeddings: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ values: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()) })) })));
-const googleGenerativeAISingleEmbeddingResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ embedding: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ values: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()) }) })));
+const googleGenerativeAITextEmbeddingResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ embeddings: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ values: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()) })) })));
+const googleGenerativeAISingleEmbeddingResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ embedding: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ values: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()) }) })));
 function validateMultimodalContentLength({ multimodalContent, values }) {
 	if (multimodalContent != null && multimodalContent.length !== values.length) throw new Error(`The number of multimodal content entries (${multimodalContent.length}) must match the number of values (${values.length}).`);
-}
-//#endregion
-//#region src/get-model-path.ts
-function getModelPath(modelId) {
-	return modelId.includes("/") ? modelId : `models/${modelId}`;
 }
 //#endregion
 //#region src/continue-google-stream.ts
@@ -502,7 +935,7 @@ function continueGoogleStream({ stream, getContinuationToken, continueStream }) 
 //#endregion
 //#region src/convert-google-usage.ts
 function convertGoogleUsage(usage) {
-	if (usage == null) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createNullLanguageModelUsage */ .EK)();
+	if (usage == null) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Vt)();
 	const promptTokens = usage.promptTokenCount ?? 0;
 	const candidatesTokens = usage.candidatesTokenCount ?? 0;
 	const toolUsePromptTokens = usage.toolUsePromptTokenCount ?? 0;
@@ -560,48 +993,64 @@ function addTokenDetails(a, b) {
 }
 //#endregion
 //#region src/google-file-part-options.ts
-const googleVideoMetadataSchema = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+const googleVideoMetadataSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/** Start offset as a duration in seconds, e.g. `'3.5s'`. */
-	startOffset: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().optional(),
+	startOffset: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional(),
 	/** End offset as a duration in seconds, e.g. `'10s'`. */
-	endOffset: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().optional(),
+	endOffset: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional(),
 	/** Frames per second in the range (0, 24]. Defaults to 1. */
-	fps: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().gt(0).max(24).optional(),
-	contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	fps: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().gt(0).max(24).optional(),
+	contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"FRAMES",
 		"AUDIO",
 		"TRANSCRIPT"
 	])).optional()
 });
-const googleFilePartOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+const googleFilePartOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/** Rendering resolution for this file, including tool-result files. */
-	mediaResolution: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ level: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	mediaResolution: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ level: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"MEDIA_RESOLUTION_LOW",
 		"MEDIA_RESOLUTION_MEDIUM",
 		"MEDIA_RESOLUTION_HIGH"
 	]) }).optional(),
-	documentMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+	/**
+	* Controls how Gemini processes a video file part. `AGENTIC` lets the model
+	* dynamically navigate the video timeline on demand; `STATIC` samples frames
+	* at a fixed rate.
+	*/
+	mediaProcessing: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
+		"AUTO",
+		"AGENTIC",
+		"STATIC"
+	]).optional(),
+	documentMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 		/** Page numbers are 1-based and inclusive. */
-		startPage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().int().min(1).optional(),
-		endPage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().int().min(1).optional(),
-		contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["PAGE_IMAGE", "PAGE_TEXT"])).optional()
+		startPage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().int().min(1).optional(),
+		endPage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().int().min(1).optional(),
+		contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["PAGE_IMAGE", "PAGE_TEXT"])).optional()
 	}).optional(),
-	spreadsheetMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+	spreadsheetMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 		/** Sheet numbers are 1-based, in workbook order. */
-		sheetIndex: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().int().min(1).optional(),
+		sheetIndex: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().int().min(1).optional(),
 		/** An A1 cell or range, such as `B5` or `A1:C5`, including VISUAL cropping. */
-		visibleCells: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().optional(),
-		contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+		visibleCells: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional(),
+		contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"DATA",
 			"FORMULAS",
 			"VISUAL"
 		])).optional()
 	}).optional(),
-	audioMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		startOffset: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().optional(),
-		endOffset: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().optional()
+	audioMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		startOffset: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional(),
+		endOffset: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional()
 	}).optional(),
-	videoMetadata: googleVideoMetadataSchema.optional()
+	videoMetadata: googleVideoMetadataSchema.optional(),
+	/**
+	* Role of an input image in a mask-constrained edit: the editable
+	* `BASE_IMAGE`, or the binary PNG `MASK` whose white pixels may change.
+	* Image parts only.
+	*/
+	imageMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ referenceType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["BASE_IMAGE", "MASK"]) }).optional()
 });
 function getGoogleFilePartOptions(options) {
 	return googleFilePartOptionsSchema.parse(Object.fromEntries(Object.entries(options ?? {}).filter(([, value]) => value != null)));
@@ -611,13 +1060,13 @@ function getGoogleFilePartOptions(options) {
 const googleFilesUrlPattern = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/files\/.*$/;
 //#endregion
 //#region src/tool/code-execution.ts
-const codeExecutionInputSchema = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	language: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().describe("The programming language of the code."),
-	code: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().describe("The code to be executed.")
+const codeExecutionInputSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	language: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().describe("The programming language of the code."),
+	code: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().describe("The code to be executed.")
 });
-const codeExecutionOutputSchema = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	outcome: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().describe("The outcome of the execution (e.g., \"OUTCOME_OK\")."),
-	output: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().describe("The output from the code execution.")
+const codeExecutionOutputSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	outcome: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().describe("The outcome of the execution (e.g., \"OUTCOME_OK\")."),
+	output: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().describe("The output from the code execution.")
 });
 /**
 * A tool that enables the model to generate and run Python code.
@@ -628,7 +1077,7 @@ const codeExecutionOutputSchema = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object 
 * @see https://ai.google.dev/gemini-api/docs/code-execution (Google AI)
 * @see https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/code-execution-api (Vertex AI)
 */
-const codeExecution = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderExecutedToolFactory */ .z)({
+const codeExecution = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	id: "google.code_execution",
 	inputSchema: codeExecutionInputSchema,
 	outputSchema: codeExecutionOutputSchema
@@ -671,8 +1120,8 @@ function containsJSONSchemaReference(value, seen = /* @__PURE__ */ new WeakSet()
 	return Object.entries(value).some(([key, nestedValue]) => key === "$ref" || containsJSONSchemaReference(nestedValue, seen));
 }
 function serializeFunctionResponseContent(value) {
-	if (containsJSONSchemaReference(value)) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .stringifyWithBigIntAndCycles */ .f3)(value);
-	return containsNonJsonValue(value) ? (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .secureJsonParse */ .ZA)((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .stringifyWithBigIntAndCycles */ .f3)(value)) : value;
+	if (containsJSONSchemaReference(value)) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.t)(value);
+	return containsNonJsonValue(value) ? (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.H)((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.t)(value)) : value;
 }
 function containsNonJsonValue(value, ancestors = /* @__PURE__ */ new Set()) {
 	if (typeof value === "bigint") return true;
@@ -698,8 +1147,8 @@ function appendToolResultParts(parts, toolName, outputValue, toolCallId, include
 			const isVertexLike = !providerOptionsNames.includes("google");
 			if (contentPart.data.type === "data") functionResponseParts.push({
 				inlineData: {
-					mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveFullMediaType */ .SL)({ part: contentPart }),
-					data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(contentPart.data.data)
+					mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.O)({ part: contentPart }),
+					data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(contentPart.data.data)
 				},
 				...metadata
 			});
@@ -711,7 +1160,7 @@ function appendToolResultParts(parts, toolName, outputValue, toolCallId, include
 					...convertedUrlPart,
 					...metadata
 				});
-				else if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isFullMediaType */ .Cs)(contentPart.mediaType) && (!isVertexLike && googleFilesUrlPattern.test(supportedUrl) || (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isUrlSupported */ .qs)({
+				else if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Dt)(contentPart.mediaType) && (!isVertexLike && googleFilesUrlPattern.test(supportedUrl) || (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Q)({
 					url: supportedUrl,
 					mediaType: contentPart.mediaType,
 					supportedUrls
@@ -725,8 +1174,8 @@ function appendToolResultParts(parts, toolName, outputValue, toolCallId, include
 				else responseTextParts.push(JSON.stringify(contentPart));
 			} else if (contentPart.data.type === "reference" && !isVertexLike) functionResponseParts.push({
 				fileData: {
-					mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveFullMediaType */ .SL)({ part: contentPart }),
-					fileUri: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveProviderReference */ .p5)({
+					mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.O)({ part: contentPart }),
+					fileUri: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.D)({
 						reference: contentPart.data.reference,
 						provider: "google"
 					})
@@ -762,10 +1211,10 @@ function appendLegacyToolResultParts(parts, toolName, outputValue, toolCallId, i
 			break;
 		case "file":
 			if (contentPart.data.type === "data") {
-				const topLevelMediaType = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getTopLevelMediaType */ .yu)(contentPart.mediaType);
+				const topLevelMediaType = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Et)(contentPart.mediaType);
 				parts.push({ inlineData: {
-					mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveFullMediaType */ .SL)({ part: contentPart }),
-					data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(contentPart.data.data)
+					mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.O)({ part: contentPart }),
+					data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(contentPart.data.data)
 				} }, { text: `Tool executed successfully and returned this ${topLevelMediaType === "image" ? "image" : "file"} as a response` });
 			} else parts.push({ text: JSON.stringify(contentPart) });
 			break;
@@ -794,7 +1243,7 @@ function convertToGoogleMessages(prompt, options) {
 	const readProviderOpts = (part) => readGoogleProviderOptions(part, providerOptionsNames);
 	for (const { role, content } of prompt) switch (role) {
 		case "system":
-			if (!systemMessagesAllowed) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: "system messages are only supported at the beginning of the conversation" });
+			if (!systemMessagesAllowed) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "system messages are only supported at the beginning of the conversation" });
 			systemInstructionParts.push({ text: content });
 			break;
 		case "user": {
@@ -810,18 +1259,18 @@ function convertToGoogleMessages(prompt, options) {
 						case "url":
 							parts.push({
 								fileData: {
-									mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveFullMediaType */ .SL)({ part }),
+									mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.O)({ part }),
 									fileUri: part.data.url.protocol === "gs:" && part.data.originalUrl != null ? part.data.originalUrl : part.data.url.toString()
 								},
 								...metadata
 							});
 							break;
 						case "reference":
-							if (isVertexLike) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: "file parts with provider references" });
+							if (isVertexLike) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "file parts with provider references" });
 							parts.push({
 								fileData: {
-									mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveFullMediaType */ .SL)({ part }),
-									fileUri: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveProviderReference */ .p5)({
+									mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.O)({ part }),
+									fileUri: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.D)({
 										reference: part.data.reference,
 										provider: "google"
 									})
@@ -832,16 +1281,16 @@ function convertToGoogleMessages(prompt, options) {
 						case "text":
 							parts.push({
 								inlineData: {
-									mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isFullMediaType */ .Cs)(part.mediaType) ? part.mediaType : "text/plain",
-									data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(new TextEncoder().encode(part.data.text))
+									mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Dt)(part.mediaType) ? part.mediaType : "text/plain",
+									data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(new TextEncoder().encode(part.data.text))
 								},
 								...metadata
 							});
 							break;
 						case "data": parts.push({
 							inlineData: {
-								mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveFullMediaType */ .SL)({ part }),
-								data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(part.data.data)
+								mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.O)({ part }),
+								data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(part.data.data)
 							},
 							...metadata
 						});
@@ -875,11 +1324,11 @@ function convertToGoogleMessages(prompt, options) {
 						};
 						case "reasoning-file":
 							switch (part.data.type) {
-								case "url": throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: "File data URLs in assistant messages are not supported" });
+								case "url": throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "File data URLs in assistant messages are not supported" });
 								case "data": return {
 									inlineData: {
 										mimeType: part.mediaType,
-										data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(part.data.data)
+										data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(part.data.data)
 									},
 									thought: true,
 									thoughtSignature
@@ -888,13 +1337,13 @@ function convertToGoogleMessages(prompt, options) {
 							break;
 						case "file":
 							switch (part.data.type) {
-								case "url": throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: "File data URLs in assistant messages are not supported" });
+								case "url": throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "File data URLs in assistant messages are not supported" });
 								case "reference":
-									if (isVertexLike) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: "file parts with provider references" });
+									if (isVertexLike) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "file parts with provider references" });
 									return {
 										fileData: {
 											mimeType: part.mediaType,
-											fileUri: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveProviderReference */ .p5)({
+											fileUri: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.D)({
 												reference: part.data.reference,
 												provider: "google"
 											})
@@ -904,8 +1353,8 @@ function convertToGoogleMessages(prompt, options) {
 									};
 								case "text": return {
 									inlineData: {
-										mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isFullMediaType */ .Cs)(part.mediaType) ? part.mediaType : "text/plain",
-										data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(new TextEncoder().encode(part.data.text))
+										mimeType: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Dt)(part.mediaType) ? part.mediaType : "text/plain",
+										data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(new TextEncoder().encode(part.data.text))
 									},
 									...providerOpts?.thought === true ? { thought: true } : {},
 									thoughtSignature
@@ -913,7 +1362,7 @@ function convertToGoogleMessages(prompt, options) {
 								case "data": return {
 									inlineData: {
 										mimeType: part.mediaType,
-										data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(part.data.data)
+										data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(part.data.data)
 									},
 									...providerOpts?.thought === true ? { thought: true } : {},
 									thoughtSignature
@@ -921,7 +1370,7 @@ function convertToGoogleMessages(prompt, options) {
 							}
 							break;
 						case "tool-call": {
-							if (part.providerExecuted === true && part.toolName === "code_execution") return { executableCode: codeExecutionInputSchema.parse(typeof part.input === "string" ? (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .secureJsonParse */ .ZA)(part.input) : part.input) };
+							if (part.providerExecuted === true && part.toolName === "code_execution") return { executableCode: codeExecutionInputSchema.parse(typeof part.input === "string" ? (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.H)(part.input) : part.input) };
 							const serverToolCallId = providerOpts?.serverToolCallId != null ? String(providerOpts.serverToolCallId) : void 0;
 							const serverToolType = providerOpts?.serverToolType != null ? String(providerOpts.serverToolType) : void 0;
 							const isServerToolCall = serverToolCallId != null && serverToolType != null;
@@ -930,7 +1379,7 @@ function convertToGoogleMessages(prompt, options) {
 							if (isServerToolCall) return {
 								toolCall: {
 									toolType: serverToolType,
-									args: typeof part.input === "string" ? (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .secureJsonParse */ .ZA)(part.input) : part.input,
+									args: typeof part.input === "string" ? (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.H)(part.input) : part.input,
 									id: serverToolCallId
 								},
 								thoughtSignature: effectiveThoughtSignature
@@ -956,7 +1405,6 @@ function convertToGoogleMessages(prompt, options) {
 								},
 								thoughtSignature
 							};
-							return;
 						}
 					}
 				}).filter((part) => part !== void 0)
@@ -1030,7 +1478,7 @@ function convertToGoogleMessages(prompt, options) {
 function parseToolCallInput(input) {
 	if (typeof input !== "string") return input;
 	try {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .secureJsonParse */ .ZA)(input);
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.H)(input);
 	} catch {
 		return input;
 	}
@@ -1096,7 +1544,7 @@ async function downloadToolResultOutput(output, { abortSignal, fetch, maxBytes, 
 			value.push(part);
 			continue;
 		}
-		if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isUrlSupported */ .qs)({
+		if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Q)({
 			url: part.data.url.toString(),
 			mediaType: part.mediaType,
 			supportedUrls
@@ -1104,13 +1552,13 @@ async function downloadToolResultOutput(output, { abortSignal, fetch, maxBytes, 
 			value.push(part);
 			continue;
 		}
-		const blob = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .downloadBlob */ .WN)(part.data.url.toString(), {
+		const blob = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.mt)(part.data.url.toString(), {
 			abortSignal,
 			fetch,
 			maxBytes
 		});
 		const data = new Uint8Array(await blob.arrayBuffer());
-		const detectedMediaType = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .detectMediaType */ .sM)({
+		const detectedMediaType = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Tt)({
 			data,
 			topLevelType: "image"
 		});
@@ -1120,7 +1568,7 @@ async function downloadToolResultOutput(output, { abortSignal, fetch, maxBytes, 
 				type: "data",
 				data
 			},
-			mediaType: detectedMediaType ?? (blob.type && !(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isFullMediaType */ .Cs)(part.mediaType) ? blob.type : part.mediaType)
+			mediaType: detectedMediaType ?? (blob.type && !(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Dt)(part.mediaType) ? blob.type : part.mediaType)
 		});
 	}
 	return {
@@ -1156,16 +1604,16 @@ function sanitizeDefinition(definition) {
 }
 //#endregion
 //#region src/google-language-model-options.ts
-const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	responseModalities: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	responseModalities: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"TEXT",
 		"IMAGE",
 		"AUDIO"
 	])).optional(),
-	thinkingConfig: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		thinkingBudget: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().optional(),
-		includeThoughts: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().optional(),
-		thinkingLevel: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	thinkingConfig: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		thinkingBudget: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().optional(),
+		includeThoughts: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional(),
+		thinkingLevel: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"minimal",
 			"low",
 			"medium",
@@ -1178,7 +1626,12 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	* The name of the cached content used as context to serve the prediction.
 	* Format: cachedContents/{cachedContent}
 	*/
-	cachedContent: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().optional(),
+	cachedContent: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional(),
+	/**
+	* Optional. Controls request-level context caching behavior.
+	* Set `{ mode: 'OFF' }` to opt out of implicit cache writes for the request.
+	*/
+	cacheControl: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ mode: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["OFF"]) }).optional(),
 	/**
 	* Optional. Enable structured output. Default is true.
 	*
@@ -1187,20 +1640,25 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	* Google uses. You can use this to disable
 	* structured outputs if you need to.
 	*/
-	structuredOutputs: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().optional(),
+	structuredOutputs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional(),
 	/**
 	* Optional. A list of unique safety settings for blocking unsafe content.
 	*/
-	safetySettings: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		category: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	safetySettings: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		category: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"HARM_CATEGORY_UNSPECIFIED",
 			"HARM_CATEGORY_HATE_SPEECH",
 			"HARM_CATEGORY_DANGEROUS_CONTENT",
 			"HARM_CATEGORY_HARASSMENT",
 			"HARM_CATEGORY_SEXUALLY_EXPLICIT",
-			"HARM_CATEGORY_CIVIC_INTEGRITY"
+			"HARM_CATEGORY_CIVIC_INTEGRITY",
+			"HARM_CATEGORY_IMAGE_HATE",
+			"HARM_CATEGORY_IMAGE_DANGEROUS_CONTENT",
+			"HARM_CATEGORY_IMAGE_HARASSMENT",
+			"HARM_CATEGORY_IMAGE_SEXUALLY_EXPLICIT",
+			"HARM_CATEGORY_JAILBREAK"
 		]),
-		threshold: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+		threshold: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"HARM_BLOCK_THRESHOLD_UNSPECIFIED",
 			"BLOCK_LOW_AND_ABOVE",
 			"BLOCK_MEDIUM_AND_ABOVE",
@@ -1209,7 +1667,7 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 			"OFF"
 		])
 	})).optional(),
-	threshold: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	threshold: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"HARM_BLOCK_THRESHOLD_UNSPECIFIED",
 		"BLOCK_LOW_AND_ABOVE",
 		"BLOCK_MEDIUM_AND_ABOVE",
@@ -1222,19 +1680,19 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	*
 	* https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/audio-understanding
 	*/
-	audioTimestamp: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().optional(),
+	audioTimestamp: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional(),
 	/**
 	* Optional. Defines labels used in billing reports. Available on Vertex AI only.
 	*
 	* https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/add-labels-to-api-calls
 	*/
-	labels: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).optional(),
+	labels: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).optional(),
 	/**
 	* Optional. If specified, the media resolution specified will be used.
 	*
 	* https://ai.google.dev/api/generate-content#MediaResolution
 	*/
-	mediaResolution: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	mediaResolution: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"MEDIA_RESOLUTION_UNSPECIFIED",
 		"MEDIA_RESOLUTION_LOW",
 		"MEDIA_RESOLUTION_MEDIUM",
@@ -1245,8 +1703,8 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	*
 	* https://ai.google.dev/gemini-api/docs/image-generation#aspect_ratios
 	*/
-	imageConfig: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		aspectRatio: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	imageConfig: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		aspectRatio: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"1:1",
 			"2:3",
 			"3:2",
@@ -1262,17 +1720,34 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 			"1:4",
 			"4:1"
 		]).optional(),
-		imageSize: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+		imageSize: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"1K",
 			"2K",
 			"4K",
+			"8K",
 			"512"
 		]).optional(),
+		/**
+		* Optional. Alpha handling for generated images. `TRANSPARENT`
+		* forces an RGBA PNG, `OPAQUE` forces an opaque background, and
+		* `AUTO` lets the model decide from the prompt and input images.
+		*/
+		background: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
+			"AUTO",
+			"TRANSPARENT",
+			"OPAQUE"
+		]).optional(),
+		/**
+		* Optional. Image task. `UPSCALE` enlarges the input images to
+		* `imageSize` without changing their content; `SVG_LAYERING`
+		* returns a layered SVG plus a flattened preview.
+		*/
+		task: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["UPSCALE", "SVG_LAYERING"]).optional(),
 		/**
 		* Optional. Controls the generation of people in images.
 		* Vertex AI only.
 		*/
-		personGeneration: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+		personGeneration: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"PERSON_GENERATION_UNSPECIFIED",
 			"ALLOW_ALL",
 			"ALLOW_ADULT",
@@ -1286,7 +1761,7 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 		*
 		* https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/GenerationConfig
 		*/
-		prominentPeople: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+		prominentPeople: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"PROMINENT_PEOPLE_UNSPECIFIED",
 			"ALLOW_PROMINENT_PEOPLE",
 			"BLOCK_PROMINENT_PEOPLE"
@@ -1295,9 +1770,9 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 		* Optional. The image output format for generated images.
 		* Vertex AI only.
 		*/
-		imageOutputOptions: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["image/jpeg", "image/png"]).optional(),
-			compressionQuality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().optional()
+		imageOutputOptions: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["image/jpeg", "image/png"]).optional(),
+			compressionQuality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().optional()
 		}).optional()
 	}).optional(),
 	/**
@@ -1306,9 +1781,9 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	*
 	* https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/grounding-with-google-maps
 	*/
-	retrievalConfig: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ latLng: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		latitude: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig(),
-		longitude: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()
+	retrievalConfig: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ latLng: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		latitude: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig(),
+		longitude: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()
 	}).optional() }).optional(),
 	/**
 	* Optional. When set to true, function call arguments will be streamed
@@ -1320,12 +1795,12 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	*
 	* https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/function-calling#streaming-fc
 	*/
-	streamFunctionCallArguments: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().optional(),
+	streamFunctionCallArguments: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional(),
 	/**
 	* Optional. The service tier to use for the request. Sent as the
 	* `serviceTier` body field. Gemini API only.
 	*/
-	serviceTier: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	serviceTier: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"standard",
 		"flex",
 		"priority"
@@ -1339,7 +1814,7 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	* per-request cap while budget remains (`CONTINUATION`) are continued
 	* automatically. Sent as the `continuationToken` body field.
 	*/
-	continuationToken: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().optional(),
+	continuationToken: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional(),
 	/**
 	* Optional. Vertex AI only. Sent as the
 	* `X-Vertex-AI-LLM-Shared-Request-Type` request header to select a
@@ -1350,7 +1825,7 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	* https://docs.cloud.google.com/vertex-ai/generative-ai/docs/priority-paygo
 	* https://docs.cloud.google.com/vertex-ai/generative-ai/docs/flex-paygo
 	*/
-	sharedRequestType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	sharedRequestType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"priority",
 		"flex",
 		"standard"
@@ -1362,7 +1837,7 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	*
 	* https://docs.cloud.google.com/vertex-ai/generative-ai/docs/priority-paygo
 	*/
-	requestType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["shared"]).optional()
+	requestType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["shared"]).optional()
 })));
 //#endregion
 //#region src/google-model-catalog.ts
@@ -1375,6 +1850,7 @@ const googleProviderOptions = { language: {
 	responseModalities: { description: "Response modalities to generate." },
 	thinkingConfig: { description: "Thinking budget, level, and thought output." },
 	cachedContent: { description: "Cached content to use as request context." },
+	cacheControl: { description: "Request-level context caching control." },
 	structuredOutputs: { description: "Whether to send the JSON response schema." },
 	safetySettings: { description: "Safety settings for the request." },
 	threshold: { description: "Default threshold for configurable safety categories." },
@@ -1390,7 +1866,45 @@ const googleProviderOptions = { language: {
 	requestType: { description: "Request routing type. Vertex AI only." }
 } };
 const vertexOnly = { condition: "Only supported on the Vertex AI API." };
-const googleLanguageModelRows = Object.entries({
+const imageSizeOnly = { condition: "The Gemini API accepts imageSize, but does not support aspectRatio for this model. Image generation was not verified." };
+const textAndImageOutput = { condition: "Supports TEXT, IMAGE, or TEXT and IMAGE together. AUDIO output is not supported." };
+/**
+* Model IDs by suggested model type. Language model IDs also declare their
+* language model row; to add one, add a row and fill in every column.
+*/
+const modelDefinitions = {
+	"gemini-nano-banana-3": {
+		types: [
+			"language",
+			"interactions",
+			"image"
+		],
+		language: {
+			documented: true,
+			image: true,
+			audio: false,
+			externalFileUrls: true,
+			objectGeneration: false,
+			googleSearch: true,
+			urlContext: false,
+			functionTools: false,
+			providerTools: "without-file-search",
+			codeExecution: false,
+			reasoning: true,
+			thinkingLevels: [
+				"minimal",
+				"medium",
+				"high"
+			],
+			thinkingFormat: "level",
+			minThinkingBudget: void 0,
+			maxThinkingBudget: 24576,
+			sampling: "unknown",
+			penalties: "unknown",
+			systemInstruction: "system",
+			providerOptions: { responseModalities: { condition: "Supports IMAGE or TEXT and IMAGE together. TEXT-only output was not confirmed; AUDIO output is not supported." } }
+		}
+	},
 	"gemini-nano-banana-2.1": {
 		types: [
 			"language",
@@ -1400,22 +1914,30 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: "unknown",
 			externalFileUrls: true,
-			objectGeneration: false,
+			objectGeneration: true,
 			googleSearch: true,
 			urlContext: false,
-			functionTools: false,
+			functionTools: ["streaming"],
 			providerTools: "with-file-search",
+			codeExecution: false,
+			reasoning: true,
 			thinkingLevels: [
 				"minimal",
-				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				responseModalities: { condition: "Supports IMAGE or TEXT and IMAGE together. TEXT-only output was not confirmed; AUDIO output is not supported." }
+			}
 		}
 	},
 	"gemini-4-argon": {
@@ -1423,6 +1945,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1436,23 +1959,32 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: "unknown",
 			thinkingLevels: [
-				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-4-carbon": {
 		types: ["language", "interactions"],
+		interactions: { systemInput: true },
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1466,23 +1998,32 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
 			thinkingLevels: [
-				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-4-hydrogen": {
 		types: ["language", "interactions"],
+		interactions: { systemInput: true },
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1496,23 +2037,74 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
 			thinkingLevels: [
 				"low",
 				"medium",
 				"high",
 				"xhigh"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
+		}
+	},
+	"gemini-helium": {
+		types: ["language", "interactions"],
+		interactions: { systemInput: true },
+		language: {
+			documented: true,
+			image: true,
+			audio: true,
+			externalFileUrls: true,
+			objectGeneration: true,
+			googleSearch: true,
+			urlContext: true,
+			functionTools: [
+				"streaming",
+				"with-provider-tools",
+				"multimodal-responses",
+				"thought-signatures",
+				"with-response-schema",
+				"json-response-tool"
+			],
+			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
+			thinkingLevels: [
+				"minimal",
+				"low",
+				"medium",
+				"high",
+				"xhigh"
+			],
+			thinkingFormat: "level",
+			minThinkingBudget: 0,
+			maxThinkingBudget: 24576,
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-4-neon": {
 		types: ["language", "interactions"],
+		interactions: { systemInput: true },
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1526,16 +2118,24 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
 			thinkingLevels: [
 				"low",
 				"medium",
 				"high",
 				"xhigh"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-3.8-flash": {
@@ -1543,6 +2143,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1556,15 +2157,23 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
 			thinkingLevels: [
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-3.7-flash": {
@@ -1572,6 +2181,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1585,15 +2195,23 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
 			thinkingLevels: [
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-3.6-flash": {
@@ -1601,6 +2219,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1614,16 +2233,24 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
 			thinkingLevels: [
 				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-3.5-flash": {
@@ -1631,6 +2258,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1644,16 +2272,24 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
 			thinkingLevels: [
 				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-3.5-flash-lite": {
@@ -1661,6 +2297,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1674,16 +2311,25 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: "unknown",
 			thinkingLevels: [
 				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
-			minThinkingBudget: 0,
+			thinkingFormat: "level",
+			minThinkingBudget: void 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly,
+				thinkingConfig: { condition: "Supports thinking levels and positive budgets. A thinkingBudget of 0 is not supported." }
+			}
 		}
 	},
 	"gemini-3.1-pro-preview": {
@@ -1691,6 +2337,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1704,15 +2351,24 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
 			thinkingLevels: [
 				"low",
 				"medium",
 				"high"
 			],
-			minThinkingBudget: 0,
+			thinkingFormat: "level",
+			minThinkingBudget: void 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly,
+				thinkingConfig: { condition: "Supports thinking levels and positive budgets. A thinkingBudget of 0 is not supported." }
+			}
 		}
 	},
 	"gemini-3.1-flash-image-preview": {
@@ -1724,29 +2380,31 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
-			urlContext: true,
+			urlContext: false,
 			functionTools: [
 				"streaming",
-				"with-provider-tools",
 				"multimodal-responses",
 				"thought-signatures",
-				"with-response-schema",
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
-			thinkingLevels: [
-				"minimal",
-				"low",
-				"medium",
-				"high"
-			],
+			codeExecution: false,
+			reasoning: "unknown",
+			thinkingLevels: ["minimal", "high"],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				responseModalities: textAndImageOutput
+			}
 		}
 	},
 	"gemini-3.1-flash-lite-preview": {
@@ -1754,6 +2412,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1767,23 +2426,33 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: "unknown",
 			thinkingLevels: [
 				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-3-pro-preview": {
 		types: ["language", "interactions"],
 		language: {
-			documented: true,
+			documented: false,
+			discontinued: true,
 			image: true,
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1797,15 +2466,20 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: [
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-3-pro-image-preview": {
@@ -1817,24 +2491,37 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: false,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
-			urlContext: true,
+			urlContext: false,
 			functionTools: [
 				"streaming",
-				"with-provider-tools",
 				"multimodal-responses",
 				"thought-signatures",
-				"with-response-schema",
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
-			thinkingLevels: void 0,
+			codeExecution: false,
+			reasoning: true,
+			thinkingLevels: [
+				"minimal",
+				"low",
+				"medium",
+				"high"
+			],
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 32768,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				responseModalities: textAndImageOutput,
+				mediaResolution: false
+			}
 		}
 	},
 	"gemini-3-flash-preview": {
@@ -1842,6 +2529,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
@@ -1855,16 +2543,24 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: true,
+			reasoning: true,
 			thinkingLevels: [
 				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
-			penalties: true,
-			systemInstruction: "system"
+			sampling: true,
+			penalties: vertexOnly,
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-2.5-pro": {
@@ -1872,17 +2568,30 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
 			urlContext: true,
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
-			thinkingLevels: void 0,
+			codeExecution: true,
+			reasoning: true,
+			thinkingLevels: [
+				"low",
+				"medium",
+				"high"
+			],
+			thinkingFormat: "budget",
 			minThinkingBudget: 128,
 			maxThinkingBudget: 32768,
+			sampling: true,
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-2.5-flash": {
@@ -1890,17 +2599,31 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
 			urlContext: true,
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
-			thinkingLevels: void 0,
+			codeExecution: true,
+			reasoning: "unknown",
+			thinkingLevels: [
+				"minimal",
+				"low",
+				"medium",
+				"high"
+			],
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: true,
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				imageConfig: imageSizeOnly
+			}
 		}
 	},
 	"gemini-2.5-flash-lite": {
@@ -1908,53 +2631,77 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: true,
 			image: true,
+			audio: true,
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
 			urlContext: true,
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
-			thinkingLevels: void 0,
+			codeExecution: true,
+			reasoning: "unknown",
+			thinkingLevels: [],
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: true,
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {
+				audioTimestamp: vertexOnly,
+				responseModalities: { condition: "Only TEXT output is supported." },
+				thinkingConfig: { condition: "Supports thinkingBudget and includeThoughts, but not thinkingLevel." },
+				imageConfig: false
+			}
 		}
 	},
 	"gemini-2.5-flash-lite-preview-06-17": {
 		types: ["language"],
 		language: {
-			documented: true,
+			documented: false,
 			image: true,
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: true,
 			googleSearch: true,
 			urlContext: true,
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.0-flash": {
 		types: ["language"],
 		language: {
-			documented: true,
+			documented: false,
+			discontinued: true,
 			image: true,
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: true,
 			googleSearch: true,
 			urlContext: true,
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "without-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	aqa: {
@@ -1962,17 +2709,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"deep-research-max-preview-04-2026": {
@@ -1980,17 +2733,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"deep-research-preview-04-2026": {
@@ -1998,17 +2757,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"deep-research-pro-preview-12-2025": {
@@ -2016,17 +2781,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.0-flash-001": {
@@ -2034,17 +2805,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "without-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.0-flash-lite": {
@@ -2052,17 +2829,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "without-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.0-flash-lite-001": {
@@ -2070,17 +2853,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "without-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.5-computer-use-preview-10-2025": {
@@ -2088,17 +2877,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.5-flash-image": {
@@ -2110,17 +2905,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.5-flash-native-audio-latest": {
@@ -2128,17 +2929,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.5-flash-native-audio-preview-09-2025": {
@@ -2146,17 +2953,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.5-flash-native-audio-preview-12-2025": {
@@ -2164,17 +2977,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.5-flash-preview-tts": {
@@ -2186,17 +3005,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.5-pro-preview-tts": {
@@ -2208,17 +3033,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 128,
 			maxThinkingBudget: 32768,
+			sampling: "unknown",
 			penalties: vertexOnly,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-3.1-flash-tts-preview": {
@@ -2230,6 +3061,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
@@ -2243,16 +3075,21 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: [
 				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-3.1-pro-preview-customtools": {
@@ -2260,6 +3097,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
@@ -2273,15 +3111,20 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: [
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-flash-latest": {
@@ -2289,6 +3132,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
@@ -2302,15 +3146,20 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: [
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-flash-lite-latest": {
@@ -2318,6 +3167,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
@@ -2331,16 +3181,21 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: [
 				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-pro-latest": {
@@ -2348,6 +3203,7 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
@@ -2361,16 +3217,21 @@ const googleLanguageModelRows = Object.entries({
 				"json-response-tool"
 			],
 			providerTools: "with-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: [
 				"minimal",
 				"low",
 				"medium",
 				"high"
 			],
+			thinkingFormat: "level",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-robotics-er-1.5-preview": {
@@ -2378,17 +3239,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: true,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming", "json-response-tool"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemma-3-12b-it": {
@@ -2396,17 +3263,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "user"
+			systemInstruction: "user",
+			providerOptions: {}
 		}
 	},
 	"gemma-3-1b-it": {
@@ -2414,17 +3287,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "user"
+			systemInstruction: "user",
+			providerOptions: {}
 		}
 	},
 	"gemma-3-27b-it": {
@@ -2432,17 +3311,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "user"
+			systemInstruction: "user",
+			providerOptions: {}
 		}
 	},
 	"gemma-3-4b-it": {
@@ -2450,17 +3335,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "user"
+			systemInstruction: "user",
+			providerOptions: {}
 		}
 	},
 	"gemma-3n-e2b-it": {
@@ -2468,17 +3359,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "user"
+			systemInstruction: "user",
+			providerOptions: {}
 		}
 	},
 	"gemma-3n-e4b-it": {
@@ -2486,17 +3383,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: false,
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "user"
+			systemInstruction: "user",
+			providerOptions: {}
 		}
 	},
 	"nano-banana-pro-preview": {
@@ -2504,17 +3407,23 @@ const googleLanguageModelRows = Object.entries({
 		language: {
 			documented: false,
 			image: "unknown",
+			audio: "unknown",
 			externalFileUrls: false,
 			objectGeneration: "unknown",
 			googleSearch: "unknown",
 			urlContext: "unknown",
 			functionTools: ["streaming"],
 			providerTools: "without-file-search",
+			codeExecution: "unknown",
+			reasoning: "unknown",
 			thinkingLevels: void 0,
+			thinkingFormat: "budget",
 			minThinkingBudget: 0,
 			maxThinkingBudget: 24576,
+			sampling: "unknown",
 			penalties: true,
-			systemInstruction: "system"
+			systemInstruction: "system",
+			providerOptions: {}
 		}
 	},
 	"gemini-2.5-flash-lite-preview-09-2025": { types: ["interactions"] },
@@ -2536,8 +3445,14 @@ const googleLanguageModelRows = Object.entries({
 	"gemini-3.5-transcribe": { types: ["transcription"] },
 	"gemini-3.5-transcribe-live": { types: ["transcription"] },
 	"gemini-3.5-live-translate-preview": { types: ["speechTranslation"] },
-	"gemini-decision-1": { types: ["decision"] }
-}).flatMap(([modelId, { language }]) => language == null ? [] : [[modelId, language]]);
+	"gemini-decision-1": { types: ["decision"] },
+	"gemini-decision-2": { types: ["decision"] }
+};
+/** Only the models documented to accept system_input enable this preview. */
+function getGoogleInteractionsModelCapabilities(modelId) {
+	return { systemInput: (Object.prototype.hasOwnProperty.call(modelDefinitions, modelId) ? modelDefinitions[modelId] : void 0)?.interactions?.systemInput ?? false };
+}
+const googleLanguageModelRows = Object.entries(modelDefinitions).flatMap(([modelId, { language }]) => language == null ? [] : [[modelId, language]]);
 /** Entries for every listed language model ID, documented or not. */
 const googleListedLanguageModelEntries = Object.fromEntries(googleLanguageModelRows.map(([modelId, row]) => [modelId, createGoogleLanguageModelEntry(row)]));
 Object.fromEntries(googleLanguageModelRows.filter(([, row]) => row.documented).map(([modelId]) => [modelId, googleListedLanguageModelEntries[modelId]]));
@@ -2551,50 +3466,55 @@ function getGoogleLanguageModelEntry(modelId) {
 /** Maps a matrix row to its entry. Nothing here inspects the model ID. */
 function createGoogleLanguageModelEntry(row) {
 	const functionTools = row.functionTools === false ? [] : row.functionTools;
+	const language = {
+		systemInput: false,
+		inputs: {
+			image: row.image,
+			audio: row.audio,
+			externalFileUrls: row.externalFileUrls
+		},
+		objectGeneration: row.objectGeneration,
+		tools: {
+			usage: row.documented ? row.functionTools !== false : "unknown",
+			streaming: row.documented ? functionTools.includes("streaming") : "unknown",
+			providerTools: row.providerTools !== false,
+			codeExecution: row.codeExecution,
+			googleSearch: row.googleSearch,
+			urlContext: row.urlContext,
+			fileSearch: row.providerTools === "with-file-search",
+			mixed: functionTools.includes("with-provider-tools"),
+			functionResponseParts: functionTools.includes("multimodal-responses"),
+			thoughtSignatures: functionTools.includes("thought-signatures")
+		},
+		reasoning: {
+			support: row.reasoning,
+			efforts: row.thinkingLevels,
+			minBudget: row.minThinkingBudget,
+			maxBudget: row.maxThinkingBudget
+		},
+		sampling: {
+			temperature: row.sampling,
+			topP: row.sampling,
+			topK: row.sampling,
+			logprobs: false,
+			penalties: row.penalties
+		},
+		structuredOutput: { withFunctionTools: functionTools.includes("with-response-schema") }
+	};
 	return {
-		capabilities: { language: {
-			inputs: {
-				image: row.image,
-				audio: "unknown",
-				externalFileUrls: row.externalFileUrls
-			},
-			objectGeneration: row.objectGeneration,
-			tools: {
-				usage: row.documented ? row.functionTools !== false : "unknown",
-				streaming: row.documented ? functionTools.includes("streaming") : "unknown",
-				providerTools: row.providerTools !== false,
-				googleSearch: row.googleSearch,
-				urlContext: row.urlContext,
-				fileSearch: row.providerTools === "with-file-search",
-				mixed: functionTools.includes("with-provider-tools"),
-				functionResponseParts: functionTools.includes("multimodal-responses"),
-				thoughtSignatures: functionTools.includes("thought-signatures")
-			},
-			reasoning: {
-				support: "unknown",
-				efforts: row.thinkingLevels,
-				minBudget: row.minThinkingBudget,
-				maxBudget: row.maxThinkingBudget
-			},
-			sampling: {
-				temperature: "unknown",
-				topP: "unknown",
-				topK: "unknown",
-				logprobs: false,
-				penalties: row.penalties
-			},
-			structuredOutput: { withFunctionTools: functionTools.includes("with-response-schema") }
-		} },
+		...row.discontinued ? { discontinued: true } : {},
+		capabilities: { language },
 		providerOptions: { language: declareProviderOptions(row.documented ? true : "unknown", {
 			labels: vertexOnly,
 			sharedRequestType: vertexOnly,
 			requestType: vertexOnly,
 			serviceTier: { condition: "Only supported on the Gemini API." },
-			streamFunctionCallArguments: { condition: "Only supported for streaming requests on the Vertex AI API with Gemini 3 or newer." }
+			streamFunctionCallArguments: { condition: "Only supported for streaming requests on the Vertex AI API with Gemini 3 or newer." },
+			...row.providerOptions
 		}) },
 		requestConfig: { language: {
 			systemInstruction: row.systemInstruction,
-			thinkingFormat: row.thinkingLevels == null ? "budget" : "level",
+			thinkingFormat: row.thinkingFormat,
 			reasoningMaxOutputTokens: 65536,
 			jsonResponseTool: functionTools.includes("json-response-tool")
 		} }
@@ -2616,6 +3536,7 @@ function resolveUnlistedLanguageModelRow(modelId) {
 	return {
 		documented: false,
 		image: "unknown",
+		audio: "unknown",
 		externalFileUrls: /(^|\/)gemini-/.test(modelId) && !/(^|\/)gemini-2\.0/.test(modelId),
 		objectGeneration: "unknown",
 		googleSearch: "unknown",
@@ -2631,6 +3552,8 @@ function resolveUnlistedLanguageModelRow(modelId) {
 			.../(^|\/)gemini-/i.test(modelId) ? ["json-response-tool"] : []
 		],
 		providerTools: !runtime.supportsGemini2Tools ? false : runtime.supportsFileSearch ? "with-file-search" : "without-file-search",
+		codeExecution: "unknown",
+		reasoning: "unknown",
 		thinkingLevels: thinkingFormat === "level" ? [
 			...minLevel === "minimal" ? ["minimal"] : [],
 			"low",
@@ -2638,10 +3561,13 @@ function resolveUnlistedLanguageModelRow(modelId) {
 			"high",
 			...supportsXhighThinking ? ["xhigh"] : []
 		] : void 0,
+		thinkingFormat,
 		minThinkingBudget: id.includes("2.5-pro") ? 128 : 0,
 		maxThinkingBudget: id.includes("2.5-pro") || id.includes("gemini-3-pro-image") ? 32768 : 24576,
+		sampling: "unknown",
 		penalties: gemini25ModelPattern.test(modelId) ? vertexOnly : true,
-		systemInstruction: id.startsWith("gemma-") ? "user" : "system"
+		systemInstruction: id.startsWith("gemma-") ? "user" : "system",
+		providerOptions: {}
 	};
 }
 function declareProviderOptions(support, exceptions) {
@@ -2851,7 +3777,7 @@ function prepareTools({ tools, toolChoice, modelId, isVertexProvider = false }) 
 			} },
 			toolWarnings
 		};
-		default: throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: `tool choice type: ${type}` });
+		default: throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: `tool choice type: ${type}` });
 	}
 }
 function prepareFunctionDeclaration(tool) {
@@ -2886,8 +3812,10 @@ var GoogleJSONAccumulator = class {
 	processPartialArgs(partialArgs) {
 		let delta = "";
 		for (const arg of partialArgs) {
-			const isArrayTerminator = arg.jsonPath.endsWith("[]");
-			const rawPath = (isArrayTerminator ? arg.jsonPath.slice(0, -2) : arg.jsonPath).replace(/^\$\./, "");
+			const resolved = resolvePartialArgValue(arg);
+			const isArrayTerminator = resolved == null && arg.jsonPath.endsWith("[]");
+			const isObjectTerminator = resolved == null && arg.jsonPath.endsWith("{}");
+			const rawPath = (isArrayTerminator || isObjectTerminator ? arg.jsonPath.slice(0, -2) : arg.jsonPath).replace(/^\$\./, "");
 			if (!rawPath || rawPath === "$") continue;
 			const segments = parsePath(rawPath);
 			if (!normalizeAndCheckIndexes(this.accumulatedArgs, segments)) continue;
@@ -2899,7 +3827,6 @@ var GoogleJSONAccumulator = class {
 				if (arg.willContinue !== true) delta += this.closeOpenString();
 				continue;
 			}
-			const resolved = resolvePartialArgValue(arg);
 			if (resolved == null) {
 				if (existingValue !== void 0) {
 					if (typeof existingValue === "string" && arg.willContinue !== true) delta += this.closeOpenString();
@@ -3210,20 +4137,20 @@ const googleCloudStorageFunctionResponseUrls = {
 	"text/plain": [/^gs:\/\/.*$/]
 };
 var GoogleLanguageModel = class GoogleLanguageModel {
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_SERIALIZE */ .V](model) {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .serializeModelOptions */ .Qf)({
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
 	}
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_DESERIALIZE */ .C](options) {
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_DESERIALIZE */ .C](options) {
 		return new GoogleLanguageModel(options.modelId, options.config);
 	}
 	constructor(modelId, config) {
 		this.specificationVersion = "v4";
 		this.modelId = modelId;
 		this.config = config;
-		this.generateId = config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C;
+		this.generateId = config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct;
 	}
 	get provider() {
 		return this.config.provider;
@@ -3234,7 +4161,7 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 	static async prepareRequest({ modelId, config, options: { prompt, maxOutputTokens, temperature, topP, topK, frequencyPenalty, presencePenalty, stopSequences, responseFormat, seed, tools, toolChoice, reasoning, providerOptions, abortSignal }, isStreaming = false }) {
 		const warnings = [];
 		const providerOptionsNames = config.provider.includes("vertex") ? ["googleVertex", "vertex"] : ["google"];
-		const { options: googleOptions } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveProviderOptions */ .Wo)({
+		const { options: googleOptions } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.t)({
 			providerOptions,
 			namespaces: [...providerOptionsNames, "google"],
 			resolution: "first",
@@ -3311,7 +4238,7 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 			modelId,
 			isVertexProvider
 		});
-		const toolNameMapping = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createToolNameMapping */ .CR)({
+		const toolNameMapping = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.zt)({
 			tools,
 			providerToolNames: { "google.code_execution": "code_execution" }
 		});
@@ -3363,6 +4290,7 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 				tools: googleTools,
 				toolConfig,
 				cachedContent: googleOptions?.cachedContent,
+				...googleOptions?.cacheControl != null && { cacheControl: googleOptions.cacheControl },
 				labels: googleOptions?.labels,
 				serviceTier: bodyServiceTier,
 				...googleOptions?.continuationToken != null && { continuationToken: googleOptions.continuationToken }
@@ -3418,7 +4346,6 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 		const parts = candidate?.content?.parts ?? [];
 		const usageMetadata = response.usageMetadata;
 		let lastCodeExecutionToolCallId;
-		let lastServerToolCallId;
 		for (const part of parts) if ("executableCode" in part && part.executableCode?.code) {
 			const toolCallId = config.generateId();
 			lastCodeExecutionToolCallId = toolCallId;
@@ -3480,8 +4407,7 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 				providerMetadata: hasThoughtSignature ? wrapProviderMetadata({ thoughtSignature: part.thoughtSignature }) : void 0
 			});
 		} else if ("toolCall" in part && part.toolCall) {
-			const toolCallId = part.toolCall.id || config.generateId();
-			lastServerToolCallId = toolCallId;
+			const toolCallId = part.toolCall.id;
 			content.push({
 				type: "tool-call",
 				toolCallId,
@@ -3499,7 +4425,7 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 				})
 			});
 		} else if ("toolResponse" in part && part.toolResponse) {
-			const responseToolCallId = lastServerToolCallId || part.toolResponse.id || config.generateId();
+			const responseToolCallId = part.toolResponse.id;
 			content.push({
 				type: "tool-result",
 				toolCallId: responseToolCallId,
@@ -3514,7 +4440,6 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 					serverToolType: part.toolResponse.toolType
 				})
 			});
-			lastServerToolCallId = void 0;
 		}
 		const sources = extractSources({
 			groundingMetadata: candidate?.groundingMetadata,
@@ -3549,12 +4474,12 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 	}
 	async doGenerate(options) {
 		const { args, warnings, providerOptionsNames, extraHeaders, toolNameMapping, jsonResponseToolName } = await this.getArgs(options);
-		const generateContent = async (body) => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const generateContent = async (body) => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url: `${this.config.baseURL}/${getModelPath(this.modelId)}:generateContent`,
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers), options.headers, extraHeaders),
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers), options.headers, extraHeaders),
 			body,
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(responseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(responseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -3615,12 +4540,12 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 	async doStream(options) {
 		const { args, warnings, providerOptionsNames, extraHeaders, toolNameMapping, jsonResponseToolName } = await this.getArgs(options, { isStreaming: true });
 		const wrapProviderMetadata = (payload) => Object.fromEntries(providerOptionsNames.map((name) => [name, payload]));
-		const streamGenerateContent = async (body) => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const streamGenerateContent = async (body) => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url: `${this.config.baseURL}/${getModelPath(this.modelId)}:streamGenerateContent?alt=sse`,
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers), options.headers, extraHeaders),
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers), options.headers, extraHeaders),
 			body,
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createEventSourceResponseHandler */ .Ds)(chunkSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.r)(chunkSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -3666,7 +4591,6 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 		let blockCounter = 0;
 		const emittedSourceKeys = /* @__PURE__ */ new Set();
 		let lastCodeExecutionToolCallId;
-		let lastServerToolCallId;
 		const activeStreamingToolCalls = [];
 		const finishActiveStreamingToolCall = (controller) => {
 			const active = activeStreamingToolCalls.pop();
@@ -3747,7 +4671,7 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 						const statusCode = error.code ?? mapGoogleErrorStatusToHttpStatusCode(error.status);
 						controller.enqueue({
 							type: "error",
-							error: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderStreamError */ .iH)({
+							error: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Lt)({
 								message: error.message,
 								type: error.status,
 								code: error.code ?? void 0,
@@ -3925,8 +4849,7 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 								providerMetadata: fileMeta
 							});
 						} else if ("toolCall" in part && part.toolCall) {
-							const toolCallId = part.toolCall.id || generateId();
-							lastServerToolCallId = toolCallId;
+							const toolCallId = part.toolCall.id;
 							const serverMeta = wrapProviderMetadata({
 								...part.thoughtSignature ? { thoughtSignature: part.thoughtSignature } : {},
 								serverToolCallId: toolCallId,
@@ -3942,7 +4865,7 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 								providerMetadata: serverMeta
 							});
 						} else if ("toolResponse" in part && part.toolResponse) {
-							const responseToolCallId = lastServerToolCallId || part.toolResponse.id || generateId();
+							const responseToolCallId = part.toolResponse.id;
 							const serverMeta = wrapProviderMetadata({
 								...part.thoughtSignature ? { thoughtSignature: part.thoughtSignature } : {},
 								serverToolCallId: responseToolCallId,
@@ -3955,7 +4878,6 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 								result: part.toolResponse.response ?? {},
 								providerMetadata: serverMeta
 							});
-							lastServerToolCallId = void 0;
 						} else if ("functionCall" in part) {
 							const providerMeta = part.thoughtSignature ? wrapProviderMetadata({ thoughtSignature: part.thoughtSignature }) : void 0;
 							const isStreamingChunk = part.functionCall.partialArgs != null || part.functionCall.name != null && part.functionCall.willContinue === true;
@@ -4119,12 +5041,12 @@ var GoogleLanguageModel = class GoogleLanguageModel {
 		};
 		return {
 			...result,
-			stream: jsonResponseToolName == null ? result.stream : result.stream.pipeThrough((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertJsonResponseToolStream */ .hr)(jsonResponseToolName))
+			stream: jsonResponseToolName == null ? result.stream : result.stream.pipeThrough((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Wt)(jsonResponseToolName))
 		};
 	}
 };
 function resolveThinkingConfig({ reasoning, modelId, warnings }) {
-	if (!(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isCustomReasoning */ .g6)(reasoning)) return;
+	if (!(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.G)(reasoning)) return;
 	if (getGoogleLanguageModelEntry(modelId).requestConfig.language.thinkingFormat === "level") return resolveThinkingLevelConfig({
 		reasoning,
 		modelId,
@@ -4138,7 +5060,7 @@ function resolveThinkingConfig({ reasoning, modelId, warnings }) {
 }
 function resolveThinkingLevelConfig({ reasoning, modelId, warnings }) {
 	const thinkingLevels = getGoogleLanguageModelEntry(modelId).capabilities.language.reasoning.efforts;
-	const thinkingLevel = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .mapReasoningToProviderEffort */ .jv)({
+	const thinkingLevel = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.q)({
 		reasoning,
 		effortMap: Object.fromEntries((thinkingLevels ?? []).map((level) => [level, level])),
 		warnings
@@ -4150,7 +5072,7 @@ function resolveThinkingBudgetConfig({ reasoning, modelId, warnings }) {
 	const entry = getGoogleLanguageModelEntry(modelId);
 	const minThinkingBudget = entry.capabilities.language.reasoning.minBudget;
 	if (reasoning === "none" && minThinkingBudget === 0) return { thinkingBudget: 0 };
-	return { thinkingBudget: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .mapReasoningToProviderBudget */ .sq)({
+	return { thinkingBudget: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.K)({
 		reasoning,
 		maxOutputTokens: entry.requestConfig.language.reasoningMaxOutputTokens,
 		maxReasoningBudget: entry.capabilities.language.reasoning.maxBudget,
@@ -4244,177 +5166,177 @@ function extractSources({ groundingMetadata, generateId, emittedSourceKeys }) {
 	}
 	return sources.length > 0 ? sources : void 0;
 }
-const getGroundingMetadataSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	webSearchQueries: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).nullish(),
-	imageSearchQueries: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).nullish(),
-	retrievalQueries: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).nullish(),
-	searchEntryPoint: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ renderedContent: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP() }).nullish(),
-	groundingChunks: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		web: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-			title: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+const getGroundingMetadataSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	webSearchQueries: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).nullish(),
+	imageSearchQueries: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).nullish(),
+	retrievalQueries: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).nullish(),
+	searchEntryPoint: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ renderedContent: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() }).nullish(),
+	groundingChunks: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		web: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+			title: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).nullish(),
-		image: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			sourceUri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-			imageUri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-			title: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			domain: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		image: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			sourceUri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+			imageUri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+			title: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			domain: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).nullish(),
-		retrievedContext: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			title: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			fileSearchStore: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			customMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-				key: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-				stringValue: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-				numericValue: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-				stringListValue: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ values: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).nullish() }).nullish()
+		retrievedContext: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			title: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			fileSearchStore: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			customMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+				key: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+				stringValue: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+				numericValue: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+				stringListValue: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ values: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).nullish() }).nullish()
 			})).nullish()
 		}).nullish(),
-		maps: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			title: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			placeId: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		maps: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			title: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			placeId: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).nullish()
 	})).nullish(),
-	groundingSupports: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		segment: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			startIndex: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-			endIndex: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-			text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	groundingSupports: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		segment: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			startIndex: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+			endIndex: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+			text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).nullish(),
-		segment_text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		groundingChunkIndices: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()).nullish(),
-		supportChunkIndices: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()).nullish(),
-		confidenceScores: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()).nullish(),
-		confidenceScore: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()).nullish()
+		segment_text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		groundingChunkIndices: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()).nullish(),
+		supportChunkIndices: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()).nullish(),
+		confidenceScores: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()).nullish(),
+		confidenceScore: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()).nullish()
 	})).nullish(),
-	retrievalMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ webDynamicRetrievalScore: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig() }), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({})]).nullish()
+	retrievalMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ webDynamicRetrievalScore: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig() }), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})]).nullish()
 });
-const partialArgSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	jsonPath: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	stringValue: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	numberValue: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	boolValue: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish(),
-	nullValue: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J().nullish(),
-	willContinue: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish()
+const partialArgSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	jsonPath: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	stringValue: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	numberValue: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	boolValue: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish(),
+	nullValue: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J().nullish(),
+	willContinue: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish()
 });
-const getContentSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ parts: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([
-	zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		functionCall: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			args: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J().nullish(),
-			partialArgs: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(partialArgSchema()).nullish(),
-			willContinue: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish()
+const getContentSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ parts: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
+	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		functionCall: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			args: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J().nullish(),
+			partialArgs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(partialArgSchema()).nullish(),
+			willContinue: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish()
 		}),
-		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}),
-	zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		inlineData: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-			data: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		inlineData: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+			data: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 		}),
-		thought: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish(),
-		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		thought: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish(),
+		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}),
-	zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		toolCall: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			toolType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-			args: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J().nullish(),
-			id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		toolCall: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			toolType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+			args: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J().nullish(),
+			id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 		}),
-		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}),
-	zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		toolResponse: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			toolType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-			response: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J().nullish(),
-			id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		toolResponse: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			toolType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+			response: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J().nullish(),
+			id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 		}),
-		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}),
-	zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		executableCode: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			language: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-			code: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		executableCode: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			language: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+			code: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 		}).nullish(),
-		codeExecutionResult: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			outcome: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-			output: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		codeExecutionResult: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			outcome: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+			output: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).nullish(),
-		text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		thought: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish(),
-		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		thought: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish(),
+		thoughtSignature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	})
 ])).nullish() });
-const getSafetyRatingSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	category: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	probability: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	probabilityScore: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	severity: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	severityScore: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	blocked: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish()
+const getSafetyRatingSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	category: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	probability: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	probabilityScore: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	severity: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	severityScore: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	blocked: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish()
 });
-const tokenDetailsSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	modality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	tokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()
+const tokenDetailsSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	modality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	tokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()
 }).loose()).nullish();
-const usageSchema$1 = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	cachedContentTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	thoughtsTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	promptTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	candidatesTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	toolUsePromptTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	totalTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	trafficType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	serviceTier: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+const usageSchema$1 = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	cachedContentTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	thoughtsTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	promptTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	candidatesTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	toolUsePromptTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	totalTokenCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	trafficType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	serviceTier: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	promptTokensDetails: tokenDetailsSchema(),
 	cacheTokensDetails: tokenDetailsSchema(),
 	candidatesTokensDetails: tokenDetailsSchema(),
 	toolUsePromptTokensDetails: tokenDetailsSchema()
 }).loose();
-const getUrlContextMetadataSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ urlMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	retrievedUrl: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	urlRetrievalStatus: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+const getUrlContextMetadataSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ urlMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	retrievedUrl: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	urlRetrievalStatus: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 })).nullish() });
-const responseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	responseId: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	candidates: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		content: getContentSchema().nullish().or(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}).strict()),
-		finishReason: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		finishMessage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		continuationToken: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		safetyRatings: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(getSafetyRatingSchema()).nullish(),
+const responseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	responseId: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	candidates: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		content: getContentSchema().nullish().or(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({}).strict()),
+		finishReason: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		finishMessage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		continuationToken: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		safetyRatings: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(getSafetyRatingSchema()).nullish(),
 		groundingMetadata: getGroundingMetadataSchema().nullish(),
 		urlContextMetadata: getUrlContextMetadataSchema().nullish()
 	})).nullish(),
 	usageMetadata: usageSchema$1().nullish(),
-	promptFeedback: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		blockReason: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		blockReasonMessage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		safetyRatings: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(getSafetyRatingSchema()).nullish()
+	promptFeedback: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		blockReason: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		blockReasonMessage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		safetyRatings: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(getSafetyRatingSchema()).nullish()
 	}).nullish()
 })));
-const chunkSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+const chunkSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	error: getGoogleErrorSchema().nullish(),
-	responseId: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	candidates: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+	responseId: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	candidates: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 		content: getContentSchema().nullish(),
-		finishReason: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		finishMessage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		continuationToken: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		safetyRatings: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(getSafetyRatingSchema()).nullish(),
+		finishReason: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		finishMessage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		continuationToken: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		safetyRatings: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(getSafetyRatingSchema()).nullish(),
 		groundingMetadata: getGroundingMetadataSchema().nullish(),
 		urlContextMetadata: getUrlContextMetadataSchema().nullish()
 	})).nullish(),
 	usageMetadata: usageSchema$1().nullish(),
-	promptFeedback: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		blockReason: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		blockReasonMessage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		safetyRatings: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(getSafetyRatingSchema()).nullish()
+	promptFeedback: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		blockReason: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		blockReasonMessage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		safetyRatings: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(getSafetyRatingSchema()).nullish()
 	}).nullish()
 })));
 function isConfirmedPromptBlockReason(blockReason) {
@@ -4422,24 +5344,24 @@ function isConfirmedPromptBlockReason(blockReason) {
 }
 //#endregion
 //#region src/tool/google-search.ts
-const googleSearchToolArgsBaseSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .looseObject */ ._H3({
-	searchTypes: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		webSearch: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}).optional(),
-		imageSearch: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}).optional()
+const googleSearchToolArgsBaseSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({
+	searchTypes: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		webSearch: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({}).optional(),
+		imageSearch: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({}).optional()
 	}).optional(),
-	timeRangeFilter: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		startTime: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		endTime: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+	timeRangeFilter: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		startTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		endTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 	}).optional()
 });
-const googleSearch = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderExecutedToolFactory */ .z)({
+const googleSearch = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	id: "google.google_search",
-	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}))),
-	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({})))
+	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({ queries: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).optional() }))),
+	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
 //#endregion
 //#region src/google-image-model-options.ts
-const googleImageModelOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ 
+const googleImageModelOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ 
 /**
 * Enable Google Search grounding for Gemini image models. The value is
 * forwarded as the args of the `google.tools.googleSearch` provider
@@ -4464,61 +5386,61 @@ const supportedGoogleBatchContentTypes = /* @__PURE__ */ new Set([
 function assertSupportedBatchRequests(requests) {
 	for (const request of requests) {
 		const requestType = request.type;
-		if (requestType !== "text" && requestType !== "image") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({
+		if (requestType !== "text" && requestType !== "image") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({
 			functionality: `batch request type: ${requestType}`,
 			message: `The Google Batch API does not support batch requests with type "${requestType}".`
 		});
 	}
 }
-const googleRpcStatusSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	code: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()]).nullish(),
-	message: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	status: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+const googleRpcStatusSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	code: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()]).nullish(),
+	message: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	status: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 });
-const googleBatchStatsSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	requestCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()]).nullish(),
-	successfulRequestCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()]).nullish(),
-	failedRequestCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()]).nullish(),
-	pendingRequestCount: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()]).nullish()
+const googleBatchStatsSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	requestCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()]).nullish(),
+	successfulRequestCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()]).nullish(),
+	failedRequestCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()]).nullish(),
+	pendingRequestCount: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()]).nullish()
 });
-const googleBatchOutputSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	responsesFile: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	inlinedResponses: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ inlinedResponses: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		metadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ key: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP() }),
-		response: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J().nullish(),
+const googleBatchOutputSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	responsesFile: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	inlinedResponses: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ inlinedResponses: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		metadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ key: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() }),
+		response: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J().nullish(),
 		error: googleRpcStatusSchema().nullish()
 	})) }).nullish()
 });
-const googleBatchOperationZodSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	metadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		state: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		createTime: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+const googleBatchOperationZodSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	metadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		state: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		createTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 		batchStats: googleBatchStatsSchema().nullish(),
 		output: googleBatchOutputSchema().nullish()
 	}).nullish(),
-	done: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish(),
+	done: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish(),
 	error: googleRpcStatusSchema().nullish(),
 	response: googleBatchOutputSchema().nullish()
 });
-const googleBatchOperationSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(googleBatchOperationZodSchema()));
-const googleBatchListResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	operations: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(googleBatchOperationZodSchema()).nullish(),
-	nextPageToken: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+const googleBatchOperationSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(googleBatchOperationZodSchema()));
+const googleBatchListResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	operations: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(googleBatchOperationZodSchema()).nullish(),
+	nextPageToken: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 })));
-const googleBatchCancelResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({})));
-const googleFileUploadResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ file: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	expirationTime: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+const googleBatchCancelResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})));
+const googleFileUploadResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ file: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	expirationTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 }) })));
-const googleBatchResultLineSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	key: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	response: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J().nullish(),
+const googleBatchResultLineSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	key: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	response: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J().nullish(),
 	error: googleRpcStatusSchema().nullish()
 })));
-const googleBatchResponsePreviewSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	candidates: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J()).nullish(),
-	promptFeedback: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ blockReason: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish() }).nullish()
+const googleBatchResponsePreviewSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	candidates: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J()).nullish(),
+	promptFeedback: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ blockReason: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish() }).nullish()
 })));
 var GoogleBatch = class {
 	constructor(options) {
@@ -4526,7 +5448,7 @@ var GoogleBatch = class {
 		this.provider = options.provider;
 		this.batchConfig = options.config;
 		this.supportedUrls = options.supportedUrls;
-		this.batchGenerateId = options.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C;
+		this.batchGenerateId = options.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct;
 		this.maxLineBytes = options.maxLineBytes;
 	}
 	async doStartBatch(options) {
@@ -4578,12 +5500,12 @@ var GoogleBatch = class {
 		}
 		const createUrl = `${this.batchConfig.baseURL}/${getModelPath(modelId)}:batchGenerateContent`;
 		if (fileParts == null) {
-			const { value: operation } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+			const { value: operation } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 				url: createUrl,
 				headers: await this.getHeaders(options.headers),
 				body: inlineBatchBody,
 				failedResponseHandler: googleFailedResponseHandler,
-				successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleBatchOperationSchema),
+				successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleBatchOperationSchema),
 				abortSignal: options.abortSignal,
 				fetch: this.batchConfig.fetch
 			});
@@ -4595,13 +5517,13 @@ var GoogleBatch = class {
 		}
 		const inputFile = new Blob(fileParts, { type: "application/jsonl" });
 		fileParts.length = 0;
-		if (inputFile.size > googleBatchInputFileMaxBytes) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+		if (inputFile.size > googleBatchInputFileMaxBytes) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 			argument: "requests",
 			message: "Google batch input files must not exceed 2 GB."
 		});
-		const { value: uploadUrl } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const { value: uploadUrl } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url: `${this.getBaseOrigin()}/upload/v1beta/files`,
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await this.getHeaders(options.headers), {
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await this.getHeaders(options.headers), {
 				"X-Goog-Upload-Protocol": "resumable",
 				"X-Goog-Upload-Command": "start",
 				"X-Goog-Upload-Header-Content-Length": String(inputFile.size),
@@ -4613,7 +5535,7 @@ var GoogleBatch = class {
 			abortSignal: options.abortSignal,
 			fetch: this.batchConfig.fetch
 		});
-		const { value: uploadedFile } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postToApi */ .SP)({
+		const { value: uploadedFile } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.B)({
 			url: uploadUrl,
 			headers: {
 				"X-Goog-Upload-Offset": "0",
@@ -4628,11 +5550,11 @@ var GoogleBatch = class {
 				}
 			},
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleFileUploadResponseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleFileUploadResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.batchConfig.fetch
 		});
-		const { value: operation } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const { value: operation } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url: createUrl,
 			headers: await this.getHeaders(options.headers),
 			body: { batch: {
@@ -4641,7 +5563,7 @@ var GoogleBatch = class {
 				inputConfig: { fileName: uploadedFile.file.name }
 			} },
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleBatchOperationSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleBatchOperationSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.batchConfig.fetch
 		});
@@ -4659,12 +5581,12 @@ var GoogleBatch = class {
 		return convertGoogleBatchStatus(await this.retrieveBatch(options));
 	}
 	async doCancelBatch(options) {
-		await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url: `${this.batchConfig.baseURL}/${options.batchId}:cancel`,
 			headers: await this.getHeaders(options.headers),
 			body: {},
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleBatchCancelResponseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleBatchCancelResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.batchConfig.fetch
 		});
@@ -4674,11 +5596,11 @@ var GoogleBatch = class {
 		const url = new URL(`${this.batchConfig.baseURL}/batches`);
 		if (options.limit != null) url.searchParams.set("pageSize", String(options.limit));
 		if (options.cursor != null) url.searchParams.set("pageToken", options.cursor);
-		const { value: page } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getFromApi */ .$b)({
+		const { value: page } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.at)({
 			url: url.toString(),
 			headers: await this.getHeaders(options.headers),
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleBatchListResponseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleBatchListResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.batchConfig.fetch,
 			validateUrl: false
@@ -4694,19 +5616,19 @@ var GoogleBatch = class {
 	async doGetBatchResults(options) {
 		const operation = await this.retrieveBatch(options);
 		const batchStatus = convertGoogleBatchStatus(operation);
-		if (batchStatus.status === "pending") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+		if (batchStatus.status === "pending") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 			argument: "batchId",
 			message: `Google batch "${options.batchId}" is not complete.`
 		});
 		const inlinedResponses = operation.metadata?.output?.inlinedResponses?.inlinedResponses ?? operation.response?.inlinedResponses?.inlinedResponses;
-		if (inlinedResponses != null) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertAsyncIteratorToReadableStream */ .NR)(this.iterateBatchResults(inlinedResponses.map((result) => ({
+		if (inlinedResponses != null) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Qt)(this.iterateBatchResults(inlinedResponses.map((result) => ({
 			key: result.metadata.key,
 			response: result.response,
 			error: result.error
 		}))));
 		const responsesFile = operation.metadata?.output?.responsesFile ?? operation.response?.responsesFile;
 		if (responsesFile == null) {
-			if (batchStatus.status === "completed") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidResponseDataError */ .xn({
+			if (batchStatus.status === "completed") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidResponseDataError */ .xn({
 				data: operation,
 				message: `Google batch "${options.batchId}" completed without batch output.`
 			});
@@ -4715,23 +5637,23 @@ var GoogleBatch = class {
 			} });
 		}
 		const encodedResponsesFile = responsesFile.split("/").map((segment) => encodeURIComponent(segment)).join("/");
-		const { value: lines } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getFromApi */ .$b)({
+		const { value: lines } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.at)({
 			url: `${this.getBaseOrigin()}/download/v1beta/${encodedResponsesFile}:download?alt=media`,
 			headers: await this.getHeaders(options.headers),
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonLinesResponseHandler */ .ny)(googleBatchResultLineSchema, { maxLineBytes: this.maxLineBytes }),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.a)(googleBatchResultLineSchema, { maxLineBytes: this.maxLineBytes }),
 			abortSignal: options.abortSignal,
 			fetch: this.batchConfig.fetch,
 			validateUrl: false
 		});
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertAsyncIteratorToReadableStream */ .NR)(this.iterateBatchResults(lines));
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Qt)(this.iterateBatchResults(lines));
 	}
 	async retrieveBatch(options) {
-		const { value: operation } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getFromApi */ .$b)({
+		const { value: operation } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.at)({
 			url: `${this.batchConfig.baseURL}/${options.batchId}`,
 			headers: await this.getHeaders(options.headers),
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleBatchOperationSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleBatchOperationSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.batchConfig.fetch,
 			validateUrl: false
@@ -4763,7 +5685,7 @@ var GoogleBatch = class {
 				};
 				continue;
 			}
-			const preview = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .safeValidateTypes */ .ZZ)({
+			const preview = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.s)({
 				value: line.response,
 				schema: googleBatchResponsePreviewSchema
 			});
@@ -4783,7 +5705,7 @@ var GoogleBatch = class {
 				};
 				continue;
 			}
-			const response = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .safeValidateTypes */ .ZZ)({
+			const response = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.s)({
 				value: line.response,
 				schema: responseSchema
 			});
@@ -4842,7 +5764,7 @@ var GoogleBatch = class {
 			config: this.batchConfig,
 			options: request.options
 		});
-		if (preparedRequest.args.generationConfig.responseJsonSchema != null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({
+		if (preparedRequest.args.generationConfig.responseJsonSchema != null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({
 			functionality: "structured output schemas in Google batches",
 			message: `The Google Batch API does not reliably enforce JSON schemas (request "${request.id}"). Remove the output schema, use \`Output.json()\` without a schema, or set \`providerOptions.google.structuredOutputs\` to \`false\` to not send the schema and validate the results with \`getBatchResults({ output })\` instead.`
 		});
@@ -4851,8 +5773,8 @@ var GoogleBatch = class {
 	async prepareImageRequest(request) {
 		const { prompt, n, size, aspectRatio, seed, files, mask, providerOptions } = request.options;
 		const warnings = [];
-		if (mask != null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: "mask-based image editing in Google batches" });
-		if (n > 1) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .UnsupportedFunctionalityError */ .b8({ functionality: "multiple images per Google batch request" });
+		if (mask != null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "mask-based image editing in Google batches" });
+		if (n > 1) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "multiple images per Google batch request" });
 		if (size != null) warnings.push({
 			type: "unsupported",
 			feature: "size",
@@ -4878,17 +5800,17 @@ var GoogleBatch = class {
 			},
 			mediaType: file.mediaType
 		});
-		const googleImageOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		const googleImageOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions,
 			schema: googleImageModelOptionsSchema
 		});
-		const { responseModalities: _responseModalities, imageConfig: userImageConfig, ...passthroughGoogleOptions } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		const { responseModalities: _responseModalities, imageConfig: userImageConfig, ...passthroughGoogleOptions } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions,
 			schema: googleLanguageModelOptions
 		}) ?? {};
-		const preparedGoogleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		const preparedGoogleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions: { google: {
 				...passthroughGoogleOptions,
@@ -4924,7 +5846,7 @@ var GoogleBatch = class {
 		};
 	}
 	async getHeaders(headers) {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(this.batchConfig.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.batchConfig.headers) : void 0, headers);
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(this.batchConfig.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.batchConfig.headers) : void 0, headers);
 	}
 	getBaseOrigin() {
 		return this.batchConfig.baseURL.replace(/\/v1beta$/, "");
@@ -4963,7 +5885,7 @@ function convertGoogleRequestCounts(counts) {
 	const completed = parseCount(counts?.successfulRequestCount ?? 0);
 	const failed = parseCount(counts?.failedRequestCount ?? 0);
 	const pending = parseCount(counts?.pendingRequestCount ?? 0);
-	return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .normalizeBatchRequestCounts */ .F8)({
+	return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.U)({
 		total,
 		pending,
 		completed,
@@ -4983,7 +5905,7 @@ function convertGoogleRpcError(error, fallbackMessage) {
 }
 const googleUploadUrlResponseHandler = async ({ response }) => {
 	const uploadUrl = response.headers.get("x-goog-upload-url");
-	if (uploadUrl == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidResponseDataError */ .xn({
+	if (uploadUrl == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidResponseDataError */ .xn({
 		data: response.headers,
 		message: "Google did not return a resumable upload URL."
 	});
@@ -4991,18 +5913,18 @@ const googleUploadUrlResponseHandler = async ({ response }) => {
 };
 function getGoogleBatchModelId(requests) {
 	const modelId = requests[0]?.modelId;
-	if (modelId == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+	if (modelId == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 		argument: "requests",
 		message: "Google batches require at least one request."
 	});
-	for (const request of requests) if (request.modelId !== modelId) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+	for (const request of requests) if (request.modelId !== modelId) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 		argument: "requests",
 		message: "Google batches require every request to use the same model because the model is part of the batch endpoint."
 	});
 	return modelId;
 }
 function convertGoogleImageBatchResult(result) {
-	const images = result.content.flatMap((part) => part.type === "file" && part.mediaType.startsWith("image/") && part.data.type === "data" ? [(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(part.data.data)] : []);
+	const images = result.content.flatMap((part) => part.type === "file" && part.mediaType.startsWith("image/") && part.data.type === "data" ? [(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(part.data.data)] : []);
 	if (images.length === 0) return void 0;
 	const googleMetadata = result.providerMetadata?.google ?? {};
 	return {
@@ -5026,36 +5948,36 @@ function convertGoogleImageBatchResult(result) {
 }
 //#endregion
 //#region src/tool/enterprise-web-search.ts
-const enterpriseWebSearch = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderExecutedToolFactory */ .z)({
+const enterpriseWebSearch = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	id: "google.enterprise_web_search",
-	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}))),
-	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({})))
+	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({}))),
+	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
 //#endregion
 //#region src/tool/file-search.ts
-(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .looseObject */ ._H3({
+(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({
 	/** The names of the file_search_stores to retrieve from.
 	*  Example: `fileSearchStores/my-file-search-store-123`
 	*/
-	fileSearchStoreNames: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).describe("The names of the file_search_stores to retrieve from. Example: `fileSearchStores/my-file-search-store-123`"),
+	fileSearchStoreNames: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).describe("The names of the file_search_stores to retrieve from. Example: `fileSearchStores/my-file-search-store-123`"),
 	/** The number of file search retrieval chunks to retrieve. */
-	topK: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().int().positive().describe("The number of file search retrieval chunks to retrieve.").optional(),
+	topK: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().int().positive().describe("The number of file search retrieval chunks to retrieve.").optional(),
 	/** Metadata filter to apply to the file search retrieval documents.
 	*  See https://google.aip.dev/160 for the syntax of the filter expression.
 	*/
-	metadataFilter: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().describe("Metadata filter to apply to the file search retrieval documents. See https://google.aip.dev/160 for the syntax of the filter expression.").optional()
+	metadataFilter: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().describe("Metadata filter to apply to the file search retrieval documents. See https://google.aip.dev/160 for the syntax of the filter expression.").optional()
 })));
-const fileSearch = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderExecutedToolFactory */ .z)({
+const fileSearch = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	id: "google.file_search",
-	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}))),
-	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({})))
+	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({}))),
+	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
 //#endregion
 //#region src/tool/google-maps.ts
-const googleMaps = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderExecutedToolFactory */ .z)({
+const googleMaps = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	id: "google.google_maps",
-	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}))),
-	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({})))
+	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({ queries: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).optional() }))),
+	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
 //#endregion
 //#region src/redact-google-tool-credentials.ts
@@ -5070,25 +5992,22 @@ function redactGoogleToolArgs(id, args) {
 }
 /** Preserve raw request/response bodies while providing a safe telemetry view. */
 function withGoogleInteractionsRequestRedaction(value) {
-	if (!isRecord$1(value) || !Array.isArray(value.tools)) return value;
+	if (!(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(value) || !Array.isArray(value.tools)) return value;
 	if (!value.tools.some(hasMcpServerHeaders)) return value;
-	return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .withTelemetryRedaction */ .jN)(value, (body) => ({
+	return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.F)(value, (body) => ({
 		...body,
-		tools: body.tools.map((tool) => isRecord$1(tool) && tool.type === "mcp_server" ? redactHeaderValues(tool) : tool)
+		tools: body.tools.map((tool) => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(tool) && tool.type === "mcp_server" ? redactHeaderValues(tool) : tool)
 	}));
 }
 function hasMcpServerHeaders(tool) {
-	return isRecord$1(tool) && tool.type === "mcp_server" && isRecord$1(tool.headers);
+	return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(tool) && tool.type === "mcp_server" && (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(tool.headers);
 }
 function redactHeaderValues(record) {
-	if (!isRecord$1(record.headers)) return record;
+	if (!(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(record.headers)) return record;
 	return {
 		...record,
 		headers: Object.fromEntries(Object.keys(record.headers).map((name) => [name, REDACTED]))
 	};
-}
-function isRecord$1(value) {
-	return value != null && typeof value === "object" && !Array.isArray(value);
 }
 //#endregion
 //#region src/tool/mcp-server.ts
@@ -5100,11 +6019,11 @@ function isRecord$1(value) {
 *
 * @see https://ai.google.dev/gemini-api/docs/interactions
 */
-const mcpServer = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderExecutedToolFactory */ .z)({
+const mcpServer = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	id: "google.mcp_server",
 	redactArgs: (args) => redactGoogleToolArgs("google.mcp_server", args),
-	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}))),
-	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({})))
+	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({}))),
+	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
 //#endregion
 //#region src/google-tools.ts
@@ -5137,10 +6056,10 @@ const googleTools = {
 	* Creates a URL context tool that gives Google direct access to real-time web content.
 	* Must have name "url_context".
 	*/
-	urlContext: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderExecutedToolFactory */ .z)({
+	urlContext: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 		id: "google.url_context",
-		inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}))),
-		outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({})))
+		inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({ urls: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).optional() }))),
+		outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 	}),
 	/**
 	* Enables Retrieval Augmented Generation (RAG) via the Gemini File Search tool.
@@ -5168,10 +6087,10 @@ const googleTools = {
 	* Creates a Vertex RAG Store tool that enables the model to perform RAG searches against a Vertex RAG Store.
 	* Must have name "vertex_rag_store".
 	*/
-	vertexRagStore: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderExecutedToolFactory */ .z)({
+	vertexRagStore: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 		id: "google.vertex_rag_store",
-		inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({}))),
-		outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({})))
+		inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({}))),
+		outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 	}),
 	/**
 	* Connects a remote MCP server so the model can call its tools.
@@ -5189,16 +6108,17 @@ const googleImageModelsWithFileInputSupport = /* @__PURE__ */ new Set([
 	"gemini-2.5-flash-image",
 	"gemini-3-pro-image-preview",
 	"gemini-3.1-flash-image-preview",
-	"gemini-nano-banana-2.1"
+	"gemini-nano-banana-2.1",
+	"gemini-nano-banana-3"
 ]);
 var GoogleImageModel = class GoogleImageModel {
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_SERIALIZE */ .V](model) {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .serializeModelOptions */ .Qf)({
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
 	}
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_DESERIALIZE */ .C](options) {
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_DESERIALIZE */ .C](options) {
 		return new GoogleImageModel(options.modelId, {}, options.config);
 	}
 	get maxImagesPerCall() {
@@ -5255,7 +6175,7 @@ var GoogleImageModel = class GoogleImageModel {
 			role: "user",
 			content: userContent
 		}];
-		const googleImageOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		const googleImageOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions,
 			schema: googleImageModelOptionsSchema
@@ -5266,7 +6186,7 @@ var GoogleImageModel = class GoogleImageModel {
 			baseURL: this.config.baseURL,
 			headers: this.config.headers ?? {},
 			fetch: this.config.fetch,
-			generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C
+			generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct
 		}).doGenerate({
 			prompt: languageModelPrompt,
 			seed,
@@ -5289,7 +6209,7 @@ var GoogleImageModel = class GoogleImageModel {
 		});
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		const images = [];
-		for (const part of result.content) if (part.type === "file" && part.mediaType.startsWith("image/") && part.data.type === "data") images.push((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(part.data.data));
+		for (const part of result.content) if (part.type === "file" && part.mediaType.startsWith("image/") && part.data.type === "data") images.push((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(part.data.data));
 		const languageModelGoogleMetadata = result.providerMetadata?.google ?? {};
 		return {
 			images,
@@ -5324,19 +6244,19 @@ var GoogleFiles = class {
 		this.specificationVersion = "v4";
 	}
 	async uploadFile(options) {
-		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions: options.providerOptions,
 			schema: googleFilesUploadOptionsSchema
 		});
-		const getHeaders = async () => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers), options.headers);
+		const getHeaders = async () => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers), options.headers);
 		const fetchFn = this.config.fetch ?? globalThis.fetch;
 		const warnings = [];
 		if (options.filename != null) warnings.push({
 			type: "unsupported",
 			feature: "filename"
 		});
-		const fileBytes = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertInlineFileDataToUint8Array */ .XQ)(options.data);
+		const fileBytes = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Kt)(options.data);
 		const mediaType = options.mediaType;
 		const displayName = googleOptions?.displayName;
 		const initResponse = await fetchFn(`${this.config.baseURL.replace(/\/v1beta$/, "")}/upload/v1beta/files`, {
@@ -5354,13 +6274,13 @@ var GoogleFiles = class {
 		});
 		if (!initResponse.ok) {
 			const errorBody = await initResponse.text();
-			throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .AISDKError */ .bD({
+			throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD({
 				name: "GOOGLE_FILES_UPLOAD_ERROR",
 				message: `Failed to initiate resumable upload: ${initResponse.status} ${errorBody}`
 			});
 		}
 		const uploadUrl = initResponse.headers.get("x-goog-upload-url");
-		if (!uploadUrl) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .AISDKError */ .bD({
+		if (!uploadUrl) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD({
 			name: "GOOGLE_FILES_UPLOAD_ERROR",
 			message: "No upload URL returned from initiation request"
 		});
@@ -5375,7 +6295,7 @@ var GoogleFiles = class {
 		});
 		if (!uploadResponse.ok) {
 			const errorBody = await uploadResponse.text();
-			throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .AISDKError */ .bD({
+			throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD({
 				name: "GOOGLE_FILES_UPLOAD_ERROR",
 				message: `Failed to upload file data: ${uploadResponse.status} ${errorBody}`
 			});
@@ -5385,25 +6305,25 @@ var GoogleFiles = class {
 		const pollTimeoutMs = googleOptions?.pollTimeoutMs ?? 3e5;
 		const startTime = Date.now();
 		while (file.state === "PROCESSING") {
-			if (Date.now() - startTime > pollTimeoutMs) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .AISDKError */ .bD({
+			if (Date.now() - startTime > pollTimeoutMs) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD({
 				name: "GOOGLE_FILES_UPLOAD_TIMEOUT",
 				message: `File processing timed out after ${pollTimeoutMs}ms`
 			});
-			await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .delay */ .cb)(pollIntervalMs, { abortSignal: options.abortSignal });
+			await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__["in"])(pollIntervalMs, { abortSignal: options.abortSignal });
 			const fileNameMatch = /^files\/([^/]+)$/.exec(file.name);
-			const filePath = fileNameMatch != null ? `files/${(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .encodePathSegment */ .$9)(fileNameMatch[1])}` : (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .encodePathSegment */ .$9)(file.name);
-			const { value: fileStatus } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getFromApi */ .$b)({
+			const filePath = fileNameMatch != null ? `files/${(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.dt)(fileNameMatch[1])}` : (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.dt)(file.name);
+			const { value: fileStatus } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.at)({
 				url: `${this.config.baseURL}/${filePath}`,
 				validateUrl: false,
 				headers: await getHeaders(),
-				successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleFileResponseSchema),
+				successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleFileResponseSchema),
 				failedResponseHandler: googleFailedResponseHandler,
 				abortSignal: options.abortSignal,
 				fetch: this.config.fetch
 			});
 			file = fileStatus;
 		}
-		if (file.state === "FAILED") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .AISDKError */ .bD({
+		if (file.state === "FAILED") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD({
 			name: "GOOGLE_FILES_UPLOAD_FAILED",
 			message: `File processing failed for ${file.name}`
 		});
@@ -5430,37 +6350,37 @@ function ensureArrayBufferBacked(data) {
 	if (data.buffer instanceof ArrayBuffer) return data;
 	return new Uint8Array(data);
 }
-const googleFileResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	displayName: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	sizeBytes: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	createTime: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	updateTime: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	expirationTime: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	sha256Hash: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	state: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+const googleFileResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	displayName: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	sizeBytes: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	createTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	updateTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	expirationTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	sha256Hash: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	state: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 })));
-const googleFilesUploadOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .looseObject */ ._H3({
-	displayName: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	pollIntervalMs: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().positive().nullish(),
-	pollTimeoutMs: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().positive().nullish()
+const googleFilesUploadOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({
+	displayName: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	pollIntervalMs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().positive().nullish(),
+	pollTimeoutMs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().positive().nullish()
 })));
 //#endregion
 //#region src/google-video-model-options.ts
-const googleVideoModelOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .looseObject */ ._H3({
-	pollIntervalMs: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().positive().nullish(),
-	pollTimeoutMs: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().positive().nullish(),
-	personGeneration: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+const googleVideoModelOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({
+	pollIntervalMs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().positive().nullish(),
+	pollTimeoutMs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().positive().nullish(),
+	personGeneration: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"dont_allow",
 		"allow_adult",
 		"allow_all"
 	]).nullish(),
-	negativePrompt: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	referenceImages: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		bytesBase64Encoded: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		gcsUri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	negativePrompt: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	referenceImages: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		bytesBase64Encoded: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		gcsUri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	})).nullish()
 })));
 //#endregion
@@ -5492,7 +6412,7 @@ function convertFileToGoogleImage(file, warnings) {
 		return;
 	}
 	return {
-		bytesBase64Encoded: typeof file.data === "string" ? file.data : (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertUint8ArrayToBase64 */ .n_)(file.data),
+		bytesBase64Encoded: typeof file.data === "string" ? file.data : (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Yt)(file.data),
 		mimeType: file.mediaType || "image/png"
 	};
 }
@@ -5534,7 +6454,7 @@ var GoogleVideoModel = class {
 	}
 	async buildRequest(options) {
 		const warnings = [];
-		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions: options.providerOptions,
 			schema: googleVideoModelOptionsSchema
@@ -5588,15 +6508,15 @@ var GoogleVideoModel = class {
 	}
 	async buildCompletedResult(finalOperation, responseHeaders, warnings, currentDate) {
 		const response = finalOperation.response;
-		if (!response?.generateVideoResponse?.generatedSamples || response.generateVideoResponse.generatedSamples.length === 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .AISDKError */ .bD({
+		if (!response?.generateVideoResponse?.generatedSamples || response.generateVideoResponse.generatedSamples.length === 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD({
 			name: "GOOGLE_VIDEO_GENERATION_ERROR",
 			message: `No videos in response. Response: ${JSON.stringify(finalOperation)}`
 		});
 		const videos = [];
 		const videoMetadata = [];
-		const apiKey = (await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers))?.["x-goog-api-key"];
+		const apiKey = (await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers))?.["x-goog-api-key"];
 		for (const generatedSample of response.generateVideoResponse.generatedSamples) if (generatedSample.video?.uri) {
-			const urlWithAuth = apiKey && (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isSameOrigin */ .J6)(generatedSample.video.uri, this.config.baseURL) ? `${generatedSample.video.uri}${generatedSample.video.uri.includes("?") ? "&" : "?"}key=${apiKey}` : generatedSample.video.uri;
+			const urlWithAuth = apiKey && (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.xt)(generatedSample.video.uri, this.config.baseURL) ? `${generatedSample.video.uri}${generatedSample.video.uri.includes("?") ? "&" : "?"}key=${apiKey}` : generatedSample.video.uri;
 			videos.push({
 				type: "url",
 				url: urlWithAuth,
@@ -5604,7 +6524,7 @@ var GoogleVideoModel = class {
 			});
 			videoMetadata.push({ uri: generatedSample.video.uri });
 		}
-		if (videos.length === 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .AISDKError */ .bD({
+		if (videos.length === 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD({
 			name: "GOOGLE_VIDEO_GENERATION_ERROR",
 			message: "No valid videos in response"
 		});
@@ -5623,20 +6543,20 @@ var GoogleVideoModel = class {
 	async doStart(options) {
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		const { instances, parameters, warnings } = await this.buildRequest(options);
-		const { value: operation, responseHeaders } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const { value: operation, responseHeaders } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url: `${this.config.baseURL}/models/${this.modelId}:predictLongRunning`,
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers), options.headers),
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers), options.headers),
 			body: {
 				instances,
 				parameters
 			},
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleOperationSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleOperationSchema),
 			failedResponseHandler: googleFailedResponseHandler,
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
 		const operationName = operation.name;
-		if (!operationName) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .AISDKError */ .bD({
+		if (!operationName) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD({
 			name: "GOOGLE_VIDEO_GENERATION_ERROR",
 			message: "No operation name returned from API"
 		});
@@ -5653,11 +6573,11 @@ var GoogleVideoModel = class {
 	async doStatus(options) {
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		const { operationName } = options.operation;
-		const { value: statusOperation, responseHeaders } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getFromApi */ .$b)({
+		const { value: statusOperation, responseHeaders } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.at)({
 			url: `${this.config.baseURL}/${operationName}`,
 			validateUrl: false,
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers), options.headers),
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleOperationSchema),
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers), options.headers),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleOperationSchema),
 			failedResponseHandler: googleFailedResponseHandler,
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
@@ -5682,15 +6602,15 @@ var GoogleVideoModel = class {
 		return this.buildCompletedResult(statusOperation, responseHeaders, [], currentDate);
 	}
 };
-const googleOperationSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	done: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish(),
-	error: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		code: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-		message: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		status: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+const googleOperationSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	done: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish(),
+	error: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		code: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+		message: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		status: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).nullish(),
-	response: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ generateVideoResponse: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ generatedSamples: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ video: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish() }).nullish() })).nullish() }).nullish() }).nullish()
+	response: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ generateVideoResponse: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ generatedSamples: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ video: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish() }).nullish() })).nullish() }).nullish() }).nullish()
 })));
 //#endregion
 //#region src/google-speech-api.ts
@@ -5700,12 +6620,12 @@ const googleOperationSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE
 * encoded audio in the first inline-data part (WAV by default on Gemini 3.8,
 * raw PCM on older models).
 */
-const googleSpeechResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	candidates: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ content: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ parts: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ inlineData: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		data: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+const googleSpeechResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	candidates: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ content: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ parts: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ inlineData: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		data: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).nullish() })).nullish() }).nullish() })).nullish(),
-	usageMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .json */ .Pq9()).nullish()
+	usageMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .json */ .Pq9()).nullish()
 })));
 //#endregion
 //#region src/google-speech-input.ts
@@ -5735,16 +6655,16 @@ function getGoogleSpeechInput({ text, voice, providerOptions }) {
 }
 //#endregion
 //#region src/google-speech-model-options.ts
-const prebuiltVoiceConfigSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ voiceName: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP() });
-const voiceConfigSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+const prebuiltVoiceConfigSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ voiceName: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() });
+const voiceConfigSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	prebuiltVoiceConfig: prebuiltVoiceConfigSchema(),
-	voice: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .never */ .ZmZ().optional()
+	voice: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .never */ .ZmZ().optional()
 });
-const speechMetadataSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	speaker: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().min(1).optional(),
-	style: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().optional()
+const speechMetadataSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	speaker: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().min(1).optional(),
+	style: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional()
 });
-const googleSpeechProviderOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+const googleSpeechProviderOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/** Turn-level directions for the top-level text, for Gemini 3.8 TTS. */
 	speechMetadata: speechMetadataSchema().optional(),
 	/**
@@ -5752,8 +6672,8 @@ const googleSpeechProviderOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMP
 	* pass text: '' when using turns. Each multi-speaker turn must name a
 	* configured speaker in speechMetadata. Per-turn styles override instructions.
 	*/
-	turns: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
+	turns: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
 		speechMetadata: speechMetadataSchema().optional()
 	})).min(1).optional(),
 	/**
@@ -5764,8 +6684,8 @@ const googleSpeechProviderOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMP
 	*
 	* https://ai.google.dev/gemini-api/docs/speech-generation#multi-speaker
 	*/
-	multiSpeakerVoiceConfig: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ speakerVoiceConfigs: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		speaker: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
+	multiSpeakerVoiceConfig: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ speakerVoiceConfigs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		speaker: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
 		voiceConfig: voiceConfigSchema()
 	})) }).optional()
 })));
@@ -5774,13 +6694,13 @@ const googleSpeechProviderOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMP
 const DEFAULT_VOICE = "Kore";
 const DEFAULT_SAMPLE_RATE = 24e3;
 var GoogleSpeechModel = class GoogleSpeechModel {
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_SERIALIZE */ .V](model) {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .serializeModelOptions */ .Qf)({
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
 	}
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_DESERIALIZE */ .C](options) {
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_DESERIALIZE */ .C](options) {
 		return new GoogleSpeechModel(options.modelId, options.config);
 	}
 	get provider() {
@@ -5796,14 +6716,14 @@ var GoogleSpeechModel = class GoogleSpeechModel {
 		const providerOptionsNames = this.config.provider.includes("vertex") ? ["googleVertex", "vertex"] : ["google"];
 		let googleOptions;
 		for (const name of providerOptionsNames) {
-			googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+			googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 				provider: name,
 				providerOptions,
 				schema: googleSpeechProviderOptionsSchema
 			});
 			if (googleOptions != null) break;
 		}
-		if (googleOptions == null && !providerOptionsNames.includes("google")) googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		if (googleOptions == null && !providerOptionsNames.includes("google")) googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions,
 			schema: googleSpeechProviderOptionsSchema
@@ -5814,7 +6734,7 @@ var GoogleSpeechModel = class GoogleSpeechModel {
 			voice,
 			providerOptions: { google: googleOptions }
 		});
-		if (input.usesCustomVoice) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+		if (input.usesCustomVoice) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 			argument: "voice",
 			message: "Custom voices are not supported. Use a prebuilt voice instead."
 		});
@@ -5838,7 +6758,7 @@ var GoogleSpeechModel = class GoogleSpeechModel {
 		}
 		let parts = [{ text: promptText }];
 		if (usesStructuredSpeech) {
-			if (googleOptions?.turns && googleOptions.speechMetadata) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+			if (googleOptions?.turns && googleOptions.speechMetadata) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 				argument: "providerOptions",
 				message: "Set speechMetadata on each turn when using turns."
 			});
@@ -5853,7 +6773,7 @@ var GoogleSpeechModel = class GoogleSpeechModel {
 			}]).map((part) => {
 				const style = part.speechMetadata?.style ?? instructions;
 				const speaker = part.speechMetadata?.speaker;
-				if (multiSpeakerVoiceConfig && !multiSpeakerVoiceConfig.speakerVoiceConfigs.some((config) => config.speaker === speaker)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+				if (multiSpeakerVoiceConfig && !multiSpeakerVoiceConfig.speakerVoiceConfigs.some((config) => config.speaker === speaker)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 					argument: "speechMetadata.speaker",
 					message: "Every multi-speaker turn must specify a speechMetadata.speaker matching a configured speaker."
 				});
@@ -5865,11 +6785,11 @@ var GoogleSpeechModel = class GoogleSpeechModel {
 					} } : {}
 				};
 			});
-		} else if (googleOptions?.turns || googleOptions?.speechMetadata) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+		} else if (googleOptions?.turns || googleOptions?.speechMetadata) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 			argument: "providerOptions",
 			message: "Structured speech metadata and turns require Gemini 3.8 TTS."
 		});
-		if (input.text.length === 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+		if (input.text.length === 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 			argument: "text",
 			message: "Speech input must contain a non-empty transcript."
 		});
@@ -5918,12 +6838,12 @@ var GoogleSpeechModel = class GoogleSpeechModel {
 	async doGenerate(options) {
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		const { requestBody, warnings, outputFormat, usesStructuredSpeech } = await this.getArgs(options);
-		const { value: response, responseHeaders, rawValue: rawResponse } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const { value: response, responseHeaders, rawValue: rawResponse } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url: `${this.config.baseURL}/models/${this.modelId}:generateContent`,
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(this.config.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers) : void 0, options.headers),
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(this.config.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers) : void 0, options.headers),
 			body: requestBody,
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleSpeechResponseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleSpeechResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -5938,7 +6858,7 @@ var GoogleSpeechModel = class GoogleSpeechModel {
 			if (base64Audio != null) break;
 		}
 		const sampleRate = parseSampleRate(mimeType) ?? DEFAULT_SAMPLE_RATE;
-		const bytes = base64Audio != null ? (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertBase64ToUint8Array */ .Z9)(base64Audio) : /* @__PURE__ */ new Uint8Array(0);
+		const bytes = base64Audio != null ? (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.qt)(base64Audio) : /* @__PURE__ */ new Uint8Array(0);
 		const isPcm = /^audio\/(?:l16|pcm)(?:;|$)/i.test(mimeType ?? "") || mimeType == null && !usesStructuredSpeech;
 		const audio = outputFormat === "AUDIO_WAV" && isPcm && bytes.length > 0 ? addWavHeader(bytes, sampleRate) : bytes;
 		if (outputFormat === "AUDIO_L16" && bytes.length > 0 && !usesStructuredSpeech) warnings.push({
@@ -6007,7 +6927,7 @@ function writeAscii(view, offset, text) {
 //#endregion
 //#region src/interactions/convert-google-interactions-usage.ts
 function convertGoogleInteractionsUsage(usage) {
-	if (usage == null) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createNullLanguageModelUsage */ .EK)();
+	if (usage == null) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Vt)();
 	const totalInput = usage.total_input_tokens ?? 0;
 	const totalOutput = usage.total_output_tokens ?? 0;
 	const totalThought = usage.total_thought_tokens ?? 0;
@@ -6419,6 +7339,9 @@ function buildGoogleInteractionsStreamTransform({ warnings, generateId, includeR
 							toolCallId: step?.id || blockId,
 							toolName,
 							arguments: step?.arguments ?? {},
+							...step?.signature != null && step.signature.length > 0 ? { signature: step.signature } : {},
+							...step?.search_type != null && step.search_type.length > 0 ? { searchType: step.search_type } : {},
+							...step?.server_name != null && step.server_name.length > 0 ? { serverName: step.server_name } : {},
 							callEmitted: false
 						};
 						openBlocks.set(index, state);
@@ -6432,6 +7355,8 @@ function buildGoogleInteractionsStreamTransform({ warnings, generateId, includeR
 							toolName,
 							result: step?.result ?? null,
 							...step?.is_error != null ? { isError: step.is_error } : {},
+							...step?.signature != null && step.signature.length > 0 ? { signature: step.signature } : {},
+							...step?.server_name != null && step.server_name.length > 0 ? { serverName: step.server_name } : {},
 							resultEmitted: false
 						};
 						openBlocks.set(index, state);
@@ -6572,11 +7497,16 @@ function buildGoogleInteractionsStreamTransform({ warnings, generateId, includeR
 						if (delta.id != null && delta.id.length > 0) open.toolCallId = delta.id;
 						if (delta.arguments != null && typeof delta.arguments === "object") open.arguments = delta.arguments;
 						if (delta.name != null && open.blockType === "mcp_server_tool_call") open.toolName = delta.name;
+						if (delta.signature != null && delta.signature.length > 0) open.signature = delta.signature;
+						if (delta.search_type != null && delta.search_type.length > 0) open.searchType = delta.search_type;
+						if (delta.server_name != null && delta.server_name.length > 0) open.serverName = delta.server_name;
 					} else if (open.kind === "builtin_tool_result" && delta?.type === open.blockType) {
 						if (delta.call_id != null && delta.call_id.length > 0) open.callId = delta.call_id;
 						if (delta.result !== void 0) open.result = delta.result;
 						if (delta.is_error != null) open.isError = delta.is_error;
 						if (delta.name != null && open.blockType === "mcp_server_tool_result") open.toolName = delta.name;
+						if (delta.signature != null && delta.signature.length > 0) open.signature = delta.signature;
+						if (delta.server_name != null && delta.server_name.length > 0) open.serverName = delta.server_name;
 					}
 					break;
 				}
@@ -6646,20 +7576,34 @@ function buildGoogleInteractionsStreamTransform({ warnings, generateId, includeR
 						providerMetadata: { google: open.google }
 					});
 					else if (open.kind === "builtin_tool_call" && !open.callEmitted) {
+						const google = {};
+						if (open.signature != null) google.signature = open.signature;
+						if (interactionId != null) google.interactionId = interactionId;
+						if (open.searchType != null) google.searchType = open.searchType;
+						if (open.serverName != null) google.serverName = open.serverName;
+						const providerMetadata = Object.keys(google).length > 0 ? { google } : void 0;
 						controller.enqueue({
 							type: "tool-call",
 							toolCallId: open.toolCallId,
 							toolName: open.toolName,
 							input: JSON.stringify(open.arguments ?? {}),
-							providerExecuted: true
+							providerExecuted: true,
+							...providerMetadata ? { providerMetadata } : {}
 						});
 						open.callEmitted = true;
 					} else if (open.kind === "builtin_tool_result" && !open.resultEmitted) {
+						const google = {};
+						if (open.signature != null) google.signature = open.signature;
+						if (interactionId != null) google.interactionId = interactionId;
+						if (open.serverName != null) google.serverName = open.serverName;
+						const providerMetadata = Object.keys(google).length > 0 ? { google } : void 0;
 						controller.enqueue({
 							type: "tool-result",
 							toolCallId: open.callId,
 							toolName: open.toolName,
-							result: open.result ?? null
+							result: open.result ?? null,
+							...open.isError === true ? { isError: true } : {},
+							...providerMetadata ? { providerMetadata } : {}
 						});
 						open.resultEmitted = true;
 						const sources = builtinToolResultToSources({
@@ -6703,7 +7647,7 @@ function buildGoogleInteractionsStreamTransform({ warnings, generateId, includeR
 					finishStatus = "failed";
 					controller.enqueue({
 						type: "error",
-						error: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createProviderStreamError */ .iH)({
+						error: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Lt)({
 							message: event.error?.message ?? "Unknown interaction error",
 							type: event.event_type,
 							code: event.error?.code ?? void 0,
@@ -6739,39 +7683,58 @@ function buildGoogleInteractionsStreamTransform({ warnings, generateId, includeR
 	});
 }
 //#endregion
-//#region src/interactions/google-interactions-file-options.ts
-const pageOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	/** Page numbers are 1-based and inclusive. */
-	startPage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().int().min(1).optional(),
-	endPage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().int().min(1).optional(),
-	contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["page_image", "page_text"])).optional()
+//#region src/interactions/google-interactions-system-message-options.ts
+const googleInteractionsSystemMessageOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	/** Send this message as a system_input, even before the first local user turn. */
+	systemInput: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz(true).optional(),
+	/** Names of registered function tools to add at this point in the conversation. */
+	addedTools: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().min(1)).optional(),
+	/** Names of registered function tools to remove at this point in the conversation. */
+	removedTools: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().min(1)).optional()
 });
-const spreadsheetOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+//#endregion
+//#region src/interactions/google-interactions-file-options.ts
+const pageOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	/** Page numbers are 1-based and inclusive. */
+	startPage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().int().min(1).optional(),
+	endPage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().int().min(1).optional(),
+	contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["page_image", "page_text"])).optional()
+});
+const spreadsheetOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/** Sheet numbers are 1-based, in workbook order. */
-	sheetIndex: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().int().min(1).optional(),
+	sheetIndex: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().int().min(1).optional(),
 	/** An A1 cell or range, such as `B5` or `A1:C5`, including visual cropping. */
-	visibleCells: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().optional(),
-	contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	visibleCells: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional(),
+	contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"data",
 		"formulas",
 		"visual"
 	])).optional()
 });
-const googleInteractionsFileOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	resolution: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+const googleInteractionsFileOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	resolution: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"low",
 		"medium",
 		"high"
 	]).optional(),
-	processing: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["agentic", "static"]), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("static"),
+	/**
+	* Role of an input image in a mask-constrained edit: the editable
+	* `base_image`, or the binary PNG `mask` whose white pixels may change.
+	*/
+	referenceType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["base_image", "mask"]).optional(),
+	processing: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
+		"auto",
+		"agentic",
+		"static"
+	]), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("static"),
 		pageOptions: pageOptionsSchema.optional(),
 		spreadsheetOptions: spreadsheetOptionsSchema.optional(),
 		/** Offsets in seconds, converted to API duration strings. */
-		startOffset: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nonnegative().optional(),
-		endOffset: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nonnegative().optional(),
-		fps: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().gt(0).max(24).optional(),
-		contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+		startOffset: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nonnegative().optional(),
+		endOffset: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nonnegative().optional(),
+		fps: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().gt(0).max(24).optional(),
+		contentLayers: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"frames",
 			"audio",
 			"transcript"
@@ -6790,13 +7753,17 @@ const googleInteractionsFileOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_1__/
 *   - tool-call → `function_call` step
 * User turns are sent as `user_input` steps whose `content[]` holds the
 * user's text and files. Tool results are top-level `function_result` inputs.
+* Leading system messages form the baseline `system_instruction`. Later system
+* messages (or explicit `systemInput` / tool updates) become `system_input`
+* steps directly before their user turn, with added tools resolved from the
+* registered SDK function definitions.
 *
 * Handles text parts, file parts (image / audio / document / video, all four
 * `data.type` shapes), tool-call/tool-result round-tripping, per-step
 * `signature` round-tripping, and statefulness compaction (drop assistant/tool
 * turns whose `providerOptions.google.interactionId === previousInteractionId`).
 */
-function convertToGoogleInteractionsInput({ prompt, previousInteractionId, store, mediaResolution }) {
+function convertToGoogleInteractionsInput({ prompt, previousInteractionId, store, mediaResolution, tools }) {
 	const warnings = [];
 	const incoherentCombo = previousInteractionId != null && store === false;
 	const shouldCompact = previousInteractionId != null && store !== false;
@@ -6810,118 +7777,200 @@ function convertToGoogleInteractionsInput({ prompt, previousInteractionId, store
 	}) : prompt;
 	const systemTexts = [];
 	const steps = [];
-	for (const message of compactedPrompt) switch (message.role) {
-		case "system":
-			systemTexts.push(message.content);
-			break;
-		case "user": {
-			const content = [];
-			for (const part of message.content) if (part.type === "text") content.push({
-				type: "text",
-				text: part.text
-			});
-			else if (part.type === "file") {
-				const fileBlock = convertFilePartToContent({
-					part,
-					warnings,
-					mediaResolution
-				});
-				if (fileBlock != null) content.push(fileBlock);
-			}
-			const merged = mergeAdjacentTextContent(content);
-			if (merged.length > 0) steps.push({
-				type: "user_input",
-				content: merged
-			});
-			break;
-		}
-		case "assistant": {
-			let pendingModelOutput = [];
-			const flushModelOutput = () => {
-				if (pendingModelOutput.length > 0) {
-					steps.push({
-						type: "model_output",
-						content: pendingModelOutput
-					});
-					pendingModelOutput = [];
+	const mcpCallIds = /* @__PURE__ */ new Set();
+	const mcpServerNamesByCallId = /* @__PURE__ */ new Map();
+	const leadingSystemMessages = /* @__PURE__ */ new Set();
+	for (const message of prompt) {
+		if (message.role !== "system") break;
+		leadingSystemMessages.add(message);
+	}
+	let pendingSystemInput;
+	const getFunctionTool = (name) => {
+		const tool = tools?.find((tool) => tool.name === name);
+		if (tool?.type !== "function") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: `google.interactions system_input tool "${name}": only registered, active function tools can be added or removed` });
+		return tool;
+	};
+	for (const message of compactedPrompt) {
+		if (pendingSystemInput != null && message.role !== "system" && message.role !== "user") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "google.interactions system_input must be followed directly by a user message" });
+		switch (message.role) {
+			case "system": {
+				const options = googleInteractionsSystemMessageOptionsSchema.parse(message.providerOptions?.google ?? {});
+				if (leadingSystemMessages.has(message) && pendingSystemInput == null && options.systemInput !== true && !options.addedTools?.length && !options.removedTools?.length) {
+					systemTexts.push(message.content);
+					break;
 				}
-			};
-			for (const part of message.content) if (part.type === "text") pendingModelOutput.push({
-				type: "text",
-				text: part.text
-			});
-			else if (part.type === "reasoning") {
-				flushModelOutput();
-				const signature = part.providerOptions?.google?.signature;
-				steps.push({
-					type: "thought",
-					...signature != null ? { signature } : {},
-					summary: part.text.length > 0 ? [{
-						type: "text",
-						text: part.text
-					}] : void 0
+				pendingSystemInput ??= {
+					type: "system_input",
+					content: []
+				};
+				if (message.content.length > 0) pendingSystemInput.content.push({
+					type: "text",
+					text: message.content
 				});
-			} else if (part.type === "file") {
-				const fileBlock = convertFilePartToContent({
-					part,
+				for (const name of options.addedTools ?? []) {
+					const tool = getFunctionTool(name);
+					(pendingSystemInput.added_tools ??= []).push({
+						type: "function",
+						name: tool.name,
+						description: tool.description ?? "",
+						parameters: tool.inputSchema
+					});
+				}
+				for (const name of options.removedTools ?? []) {
+					getFunctionTool(name);
+					(pendingSystemInput.removed_tools ??= []).push({
+						type: "function",
+						name
+					});
+				}
+				break;
+			}
+			case "user": {
+				const content = [];
+				for (const part of message.content) if (part.type === "text") content.push({
+					type: "text",
+					text: part.text
+				});
+				else if (part.type === "file") {
+					const fileBlock = convertFilePartToContent({
+						part,
+						warnings,
+						mediaResolution
+					});
+					if (fileBlock != null) content.push(fileBlock);
+				}
+				const merged = mergeAdjacentTextContent(content);
+				if (pendingSystemInput != null) {
+					if (merged.length === 0 || pendingSystemInput.content.length === 0 && !pendingSystemInput.added_tools?.length && !pendingSystemInput.removed_tools?.length) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "google.interactions system_input requires text or tool updates and a non-empty following user message" });
+					steps.push(pendingSystemInput);
+					pendingSystemInput = void 0;
+				}
+				if (merged.length > 0) steps.push({
+					type: "user_input",
+					content: merged
+				});
+				break;
+			}
+			case "assistant": {
+				let pendingModelOutput = [];
+				const flushModelOutput = () => {
+					if (pendingModelOutput.length > 0) {
+						steps.push({
+							type: "model_output",
+							content: pendingModelOutput
+						});
+						pendingModelOutput = [];
+					}
+				};
+				for (const part of message.content) if (part.type === "text") pendingModelOutput.push({
+					type: "text",
+					text: part.text
+				});
+				else if (part.type === "reasoning") {
+					flushModelOutput();
+					const signature = part.providerOptions?.google?.signature;
+					steps.push({
+						type: "thought",
+						...signature != null ? { signature } : {},
+						summary: part.text.length > 0 ? [{
+							type: "text",
+							text: part.text
+						}] : void 0
+					});
+				} else if (part.type === "file") {
+					const fileBlock = convertFilePartToContent({
+						part,
+						warnings,
+						mediaResolution
+					});
+					if (fileBlock != null) pendingModelOutput.push(fileBlock);
+				} else if (part.type === "custom") {
+					flushModelOutput();
+					const google = part.providerOptions?.google;
+					const signature = typeof google?.signature === "string" ? google.signature : void 0;
+					if (part.kind === "google.processing_call" && typeof google?.processingId === "string") steps.push({
+						type: "processing_call",
+						id: google.processingId,
+						...signature != null ? { signature } : {}
+					});
+					else if (part.kind === "google.processing_result" && typeof google?.processingCallId === "string") steps.push({
+						type: "processing_result",
+						call_id: google.processingCallId,
+						...signature != null ? { signature } : {}
+					});
+					else warnings.push({
+						type: "other",
+						message: `google.interactions: unsupported or invalid custom assistant content part "${part.kind}"; part dropped.`
+					});
+				} else if (part.type === "tool-call") {
+					flushModelOutput();
+					const google = part.providerOptions?.google;
+					const signature = getNonEmptyString(google?.signature);
+					const args = typeof part.input === "string" ? safeParseToolArgs(part.input) : part.input ?? {};
+					if (part.providerExecuted === true) {
+						const searchType = getNonEmptyString(google?.searchType);
+						const serverName = getNonEmptyString(google?.serverName);
+						const builtinStep = convertBuiltinToolCallPart({
+							toolCallId: part.toolCallId,
+							toolName: part.toolName,
+							args,
+							signature,
+							searchType,
+							serverName,
+							mcpCallIds,
+							mcpServerNamesByCallId,
+							warnings
+						});
+						if (builtinStep != null) steps.push(builtinStep);
+					} else steps.push({
+						type: "function_call",
+						id: part.toolCallId,
+						name: part.toolName,
+						arguments: args,
+						...signature != null ? { signature } : {}
+					});
+				} else if (part.type === "tool-result") {
+					flushModelOutput();
+					const google = part.providerOptions?.google;
+					const signature = getNonEmptyString(google?.signature);
+					const serverName = getNonEmptyString(google?.serverName) ?? mcpServerNamesByCallId.get(part.toolCallId);
+					const builtinResultStep = convertBuiltinToolResultPart({
+						toolCallId: part.toolCallId,
+						toolName: part.toolName,
+						output: part.output,
+						signature,
+						serverName,
+						mcpCallIds,
+						warnings
+					});
+					if (builtinResultStep != null) steps.push(builtinResultStep);
+				} else warnings.push({
+					type: "other",
+					message: `google.interactions: unsupported assistant content part type "${part.type}"; part dropped.`
+				});
+				flushModelOutput();
+				break;
+			}
+			case "tool": for (const part of message.content) {
+				if (part.type !== "tool-result") {
+					warnings.push({
+						type: "other",
+						message: `google.interactions: unsupported tool message part type "${part.type}"; part dropped.`
+					});
+					continue;
+				}
+				steps.push(convertToolResultPart({
+					toolCallId: part.toolCallId,
+					toolName: part.toolName,
+					output: part.output,
+					signature: part.providerOptions?.google?.signature,
 					warnings,
 					mediaResolution
-				});
-				if (fileBlock != null) pendingModelOutput.push(fileBlock);
-			} else if (part.type === "custom") {
-				flushModelOutput();
-				const google = part.providerOptions?.google;
-				const signature = typeof google?.signature === "string" ? google.signature : void 0;
-				if (part.kind === "google.processing_call" && typeof google?.processingId === "string") steps.push({
-					type: "processing_call",
-					id: google.processingId,
-					...signature != null ? { signature } : {}
-				});
-				else if (part.kind === "google.processing_result" && typeof google?.processingCallId === "string") steps.push({
-					type: "processing_result",
-					call_id: google.processingCallId,
-					...signature != null ? { signature } : {}
-				});
-				else warnings.push({
-					type: "other",
-					message: `google.interactions: unsupported or invalid custom assistant content part "${part.kind}"; part dropped.`
-				});
-			} else if (part.type === "tool-call") {
-				flushModelOutput();
-				const signature = part.providerOptions?.google?.signature;
-				const args = typeof part.input === "string" ? safeParseToolArgs(part.input) : part.input ?? {};
-				steps.push({
-					type: "function_call",
-					id: part.toolCallId,
-					name: part.toolName,
-					arguments: args,
-					...signature != null ? { signature } : {}
-				});
-			} else warnings.push({
-				type: "other",
-				message: `google.interactions: unsupported assistant content part type "${part.type}"; part dropped.`
-			});
-			flushModelOutput();
-			break;
-		}
-		case "tool": for (const part of message.content) {
-			if (part.type !== "tool-result") {
-				warnings.push({
-					type: "other",
-					message: `google.interactions: unsupported tool message part type "${part.type}"; part dropped.`
-				});
-				continue;
+				}));
 			}
-			steps.push(convertToolResultPart({
-				toolCallId: part.toolCallId,
-				toolName: part.toolName,
-				output: part.output,
-				signature: part.providerOptions?.google?.signature,
-				warnings,
-				mediaResolution
-			}));
 		}
 	}
+	if (pendingSystemInput != null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "google.interactions system_input must be followed directly by a user message" });
 	return {
 		input: steps,
 		systemInstruction: systemTexts.length > 0 ? systemTexts.join("\n\n") : void 0,
@@ -6937,7 +7986,7 @@ function convertFilePartToContent({ part, warnings, mediaResolution }) {
 		type: "text",
 		text: part.data.text
 	};
-	const topLevel = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getTopLevelMediaType */ .yu)(part.mediaType);
+	const topLevel = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Et)(part.mediaType);
 	let kind;
 	switch (topLevel) {
 		case "image":
@@ -6966,42 +8015,53 @@ function convertFilePartToContent({ part, warnings, mediaResolution }) {
 	const resolution = fileOptions.resolution ?? mediaResolution;
 	const resolutionField = resolution != null && kind !== "audio" ? { resolution } : {};
 	const processingField = kind !== "image" ? getFileProcessingField(fileOptions.processing) : {};
+	if (fileOptions.referenceType != null && kind !== "image") warnings.push({
+		type: "other",
+		message: `google.interactions: referenceType applies to image parts only; ignored for "${part.mediaType}".`
+	});
+	const annotationsField = fileOptions.referenceType != null && kind === "image" ? { annotations: [{
+		type: "image_metadata",
+		reference_type: fileOptions.referenceType
+	}] } : {};
 	switch (part.data.type) {
 		case "data": {
-			const mimeType = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveFullMediaType */ .SL)({ part });
+			const mimeType = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.O)({ part });
 			return {
 				type: kind,
-				data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(part.data.data),
+				data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(part.data.data),
 				mime_type: mimeType,
 				...resolutionField,
-				...processingField
+				...processingField,
+				...annotationsField
 			};
 		}
 		case "url": return {
 			type: kind,
 			uri: part.data.url.toString(),
-			...(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isFullMediaType */ .Cs)(part.mediaType) ? { mime_type: part.mediaType } : {},
+			...(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Dt)(part.mediaType) ? { mime_type: part.mediaType } : {},
 			...resolutionField,
-			...processingField
+			...processingField,
+			...annotationsField
 		};
 		case "reference": {
-			const uri = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveProviderReference */ .p5)({
+			const uri = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.D)({
 				reference: part.data.reference,
 				provider: "google"
 			});
 			return {
 				type: kind,
 				uri,
-				...(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isFullMediaType */ .Cs)(part.mediaType) ? { mime_type: part.mediaType } : {},
+				...(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Dt)(part.mediaType) ? { mime_type: part.mediaType } : {},
 				...resolutionField,
-				...processingField
+				...processingField,
+				...annotationsField
 			};
 		}
 	}
 }
 function getFileProcessingField(processing) {
 	if (processing == null) return {};
-	if (processing === "agentic" || processing === "static") return { processing };
+	if (processing === "auto" || processing === "agentic" || processing === "static") return { processing };
 	if (processing.type === "static") return { processing: {
 		type: "static",
 		...processing.startOffset != null ? { start_offset: `${processing.startOffset}s` } : {},
@@ -7051,9 +8111,150 @@ function compactPromptForPreviousInteraction({ prompt, previousInteractionId }) 
 	}
 	return out;
 }
+function getNonEmptyString(value) {
+	return typeof value === "string" && value.length > 0 ? value : void 0;
+}
+function convertBuiltinToolCallPart({ toolCallId, toolName, args, signature, searchType, serverName, mcpCallIds, mcpServerNamesByCallId, warnings }) {
+	const sigField = signature != null ? { signature } : {};
+	if (serverName != null || toolName === "mcp_server_tool") {
+		mcpCallIds.add(toolCallId);
+		if (serverName != null) mcpServerNamesByCallId.set(toolCallId, serverName);
+		return {
+			type: "mcp_server_tool_call",
+			id: toolCallId,
+			name: toolName,
+			...serverName != null ? { server_name: serverName } : {},
+			arguments: args,
+			...sigField
+		};
+	}
+	switch (toolName) {
+		case "google_search": return {
+			type: "google_search_call",
+			id: toolCallId,
+			arguments: args,
+			...searchType != null ? { search_type: searchType } : {},
+			...sigField
+		};
+		case "code_execution": return {
+			type: "code_execution_call",
+			id: toolCallId,
+			arguments: args,
+			...sigField
+		};
+		case "url_context": return {
+			type: "url_context_call",
+			id: toolCallId,
+			arguments: args,
+			...sigField
+		};
+		case "file_search": return {
+			type: "file_search_call",
+			id: toolCallId,
+			...sigField
+		};
+		case "google_maps": return {
+			type: "google_maps_call",
+			id: toolCallId,
+			arguments: args,
+			...sigField
+		};
+		default:
+			warnings.push({
+				type: "other",
+				message: `google.interactions: unsupported provider-executed tool call "${toolName}"; part dropped.`
+			});
+			return;
+	}
+}
+function unwrapBuiltinToolResultOutput(output) {
+	switch (output.type) {
+		case "json": return {
+			value: output.value,
+			isError: false
+		};
+		case "text": return {
+			value: output.value,
+			isError: false
+		};
+		case "error-json": return {
+			value: output.value,
+			isError: true
+		};
+		case "error-text": return {
+			value: output.value,
+			isError: true
+		};
+		case "execution-denied": return {
+			value: output.reason ?? "Tool execution denied by user.",
+			isError: true
+		};
+		case "content": return {
+			value: output.value,
+			isError: false
+		};
+	}
+}
+function convertBuiltinToolResultPart({ toolCallId, toolName, output, signature, serverName, mcpCallIds, warnings }) {
+	const { value, isError } = unwrapBuiltinToolResultOutput(output);
+	const sigField = signature != null ? { signature } : {};
+	const errorField = isError ? { is_error: true } : {};
+	if (serverName != null || mcpCallIds.has(toolCallId) || toolName === "mcp_server_tool") return {
+		type: "mcp_server_tool_result",
+		call_id: toolCallId,
+		name: toolName,
+		...serverName != null ? { server_name: serverName } : {},
+		...value !== void 0 ? { result: value } : {},
+		...errorField,
+		...sigField
+	};
+	switch (toolName) {
+		case "google_search": return {
+			type: "google_search_result",
+			call_id: toolCallId,
+			...Array.isArray(value) ? { result: value } : {},
+			...errorField,
+			...sigField
+		};
+		case "code_execution": return {
+			type: "code_execution_result",
+			call_id: toolCallId,
+			...value != null ? { result: typeof value === "string" ? value : JSON.stringify(value) } : {},
+			...errorField,
+			...sigField
+		};
+		case "url_context": return {
+			type: "url_context_result",
+			call_id: toolCallId,
+			...Array.isArray(value) ? { result: value } : {},
+			...errorField,
+			...sigField
+		};
+		case "file_search": return {
+			type: "file_search_result",
+			call_id: toolCallId,
+			...Array.isArray(value) ? { result: value } : {},
+			...errorField,
+			...sigField
+		};
+		case "google_maps": return {
+			type: "google_maps_result",
+			call_id: toolCallId,
+			...Array.isArray(value) ? { result: value } : {},
+			...errorField,
+			...sigField
+		};
+		default:
+			warnings.push({
+				type: "other",
+				message: `google.interactions: unsupported assistant tool-result "${toolName}"; part dropped.`
+			});
+			return;
+	}
+}
 function safeParseToolArgs(input) {
 	try {
-		const parsed = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .secureJsonParse */ .ZA)(input);
+		const parsed = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.H)(input);
 		if (parsed != null && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
 		return { value: parsed };
 	} catch {
@@ -7098,7 +8299,7 @@ function convertToolResultPart({ toolCallId, toolName, output, signature, warnin
 				text: item.text
 			});
 			else if (item.type === "file") {
-				if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getTopLevelMediaType */ .yu)(item.mediaType) === "image" && item.data.type === "text") {
+				if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Et)(item.mediaType) === "image" && item.data.type === "text") {
 					warnings.push({
 						type: "other",
 						message: "google.interactions: tool-result image part with `data.type === \"text\"` is not representable as an image; part dropped."
@@ -7141,27 +8342,27 @@ function mergeAdjacentTextContent(content) {
 }
 //#endregion
 //#region src/interactions/google-interactions-api.ts
-const tokenByModalitySchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	modality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish()
+const tokenByModalitySchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	modality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish()
 }).loose();
-const usageSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	total_input_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	total_output_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	total_thought_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	total_cached_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	total_tool_use_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	total_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-	input_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(tokenByModalitySchema()).nullish(),
-	output_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(tokenByModalitySchema()).nullish(),
-	cached_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(tokenByModalitySchema()).nullish(),
-	tool_use_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(tokenByModalitySchema()).nullish(),
-	grounding_tool_count: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		count: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish()
+const usageSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	total_input_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	total_output_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	total_thought_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	total_cached_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	total_tool_use_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	total_tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+	input_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(tokenByModalitySchema()).nullish(),
+	output_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(tokenByModalitySchema()).nullish(),
+	cached_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(tokenByModalitySchema()).nullish(),
+	tool_use_tokens_by_modality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(tokenByModalitySchema()).nullish(),
+	grounding_tool_count: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		count: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish()
 	}).loose()).nullish()
 }).loose();
-const interactionStatusSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+const interactionStatusSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 	"in_progress",
 	"requires_action",
 	"completed",
@@ -7170,74 +8371,74 @@ const interactionStatusSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["en
 	"incomplete"
 ]);
 const annotationSchema = () => {
-	const urlCitation = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("url_citation"),
-		url: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		title: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		start_index: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-		end_index: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish()
+	const urlCitation = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("url_citation"),
+		url: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		title: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		start_index: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+		end_index: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish()
 	}).loose();
-	const fileCitation = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("file_citation"),
-		file_name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		document_uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		url: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		page_number: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-		media_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		start_index: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-		end_index: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-		custom_metadata: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J()).nullish()
+	const fileCitation = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("file_citation"),
+		file_name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		document_uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		url: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		page_number: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+		media_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		start_index: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+		end_index: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+		custom_metadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J()).nullish()
 	}).loose();
-	const placeCitation = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("place_citation"),
-		name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		url: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		place_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		start_index: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish(),
-		end_index: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().nullish()
+	const placeCitation = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("place_citation"),
+		name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		url: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		place_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		start_index: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish(),
+		end_index: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish()
 	}).loose();
-	return zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([
+	return zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
 		urlCitation,
 		fileCitation,
 		placeCitation,
-		zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP() }).loose()
+		zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() }).loose()
 	]);
 };
-const thoughtSummaryItemSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-	text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	data: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+const thoughtSummaryItemSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	data: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 }).loose();
 const contentBlockSchema = () => {
-	const textContent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("text"),
-		text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		annotations: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(annotationSchema()).nullish()
+	const textContent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("text"),
+		text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		annotations: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(annotationSchema()).nullish()
 	}).loose();
-	const imageContent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("image"),
-		data: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		resolution: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	const imageContent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("image"),
+		data: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		resolution: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"low",
 			"medium",
 			"high",
 			"ultra_high"
 		]).nullish(),
-		uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const videoContent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("video"),
-		data: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const videoContent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("video"),
+		data: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	return zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([
+	return zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
 		textContent,
 		imageContent,
 		videoContent,
-		zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP() }).loose()
+		zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() }).loose()
 	]);
 };
 const BUILTIN_TOOL_CALL_STEP_TYPES = [
@@ -7257,55 +8458,55 @@ const BUILTIN_TOOL_RESULT_STEP_TYPES = [
 	"mcp_server_tool_result"
 ];
 const stepSchema = () => {
-	const userInputStep = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("user_input"),
-		content: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(contentBlockSchema()).nullish()
+	const userInputStep = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("user_input"),
+		content: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(contentBlockSchema()).nullish()
 	}).loose();
-	const modelOutputStep = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("model_output"),
-		content: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(contentBlockSchema()).nullish()
+	const modelOutputStep = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("model_output"),
+		content: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(contentBlockSchema()).nullish()
 	}).loose();
-	const functionCallStep = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("function_call"),
-		id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		arguments: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J()).nullish(),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const functionCallStep = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("function_call"),
+		id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		arguments: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J()).nullish(),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const thoughtStep = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("thought"),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		summary: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(thoughtSummaryItemSchema()).nullish()
+	const thoughtStep = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("thought"),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		summary: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(thoughtSummaryItemSchema()).nullish()
 	}).loose();
-	const processingCallStep = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("processing_call"),
-		id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const processingCallStep = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("processing_call"),
+		id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const processingResultStep = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("processing_result"),
-		call_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const processingResultStep = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("processing_result"),
+		call_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const builtinToolCallStep = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(BUILTIN_TOOL_CALL_STEP_TYPES),
-		id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		arguments: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J()).nullish(),
-		name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		server_name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		search_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const builtinToolCallStep = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(BUILTIN_TOOL_CALL_STEP_TYPES),
+		id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		arguments: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J()).nullish(),
+		name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		server_name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		search_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const builtinToolResultStep = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(BUILTIN_TOOL_RESULT_STEP_TYPES),
-		call_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-		result: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J().nullish(),
-		is_error: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish(),
-		name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		server_name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const builtinToolResultStep = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(BUILTIN_TOOL_RESULT_STEP_TYPES),
+		call_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+		result: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J().nullish(),
+		is_error: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish(),
+		name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		server_name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	return zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([
+	return zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
 		userInputStep,
 		modelOutputStep,
 		functionCallStep,
@@ -7314,103 +8515,103 @@ const stepSchema = () => {
 		processingResultStep,
 		builtinToolCallStep,
 		builtinToolResultStep,
-		zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP() }).loose()
+		zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() }).loose()
 	]);
 };
-const googleInteractionsResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	created: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	updated: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+const googleInteractionsResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	created: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	updated: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	status: interactionStatusSchema(),
-	model: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	agent: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	steps: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(stepSchema()).nullish(),
+	model: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	agent: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	steps: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(stepSchema()).nullish(),
 	usage: usageSchema().nullish(),
-	service_tier: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	previous_interaction_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	response_modalities: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).nullish()
+	service_tier: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	previous_interaction_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	response_modalities: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).nullish()
 }).loose()));
-const googleInteractionsEventSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)((() => {
+const googleInteractionsEventSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)((() => {
 	const status = interactionStatusSchema();
 	const annotation = annotationSchema();
 	const thoughtSummaryItem = thoughtSummaryItemSchema();
-	const interactionCreatedEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("interaction.created"),
-		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		interaction: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			created: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			model: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			agent: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+	const interactionCreatedEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("interaction.created"),
+		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		interaction: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			created: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			model: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			agent: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 			status: status.nullish()
 		}).loose()
 	}).loose();
-	const stepStartEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("step.start"),
-		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		index: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig(),
+	const stepStartEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("step.start"),
+		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		index: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig(),
 		step: stepSchema()
 	}).loose();
-	const stepDeltaText = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("text"),
-		text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+	const stepDeltaText = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("text"),
+		text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 	}).loose();
-	const stepDeltaThoughtSummary = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("thought_summary"),
+	const stepDeltaThoughtSummary = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("thought_summary"),
 		content: thoughtSummaryItem.nullish()
 	}).loose();
-	const stepDeltaThoughtSignature = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("thought_signature"),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const stepDeltaThoughtSignature = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("thought_signature"),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const stepDeltaArgumentsDelta = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("arguments_delta"),
-		arguments: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const stepDeltaArgumentsDelta = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("arguments_delta"),
+		arguments: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const stepDeltaTextAnnotation = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["text_annotation_delta", "text_annotation"]),
-		annotations: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(annotation).nullish()
+	const stepDeltaTextAnnotation = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["text_annotation_delta", "text_annotation"]),
+		annotations: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(annotation).nullish()
 	}).loose();
-	const stepDeltaImage = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("image"),
-		data: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		resolution: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	const stepDeltaImage = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("image"),
+		data: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		resolution: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"low",
 			"medium",
 			"high",
 			"ultra_high"
 		]).nullish(),
-		uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const stepDeltaVideo = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("video"),
-		data: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		uri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const stepDeltaVideo = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("video"),
+		data: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		mime_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const stepDeltaBuiltinToolCall = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(BUILTIN_TOOL_CALL_STEP_TYPES),
-		id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		arguments: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J()).nullish(),
-		name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		server_name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		search_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const stepDeltaBuiltinToolCall = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(BUILTIN_TOOL_CALL_STEP_TYPES),
+		id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		arguments: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J()).nullish(),
+		name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		server_name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		search_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const stepDeltaBuiltinToolResult = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(BUILTIN_TOOL_RESULT_STEP_TYPES),
-		call_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		result: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J().nullish(),
-		is_error: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish(),
-		name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		server_name: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const stepDeltaBuiltinToolResult = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(BUILTIN_TOOL_RESULT_STEP_TYPES),
+		call_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		result: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J().nullish(),
+		is_error: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish(),
+		name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		server_name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	}).loose();
-	const stepDeltaUnknown = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP() }).loose();
-	const stepDeltaUnion = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([
+	const stepDeltaUnknown = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() }).loose();
+	const stepDeltaUnion = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
 		stepDeltaText,
 		stepDeltaImage,
 		stepDeltaVideo,
@@ -7422,55 +8623,55 @@ const googleInteractionsEventSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTE
 		stepDeltaBuiltinToolResult,
 		stepDeltaUnknown
 	]);
-	const stepDeltaEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("step.delta"),
-		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		index: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig(),
+	const stepDeltaEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("step.delta"),
+		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		index: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig(),
 		delta: stepDeltaUnion
 	}).loose();
-	const stepStopEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("step.stop"),
-		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		index: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig()
+	const stepStopEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("step.stop"),
+		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		index: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig()
 	}).loose();
-	const interactionStatusUpdateEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("interaction.status_update"),
-		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		interaction_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+	const interactionStatusUpdateEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("interaction.status_update"),
+		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		interaction_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 		status: status.nullish()
 	}).loose();
-	const interactionInProgressEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("interaction.in_progress"),
-		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		interaction_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+	const interactionInProgressEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("interaction.in_progress"),
+		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		interaction_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 		status: status.nullish()
 	}).loose();
-	const interactionRequiresActionEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("interaction.requires_action"),
-		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		interaction_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+	const interactionRequiresActionEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("interaction.requires_action"),
+		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		interaction_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 		status: status.nullish()
 	}).loose();
-	const interactionCompletedEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("interaction.completed"),
-		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		interaction: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+	const interactionCompletedEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("interaction.completed"),
+		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		interaction: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 			status: status.nullish(),
 			usage: usageSchema().nullish(),
-			service_tier: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+			service_tier: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).loose()
 	}).loose();
-	const errorEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("error"),
-		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		error: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			code: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			message: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	const errorEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("error"),
+		event_id: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		error: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			code: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			message: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).loose().nullish()
 	}).loose();
-	const unknownEvent = zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ event_type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP() }).loose();
-	return zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([
+	const unknownEvent = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ event_type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() }).loose();
+	return zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
 		interactionCreatedEvent,
 		stepStartEvent,
 		stepDeltaEvent,
@@ -7492,26 +8693,26 @@ const googleInteractionsEventSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTE
 *
 * All fields are `.nullish()` per the existing google provider convention.
 */
-const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/** User-defined request metadata, including `safety_identifier`. */
-	labels: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).nullish(),
-	previousInteractionId: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	store: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish(),
-	agent: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	agentConfig: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("dynamic") }).loose(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("deep-research"),
-		thinkingSummaries: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["auto", "none"]).nullish(),
-		visualization: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["off", "auto"]).nullish(),
-		collaborativePlanning: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish()
+	labels: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).nullish(),
+	previousInteractionId: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	store: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish(),
+	agent: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	agentConfig: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("dynamic") }).loose(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("deep-research"),
+		thinkingSummaries: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["auto", "none"]).nullish(),
+		visualization: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["off", "auto"]).nullish(),
+		collaborativePlanning: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish()
 	})]).nullish(),
-	thinkingLevel: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	thinkingLevel: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"minimal",
 		"low",
 		"medium",
 		"high",
 		"xhigh"
 	]).nullish(),
-	thinkingSummaries: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["auto", "none"]).nullish(),
+	thinkingSummaries: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["auto", "none"]).nullish(),
 	/**
 	* Output-format entries that map directly to the API's `response_format`
 	* array. Use this to request image, audio, video, or non-JSON text
@@ -7521,16 +8722,16 @@ const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPAC
 	* type: 'json', schema }` still drives JSON-mode and adds a matching
 	* text entry automatically; entries listed here are appended.
 	*/
-	responseFormat: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([
-		zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("text"),
-			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			schema: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .unknown */ .L5J().nullish()
+	responseFormat: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
+		zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("text"),
+			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			schema: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .unknown */ .L5J().nullish()
 		}).loose(),
-		zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("image"),
-			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			aspectRatio: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+		zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("image"),
+			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			aspectRatio: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 				"1:1",
 				"2:3",
 				"3:2",
@@ -7546,29 +8747,40 @@ const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPAC
 				"1:4",
 				"4:1"
 			]).nullish(),
-			imageSize: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+			imageSize: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 				"1K",
 				"2K",
 				"4K",
+				"8K",
 				"512"
+			]).nullish(),
+			/**
+			* Alpha handling for generated images. `transparent` forces an
+			* RGBA PNG, `opaque` forces an opaque background, and `auto`
+			* lets the model decide from the prompt and input images.
+			*/
+			background: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
+				"auto",
+				"transparent",
+				"opaque"
 			]).nullish()
 		}).loose(),
-		zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("audio"),
-			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+		zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("audio"),
+			mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).loose(),
-		zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("video"),
-			aspectRatio: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["16:9", "9:16"]).nullish(),
-			resolution: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+		zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("video"),
+			aspectRatio: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["16:9", "9:16"]).nullish(),
+			resolution: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 				"360p",
 				"720p",
 				"1080p",
 				"4k"
 			]).nullish(),
-			duration: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			delivery: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["inline", "uri"]).nullish(),
-			gcsUri: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+			duration: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			delivery: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["inline", "uri"]).nullish(),
+			gcsUri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 		}).loose()
 	])).nullish(),
 	/**
@@ -7577,8 +8789,8 @@ const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPAC
 	* translates it into a matching `response_format` image entry and
 	* emits a warning when set.
 	*/
-	imageConfig: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		aspectRatio: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	imageConfig: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		aspectRatio: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"1:1",
 			"2:3",
 			"3:2",
@@ -7594,27 +8806,34 @@ const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPAC
 			"1:4",
 			"4:1"
 		]).nullish(),
-		imageSize: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+		imageSize: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 			"1K",
 			"2K",
 			"4K",
 			"512"
 		]).nullish()
 	}).nullish(),
-	mediaResolution: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	mediaResolution: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"low",
 		"medium",
 		"high",
 		"ultra_high"
 	]).nullish(),
-	responseModalities: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	/**
+	* Image task routing, sent as `generation_config.image_config.task`.
+	* `upscale` enlarges the input images to the requested `imageSize`
+	* without changing their content;
+	* `svg_layering` returns a layered SVG plus a flattened preview.
+	*/
+	imageTask: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["upscale", "svg_layering"]).nullish(),
+	responseModalities: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"text",
 		"image",
 		"audio",
 		"video",
 		"document"
 	])).nullish(),
-	serviceTier: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n([
+	serviceTier: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"flex",
 		"standard",
 		"priority"
@@ -7623,26 +8842,26 @@ const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPAC
 	* Alternative to AI SDK `system` message. If both are set, the AI SDK
 	* `system` message wins and a warning is emitted.
 	*/
-	systemInstruction: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+	systemInstruction: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	/**
 	* Per-block signature for round-tripping `thought.signature` and
 	* `function_call.signature` blocks. Set by the SDK on output reasoning /
 	* tool-call parts; passed back unchanged on input parts so the API
 	* accepts the prior turn.
 	*/
-	signature: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+	signature: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	/**
 	* Set by the SDK on output assistant messages. The converter uses it to
 	* decide which messages to drop when compacting under
 	* `previousInteractionId`.
 	*/
-	interactionId: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
+	interactionId: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	/**
 	* Maximum time, in milliseconds, to poll a background interaction (agent
 	* call) before giving up. Defaults to 30 minutes. Long-running agents
 	* such as deep research can take tens of minutes — increase if needed.
 	*/
-	pollingTimeoutMs: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .number */ .aig().int().positive().nullish(),
+	pollingTimeoutMs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().int().positive().nullish(),
 	/**
 	* Run the interaction in the background. Required for agents whose
 	* server-side workflow cannot complete within a single request/response.
@@ -7651,7 +8870,7 @@ const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPAC
 	* reject `true`; see the agent's documentation for which mode it
 	* requires.
 	*/
-	background: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().nullish(),
+	background: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().nullish(),
 	/**
 	* Environment configuration for the agent sandbox. Only applies to agent
 	* calls (`google.interactions({ agent })`); ignored on model-id calls.
@@ -7661,39 +8880,41 @@ const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPAC
 	*   - object: provision a fresh sandbox and optionally preload `sources`
 	*     and/or constrain outbound traffic via `network`.
 	*/
-	environment: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("remote"),
-		sources: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([
-			zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-				type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("gcs"),
-				source: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-				target: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+	environment: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("remote"),
+		sources: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
+			zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+				type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("gcs"),
+				source: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+				target: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 			}),
-			zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-				type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("repository"),
-				source: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-				target: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+			zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+				type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("repository"),
+				source: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+				target: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 			}),
-			zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-				type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("inline"),
-				content: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-				target: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()
+			zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+				type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("inline"),
+				content: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+				target: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
 			})
 		])).nullish(),
-		network: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .literal */ .euz("disabled"), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ allowlist: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			domain: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(),
-			transform: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP())).nullish()
+		network: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz("disabled"), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ allowlist: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			domain: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+			transform: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP())).nullish()
 		})) })]).nullish()
 	})]).nullish()
 })));
 //#endregion
 //#region src/interactions/parse-google-interactions-outputs.ts
-function googleProviderMetadata({ signature, interactionId, processingId, processingCallId }) {
+function googleProviderMetadata({ signature, interactionId, processingId, processingCallId, searchType, serverName }) {
 	const google = {};
 	if (signature != null) google.signature = signature;
 	if (interactionId != null) google.interactionId = interactionId;
 	if (processingId != null) google.processingId = processingId;
 	if (processingCallId != null) google.processingCallId = processingCallId;
+	if (searchType != null && searchType.length > 0) google.searchType = searchType;
+	if (serverName != null && serverName.length > 0) google.serverName = serverName;
 	return Object.keys(google).length > 0 ? { providerMetadata: { google } } : {};
 }
 const BUILTIN_TOOL_CALL_TYPES = /* @__PURE__ */ new Set([
@@ -7871,7 +9092,13 @@ function parseGoogleInteractionsOutputs({ steps, generateId, interactionId }) {
 					toolCallId: call.id || generateId(),
 					toolName,
 					input,
-					providerExecuted: true
+					providerExecuted: true,
+					...googleProviderMetadata({
+						signature: call.signature || void 0,
+						interactionId,
+						searchType: call.search_type,
+						serverName: call.server_name
+					})
 				});
 			} else if (BUILTIN_TOOL_RESULT_TYPES.has(type)) {
 				const result = step;
@@ -7880,7 +9107,13 @@ function parseGoogleInteractionsOutputs({ steps, generateId, interactionId }) {
 					type: "tool-result",
 					toolCallId: result.call_id || generateId(),
 					toolName,
-					result: result.result ?? null
+					result: result.result ?? null,
+					...result.is_error === true ? { isError: true } : {},
+					...googleProviderMetadata({
+						signature: result.signature || void 0,
+						interactionId,
+						serverName: result.server_name
+					})
 				});
 				const sources = builtinToolResultToSources({
 					block: step,
@@ -7913,7 +9146,7 @@ async function cancelGoogleInteraction({ baseURL, interactionId, headers, fetch 
 	try {
 		const response = await fetch(url, {
 			method: "POST",
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .withUserAgentSuffix */ .WZ)((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)({ "Content-Type": "application/json" }, await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(headers)), (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getRuntimeEnvironmentUserAgent */ .G1)()),
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.kt)((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)({ "Content-Type": "application/json" }, await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(headers)), (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Pt)()),
 			body: "{}"
 		});
 		try {
@@ -7959,13 +9192,13 @@ async function pollGoogleInteractionUntilTerminal({ baseURL, interactionId, head
 				throw new DOMException("Polling was aborted", "AbortError");
 			}
 			if (Date.now() - startedAt > timeoutMs) throw new Error(`google.interactions: timed out polling interaction ${interactionId} after ${timeoutMs}ms.`);
-			await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .delay */ .cb)(nextDelayMs, { abortSignal });
-			const { value: response, rawValue: rawResponse, responseHeaders } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getFromApi */ .$b)({
+			await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__["in"])(nextDelayMs, { abortSignal });
+			const { value: response, rawValue: rawResponse, responseHeaders } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.at)({
 				url,
 				validateUrl: false,
-				headers: await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(headers),
+				headers: await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(headers),
 				failedResponseHandler: googleFailedResponseHandler,
-				successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleInteractionsResponseSchema),
+				successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleInteractionsResponseSchema),
 				abortSignal,
 				fetch
 			});
@@ -7977,7 +9210,7 @@ async function pollGoogleInteractionUntilTerminal({ baseURL, interactionId, head
 			nextDelayMs = Math.min(nextDelayMs * 2, maxDelayMs);
 		}
 	} catch (error) {
-		if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isAbortError */ .zf)(error)) await cancelOnServer();
+		if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Nt)(error)) await cancelOnServer();
 		throw error;
 	}
 }
@@ -8031,6 +9264,7 @@ function prepareGoogleInteractionsTools({ tools, toolChoice }) {
 	const interactionsTools = [];
 	for (const tool of normalized) {
 		if (tool.type === "function") {
+			if ((tool.providerOptions?.google)?.omitFromRequestTools === true) continue;
 			interactionsTools.push({
 				type: "function",
 				name: tool.name,
@@ -8179,15 +9413,15 @@ function streamGoogleInteractionEvents({ baseURL, interactionId, headers, fetch,
 		return `${base}?${params.toString()}`;
 	}
 	async function openReader() {
-		const { value: stream } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .getFromApi */ .$b)({
+		const { value: stream } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.at)({
 			url: buildUrl(),
 			validateUrl: false,
 			headers: {
-				...await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(headers),
+				...await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(headers),
 				accept: "text/event-stream"
 			},
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createEventSourceResponseHandler */ .Ds)(googleInteractionsEventSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.r)(googleInteractionsEventSchema),
 			abortSignal: effectiveSignal,
 			fetch
 		});
@@ -8201,7 +9435,7 @@ function streamGoogleInteractionEvents({ baseURL, interactionId, headers, fetch,
 						currentReader = await openReader();
 						receivedAnyEventThisAttempt = false;
 					} catch (error) {
-						if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isAbortError */ .zf)(error) || effectiveSignal.aborted) {
+						if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Nt)(error) || effectiveSignal.aborted) {
 							controller.error(error);
 							return;
 						}
@@ -8210,7 +9444,7 @@ function streamGoogleInteractionEvents({ baseURL, interactionId, headers, fetch,
 							controller.error(error);
 							return;
 						}
-						await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .delay */ .cb)(retryDelayMs * attempt, { abortSignal: effectiveSignal });
+						await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__["in"])(retryDelayMs * attempt, { abortSignal: effectiveSignal });
 						continue;
 					}
 					try {
@@ -8224,7 +9458,7 @@ function streamGoogleInteractionEvents({ baseURL, interactionId, headers, fetch,
 									controller.error(/* @__PURE__ */ new Error("google.interactions: SSE stream closed without producing any events."));
 									return;
 								}
-								await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .delay */ .cb)(retryDelayMs * attempt, { abortSignal: effectiveSignal });
+								await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__["in"])(retryDelayMs * attempt, { abortSignal: effectiveSignal });
 							} else attempt = 0;
 							continue;
 						}
@@ -8236,7 +9470,7 @@ function streamGoogleInteractionEvents({ baseURL, interactionId, headers, fetch,
 						}
 						controller.enqueue(value);
 					} catch (error) {
-						if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isAbortError */ .zf)(error) || effectiveSignal.aborted) {
+						if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Nt)(error) || effectiveSignal.aborted) {
 							controller.error(error);
 							return;
 						}
@@ -8246,7 +9480,7 @@ function streamGoogleInteractionEvents({ baseURL, interactionId, headers, fetch,
 							controller.error(error);
 							return;
 						}
-						await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .delay */ .cb)(retryDelayMs * attempt, { abortSignal: effectiveSignal });
+						await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__["in"])(retryDelayMs * attempt, { abortSignal: effectiveSignal });
 					}
 				}
 				controller.close();
@@ -8415,16 +9649,16 @@ function synthesizeGoogleInteractionsAgentStream({ response, warnings, generateI
 //#endregion
 //#region src/interactions/google-interactions-language-model.ts
 var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_SERIALIZE */ .V](model) {
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
 		return {
-			...(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .serializeModelOptions */ .Qf)({
+			...(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.w)({
 				modelId: model.modelId,
 				config: model.config
 			}),
 			agent: model.agent
 		};
 	}
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_DESERIALIZE */ .C](options) {
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_DESERIALIZE */ .C](options) {
 		return new GoogleInteractionsLanguageModel(options.agent != null ? { agent: options.agent } : options.modelId, options.config);
 	}
 	constructor(modelOrAgent, config) {
@@ -8460,7 +9694,7 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 	}
 	async getArgs(options) {
 		const warnings = [];
-		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions: options.providerOptions,
 			schema: googleInteractionsLanguageModelOptions
@@ -8513,7 +9747,8 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 				type: "image",
 				mime_type: entry.mimeType ?? void 0,
 				aspect_ratio: entry.aspectRatio ?? void 0,
-				image_size: entry.imageSize ?? void 0
+				image_size: entry.imageSize ?? void 0,
+				background: entry.background ?? void 0
 			}));
 			else if (entry.type === "audio") responseFormatEntries.push(pruneUndefined({
 				type: "audio",
@@ -8532,8 +9767,13 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 			prompt: options.prompt,
 			previousInteractionId: googleOptions?.previousInteractionId ?? void 0,
 			store: googleOptions?.store ?? void 0,
-			mediaResolution: googleOptions?.mediaResolution ?? void 0
+			mediaResolution: googleOptions?.mediaResolution ?? void 0,
+			tools: options.toolChoice?.type === "none" ? void 0 : options.tools
 		});
+		if (input.some((step) => step.type === "system_input")) {
+			if (isAgent) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "google.interactions system_input for agent interactions" });
+			if (!getGoogleInteractionsModelCapabilities(this.modelId).systemInput) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: `google.interactions system_input for model "${this.modelId}"` });
+		}
 		warnings.push(...convWarnings);
 		let systemInstruction = convertedSystemInstruction;
 		const optionSystemInstruction = googleOptions?.systemInstruction ?? void 0;
@@ -8553,10 +9793,11 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 			if (options.seed != null) droppedFields.push("seed");
 			if (options.stopSequences != null && options.stopSequences.length > 0) droppedFields.push("stopSequences");
 			if (options.maxOutputTokens != null) droppedFields.push("maxOutputTokens");
-			if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isCustomReasoning */ .g6)(options.reasoning)) droppedFields.push("reasoning");
+			if ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.G)(options.reasoning)) droppedFields.push("reasoning");
 			if (googleOptions?.thinkingLevel != null) droppedFields.push("thinkingLevel");
 			if (googleOptions?.thinkingSummaries != null) droppedFields.push("thinkingSummaries");
 			if (googleOptions?.imageConfig != null) droppedFields.push("imageConfig");
+			if (googleOptions?.imageTask != null) droppedFields.push("imageTask");
 			if (droppedFields.length > 0) warnings.push({
 				type: "other",
 				message: `google.interactions: ${droppedFields.join(", ")} ${droppedFields.length === 1 ? "is" : "are"} not supported when an agent is set; use providerOptions.google.agentConfig instead. Dropped from the request body.`
@@ -8570,14 +9811,15 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 				seed: options.seed ?? void 0,
 				stop_sequences: options.stopSequences != null && options.stopSequences.length > 0 ? options.stopSequences : void 0,
 				max_output_tokens: options.maxOutputTokens ?? void 0,
-				thinking_level: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .mapReasoningToProviderEffort */ .jv)({
+				thinking_level: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.q)({
 					reasoning: options.reasoning,
 					providerOptionsEffort: googleOptions?.thinkingLevel,
 					effortMap: Object.fromEntries((getGoogleLanguageModelEntry(this.modelId).capabilities.language.reasoning.efforts ?? []).map((level) => [level, level])),
 					warnings
 				}),
 				thinking_summaries: googleOptions?.thinkingSummaries ?? void 0,
-				tool_choice: toolChoiceForBody
+				tool_choice: toolChoiceForBody,
+				image_config: googleOptions?.imageTask != null ? { task: googleOptions.imageTask } : void 0
 			});
 			if (googleOptions?.imageConfig != null) {
 				const alreadyHasImageEntry = responseFormatEntries.some((entry) => entry.type === "image");
@@ -8664,13 +9906,13 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 	async doGenerate(options) {
 		const { args, warnings, isAgent, isBackground, pollingTimeoutMs } = await this.getArgs(options);
 		const url = `${this.config.baseURL}/interactions`;
-		const mergedHeaders = async () => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers), options.headers);
-		let { responseHeaders, value: response, rawValue: rawResponse } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const mergedHeaders = async () => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers), options.headers);
+		let { responseHeaders, value: response, rawValue: rawResponse } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url,
-			headers: await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(mergedHeaders),
+			headers: await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(mergedHeaders),
 			body: args,
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleInteractionsResponseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleInteractionsResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -8690,7 +9932,7 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 		const interactionId = typeof response.id === "string" && response.id.length > 0 ? response.id : void 0;
 		const { content, hasFunctionCall } = parseGoogleInteractionsOutputs({
 			steps: response.steps ?? null,
-			generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C,
+			generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct,
 			interactionId
 		});
 		const finishReason = {
@@ -8731,7 +9973,7 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 	async doStream(options) {
 		const { args, warnings, isBackground, pollingTimeoutMs } = await this.getArgs(options);
 		const url = `${this.config.baseURL}/interactions`;
-		const mergedHeaders = async () => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers), options.headers);
+		const mergedHeaders = async () => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers), options.headers);
 		if (isBackground) return this.doStreamBackground({
 			args,
 			warnings,
@@ -8744,19 +9986,19 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 			...args,
 			stream: true
 		});
-		const { responseHeaders, value: response } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const { responseHeaders, value: response } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url,
-			headers: await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(mergedHeaders),
+			headers: await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(mergedHeaders),
 			body,
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createEventSourceResponseHandler */ .Ds)(googleInteractionsEventSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.r)(googleInteractionsEventSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
 		const headerServiceTier = responseHeaders?.["x-gemini-service-tier"];
 		const transform = buildGoogleInteractionsStreamTransform({
 			warnings,
-			generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C,
+			generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct,
 			includeRawChunks: options.includeRawChunks,
 			serviceTier: headerServiceTier
 		});
@@ -8767,12 +10009,12 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 		};
 	}
 	async doStreamBackground({ args, warnings, url, mergedHeaders, options, pollingTimeoutMs }) {
-		const { responseHeaders: postHeaders, value: postResponse } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const { responseHeaders: postHeaders, value: postResponse } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url,
-			headers: await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(mergedHeaders),
+			headers: await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(mergedHeaders),
 			body: args,
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleInteractionsResponseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleInteractionsResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -8783,7 +10025,7 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 			stream: synthesizeGoogleInteractionsAgentStream({
 				response: postResponse,
 				warnings,
-				generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C,
+				generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct,
 				includeRawChunks: options.includeRawChunks,
 				headerServiceTier
 			}),
@@ -8799,7 +10041,7 @@ var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 		});
 		const transform = buildGoogleInteractionsStreamTransform({
 			warnings,
-			generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C,
+			generateId: this.config.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct,
 			includeRawChunks: options.includeRawChunks,
 			serviceTier: headerServiceTier
 		});
@@ -8817,33 +10059,6 @@ function pruneUndefined(obj) {
 		result[key] = value;
 	}
 	return result;
-}
-//#endregion
-//#region src/get-realtime-base-url.ts
-/**
-* Returns the base URL for Live API (WebSocket) endpoints, stripping a
-* trailing `/v1beta` or `/v1alpha` API version segment: Live API paths carry
-* their own version and are not nested under it.
-*/
-function getRealtimeBaseURL(baseURL) {
-	const url = new URL(baseURL);
-	const pathSegments = url.pathname.split("/");
-	const version = pathSegments.at(-1);
-	if (version === "v1beta" || version === "v1alpha") {
-		pathSegments.pop();
-		url.pathname = pathSegments.join("/") || "/";
-	}
-	return url;
-}
-/**
-* Builds a `wss://` Live API WebSocket URL for the given bidi service path
-* (e.g. `google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent`).
-*/
-function getRealtimeWebSocketURL(baseURL, webSocketPath) {
-	const url = getRealtimeBaseURL(baseURL);
-	url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-	url.pathname = `${url.pathname.replace(/\/$/, "")}/ws/${webSocketPath}`;
-	return url;
 }
 //#endregion
 //#region src/realtime/google-realtime-event-mapper.ts
@@ -9103,6 +10318,10 @@ var GoogleRealtimeEventMapper = class {
 				data: event.audio,
 				mimeType: `audio/pcm;rate=${this.inputAudioRate}`
 			} } };
+			case "input-video-append": return { realtimeInput: { video: {
+				data: event.frame,
+				mimeType: event.mediaType
+			} } };
 			case "input-audio-commit": return { realtimeInput: { audioStreamEnd: true } };
 			case "input-audio-clear":
 			case "response-create":
@@ -9137,9 +10356,9 @@ var GoogleRealtimeEventMapper = class {
 */
 function mapGoogleUsage(usageMetadata) {
 	if (usageMetadata == null) return void 0;
-	const input = sumByModality(usageMetadata.promptTokensDetails);
-	const output = sumByModality(usageMetadata.responseTokensDetails);
-	return compactUsage({
+	const input = sumByModality$1(usageMetadata.promptTokensDetails);
+	const output = sumByModality$1(usageMetadata.responseTokensDetails);
+	return compactUsage$1({
 		inputTokens: usageMetadata.promptTokenCount != null ? usageMetadata.promptTokenCount + (usageMetadata.toolUsePromptTokenCount ?? 0) : void 0,
 		outputTokens: usageMetadata.responseTokenCount != null ? usageMetadata.responseTokenCount + (usageMetadata.thoughtsTokenCount ?? 0) : void 0,
 		cachedInputTokens: usageMetadata.cachedContentTokenCount,
@@ -9150,7 +10369,7 @@ function mapGoogleUsage(usageMetadata) {
 	});
 }
 /** Aggregate Gemini per-modality token details into text/audio buckets. */
-function sumByModality(details) {
+function sumByModality$1(details) {
 	if (details == null) return {};
 	const totals = {};
 	for (const detail of details) {
@@ -9163,7 +10382,7 @@ function sumByModality(details) {
 	return totals;
 }
 /** Drop `undefined` fields; return `undefined` when nothing is observable. */
-function compactUsage(usage) {
+function compactUsage$1(usage) {
 	const result = {};
 	for (const [key, value] of Object.entries(usage)) if (value != null) result[key] = value;
 	return Object.keys(result).length > 0 ? result : void 0;
@@ -9185,7 +10404,7 @@ function toFunctionResponseStruct(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value) ? value : { output: value };
 }
 async function serializeFunctionCallOutput(item) {
-	const parseResult = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .safeParseJSON */ .N8)({ text: item.output });
+	const parseResult = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.o)({ text: item.output });
 	const response = parseResult.success ? toFunctionResponseStruct(parseResult.value) : { output: item.output };
 	return { toolResponse: { functionResponses: [{
 		id: item.callId,
@@ -9209,7 +10428,7 @@ function isThinkingLiveModel(modelId) {
 function buildGoogleSessionConfig(config, modelId) {
 	const setup = { model: getModelPath(modelId) };
 	const { google, ...restProviderOptions } = config?.providerOptions ?? {};
-	const googleOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isRecord */ .u4)(google) ? google : void 0;
+	const googleOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(google) ? google : void 0;
 	const generationConfig = {};
 	if (config?.outputModalities != null) generationConfig.responseModalities = config.outputModalities.map((m) => m.toUpperCase());
 	else generationConfig.responseModalities = ["AUDIO"];
@@ -9225,14 +10444,14 @@ function buildGoogleSessionConfig(config, modelId) {
 	if (config?.inputAudioTranscription != null) setup.inputAudioTranscription = {};
 	if (config?.outputAudioTranscription != null) setup.outputAudioTranscription = {};
 	const rawGenerationConfig = restProviderOptions.generationConfig;
-	const explicitThinkingConfig = googleOptions?.thinkingConfig ?? ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isRecord */ .u4)(rawGenerationConfig) && (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isRecord */ .u4)(rawGenerationConfig.thinkingConfig) ? rawGenerationConfig.thinkingConfig : void 0);
+	const explicitThinkingConfig = googleOptions?.thinkingConfig ?? ((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(rawGenerationConfig) && (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(rawGenerationConfig.thinkingConfig) ? rawGenerationConfig.thinkingConfig : void 0);
 	const thinkingConfig = isThinkingLiveModel(modelId) && explicitThinkingConfig?.thinkingLevel == null && explicitThinkingConfig?.thinkingBudget == null ? {
 		...explicitThinkingConfig,
 		thinkingLevel: "low"
 	} : googleOptions?.thinkingConfig;
 	const applyThinkingConfig = () => {
 		if (thinkingConfig == null) return;
-		const target = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isRecord */ .u4)(setup.generationConfig) ? setup.generationConfig : generationConfig;
+		const target = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(setup.generationConfig) ? setup.generationConfig : generationConfig;
 		setup.generationConfig = {
 			...target,
 			thinkingConfig
@@ -9244,7 +10463,7 @@ function buildGoogleSessionConfig(config, modelId) {
 	}
 	Object.assign(setup, restProviderOptions);
 	if (googleOptions?.translationConfig != null) setup.generationConfig = {
-		...(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .isRecord */ .u4)(setup.generationConfig) ? setup.generationConfig : generationConfig,
+		...(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(setup.generationConfig) ? setup.generationConfig : generationConfig,
 		translationConfig: googleOptions.translationConfig
 	};
 	applyThinkingConfig();
@@ -9283,7 +10502,7 @@ var GoogleRealtimeModel = class {
 	}
 	async doCreateClientSecret(options) {
 		const fetchFn = this.config.fetch ?? fetch;
-		const apiKey = (await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers))["x-goog-api-key"];
+		const apiKey = (await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers))["x-goog-api-key"];
 		if (!apiKey) throw new Error("Google Generative AI API key is required for realtime token creation.");
 		const now = Date.now();
 		const openWindowMs = (options.expiresAfterSeconds ?? 60) * 1e3;
@@ -9316,9 +10535,9 @@ var GoogleRealtimeModel = class {
 	}
 	getServerWebSocketConfig(options) {
 		this.assertConversationIntent(options);
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveWith */ .H)(this.config.headers, (headers) => ({
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.A)(this.config.headers, (headers) => ({
 			url: getServerWebSocketURL(this.config.baseURL),
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .removeUndefinedEntries */ .RG)(headers)
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.an)(headers)
 		}));
 	}
 	assertConversationIntent(options) {
@@ -9341,31 +10560,613 @@ var GoogleRealtimeModel = class {
 	}
 };
 //#endregion
+//#region src/realtime/interactions/google-interactions-realtime-event-mapper.ts
+const thinkingLevels = /* @__PURE__ */ new Set([
+	"minimal",
+	"low",
+	"medium",
+	"high"
+]);
+function unsupported(functionality) {
+	return new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: `Gemini Live Interactions API ${functionality}` });
+}
+function getGoogleOptions(config) {
+	const google = config?.providerOptions?.google;
+	return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(google) ? google : {};
+}
+function isManualVad(config) {
+	return config.turnDetection === null || config.turnDetection?.type === "disabled";
+}
+function buildFunctionTools(config) {
+	return (config.tools ?? []).map((tool) => ({
+		type: "function",
+		name: tool.name,
+		...tool.description != null ? { description: tool.description } : {},
+		parameters: tool.parameters
+	}));
+}
+function buildTools(config) {
+	const tools = buildFunctionTools(config);
+	if (getGoogleOptions(config).googleSearch === true) tools.push({ type: "google_search" });
+	return tools;
+}
+/**
+* Builds the `interaction.create` payload for a normalized session config.
+* `store: false` is always sent because live interactions require it.
+*/
+function buildGoogleInteractionsRealtimeCreate(config, modelId, conversation) {
+	const google = getGoogleOptions(config);
+	const generationConfig = {};
+	if (config.voice != null || google.language != null) generationConfig.speech_config = [{
+		...config.voice != null ? { voice: config.voice } : {},
+		...google.language != null ? { language: google.language } : {}
+	}];
+	const thinkingLevel = google.thinkingConfig?.thinkingLevel;
+	if (thinkingLevel != null) {
+		if (!thinkingLevels.has(thinkingLevel)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+			argument: "providerOptions.google.thinkingConfig.thinkingLevel",
+			message: `Unsupported thinking level '${thinkingLevel}'; use minimal, low, medium, or high.`
+		});
+		generationConfig.thinking_level = thinkingLevel;
+	}
+	const audioConfig = {};
+	const turnDetection = config.turnDetection;
+	if (isManualVad(config)) {
+		if (conversation === "continuous") throw unsupported("manual turn detection in continuous conversations; turn-taking is automatic");
+		audioConfig.vad_mode = "manual";
+	} else if (turnDetection?.silenceDurationMs != null || turnDetection?.prefixPaddingMs != null) {
+		if (conversation === "continuous") throw unsupported("turn detection tuning in continuous conversations; turn-taking is automatic");
+		if (turnDetection.silenceDurationMs != null) audioConfig.silence_duration_ms = turnDetection.silenceDurationMs;
+		if (turnDetection.prefixPaddingMs != null) audioConfig.prefix_padding_ms = turnDetection.prefixPaddingMs;
+	}
+	const input = config.inputAudioFormat;
+	if (input != null) {
+		if (input.type !== "audio/pcm") throw unsupported(`input audio format ${input.type}; use audio/pcm`);
+		if (input.rate != null) audioConfig.input_stream = `audio/pcm;rate=${input.rate}`;
+	}
+	const output = config.outputAudioFormat;
+	if (output != null && (output.type !== "audio/pcm" || output.rate != null && output.rate !== 24e3)) throw unsupported(`output audio format ${output.type} at ${output.rate ?? "an unspecified"} Hz; output is audio/pcm at 24000 Hz`);
+	if (Object.keys(audioConfig).length > 0) generationConfig.audio_config = audioConfig;
+	const tools = buildTools(config);
+	return {
+		event_type: "interaction.create",
+		model: modelId,
+		store: false,
+		...config.instructions != null ? { system_instruction: config.instructions } : {},
+		...tools.length > 0 ? { tools } : {},
+		...Object.keys(generationConfig).length > 0 ? { generation_config: generationConfig } : {}
+	};
+}
+function isSameValue(a, b) {
+	return JSON.stringify(a) === JSON.stringify(b);
+}
+/**
+* Serializes normalized client events for one live interaction. The first
+* `session-update` creates the interaction; later ones update it.
+*/
+var GoogleInteractionsRealtimeSerializer = class {
+	constructor(modelId, conversation, callNames = /* @__PURE__ */ new Map()) {
+		this.modelId = modelId;
+		this.conversation = conversation;
+		this.callNames = callNames;
+	}
+	serialize(event) {
+		switch (event.type) {
+			case "session-update": return this.serializeSessionUpdate(event.config);
+			case "input-audio-append": return {
+				event_type: "input.audio.append",
+				data: event.audio
+			};
+			case "input-video-append": return {
+				event_type: "input.video.append",
+				mime_type: event.mediaType,
+				data: event.frame
+			};
+			case "input-audio-clear": return this.isManualVad() ? { event_type: "input.audio.activity_start" } : null;
+			case "input-audio-commit": return this.isManualVad() ? { event_type: "input.audio.activity_end" } : null;
+			case "response-create":
+			case "response-cancel":
+			case "conversation-item-truncate": return null;
+			case "conversation-item-create": {
+				const item = event.item;
+				switch (item.type) {
+					case "text-message":
+						if (this.conversation === "continuous") throw unsupported("text input in continuous conversations; stream audio instead");
+						return {
+							event_type: "input",
+							content: [{
+								type: "text",
+								text: item.text
+							}]
+						};
+					case "function-call-output": return serializeFunctionResult(item, item.name ?? this.callNames.get(item.callId));
+					case "audio-message": throw unsupported("audio message items; stream audio instead");
+				}
+				break;
+			}
+			case "session-close": return { event_type: "interaction.complete" };
+			case "session-start":
+			case "input-audio-mute":
+			case "input-audio-unmute":
+			case "context-append": throw unsupported(`client event: ${event.type}`);
+		}
+		throw unsupported(`client event: ${event.type}`);
+	}
+	isManualVad() {
+		return this.config != null && isManualVad(this.config);
+	}
+	serializeSessionUpdate(config) {
+		const current = this.config;
+		if (current == null) {
+			const create = buildGoogleInteractionsRealtimeCreate(config, this.modelId, this.conversation);
+			this.config = config;
+			return create;
+		}
+		const continuous = this.conversation === "continuous";
+		const updatable = continuous ? "only custom function tools can be updated" : "only instructions and tools can be updated";
+		for (const [key, value] of Object.entries(config)) {
+			if (key === "tools" || key === "providerOptions" || value === void 0 || key === "instructions" && !continuous) continue;
+			if (!isSameValue(value, current[key])) throw unsupported(`mid-session change of ${key}; ${updatable}`);
+		}
+		const currentGoogle = getGoogleOptions(current);
+		const nextGoogle = getGoogleOptions(config);
+		for (const [key, value] of Object.entries(nextGoogle)) {
+			if (key === "googleSearch" && !continuous || value === void 0) continue;
+			if (!isSameValue(value, currentGoogle[key])) throw unsupported(`mid-session change of providerOptions.google.${key}; ${updatable}`);
+		}
+		const googleSearchChanged = nextGoogle.googleSearch !== void 0 && nextGoogle.googleSearch !== currentGoogle.googleSearch;
+		const merged = {
+			...current,
+			...config.instructions !== void 0 ? { instructions: config.instructions } : {},
+			...config.tools !== void 0 ? { tools: config.tools } : {},
+			providerOptions: {
+				...current.providerOptions,
+				google: {
+					...currentGoogle,
+					...googleSearchChanged ? { googleSearch: nextGoogle.googleSearch } : {}
+				}
+			}
+		};
+		this.config = merged;
+		const update = { event_type: "interaction.update" };
+		if (continuous) {
+			if (config.tools !== void 0) update.tools = buildFunctionTools(merged);
+		} else {
+			if (config.instructions != null) update.system_instruction = config.instructions;
+			if (config.tools !== void 0 || googleSearchChanged) update.tools = buildTools(merged);
+		}
+		return Object.keys(update).length > 1 ? update : null;
+	}
+};
+async function serializeFunctionResult(item, name) {
+	const parsed = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.o)({ text: item.output });
+	const value = parsed.success ? parsed.value : item.output;
+	const result = typeof value === "object" && value !== null && !Array.isArray(value) ? value : { output: value };
+	return {
+		event_type: "function_result",
+		call_id: item.callId,
+		...name != null ? { name } : {},
+		is_error: false,
+		result
+	};
+}
+const nonTerminalStatuses = /* @__PURE__ */ new Set([
+	"in_progress",
+	"queued",
+	"requires_continuation"
+]);
+/**
+* Stateful server event parser for one live interaction. Interactions events
+* carry no response or item IDs, so synthetic IDs are derived from
+* `interaction.status_update` turns and transcript IDs.
+*/
+var GoogleInteractionsRealtimeParser = class {
+	constructor(conversation, callNames = /* @__PURE__ */ new Map()) {
+		this.conversation = conversation;
+		this.callNames = callNames;
+		this.responseCounter = 0;
+		this.responseOpen = false;
+		this.audioOpen = false;
+		this.transcripts = /* @__PURE__ */ new Map();
+	}
+	get responseId() {
+		return `google-resp-${this.responseCounter}`;
+	}
+	get itemId() {
+		return `google-item-${this.responseCounter}`;
+	}
+	parse(raw) {
+		const events = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(raw) && Array.isArray(raw.events) ? raw.events.flatMap((event) => this.parseEvent(event)) : this.parseEvent(raw);
+		return events.length === 1 ? events[0] : events;
+	}
+	openResponse(raw) {
+		if (this.responseOpen) return [];
+		this.responseCounter++;
+		this.responseOpen = true;
+		this.audioOpen = false;
+		this.responseUsage = void 0;
+		return [{
+			type: "response-created",
+			responseId: this.responseId,
+			raw
+		}];
+	}
+	closeResponse(status, raw) {
+		if (!this.responseOpen) return [];
+		const events = [];
+		if (this.audioOpen) events.push({
+			type: "audio-done",
+			responseId: this.responseId,
+			itemId: this.itemId,
+			raw
+		});
+		events.push({
+			type: "response-done",
+			responseId: this.responseId,
+			status,
+			...this.responseUsage != null ? { usage: this.responseUsage } : {},
+			raw
+		});
+		this.responseOpen = false;
+		this.audioOpen = false;
+		this.responseUsage = void 0;
+		return events;
+	}
+	parseEvent(raw) {
+		const data = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(raw) ? raw : {};
+		const eventType = data.event_type ?? "unknown";
+		const custom = () => [{
+			type: "custom",
+			rawType: eventType,
+			raw
+		}];
+		const turnBased = this.conversation === "turn-based";
+		const sessionId = data.interaction_id ?? data.interaction?.id;
+		switch (eventType) {
+			case "interaction.created":
+			case "interaction.connected": return [{
+				type: "session-created",
+				...sessionId != null ? { sessionId } : {},
+				raw
+			}, ...sessionId != null ? [{
+				type: "session-started",
+				sessionId,
+				raw
+			}] : []];
+			case "interaction.status_update": {
+				const status = data.status ?? "unknown";
+				const events = status === "in_progress" ? this.openResponse(raw) : nonTerminalStatuses.has(status) ? [] : this.closeResponse(status === "idle" ? "completed" : status, raw);
+				const sessionUsage = getSessionUsage(raw);
+				if (sessionUsage != null) events.push(sessionUsage);
+				return events.length > 0 ? events : custom();
+			}
+			case "interaction.completed":
+			case "interaction.cancelled":
+			case "interaction.canceled": {
+				if (data.interaction?.status === "requires_continuation") return custom();
+				const reason = eventType === "interaction.completed" ? "completed" : "cancelled";
+				return [...this.closeResponse(reason, raw), {
+					type: "session-closed",
+					...sessionId != null ? { sessionId } : {},
+					usage: { seconds: getSessionSeconds(raw) ?? 0 },
+					reason,
+					raw
+				}];
+			}
+			case "usage_update": {
+				const usage = mapInteractionsUsage((0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(data.usage) ? data.usage : raw);
+				if (usage == null) return custom();
+				if (this.responseOpen) {
+					this.responseUsage = addUsage(this.responseUsage, usage);
+					return custom();
+				}
+				return [{
+					type: "custom",
+					rawType: eventType,
+					usage,
+					raw
+				}];
+			}
+			case "output.audio.start": {
+				const events = turnBased ? this.openResponse(raw) : [];
+				return events.length > 0 ? events : custom();
+			}
+			case "output.audio.append": {
+				if (!data.data) return custom();
+				if (!turnBased) return [{
+					type: "audio-chunk",
+					delta: data.data,
+					raw
+				}];
+				const events = this.openResponse(raw);
+				this.audioOpen = true;
+				events.push({
+					type: "audio-delta",
+					responseId: this.responseId,
+					itemId: this.itemId,
+					delta: data.data,
+					raw
+				});
+				return events;
+			}
+			case "output.audio.stop":
+				if (!turnBased || !this.audioOpen) return custom();
+				this.audioOpen = false;
+				return [{
+					type: "audio-done",
+					responseId: this.responseId,
+					itemId: this.itemId,
+					raw
+				}];
+			case "output.transcript.start": {
+				if (data.transcript_id == null) return custom();
+				const { events } = this.startTranscript(data.transcript_id, data.source, raw);
+				return events.length > 0 ? events : custom();
+			}
+			case "output.transcript.delta": {
+				if (data.transcript_id == null || !data.text || data.transcription_type?.toLowerCase() === "interim") return custom();
+				const existing = this.transcripts.get(data.transcript_id);
+				const { events, transcript } = existing != null ? {
+					events: [],
+					transcript: existing
+				} : this.startTranscript(data.transcript_id, data.source, raw);
+				transcript.text += data.text;
+				if (transcript.source === "user") events.push({
+					type: "input-transcription-completed",
+					itemId: transcript.itemId,
+					transcript: transcript.text,
+					raw
+				});
+				else events.push({
+					type: "audio-transcript-delta",
+					responseId: transcript.responseId,
+					itemId: transcript.itemId,
+					delta: data.text,
+					raw
+				});
+				return events;
+			}
+			case "output.transcript.stop": {
+				const transcript = data.transcript_id != null ? this.transcripts.get(data.transcript_id) : void 0;
+				if (transcript == null) return custom();
+				this.transcripts.delete(data.transcript_id);
+				if (transcript.source === "user") return transcript.text === "" ? custom() : [{
+					type: "input-transcription-completed",
+					itemId: transcript.itemId,
+					transcript: transcript.text,
+					raw
+				}];
+				return [{
+					type: "audio-transcript-done",
+					responseId: transcript.responseId,
+					itemId: transcript.itemId,
+					transcript: transcript.text,
+					raw
+				}];
+			}
+			case "function_call": {
+				if (data.call_id == null || data.name == null) return custom();
+				this.callNames.set(data.call_id, data.name);
+				const events = turnBased ? this.openResponse(raw) : [];
+				const args = typeof data.arguments === "string" ? data.arguments : JSON.stringify(data.arguments ?? {});
+				events.push({
+					type: "function-call-arguments-delta",
+					responseId: this.responseId,
+					itemId: this.itemId,
+					callId: data.call_id,
+					delta: args,
+					raw
+				}, {
+					type: "function-call-arguments-done",
+					responseId: this.responseId,
+					itemId: this.itemId,
+					callId: data.call_id,
+					name: data.name,
+					arguments: args,
+					raw
+				});
+				return events;
+			}
+			case "output.interrupted": return [{
+				type: "speech-started",
+				raw
+			}];
+			case "error": {
+				const code = data.error?.code ?? data.code ?? data.error?.status;
+				return [{
+					type: "error",
+					message: data.error?.message ?? data.message ?? "Gemini Live Interactions error",
+					...code != null ? { code: String(code) } : {},
+					raw
+				}];
+			}
+			default: return custom();
+		}
+	}
+	startTranscript(transcriptId, source, raw) {
+		const isUser = source === "user";
+		const events = !isUser && this.conversation === "turn-based" ? this.openResponse(raw) : [];
+		const transcript = isUser ? {
+			source: "user",
+			responseId: this.responseId,
+			itemId: `google-input-${transcriptId}`,
+			text: ""
+		} : {
+			source: "model",
+			responseId: this.responseId,
+			itemId: this.conversation === "turn-based" ? this.itemId : `google-transcript-${transcriptId}`,
+			text: ""
+		};
+		this.transcripts.set(transcriptId, transcript);
+		return {
+			events,
+			transcript
+		};
+	}
+};
+/**
+* Cumulative session time of duration-billed models. Seconds with video are
+* billed at the audio and video rate instead of the audio rate, so the two
+* counters are disjoint and their sum is the connected session time.
+*/
+function getSessionSeconds(raw) {
+	if (!(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(raw)) return void 0;
+	const interaction = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(raw.interaction) ? raw.interaction : void 0;
+	for (const source of [
+		raw.usage,
+		interaction?.usage,
+		raw
+	]) {
+		if (!(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(source)) continue;
+		const audio = source.total_audio_seconds;
+		const audioVideo = source.total_audio_video_seconds;
+		if (typeof audio !== "number" && typeof audioVideo !== "number") continue;
+		return (typeof audio === "number" ? audio : 0) + (typeof audioVideo === "number" ? audioVideo : 0);
+	}
+}
+function getSessionUsage(raw) {
+	const seconds = getSessionSeconds(raw);
+	return seconds == null ? void 0 : {
+		type: "session-usage",
+		usage: { seconds },
+		raw
+	};
+}
+function sumByModality(details) {
+	if (!Array.isArray(details)) return {};
+	const totals = {};
+	for (const detail of details) {
+		if (!(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(detail) || typeof detail.tokens !== "number") continue;
+		const modality = String(detail.modality ?? "").toUpperCase();
+		if (modality === "AUDIO") totals.audio = (totals.audio ?? 0) + detail.tokens;
+		else if (modality === "TEXT") totals.text = (totals.text ?? 0) + detail.tokens;
+	}
+	return totals;
+}
+/**
+* Maps token usage in the Interactions API shape (`total_*_tokens`,
+* `*_tokens_by_modality`).
+*/
+function mapInteractionsUsage(usage) {
+	if (!(0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$)(usage)) return void 0;
+	const number = (key) => {
+		const value = usage[key];
+		return typeof value === "number" ? value : void 0;
+	};
+	const totalInput = number("total_input_tokens");
+	const totalOutput = number("total_output_tokens");
+	const input = sumByModality(usage.input_tokens_by_modality);
+	const output = sumByModality(usage.output_tokens_by_modality);
+	const cached = sumByModality(usage.cached_tokens_by_modality);
+	return compactUsage({
+		inputTokens: totalInput != null ? totalInput + (number("total_tool_use_tokens") ?? 0) : void 0,
+		outputTokens: totalOutput != null ? totalOutput + (number("total_thought_tokens") ?? 0) : void 0,
+		cachedInputTokens: number("total_cached_tokens"),
+		inputTextTokens: input.text,
+		inputAudioTokens: input.audio,
+		outputTextTokens: output.text,
+		outputAudioTokens: output.audio,
+		cachedInputTextTokens: cached.text,
+		cachedInputAudioTokens: cached.audio
+	});
+}
+function addUsage(a, b) {
+	if (a == null) return b;
+	const result = { ...a };
+	for (const key of Object.keys(b)) result[key] = (result[key] ?? 0) + (b[key] ?? 0);
+	return result;
+}
+function compactUsage(usage) {
+	const result = {};
+	for (const [key, value] of Object.entries(usage)) if (value != null) result[key] = value;
+	return Object.keys(result).length > 0 ? result : void 0;
+}
+//#endregion
+//#region src/realtime/interactions/google-interactions-realtime-model.ts
+function getInteractionsWebSocketURL(baseURL) {
+	const url = new URL(baseURL);
+	url.protocol = url.protocol === "http:" ? "ws:" : "wss:";
+	url.pathname = `${url.pathname.replace(/\/$/, "")}/interactions/live`;
+	return url.toString();
+}
+/**
+* Realtime model for the Gemini Live Interactions API
+* (`/interactions/live`). Server-side WebSocket connections only.
+*
+* Holds per-connection serializer state (the first `session-update` creates
+* the interaction, and `session-close` completes it), so use one instance per
+* connection.
+*/
+var GoogleInteractionsRealtimeModel = class {
+	constructor(modelId, config) {
+		this.specificationVersion = "v4";
+		this.callNames = /* @__PURE__ */ new Map();
+		this.modelId = modelId;
+		this.provider = config.provider;
+		this.config = config;
+		this.conversation = config.conversation ?? "turn-based";
+		this.capabilities = {
+			conversation: this.conversation,
+			transports: ["websocket"],
+			connections: ["server-websocket"],
+			startup: "session-update",
+			finalization: "session-close"
+		};
+		this.serializer = new GoogleInteractionsRealtimeSerializer(modelId, this.conversation, this.callNames);
+		this.parser = new GoogleInteractionsRealtimeParser(this.conversation, this.callNames);
+	}
+	getServerWebSocketConfig(options) {
+		this.assertConversationIntent(options);
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.A)(this.config.headers, (headers) => ({
+			url: getInteractionsWebSocketURL(this.config.baseURL),
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.an)(headers)
+		}));
+	}
+	assertConversationIntent(options) {
+		if (options?.intent != null && options.intent !== "conversation") throw new Error(`Gemini Live Interactions API does not support the '${options.intent}' session intent.`);
+	}
+	parseServerEvent(raw) {
+		return this.parser.parse(raw);
+	}
+	createServerEventParser() {
+		const parser = new GoogleInteractionsRealtimeParser(this.conversation, this.callNames);
+		return (raw) => parser.parse(raw);
+	}
+	serializeClientEvent(event, options) {
+		this.assertConversationIntent(options);
+		return this.serializer.serialize(event);
+	}
+	buildSessionConfig(config, options) {
+		this.assertConversationIntent(options);
+		return buildGoogleInteractionsRealtimeCreate(config, this.modelId, this.conversation);
+	}
+};
+//#endregion
 //#region src/transcription/google-transcription-model-options.ts
 /**
 * Speech recognition options shared by unary (`gemini-3.5-transcribe`) and
 * live (`gemini-3.5-transcribe-live`) transcription. Maps onto Google's
 * `AudioTranscriptionConfig`.
 */
-const googleTranscriptionModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
+const googleTranscriptionModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/**
 	* BCP-47 language codes providing hints about the languages present in the
 	* audio. If omitted or empty, defaults to automatic language detection.
 	*/
-	languageCodes: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).optional(),
+	languageCodes: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).optional(),
 	/**
 	* Custom vocabulary phrases, which bias the speech recognition model
 	* toward recognizing specific terms.
 	*/
-	customVocabulary: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP()).optional(),
+	customVocabulary: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).optional(),
 	/**
 	* Enables word-level timestamp generation.
 	*/
-	wordTimestamp: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().optional(),
+	wordTimestamp: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional(),
 	/**
 	* Enables speaker diarization.
 	*/
-	diarization: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().optional(),
+	diarization: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional(),
 	/**
 	* Transcription output formatting mode.
 	*
@@ -9375,12 +11176,12 @@ const googleTranscriptionModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPOR
 	*   disfluency removal, inline self-corrections, structured formatting
 	*   (lists, numbers, dates, paragraph breaks), and grammar/casing polish.
 	*/
-	mode: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* ["enum"] */ .k5n(["SMART", "VERBATIM"]).optional(),
+	mode: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["SMART", "VERBATIM"]).optional(),
 	/**
 	* Options for live transcription models such as
 	* `gemini-3.5-transcribe-live`.
 	*/
-	streaming: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ 
+	streaming: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ 
 	/**
 	* Server-side voice activity detection, which splits the audio into
 	* segments at pauses (enabled by default).
@@ -9390,25 +11191,25 @@ const googleTranscriptionModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPOR
 	* pauses, and the transcript is finalized as soon as the audio
 	* stream ends.
 	*/
-automaticActivityDetection: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ disabled: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().optional() }).optional() }).optional()
+automaticActivityDetection: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ disabled: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional() }).optional() }).optional()
 })));
 //#endregion
 //#region src/transcription/google-transcription-model.ts
-const liveWebSocketPath$1 = "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+const liveWebSocketPath = "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
 /**
 * After the input audio has ended, finish when no terminal signal (idle
 * `interactionStatus`, `turnComplete`, or server VAD showing that all audio
 * was transcribed) arrives within this window.
 * Trailing transcripts reset the timer.
 */
-const defaultFinishGraceMs$1 = 3e3;
+const defaultFinishGraceMs = 3e3;
 /**
 * Speech that server VAD ended within this distance of the end of the sent
 * audio counts as ending at the end of the audio.
 */
 const audioEndToleranceMs = 250;
-function getLiveWebSocketURL$1(baseURL, apiKey) {
-	const url = getRealtimeWebSocketURL(baseURL, liveWebSocketPath$1);
+function getLiveWebSocketURL(baseURL, apiKey) {
+	const url = getRealtimeWebSocketURL(baseURL, liveWebSocketPath);
 	url.searchParams.set("key", apiKey);
 	return url;
 }
@@ -9417,13 +11218,13 @@ function isLiveTranscriptionModelId(modelId) {
 	return modelId.includes("-live");
 }
 var GoogleTranscriptionModel = class GoogleTranscriptionModel {
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_SERIALIZE */ .V](model) {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .serializeModelOptions */ .Qf)({
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
 	}
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_DESERIALIZE */ .C](options) {
+	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_DESERIALIZE */ .C](options) {
 		return new GoogleTranscriptionModel(options.modelId, options.config);
 	}
 	get provider() {
@@ -9435,16 +11236,16 @@ var GoogleTranscriptionModel = class GoogleTranscriptionModel {
 		this.specificationVersion = "v4";
 	}
 	async parseOptions(providerOptions) {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
+		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.n)({
 			provider: "google",
 			providerOptions,
 			schema: googleTranscriptionModelOptions
 		});
 	}
 	async doGenerate(options) {
-		if (isLiveTranscriptionModelId(this.modelId)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+		if (isLiveTranscriptionModelId(this.modelId)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 			argument: "modelId",
-			message: `Model '${this.modelId}' only supports streaming transcription. Use experimental_streamTranscribe, or a unary model such as 'gemini-3.5-transcribe'.`
+			message: `Model '${this.modelId}' only supports streaming transcription. Use streamTranscription, or a unary model such as 'gemini-3.5-transcribe'.`
 		});
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		const warnings = [];
@@ -9453,17 +11254,17 @@ var GoogleTranscriptionModel = class GoogleTranscriptionModel {
 			model: this.modelId,
 			input: [{
 				type: "audio",
-				data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(options.audio),
+				data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(options.audio),
 				mime_type: options.mediaType
 			}],
 			...transcriptionConfig != null ? { generation_config: { transcription_config: transcriptionConfig } } : {}
 		};
-		const { value: response, responseHeaders, rawValue: rawResponse } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .postJsonToApi */ .GU)({
+		const { value: response, responseHeaders, rawValue: rawResponse } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.z)({
 			url: `${this.config.baseURL}/interactions`,
-			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(this.config.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers) : void 0, options.headers),
+			headers: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(this.config.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers) : void 0, options.headers),
 			body: requestBody,
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .createJsonResponseHandler */ .cV)(googleInteractionsTranscriptionResponseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleInteractionsTranscriptionResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -9501,7 +11302,7 @@ var GoogleTranscriptionModel = class GoogleTranscriptionModel {
 		};
 	}
 	async doStream(options) {
-		if (!isLiveTranscriptionModelId(this.modelId)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+		if (!isLiveTranscriptionModelId(this.modelId)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 			argument: "modelId",
 			message: `Model '${this.modelId}' does not support streaming transcription. Use a live model such as 'gemini-3.5-transcribe-live'.`
 		});
@@ -9509,7 +11310,7 @@ var GoogleTranscriptionModel = class GoogleTranscriptionModel {
 		const warnings = [];
 		const googleOptions = await this.parseOptions(options.providerOptions);
 		validateLiveInputAudioFormat(options.inputAudioFormat);
-		const headers = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(this.config.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers) : void 0, options.headers);
+		const headers = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.on)(this.config.headers ? await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.k)(this.config.headers) : void 0, options.headers);
 		let apiKey;
 		for (const [key, value] of Object.entries(headers)) if (key.toLowerCase() === "x-goog-api-key" && value != null) apiKey = value;
 		if (apiKey == null) throw new Error("Google Generative AI API key is required for streaming transcription.");
@@ -9528,12 +11329,12 @@ var GoogleTranscriptionModel = class GoogleTranscriptionModel {
 			},
 			stream: createGoogleLiveTranscriptionStream({
 				webSocket: this.config.webSocket,
-				url: getLiveWebSocketURL$1(this.config.baseURL, apiKey),
+				url: getLiveWebSocketURL(this.config.baseURL, apiKey),
 				headers: webSocketHeaders,
 				setup,
 				inputAudioRate: options.inputAudioFormat.rate ?? 16e3,
 				manualActivityDetection,
-				finishGraceMs: this.config._internal?.finishGraceMs ?? defaultFinishGraceMs$1,
+				finishGraceMs: this.config._internal?.finishGraceMs ?? defaultFinishGraceMs,
 				warnings,
 				audio: options.audio,
 				abortSignal: options.abortSignal,
@@ -9630,14 +11431,14 @@ function createGoogleLiveTranscriptionStream({ webSocket, url, headers, setup, i
 					while (true) {
 						const { done, value } = await audioReader.read();
 						if (done || finished) break;
-						const data = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(value);
+						const data = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Jt)(value);
 						const padding = data.endsWith("==") ? 2 : data.endsWith("=") ? 1 : 0;
 						sentAudioBytes += data.length * 3 / 4 - padding;
 						socket.send(JSON.stringify({ realtimeInput: { audio: {
 							data,
 							mimeType: `audio/pcm;rate=${inputAudioRate}`
 						} } }));
-						await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .waitForWebSocketBufferDrain */ .E8)(socket);
+						await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.rn)(socket);
 					}
 				} finally {
 					audioReader.releaseLock();
@@ -9650,7 +11451,7 @@ function createGoogleLiveTranscriptionStream({ webSocket, url, headers, setup, i
 					else schedulePendingFinish();
 				}
 			};
-			connection = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .connectToWebSocket */ .L8)({
+			connection = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.$t)({
 				url,
 				headers,
 				webSocket,
@@ -9667,7 +11468,7 @@ function createGoogleLiveTranscriptionStream({ webSocket, url, headers, setup, i
 				},
 				onMessageText: async (text) => {
 					if (finished) return;
-					const parsed = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .safeParseJSON */ .N8)({ text });
+					const parsed = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.o)({ text });
 					if (!parsed.success) return;
 					const message = parsed.value;
 					if (includeRawChunks) controller.enqueue({
@@ -9776,372 +11577,30 @@ function parseOffsetSeconds(offset) {
 	return Number.isFinite(parsed) ? parsed : void 0;
 }
 function validateLiveInputAudioFormat(inputAudioFormat) {
-	if (inputAudioFormat.type !== "audio/pcm" || inputAudioFormat.rate != null && inputAudioFormat.rate !== 16e3) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
+	if (inputAudioFormat.type !== "audio/pcm" || inputAudioFormat.rate != null && inputAudioFormat.rate !== 16e3) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 		argument: "inputAudioFormat",
 		message: "The Gemini Live transcription API only supports 16kHz 16-bit PCM input audio."
 	});
 }
-const googleInteractionsWordAnnotationSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	speaker: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	start_offset: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	end_offset: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish()
+const googleInteractionsWordAnnotationSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	speaker: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	start_offset: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	end_offset: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 });
-const googleInteractionsTranscriptionResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-	status: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-	steps: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-		type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-		content: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({
-			type: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			text: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP().nullish(),
-			annotations: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .array */ .YOg(googleInteractionsWordAnnotationSchema()).nullish()
+const googleInteractionsTranscriptionResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	status: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+	steps: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+		type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+		content: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+			type: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
+			annotations: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(googleInteractionsWordAnnotationSchema()).nullish()
 		})).nullish()
 	})).nullish(),
-	usage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .json */ .Pq9()).nullish()
+	usage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .json */ .Pq9()).nullish()
 })));
-//#endregion
-//#region src/speech-translation/google-speech-translation-model-options.ts
-const googleSpeechTranslationModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .lazySchema */ .ID)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .zodSchema */ .C_)(zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .object */ .Ikc({ 
-/**
-* Whether input audio already in the target language should be echoed
-* instead of producing silence.
-*/
-echoTargetLanguage: zod_v4__WEBPACK_IMPORTED_MODULE_1__/* .boolean */ .zMY().optional() })));
-//#endregion
-//#region src/speech-translation/google-speech-translation-model.ts
-const liveWebSocketPath = "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
-/**
-* After the input audio has ended, finish after this much trailing output
-* silence. Live Translation is continuous and does not emit turnComplete.
-*/
-const defaultFinishGraceMs = 1e3;
-const googleLiveOutputAudioRate = 24e3;
-const pcm16SilenceAmplitudeThreshold = 128;
-function getLiveWebSocketURL(baseURL, apiKey) {
-	const url = getRealtimeWebSocketURL(baseURL, liveWebSocketPath);
-	url.searchParams.set("key", apiKey);
-	return url;
-}
-var GoogleSpeechTranslationModel = class GoogleSpeechTranslationModel {
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_SERIALIZE */ .V](model) {
-		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .serializeModelOptions */ .Qf)({
-			modelId: model.modelId,
-			config: model.config
-		});
-	}
-	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__/* .WORKFLOW_DESERIALIZE */ .C](options) {
-		return new GoogleSpeechTranslationModel(options.modelId, options.config);
-	}
-	get provider() {
-		return this.config.provider;
-	}
-	constructor(modelId, config) {
-		this.specificationVersion = "v4";
-		this.modelId = modelId;
-		this.config = config;
-	}
-	async doStream(options) {
-		if (options.targetLanguage == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
-			argument: "targetLanguage",
-			message: `targetLanguage is required for translation model '${this.modelId}'.`
-		});
-		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
-		const googleOptions = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .parseProviderOptions */ .xI)({
-			provider: "google",
-			providerOptions: options.providerOptions,
-			schema: googleSpeechTranslationModelOptions
-		});
-		const warnings = [];
-		validateGoogleSpeechTranslationInputAudioFormat(options.inputAudioFormat);
-		if (options.sourceLanguage != null) warnings.push({
-			type: "unsupported",
-			feature: "sourceLanguage",
-			details: "The Gemini Live translation API auto-detects the source language and does not accept a source language."
-		});
-		if (options.outputAudioFormat != null) warnings.push({
-			type: "unsupported",
-			feature: "outputAudioFormat",
-			details: "The Gemini Live API always outputs 24kHz 16-bit PCM audio and does not accept an output audio format."
-		});
-		const headers = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .combineHeaders */ .m2)(await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolve */ .hd)(this.config.headers), options.headers);
-		let apiKey;
-		for (const [key, value] of Object.entries(headers)) if (key.toLowerCase() === "x-goog-api-key" && value != null) apiKey = value;
-		if (apiKey == null) throw new Error("Google Generative AI API key is required for streaming translation.");
-		const webSocketHeaders = Object.fromEntries(Object.entries(headers).filter(([key]) => key.toLowerCase() !== "x-goog-api-key"));
-		const setup = buildGoogleLiveSpeechTranslationSetup({
-			modelId: this.modelId,
-			targetLanguage: options.targetLanguage,
-			providerOptions: googleOptions
-		});
-		return {
-			request: { body: setup },
-			response: {
-				timestamp: currentDate,
-				modelId: this.modelId
-			},
-			stream: createGoogleLiveSpeechTranslationStream({
-				webSocket: this.config.webSocket,
-				url: getLiveWebSocketURL(this.config.baseURL, apiKey),
-				headers: webSocketHeaders,
-				setup,
-				inputAudioRate: options.inputAudioFormat.rate ?? 16e3,
-				finishGraceMs: this.config._internal?.finishGraceMs ?? defaultFinishGraceMs,
-				warnings,
-				audio: options.audio,
-				abortSignal: options.abortSignal,
-				includeRawChunks: options.includeRawChunks
-			})
-		};
-	}
-};
-function createGoogleLiveSpeechTranslationStream({ webSocket, url, headers, setup, inputAudioRate, finishGraceMs, warnings, audio, abortSignal, includeRawChunks }) {
-	let finished = false;
-	let cleanup = () => {};
-	return new ReadableStream({
-		start: (controller) => {
-			let audioReader;
-			let connection;
-			let resolveSetupComplete;
-			const setupComplete = new Promise((resolve) => {
-				resolveSetupComplete = resolve;
-			});
-			let turnCounter = 0;
-			let sourceText = "";
-			let sourceTurnBuffer = "";
-			let translationText = "";
-			let translationTurnBuffer = "";
-			let audioEnded = false;
-			let usage;
-			let openTurn = false;
-			let sawTurnComplete = false;
-			let trailingSilenceMs = 0;
-			let finishTimer;
-			const itemId = () => `google-item-${turnCounter}`;
-			const cancelPendingFinish = () => {
-				if (finishTimer != null) {
-					clearTimeout(finishTimer);
-					finishTimer = void 0;
-				}
-			};
-			const schedulePendingFinish = () => {
-				if (finished || finishTimer != null) return;
-				finishTimer = setTimeout(() => {
-					finishTimer = void 0;
-					finish();
-				}, finishGraceMs);
-			};
-			const onTurnActivity = () => {
-				openTurn = true;
-				trailingSilenceMs = 0;
-				cancelPendingFinish();
-			};
-			cleanup = (closeCode) => {
-				cancelPendingFinish();
-				if (audioReader != null) audioReader.cancel().catch(() => {});
-				else audio.cancel().catch(() => {});
-				connection?.close(closeCode);
-			};
-			const finishWithError = (error) => {
-				if (finished) return;
-				finished = true;
-				cleanup();
-				controller.error(error);
-			};
-			const finish = () => {
-				if (finished) return;
-				if (sourceTurnBuffer !== "" || translationTurnBuffer !== "") completeTurn();
-				finished = true;
-				controller.enqueue({
-					type: "finish",
-					sourceText,
-					outputText: translationText,
-					usage
-				});
-				controller.close();
-				cleanup(1e3);
-			};
-			const completeTurn = () => {
-				if (sourceTurnBuffer !== "") {
-					controller.enqueue({
-						type: "source-transcript-final",
-						id: itemId(),
-						text: sourceTurnBuffer
-					});
-					sourceText += sourceTurnBuffer;
-					sourceTurnBuffer = "";
-				}
-				if (translationTurnBuffer !== "") {
-					controller.enqueue({
-						type: "output-text-final",
-						id: itemId(),
-						text: translationTurnBuffer
-					});
-					translationText += translationTurnBuffer;
-					translationTurnBuffer = "";
-				}
-				turnCounter++;
-			};
-			const sendAudio = async (socket) => {
-				audioReader = audio.getReader();
-				try {
-					while (true) {
-						const { done, value } = await audioReader.read();
-						if (done || finished) break;
-						socket.send(JSON.stringify({ realtimeInput: { audio: {
-							data: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertToBase64 */ .ej)(value),
-							mimeType: `audio/pcm;rate=${inputAudioRate}`
-						} } }));
-						await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .waitForWebSocketBufferDrain */ .E8)(socket);
-					}
-				} finally {
-					audioReader.releaseLock();
-					audioReader = void 0;
-				}
-				if (!finished) {
-					socket.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
-					audioEnded = true;
-					if (sawTurnComplete && !openTurn) schedulePendingFinish();
-				}
-			};
-			connection = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .connectToWebSocket */ .L8)({
-				url,
-				headers,
-				webSocket,
-				abortSignal,
-				onAbort: finishWithError,
-				onProcessingError: finishWithError,
-				onOpen: (socket) => {
-					controller.enqueue({
-						type: "stream-start",
-						warnings
-					});
-					socket.send(JSON.stringify({ setup }));
-					setupComplete.then(() => finished ? void 0 : sendAudio(socket)).catch(finishWithError);
-				},
-				onMessageText: async (text) => {
-					if (finished) return;
-					const parsed = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .safeParseJSON */ .N8)({ text });
-					if (!parsed.success) return;
-					const message = parsed.value;
-					if (includeRawChunks) controller.enqueue({
-						type: "raw",
-						rawValue: message
-					});
-					if (message.setupComplete != null) resolveSetupComplete();
-					if (message.usageMetadata != null) usage = accumulateGoogleLiveUsage(usage, message.usageMetadata);
-					if (message.error != null) {
-						finishWithError(new Error(message.error.message ?? "Google Live API error"));
-						return;
-					}
-					const inputTranscriptionText = message.serverContent?.inputTranscription?.text ?? message.inputTranscription?.text;
-					if (inputTranscriptionText) {
-						onTurnActivity();
-						sourceTurnBuffer += inputTranscriptionText;
-						controller.enqueue({
-							type: "source-transcript-delta",
-							id: itemId(),
-							delta: inputTranscriptionText
-						});
-					}
-					const serverContent = message.serverContent;
-					if (serverContent == null) return;
-					for (const part of serverContent.modelTurn?.parts ?? []) if (part.inlineData?.data) {
-						controller.enqueue({
-							type: "audio",
-							id: itemId(),
-							audio: part.inlineData.data
-						});
-						const silenceDurationMs = getPcm16SilenceDurationMs(part.inlineData.data);
-						if (audioEnded && silenceDurationMs != null) {
-							trailingSilenceMs += silenceDurationMs;
-							if (trailingSilenceMs >= finishGraceMs) {
-								finish();
-								return;
-							}
-						} else onTurnActivity();
-					}
-					if (serverContent.outputTranscription?.text) {
-						onTurnActivity();
-						translationTurnBuffer += serverContent.outputTranscription.text;
-						controller.enqueue({
-							type: "output-text-delta",
-							id: itemId(),
-							delta: serverContent.outputTranscription.text
-						});
-					}
-					if (serverContent.turnComplete) {
-						completeTurn();
-						openTurn = false;
-						sawTurnComplete = true;
-						if (audioEnded) schedulePendingFinish();
-					}
-				},
-				onSocketError: () => {
-					finishWithError(/* @__PURE__ */ new Error("Google Live translation error"));
-				},
-				onClose: ({ code, reason }) => {
-					if (finished) return;
-					if (finishTimer != null) {
-						finish();
-						return;
-					}
-					finishWithError(/* @__PURE__ */ new Error(`Google Live translation WebSocket closed unexpectedly before finishing (code ${code ?? "unknown"}${reason ? `, reason: ${reason}` : ""}).`));
-				}
-			});
-		},
-		cancel: () => {
-			if (finished) return;
-			finished = true;
-			cleanup();
-		}
-	});
-}
-function accumulateGoogleLiveUsage(usage, usageMetadata) {
-	let inputAudioTokens = usage?.inputAudioTokens;
-	let outputAudioTokens = usage?.outputAudioTokens;
-	for (const detail of usageMetadata.promptTokensDetails ?? []) if (detail.modality === "AUDIO" && detail.tokenCount != null) inputAudioTokens = (inputAudioTokens ?? 0) + detail.tokenCount;
-	for (const detail of usageMetadata.responseTokensDetails ?? []) if (detail.modality === "AUDIO" && detail.tokenCount != null) outputAudioTokens = (outputAudioTokens ?? 0) + detail.tokenCount;
-	if (inputAudioTokens == null && outputAudioTokens == null) return usage;
-	return {
-		...usage,
-		...inputAudioTokens != null ? { inputAudioTokens } : {},
-		...outputAudioTokens != null ? { outputAudioTokens } : {}
-	};
-}
-function getPcm16SilenceDurationMs(audio) {
-	let bytes;
-	try {
-		bytes = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .convertBase64ToUint8Array */ .Z9)(audio);
-	} catch {
-		return;
-	}
-	if (bytes.byteLength < 2) return;
-	const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-	const sampleCount = Math.floor(bytes.byteLength / 2);
-	for (let i = 0; i < sampleCount; i++) if (Math.abs(view.getInt16(i * 2, true)) > pcm16SilenceAmplitudeThreshold) return;
-	return sampleCount / googleLiveOutputAudioRate * 1e3;
-}
-function buildGoogleLiveSpeechTranslationSetup({ modelId, targetLanguage, providerOptions }) {
-	return {
-		model: getModelPath(modelId),
-		generationConfig: {
-			responseModalities: ["AUDIO"],
-			translationConfig: {
-				targetLanguageCode: targetLanguage,
-				...providerOptions?.echoTargetLanguage != null ? { echoTargetLanguage: providerOptions.echoTargetLanguage } : {}
-			}
-		},
-		inputAudioTranscription: {},
-		outputAudioTranscription: {}
-	};
-}
-function validateGoogleSpeechTranslationInputAudioFormat(inputAudioFormat) {
-	if (inputAudioFormat.type !== "audio/pcm" || inputAudioFormat.rate != null && inputAudioFormat.rate !== 16e3) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_3__/* .InvalidArgumentError */ .Di({
-		argument: "inputAudioFormat",
-		message: "The Gemini Live translation API only supports 16kHz 16-bit PCM input audio."
-	});
-}
 //#endregion
 //#region src/google-provider.ts
 const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
@@ -10174,10 +11633,10 @@ const externalHttpsUrlPattern = /^https:\/\/.*$/;
 * Create a Google provider instance.
 */
 function createGoogle(options = {}) {
-	const baseURL = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .withoutTrailingSlash */ .ae)(options.baseURL) ?? DEFAULT_BASE_URL;
+	const baseURL = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.o)(options.baseURL) ?? DEFAULT_BASE_URL;
 	const providerName = options.name ?? "google.generative-ai";
-	const getHeaders = () => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .resolveWith */ .H)(options.apiKey, (apiKey) => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .withUserAgentSuffix */ .WZ)({
-		"x-goog-api-key": (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .loadApiKey */ .WL)({
+	const getHeaders = () => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.A)(options.apiKey, (apiKey) => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.kt)({
+		"x-goog-api-key": (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.X)({
 			apiKey,
 			environmentVariableName: "GOOGLE_GENERATIVE_AI_API_KEY",
 			description: "Google Generative AI"
@@ -10197,7 +11656,7 @@ function createGoogle(options = {}) {
 		provider: providerName,
 		baseURL,
 		headers: getHeaders,
-		generateId: options.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C,
+		generateId: options.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct,
 		fetch: options.fetch
 	};
 	const createChatModel = (modelId) => new GoogleLanguageModel(modelId, {
@@ -10233,7 +11692,7 @@ function createGoogle(options = {}) {
 		baseURL,
 		headers: getHeaders,
 		fetch: options.fetch,
-		generateId: options.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C
+		generateId: options.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct
 	});
 	const createRealtimeModel = (modelId) => new GoogleRealtimeModel(modelId, {
 		provider: `${providerName}.realtime`,
@@ -10260,7 +11719,26 @@ function createGoogle(options = {}) {
 		fetch: options.fetch,
 		webSocket: options.webSocket
 	});
-	const experimentalRealtimeFactory = Object.assign((modelId) => createRealtimeModel(modelId), { getToken: async (tokenOptions) => {
+	const createInteractionsRealtimeModel = (modelId, conversation) => new GoogleInteractionsRealtimeModel(modelId, {
+		provider: `${providerName}.realtime`,
+		baseURL,
+		headers: getHeaders,
+		fetch: options.fetch,
+		conversation
+	});
+	const experimentalRealtimeFactory = Object.assign((modelId, realtimeOptions) => {
+		const api = realtimeOptions?.api ?? "live";
+		if (api !== "live" && api !== "interactions") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+			argument: "api",
+			message: "Google realtime api must be \"live\" or \"interactions\"."
+		});
+		const conversation = realtimeOptions?.conversation;
+		if (conversation !== void 0 && (api !== "interactions" || conversation !== "continuous" && conversation !== "turn-based")) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+			argument: "conversation",
+			message: "Google realtime conversation must be \"continuous\" or \"turn-based\" and requires api \"interactions\"."
+		});
+		return api === "interactions" ? createInteractionsRealtimeModel(modelId, conversation) : createRealtimeModel(modelId);
+	}, { getToken: async (tokenOptions) => {
 		const secret = await createRealtimeModel(tokenOptions.model).doCreateClientSecret({
 			sessionConfig: tokenOptions.sessionConfig,
 			expiresAfterSeconds: tokenOptions.expiresAfterSeconds
@@ -10275,7 +11753,7 @@ function createGoogle(options = {}) {
 		provider: `${providerName}.interactions`,
 		baseURL,
 		headers: getHeaders,
-		generateId: options.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_0__/* .generateId */ .$C,
+		generateId: options.generateId ?? _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.ct,
 		fetch: options.fetch
 	});
 	const provider = function(modelId) {
@@ -10293,7 +11771,7 @@ function createGoogle(options = {}) {
 		fetch: options.fetch
 	});
 	provider.evaluationModel = provider.decisionModel;
-	provider.extractionModel = (modelId) => new _ai_sdk_provider_utils_experimental_extraction__WEBPACK_IMPORTED_MODULE_4__/* .Experimental_ExtractionLanguageModel */ .k({
+	provider.extractionModel = (modelId) => new _ai_sdk_provider_utils_experimental_extraction__WEBPACK_IMPORTED_MODULE_6__/* .Experimental_ExtractionLanguageModel */ .k({
 		model: createChatModel(modelId),
 		provider: `${providerName.replace(/\.generative-ai$/, "")}.extraction`
 	});
@@ -10312,6 +11790,7 @@ function createGoogle(options = {}) {
 	provider.speechModel = createSpeechModel;
 	provider.transcription = createTranscriptionModel;
 	provider.transcriptionModel = createTranscriptionModel;
+	provider.speechTranslation = createSpeechTranslationModel;
 	provider.translation = createSpeechTranslationModel;
 	provider.speechTranslationModel = createSpeechTranslationModel;
 	provider.interactions = createInteractionsModel;
@@ -10323,10 +11802,52 @@ function createGoogle(options = {}) {
 */
 const google = createGoogle();
 //#endregion
+//#region src/google-model-capabilities-lookup.ts
+/** Looks up all declared model operations; undeclared capability details remain omitted. */
+function googleModelCapabilities(modelId) {
+	if (!Object.prototype.hasOwnProperty.call(modelDefinitions, modelId)) return;
+	const types = modelDefinitions[modelId].types;
+	const language = types.includes("language") ? getGoogleLanguageModelEntry(modelId) : void 0;
+	const capabilities = Object.fromEntries(types.filter((operation) => operation !== "interactions" && operation !== "language").map((operation) => [operation, {}]));
+	if (language != null) capabilities.language = language.capabilities.language;
+	const model = getModelCapabilities({
+		provider: "google",
+		modelId,
+		catalog: { [modelId]: {
+			capabilities,
+			providerOptions: language?.providerOptions
+		} },
+		providerOptions: googleProviderOptions,
+		endpoints: { language: "generateContent" }
+	});
+	return {
+		...model,
+		provider: "google",
+		modelId,
+		endpoints: {
+			...model?.endpoints,
+			...types.includes("interactions") ? { interactions: {
+				operation: "language",
+				capabilities: getGoogleInteractionsModelCapabilities(modelId)
+			} } : {}
+		}
+	};
+}
+//#endregion
+//#region src/index.ts
+/**
+* @deprecated Use `GoogleSpeechTranslationModel` instead.
+*/
+const Experimental_GoogleSpeechTranslationModel = (/* unused pure expression or super */ null && (GoogleSpeechTranslationModel));
+/**
+* @deprecated Use `GoogleSpeechTranslationModel` instead.
+*/
+const Experimental_GoogleTranslationModel = (/* unused pure expression or super */ null && (GoogleSpeechTranslationModel));
+//#endregion
 
 
 //# sourceMappingURL=index.js.map
 
-/***/ })
+/***/ }
 
 };

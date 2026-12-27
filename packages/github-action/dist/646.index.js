@@ -1,9 +1,9 @@
-export const id = 595;
-export const ids = [595];
-export const modules = {
+export const __webpack_esm_id__ = 646;
+export const __webpack_esm_ids__ = [646];
+export const __webpack_esm_modules__ = {
 
-/***/ 18595:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 20646
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
 // EXPORTS
@@ -11,44 +11,281 @@ __webpack_require__.d(__webpack_exports__, {
   createOpenAI: () => (/* binding */ createOpenAI)
 });
 
-// UNUSED EXPORTS: Experimental_OpenAIRealtimeModel, Experimental_OpenAIRealtimeModelLive, Experimental_OpenAISpeechTranslationModel, Experimental_OpenAITranslationModel, VERSION, openai
+// UNUSED EXPORTS: Experimental_OpenAIRealtimeModel, Experimental_OpenAIRealtimeModelLive, Experimental_OpenAISpeechTranslationModel, Experimental_OpenAITranslationModel, OpenAISpeechTranslationModel, VERSION, openai, openaiModelCapabilities
 
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/index.js + 2 modules
-var dist = __webpack_require__(28472);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.43/node_modules/@ai-sdk/provider/dist/index.js
+var dist = __webpack_require__(67571);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/validate-v5KA7GSt.js + 2 modules
+var validate_v5KA7GSt = __webpack_require__(66311);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/schema-CX_Kn4S0.js
+var schema_CX_Kn4S0 = __webpack_require__(33467);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@workflow+serde@4.1.0/node_modules/@workflow/serde/dist/index.js
-var serde_dist = __webpack_require__(23428);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js
-var experimental_extraction = __webpack_require__(21523);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.39/node_modules/@ai-sdk/provider/dist/index.js
-var provider_dist = __webpack_require__(30647);
+var serde_dist = __webpack_require__(97061);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/utils-iWInHWVk.js
+var utils_iWInHWVk = __webpack_require__(1916);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js + 1 modules
-var classic_schemas = __webpack_require__(3726);
+var schemas = __webpack_require__(51491);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js
-var api = __webpack_require__(48144);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js
+var api = __webpack_require__(4239);
+;// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js
+/* unused harmony import specifier */ var core;
+/* unused harmony import specifier */ var coerce_schemas;
 
 
 function string(params) {
-    return core._coercedString(schemas.ZodString, params);
+    return core._coercedString(coerce_schemas.ZodString, params);
 }
 function number(params) {
-    return api/* _coercedNumber */.qG(classic_schemas/* ZodNumber */.rSt, params);
+    return api/* _coercedNumber */.qG(schemas/* ZodNumber */.rSt, params);
 }
 function coerce_boolean(params) {
-    return core._coercedBoolean(schemas.ZodBoolean, params);
+    return core._coercedBoolean(coerce_schemas.ZodBoolean, params);
 }
 function bigint(params) {
-    return core._coercedBigint(schemas.ZodBigInt, params);
+    return core._coercedBigint(coerce_schemas.ZodBigInt, params);
 }
 function date(params) {
-    return core._coercedDate(schemas.ZodDate, params);
+    return core._coercedDate(coerce_schemas.ZodDate, params);
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@ai-sdk+openai@4.0.123_zod@4.6.7/node_modules/@ai-sdk/openai/dist/index.js
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js
+var experimental_extraction = __webpack_require__(3062);
+;// ../../node_modules/.pnpm/@ai-sdk+openai@4.0.141_zod@4.6.7/node_modules/@ai-sdk/openai/dist/index.js
 
 
 
 
+//#region src/speech-translation/openai-speech-translation-model-options.ts
+const openAISpeechTranslationModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
+//#endregion
+//#region src/speech-translation/openai-speech-translation-model.ts
+var OpenAISpeechTranslationModel = class OpenAISpeechTranslationModel {
+	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
+		return (0,utils_iWInHWVk.w)({
+			modelId: model.modelId,
+			config: model.config
+		});
+	}
+	static [serde_dist/* WORKFLOW_DESERIALIZE */.C](options) {
+		return new OpenAISpeechTranslationModel(options.modelId, options.config);
+	}
+	get provider() {
+		return this.config.provider;
+	}
+	constructor(modelId, config) {
+		this.modelId = modelId;
+		this.config = config;
+		this.specificationVersion = "v4";
+	}
+	async doStream(options) {
+		if (options.targetLanguage == null) throw new dist/* InvalidArgumentError */.Di({
+			argument: "targetLanguage",
+			message: `targetLanguage is required for translation model '${this.modelId}'.`
+		});
+		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
+		await (0,validate_v5KA7GSt.n)({
+			provider: "openai",
+			providerOptions: options.providerOptions,
+			schema: openAISpeechTranslationModelOptions
+		});
+		const warnings = [];
+		validateOpenAISpeechTranslationInputAudioFormat(options.inputAudioFormat);
+		if (options.sourceLanguage != null) warnings.push({
+			type: "unsupported",
+			feature: "sourceLanguage",
+			details: "The OpenAI Realtime translation API auto-detects the source language and does not accept a source language."
+		});
+		if (options.outputAudioFormat != null) warnings.push({
+			type: "unsupported",
+			feature: "outputAudioFormat",
+			details: "The OpenAI Realtime translation API always outputs 24kHz 16-bit PCM audio and does not accept an output audio format."
+		});
+		const headers = (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers);
+		const sessionUpdate = buildOpenAIRealtimeSpeechTranslationSession({ targetLanguage: options.targetLanguage });
+		return {
+			request: { body: sessionUpdate },
+			response: {
+				timestamp: currentDate,
+				modelId: this.modelId
+			},
+			stream: createOpenAIRealtimeSpeechTranslationStream({
+				webSocket: this.config.webSocket,
+				url: (0,utils_iWInHWVk.nn)(this.config.url({
+					path: `/realtime/translations?model=${encodeURIComponent(this.modelId)}`,
+					modelId: this.modelId
+				})),
+				headers,
+				sessionUpdate,
+				warnings,
+				audio: options.audio,
+				abortSignal: options.abortSignal,
+				includeRawChunks: options.includeRawChunks
+			})
+		};
+	}
+};
+function createOpenAIRealtimeSpeechTranslationStream({ webSocket, url, headers, sessionUpdate, warnings, audio, abortSignal, includeRawChunks }) {
+	let finished = false;
+	let cleanup = () => {};
+	return new ReadableStream({
+		start: (controller) => {
+			const realtimeConnection = getOpenAIRealtimeConnection$1(headers);
+			let audioReader;
+			let connection;
+			let sourceText = "";
+			let translationText = "";
+			cleanup = (closeCode) => {
+				if (audioReader != null) audioReader.cancel().catch(() => {});
+				else audio.cancel().catch(() => {});
+				connection?.close(closeCode);
+			};
+			const finishWithError = (error) => {
+				if (finished) return;
+				finished = true;
+				cleanup();
+				controller.error(error);
+			};
+			const finish = () => {
+				if (finished) return;
+				finished = true;
+				if (sourceText !== "") controller.enqueue({
+					type: "source-transcript-final",
+					text: sourceText
+				});
+				if (translationText !== "") controller.enqueue({
+					type: "output-text-final",
+					text: translationText
+				});
+				controller.enqueue({
+					type: "finish",
+					sourceText,
+					outputText: translationText,
+					usage: void 0
+				});
+				controller.close();
+				cleanup(1e3);
+			};
+			const sendAudio = async (socket) => {
+				audioReader = audio.getReader();
+				try {
+					while (true) {
+						const { done, value } = await audioReader.read();
+						if (done || finished) break;
+						socket.send(JSON.stringify({
+							type: "session.input_audio_buffer.append",
+							audio: (0,utils_iWInHWVk.Jt)(value)
+						}));
+						await (0,utils_iWInHWVk.rn)(socket);
+					}
+				} finally {
+					audioReader.releaseLock();
+					audioReader = void 0;
+				}
+				if (!finished) socket.send(JSON.stringify({ type: "session.close" }));
+			};
+			connection = (0,utils_iWInHWVk.$t)({
+				url,
+				protocols: realtimeConnection.protocols,
+				headers: realtimeConnection.headers,
+				webSocket,
+				abortSignal,
+				onAbort: finishWithError,
+				onProcessingError: finishWithError,
+				onOpen: (socket) => {
+					controller.enqueue({
+						type: "stream-start",
+						warnings
+					});
+					socket.send(JSON.stringify(sessionUpdate));
+					sendAudio(socket).catch(finishWithError);
+				},
+				onMessageText: async (text) => {
+					if (finished) return;
+					const parsed = await (0,validate_v5KA7GSt.o)({ text });
+					if (!parsed.success) return;
+					const raw = parsed.value;
+					if (includeRawChunks) controller.enqueue({
+						type: "raw",
+						rawValue: raw
+					});
+					switch (raw.type) {
+						case "session.output_audio.delta":
+							if (raw.delta) controller.enqueue({
+								type: "audio",
+								audio: raw.delta
+							});
+							break;
+						case "session.output_transcript.delta":
+							translationText += raw.delta ?? "";
+							controller.enqueue({
+								type: "output-text-delta",
+								delta: raw.delta ?? ""
+							});
+							break;
+						case "session.input_transcript.delta":
+							sourceText += raw.delta ?? "";
+							controller.enqueue({
+								type: "source-transcript-delta",
+								delta: raw.delta ?? ""
+							});
+							break;
+						case "session.closed":
+							finish();
+							break;
+						case "error": controller.enqueue({
+							type: "error",
+							error: new Error(raw.error?.message ?? "OpenAI realtime error")
+						});
+					}
+				},
+				onSocketError: () => {
+					finishWithError(/* @__PURE__ */ new Error("OpenAI realtime translation error"));
+				},
+				onClose: ({ code, reason }) => {
+					if (finished) return;
+					finishWithError(/* @__PURE__ */ new Error(`OpenAI realtime translation WebSocket closed unexpectedly before finishing (code ${code ?? "unknown"}${reason ? `, reason: ${reason}` : ""}).`));
+				}
+			});
+		},
+		cancel: () => {
+			if (finished) return;
+			finished = true;
+			cleanup();
+		}
+	});
+}
+function buildOpenAIRealtimeSpeechTranslationSession({ targetLanguage }) {
+	return {
+		type: "session.update",
+		session: { audio: {
+			input: {
+				transcription: { model: "gpt-realtime-whisper" },
+				noise_reduction: null
+			},
+			output: { language: targetLanguage }
+		} }
+	};
+}
+function validateOpenAISpeechTranslationInputAudioFormat(inputAudioFormat) {
+	if (inputAudioFormat.type !== "audio/pcm" || inputAudioFormat.rate != null && inputAudioFormat.rate !== 24e3) throw new dist/* InvalidArgumentError */.Di({
+		argument: "inputAudioFormat",
+		message: "The OpenAI Realtime translation API only supports 24kHz 16-bit PCM input audio."
+	});
+}
+function getOpenAIRealtimeConnection$1(headers) {
+	let authorization;
+	for (const [key, value] of Object.entries(headers)) if (key.toLowerCase() === "authorization" && value != null) authorization = value;
+	const token = authorization?.match(/^bearer\s+(.+)$/i)?.[1];
+	if (token == null) return {
+		protocols: ["realtime"],
+		headers
+	};
+	return {
+		protocols: ["realtime", `openai-insecure-api-key.${token}`],
+		headers: Object.fromEntries(Object.entries(headers).filter(([key]) => key.toLowerCase() !== "authorization"))
+	};
+}
+//#endregion
 //#region src/openai-config.ts
 function prepareOpenAIConfigForWorkflowDeserialize(config) {
 	if (config.provider == null) throw new Error("OpenAI model is missing provider after workflow deserialization.");
@@ -64,66 +301,66 @@ function prepareOpenAIConfigForWorkflowDeserialize(config) {
 }
 //#endregion
 //#region src/openai-error.ts
-const openaiErrorDataSchema = () => classic_schemas/* object */.Ikc({ error: classic_schemas/* object */.Ikc({
-	message: classic_schemas/* string */.YjP(),
-	type: classic_schemas/* string */.YjP().nullish(),
-	param: classic_schemas/* any */.bzn().nullish(),
-	code: classic_schemas/* union */.KCZ([classic_schemas/* string */.YjP(), classic_schemas/* number */.aig()]).nullish()
+const openaiErrorDataSchema = () => schemas/* object */.Ikc({ error: schemas/* object */.Ikc({
+	message: schemas/* string */.YjP(),
+	type: schemas/* string */.YjP().nullish(),
+	param: schemas/* any */.bzn().nullish(),
+	code: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* number */.aig()]).nullish()
 }) });
-const openaiErrorDataSchemaValidator = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(openaiErrorDataSchema()));
-const openaiFailedResponseHandler = (0,dist/* createJsonErrorResponseHandler */.sl)({
+const openaiErrorDataSchemaValidator = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(openaiErrorDataSchema()));
+const openaiFailedResponseHandler = (0,schema_CX_Kn4S0.i)({
 	errorSchema: openaiErrorDataSchemaValidator,
 	errorToMessage: (data) => data.error.message
 });
 //#endregion
 //#region src/openai-decision-model-options.ts
-const openaiDecisionModelOptions = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
+const openaiDecisionModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/** An opaque end-user identifier for safety monitoring, up to 128 characters. */
-	safetyIdentifier: classic_schemas/* string */.YjP().max(128).optional(),
-	promptCacheKey: classic_schemas/* string */.YjP().optional()
+	safetyIdentifier: schemas/* string */.YjP().max(128).optional(),
+	promptCacheKey: schemas/* string */.YjP().optional()
 })));
 //#endregion
 //#region src/openai-decision-model.ts
-const probability = () => classic_schemas/* number */.aig().min(0).max(1);
-const responseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	model: classic_schemas/* string */.YjP().nullish(),
-	usage: classic_schemas/* object */.Ikc({
-		input_tokens: classic_schemas/* number */.aig().nullish(),
-		input_tokens_details: classic_schemas/* object */.Ikc({
-			cached_tokens: classic_schemas/* number */.aig().nullish(),
-			cache_write_tokens: classic_schemas/* number */.aig().nullish()
+const probability = () => schemas/* number */.aig().min(0).max(1);
+const responseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	model: schemas/* string */.YjP().nullish(),
+	usage: schemas/* object */.Ikc({
+		input_tokens: schemas/* number */.aig().nullish(),
+		input_tokens_details: schemas/* object */.Ikc({
+			cached_tokens: schemas/* number */.aig().nullish(),
+			cache_write_tokens: schemas/* number */.aig().nullish()
 		}).nullish(),
-		output_tokens: classic_schemas/* number */.aig().nullish(),
-		output_tokens_details: classic_schemas/* object */.Ikc({ reasoning_tokens: classic_schemas/* number */.aig().nullish() }).nullish(),
-		total_tokens: classic_schemas/* number */.aig().nullish()
+		output_tokens: schemas/* number */.aig().nullish(),
+		output_tokens_details: schemas/* object */.Ikc({ reasoning_tokens: schemas/* number */.aig().nullish() }).nullish(),
+		total_tokens: schemas/* number */.aig().nullish()
 	}).nullish(),
-	answers: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("refusal"),
-			name: classic_schemas/* string */.YjP().nullable()
+	answers: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("refusal"),
+			name: schemas/* string */.YjP().nullable()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("predicate"),
-			name: classic_schemas/* string */.YjP(),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("predicate"),
+			name: schemas/* string */.YjP(),
 			probability: probability()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("choice"),
-			name: classic_schemas/* string */.YjP(),
-			choice: classic_schemas/* string */.YjP(),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("choice"),
+			name: schemas/* string */.YjP(),
+			choice: schemas/* string */.YjP(),
 			confidence: probability().nullish(),
-			probabilities: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				value: classic_schemas/* string */.YjP(),
+			probabilities: schemas/* array */.YOg(schemas/* object */.Ikc({
+				value: schemas/* string */.YjP(),
 				probability: probability()
 			}))
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("score"),
-			name: classic_schemas/* string */.YjP(),
-			score: classic_schemas/* number */.aig(),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("score"),
+			name: schemas/* string */.YjP(),
+			score: schemas/* number */.aig(),
 			confidence: probability().nullish(),
-			probabilities: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				value: classic_schemas/* number */.aig().int().nonnegative(),
+			probabilities: schemas/* array */.YOg(schemas/* object */.Ikc({
+				value: schemas/* number */.aig().int().nonnegative(),
 				probability: probability()
 			}))
 		})
@@ -144,7 +381,7 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 		return this.config.provider;
 	}
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,dist/* serializeModelOptions */.Qf)({
+		return (0,utils_iWInHWVk.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -157,17 +394,17 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 		return this.doDecide(options);
 	}
 	async doDecide({ state, questions, maxOutputTokens, reasoning, headers, abortSignal, providerOptions }) {
-		const openaiOptions = await (0,dist/* parseProviderOptions */.xI)({
+		const openaiOptions = await (0,validate_v5KA7GSt.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiDecisionModelOptions
 		});
-		const { value: response, rawValue, responseHeaders } = await (0,dist/* postJsonToApi */.GU)({
+		const { value: response, rawValue, responseHeaders } = await (0,utils_iWInHWVk.z)({
 			url: this.config.url({
 				path: "/decisions",
 				modelId: this.modelId
 			}),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers),
 			body: {
 				model: this.modelId,
 				safety_identifier: openaiOptions?.safetyIdentifier,
@@ -186,8 +423,8 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 							type: "input_text",
 							text: JSON.stringify(part.value)
 						};
-						if (part.data.type !== "data") throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI decision file input: ${part.mediaType} (${part.data.type})` });
-						const mediaType = (0,dist/* isFullMediaType */.Cs)(part.mediaType) ? part.mediaType : (0,dist/* detectMediaType */.sM)({
+						if (part.data.type !== "data") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI decision file input: ${part.mediaType} (${part.data.type})` });
+						const mediaType = (0,utils_iWInHWVk.Dt)(part.mediaType) ? part.mediaType : (0,utils_iWInHWVk.Tt)({
 							data: part.data.data,
 							topLevelType: "image"
 						});
@@ -196,11 +433,11 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 							"image/jpeg",
 							"image/webp",
 							"image/gif"
-						].includes(mediaType ?? "")) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI decision image media type: ${part.mediaType}` });
+						].includes(mediaType ?? "")) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI decision image media type: ${part.mediaType}` });
 						const detail = part.providerOptions?.openai?.imageDetail;
 						return {
 							type: "input_image",
-							image_url: `data:${mediaType};base64,${typeof part.data.data === "string" ? part.data.data : (0,dist/* convertUint8ArrayToBase64 */.n_)(part.data.data)}`,
+							image_url: `data:${mediaType};base64,${typeof part.data.data === "string" ? part.data.data : (0,utils_iWInHWVk.Yt)(part.data.data)}`,
 							...detail != null && { detail }
 						};
 					})
@@ -241,11 +478,11 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 			abortSignal,
 			fetch: this.config.fetch,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(responseSchema)
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(responseSchema)
 		});
 		const answers = Object.fromEntries(response.answers.map((answer) => {
 			if (answer.type === "refusal") {
-				if (answer.name === null) throw new provider_dist/* InvalidResponseDataError */.xn({
+				if (answer.name === null) throw new dist/* InvalidResponseDataError */.xn({
 					data: rawValue,
 					message: "OpenAI Decisions refused an unnamed question."
 				});
@@ -256,7 +493,7 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 				probability: answer.probability
 			}];
 			const probabilities = Object.fromEntries(answer.probabilities.map(({ value, probability }) => [value, probability]));
-			if (Object.keys(probabilities).length !== answer.probabilities.length) throw new provider_dist/* InvalidResponseDataError */.xn({
+			if (Object.keys(probabilities).length !== answer.probabilities.length) throw new dist/* InvalidResponseDataError */.xn({
 				data: rawValue,
 				message: "Decisions returned duplicate probability values."
 			});
@@ -271,7 +508,7 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 			}];
 		}));
 		const names = response.answers.map((answer) => answer.name);
-		if (names.length !== Object.keys(questions).length || new Set(names).size !== names.length || names.some((name) => typeof name !== "string" || !Object.prototype.hasOwnProperty.call(questions, name))) throw new provider_dist/* InvalidResponseDataError */.xn({
+		if (names.length !== Object.keys(questions).length || new Set(names).size !== names.length || names.some((name) => typeof name !== "string" || !Object.prototype.hasOwnProperty.call(questions, name))) throw new dist/* InvalidResponseDataError */.xn({
 			data: rawValue,
 			message: "Decisions must return exactly one answer for every question."
 		});
@@ -319,7 +556,7 @@ const INPUT_JSON_MAX_DEPTH = 32;
 const INPUT_JSON_MAX_VALUES = 1e4;
 const INPUT_JSON_MAX_BYTES = 262144;
 function isInputJsonData(value) {
-	return (Array.isArray(value) ? value.length > 0 && value.every(isJSONObject$1) : isJSONObject$1(value)) && fitsInputJsonLimits(value);
+	return (Array.isArray(value) ? value.length > 0 && value.every(utils_iWInHWVk.$) : (0,utils_iWInHWVk.$)(value)) && fitsInputJsonLimits(value);
 }
 function fitsInputJsonLimits(value) {
 	let count = 0;
@@ -331,9 +568,6 @@ function fitsInputJsonLimits(value) {
 		return (Array.isArray(node) ? node : Object.values(node)).every((child) => visit(child, depth + 1));
 	};
 	return visit(value, 1) && new TextEncoder().encode(JSON.stringify(value)).length <= INPUT_JSON_MAX_BYTES;
-}
-function isJSONObject$1(value) {
-	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 //#endregion
 //#region src/openai-model-catalog.ts
@@ -379,7 +613,47 @@ const atReasoningEffortNone = { condition: "Only when reasoning effort is none."
 const exceptSearchPreviewChat = { condition: "Not supported by Chat Completions search preview models." };
 const logprobsAtReasoningEffortNoneInChat = { condition: "Chat Completions requires reasoning effort none; Responses support is model-dependent." };
 const logprobsNotWhileReasoningInChat = { condition: "Not supported by Chat Completions while reasoning; Responses support is model-dependent." };
-const openaiLanguageModelRows = Object.entries({
+const standardReasoningMode = { condition: "Only standard mode." };
+const proReasoningMode = { condition: "Only pro mode." };
+const currentTurnReasoningContext = { condition: "Only auto and current_turn." };
+const extendedPromptCacheRetention = { condition: "Only 24h retention." };
+const mediumTextVerbosity = { condition: "Only medium verbosity." };
+const withoutUltrafast = { condition: "ultrafast is not supported." };
+const responsesApiOnly = { condition: "Responses API only." };
+/**
+* Language model matrix: model IDs by capability. To add a model, add a row and
+* fill in every column.
+*/
+const openaiModelDefinitions = {
+	"gpt-6.3-astra": {
+		endpoints: ["chat", "responses"],
+		documented: true,
+		reasoningEfforts: [
+			"low",
+			"medium",
+			"high",
+			"xhigh",
+			"max"
+		],
+		samplingAtReasoningEffortNone: false,
+		temperature: false,
+		topP: false,
+		logprobs: false,
+		asyncTools: true,
+		flexProcessing: false,
+		priorityProcessing: true,
+		configurationUpdates: true,
+		promptCacheRetention: false,
+		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
+		chatTemperature: true,
+		chatFunctionToolsWithReasoning: false,
+		responsesLogprobsRequireNonReasoning: true,
+		videoUnderstanding: true,
+		audioUnderstanding: true,
+		systemMessageMode: "developer",
+		providerOptions: { serviceTier: withoutUltrafast }
+	},
 	"gpt-6.2-astra": {
 		endpoints: ["chat", "responses"],
 		documented: true,
@@ -395,13 +669,14 @@ const openaiLanguageModelRows = Object.entries({
 		topP: false,
 		logprobs: false,
 		asyncTools: true,
-		flexProcessing: true,
+		flexProcessing: false,
 		priorityProcessing: true,
 		configurationUpdates: true,
 		promptCacheRetention: false,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
+		chatFunctionToolsWithReasoning: false,
 		responsesLogprobsRequireNonReasoning: true,
 		systemMessageMode: "developer"
 	},
@@ -420,13 +695,14 @@ const openaiLanguageModelRows = Object.entries({
 		topP: false,
 		logprobs: false,
 		asyncTools: true,
-		flexProcessing: true,
+		flexProcessing: false,
 		priorityProcessing: true,
 		configurationUpdates: true,
 		promptCacheRetention: false,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
+		chatFunctionToolsWithReasoning: false,
 		responsesLogprobsRequireNonReasoning: true,
 		systemMessageMode: "developer"
 	},
@@ -450,8 +726,9 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: true,
 		promptCacheRetention: false,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
+		chatFunctionToolsWithReasoning: false,
 		responsesLogprobsRequireNonReasoning: true,
 		systemMessageMode: "developer"
 	},
@@ -475,8 +752,9 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: true,
 		promptCacheRetention: false,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
+		chatFunctionToolsWithReasoning: false,
 		responsesLogprobsRequireNonReasoning: true,
 		systemMessageMode: "developer"
 	},
@@ -501,10 +779,12 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: true,
 		promptCacheRetention: false,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
+		chatFunctionToolsWithReasoning: false,
 		responsesLogprobsRequireNonReasoning: true,
-		systemMessageMode: "developer"
+		systemMessageMode: "developer",
+		providerOptions: { serviceTier: withoutUltrafast }
 	},
 	"gpt-6-luna": {
 		endpoints: [
@@ -531,10 +811,12 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: true,
 		promptCacheRetention: false,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
+		chatFunctionToolsWithReasoning: false,
 		responsesLogprobsRequireNonReasoning: true,
-		systemMessageMode: "developer"
+		systemMessageMode: "developer",
+		providerOptions: { serviceTier: withoutUltrafast }
 	},
 	"gpt-6-sol": {
 		endpoints: ["chat", "responses"],
@@ -557,10 +839,12 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: true,
 		promptCacheRetention: false,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
+		chatFunctionToolsWithReasoning: false,
 		responsesLogprobsRequireNonReasoning: true,
-		systemMessageMode: "developer"
+		systemMessageMode: "developer",
+		providerOptions: { serviceTier: withoutUltrafast }
 	},
 	"gpt-5.6": {
 		endpoints: ["chat", "responses"],
@@ -576,17 +860,23 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
-		configurationUpdates: false,
+		configurationUpdates: true,
 		promptCacheRetention: true,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: false,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			promptCacheRetention: extendedPromptCacheRetention,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.6-luna": {
 		endpoints: ["chat", "responses"],
@@ -602,17 +892,23 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
-		configurationUpdates: false,
+		configurationUpdates: true,
 		promptCacheRetention: true,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: false,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			promptCacheRetention: extendedPromptCacheRetention,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.6-sol": {
 		endpoints: ["chat", "responses"],
@@ -628,17 +924,23 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
-		configurationUpdates: false,
+		configurationUpdates: true,
 		promptCacheRetention: true,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: false,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			promptCacheRetention: extendedPromptCacheRetention,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.6-terra": {
 		endpoints: ["chat", "responses"],
@@ -654,17 +956,23 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
-		configurationUpdates: false,
+		configurationUpdates: true,
 		promptCacheRetention: true,
 		promptCacheOptions: true,
+		promptCacheBreakpoints: true,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: false,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			promptCacheRetention: extendedPromptCacheRetention,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.5": {
 		endpoints: ["chat", "responses"],
@@ -679,20 +987,27 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		chatFunctionToolsWithReasoning: false,
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			reasoningMode: standardReasoningMode,
+			promptCacheRetention: extendedPromptCacheRetention,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.4-pro": {
-		endpoints: ["chat", "responses"],
+		endpoints: ["responses"],
 		documented: true,
 		reasoningEfforts: [
 			"medium",
@@ -702,17 +1017,23 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: false,
 		temperature: false,
 		topP: false,
-		logprobs: logprobsNotWhileReasoningInChat,
+		logprobs: false,
 		asyncTools: false,
-		flexProcessing: true,
+		flexProcessing: false,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs is not supported." },
+			reasoningMode: proReasoningMode,
+			serviceTier: { condition: "flex and ultrafast are not supported." }
+		}
 	},
 	"gpt-5.4": {
 		endpoints: ["chat", "responses"],
@@ -727,17 +1048,23 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		chatFunctionToolsWithReasoning: false,
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			reasoningMode: standardReasoningMode,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.4-mini": {
 		endpoints: ["chat", "responses"],
@@ -752,17 +1079,23 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		chatFunctionToolsWithReasoning: false,
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			reasoningMode: standardReasoningMode,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.4-nano": {
 		endpoints: ["chat", "responses"],
@@ -777,21 +1110,28 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
-		priorityProcessing: false,
+		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
-		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		chatFunctionToolsWithReasoning: false,
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			reasoningMode: standardReasoningMode,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.3-chat-latest": {
 		endpoints: ["chat", "responses"],
 		documented: true,
+		discontinued: true,
 		reasoningEfforts: ["medium"],
 		samplingAtReasoningEffortNone: false,
 		temperature: false,
@@ -803,13 +1143,14 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
 		systemMessageMode: "developer"
 	},
 	"gpt-5.2-pro": {
-		endpoints: ["chat", "responses"],
+		endpoints: ["responses"],
 		documented: true,
 		reasoningEfforts: [
 			"medium",
@@ -819,21 +1160,29 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: false,
 		temperature: false,
 		topP: false,
-		logprobs: logprobsNotWhileReasoningInChat,
+		logprobs: false,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs is not supported." },
+			reasoningMode: proReasoningMode,
+			reasoningContext: currentTurnReasoningContext,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.2-chat-latest": {
 		endpoints: ["chat", "responses"],
 		documented: true,
+		discontinued: true,
 		reasoningEfforts: ["medium"],
 		samplingAtReasoningEffortNone: false,
 		temperature: false,
@@ -845,6 +1194,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -863,21 +1213,29 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			reasoningMode: standardReasoningMode,
+			reasoningContext: currentTurnReasoningContext,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5.1-codex-mini": {
 		endpoints: ["responses"],
 		documented: true,
+		discontinued: true,
 		reasoningEfforts: [
 			"none",
 			"low",
@@ -894,6 +1252,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -902,6 +1261,7 @@ const openaiLanguageModelRows = Object.entries({
 	"gpt-5.1-codex": {
 		endpoints: ["responses"],
 		documented: true,
+		discontinued: true,
 		reasoningEfforts: [
 			"none",
 			"low",
@@ -918,6 +1278,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -926,6 +1287,7 @@ const openaiLanguageModelRows = Object.entries({
 	"gpt-5.1-chat-latest": {
 		endpoints: ["chat", "responses"],
 		documented: true,
+		discontinued: true,
 		reasoningEfforts: ["medium"],
 		samplingAtReasoningEffortNone: false,
 		temperature: false,
@@ -937,6 +1299,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -954,17 +1317,24 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: true,
 		temperature: atReasoningEffortNone,
 		topP: atReasoningEffortNone,
-		logprobs: logprobsAtReasoningEffortNoneInChat,
+		logprobs: atReasoningEffortNone,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs requires reasoning effort none." },
+			reasoningMode: standardReasoningMode,
+			reasoningContext: currentTurnReasoningContext,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5-pro": {
 		endpoints: ["responses"],
@@ -973,17 +1343,22 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: false,
 		temperature: false,
 		topP: false,
-		logprobs: logprobsNotWhileReasoningInChat,
+		logprobs: false,
 		asyncTools: false,
-		flexProcessing: true,
+		flexProcessing: false,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs is not supported." },
+			serviceTier: { condition: "flex is not supported." }
+		}
 	},
 	"gpt-5": {
 		endpoints: ["chat", "responses"],
@@ -997,17 +1372,24 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: false,
 		temperature: false,
 		topP: false,
-		logprobs: logprobsNotWhileReasoningInChat,
+		logprobs: false,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs is not supported." },
+			reasoningMode: standardReasoningMode,
+			reasoningContext: currentTurnReasoningContext,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5-mini": {
 		endpoints: ["chat", "responses"],
@@ -1021,17 +1403,24 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: false,
 		temperature: false,
 		topP: false,
-		logprobs: logprobsNotWhileReasoningInChat,
+		logprobs: false,
 		asyncTools: false,
 		flexProcessing: true,
 		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs is not supported." },
+			reasoningMode: standardReasoningMode,
+			reasoningContext: currentTurnReasoningContext,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5-nano": {
 		endpoints: ["chat", "responses"],
@@ -1045,21 +1434,29 @@ const openaiLanguageModelRows = Object.entries({
 		samplingAtReasoningEffortNone: false,
 		temperature: false,
 		topP: false,
-		logprobs: logprobsNotWhileReasoningInChat,
+		logprobs: false,
 		asyncTools: false,
 		flexProcessing: true,
-		priorityProcessing: false,
+		priorityProcessing: true,
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
-		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "developer"
+		responsesLogprobsRequireNonReasoning: true,
+		systemMessageMode: "developer",
+		providerOptions: {
+			include: { condition: "message.output_text.logprobs is not supported." },
+			reasoningMode: standardReasoningMode,
+			reasoningContext: currentTurnReasoningContext,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-5-codex": {
 		endpoints: ["responses"],
 		documented: true,
+		discontinued: true,
 		reasoningEfforts: [
 			"low",
 			"medium",
@@ -1075,6 +1472,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1083,6 +1481,7 @@ const openaiLanguageModelRows = Object.entries({
 	"gpt-5-chat-latest": {
 		endpoints: ["chat", "responses"],
 		documented: true,
+		discontinued: true,
 		reasoningEfforts: void 0,
 		samplingAtReasoningEffortNone: false,
 		temperature: true,
@@ -1094,6 +1493,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1118,10 +1518,15 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "system"
+		systemMessageMode: "system",
+		providerOptions: {
+			textVerbosity: mediumTextVerbosity,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-4.1-mini": {
 		endpoints: ["chat", "responses"],
@@ -1137,14 +1542,20 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "system"
+		systemMessageMode: "system",
+		providerOptions: {
+			textVerbosity: mediumTextVerbosity,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-4.1-nano": {
 		endpoints: ["chat", "responses"],
 		documented: true,
+		discontinued: true,
 		reasoningEfforts: void 0,
 		samplingAtReasoningEffortNone: false,
 		temperature: true,
@@ -1156,10 +1567,12 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "system"
+		systemMessageMode: "system",
+		providerOptions: { textVerbosity: mediumTextVerbosity }
 	},
 	"gpt-4o": {
 		endpoints: ["chat", "responses"],
@@ -1175,10 +1588,15 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "system"
+		systemMessageMode: "system",
+		providerOptions: {
+			textVerbosity: mediumTextVerbosity,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-4o-mini": {
 		endpoints: ["chat", "responses"],
@@ -1194,10 +1612,15 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
-		systemMessageMode: "system"
+		systemMessageMode: "system",
+		providerOptions: {
+			textVerbosity: mediumTextVerbosity,
+			serviceTier: withoutUltrafast
+		}
 	},
 	"gpt-3.5-turbo": {
 		endpoints: ["chat", "responses"],
@@ -1213,6 +1636,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1232,6 +1656,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1251,6 +1676,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1270,6 +1696,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1289,6 +1716,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1308,6 +1736,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1327,6 +1756,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1346,6 +1776,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1365,6 +1796,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1384,6 +1816,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1403,6 +1836,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1422,6 +1856,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1441,6 +1876,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1460,6 +1896,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1479,6 +1916,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1498,6 +1936,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1517,6 +1956,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: false,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1536,6 +1976,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: false,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1555,6 +1996,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: false,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1574,6 +2016,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: false,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1598,6 +2041,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1622,6 +2066,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1646,6 +2091,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1670,6 +2116,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1695,6 +2142,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1718,6 +2166,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1743,6 +2192,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1768,6 +2218,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1793,6 +2244,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1816,6 +2268,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1841,6 +2294,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1864,6 +2318,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1887,6 +2342,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1910,6 +2366,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1933,6 +2390,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1956,6 +2414,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -1979,6 +2438,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -2002,6 +2462,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -2025,6 +2486,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -2044,6 +2506,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -2069,6 +2532,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -2093,6 +2557,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -2118,6 +2583,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -2137,6 +2603,7 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
@@ -2156,28 +2623,35 @@ const openaiLanguageModelRows = Object.entries({
 		configurationUpdates: false,
 		promptCacheRetention: true,
 		promptCacheOptions: false,
+		promptCacheBreakpoints: false,
 		chatTemperature: true,
 		chatFunctionToolsWithReasoning: true,
 		responsesLogprobsRequireNonReasoning: false,
 		systemMessageMode: "system"
 	}
-});
+};
+const openaiLanguageModelRows = Object.entries(openaiModelDefinitions);
 /** Entries for every listed model ID, documented or not. */
 const openaiListedLanguageModelEntries = Object.fromEntries(openaiLanguageModelRows.map(([modelId, row]) => [modelId, createOpenAILanguageModelEntry(row)]));
 const openaiLanguageModelEntries = Object.fromEntries(openaiLanguageModelRows.filter(([, row]) => row.documented).map(([modelId]) => [modelId, openaiListedLanguageModelEntries[modelId]]));
 function createOpenAILanguageModelEntry(row) {
 	const documentedSupport = row.documented ? true : "unknown";
+	const videoUnderstanding = row.videoUnderstanding === true;
+	const audioUnderstanding = row.audioUnderstanding === true;
 	return withProviderOptions({
+		...row.discontinued ? { discontinued: true } : {},
 		capabilities: { language: {
 			inputs: {
 				image: documentedSupport,
-				audio: row.documented ? false : "unknown"
+				audio: audioUnderstanding ? responsesApiOnly : row.documented ? false : "unknown",
+				video: videoUnderstanding ? responsesApiOnly : row.documented ? false : "unknown"
 			},
 			objectGeneration: row.objectGeneration ?? documentedSupport,
 			tools: {
 				usage: row.tools?.usage ?? documentedSupport,
 				streaming: row.tools?.streaming ?? documentedSupport,
-				async: row.asyncTools
+				async: row.asyncTools,
+				videoRead: videoUnderstanding
 			},
 			reasoning: {
 				support: row.reasoningEfforts != null,
@@ -2196,18 +2670,23 @@ function createOpenAILanguageModelEntry(row) {
 			configurationUpdates: row.configurationUpdates,
 			promptCache: {
 				retention: row.promptCacheRetention,
-				options: row.promptCacheOptions
+				options: row.promptCacheOptions,
+				breakpoints: row.promptCacheBreakpoints
 			},
 			endpoints: {
 				chat: {
 					temperatureWithoutReasoning: row.chatTemperature,
 					functionToolsWithReasoning: row.chatFunctionToolsWithReasoning
 				},
-				responses: { logprobsRequireNonReasoning: row.responsesLogprobsRequireNonReasoning }
+				responses: {
+					logprobsRequireNonReasoning: row.responsesLogprobsRequireNonReasoning,
+					videoUnderstanding,
+					audioUnderstanding
+				}
 			}
 		} },
 		requestConfig: { language: { systemMessageMode: row.systemMessageMode } }
-	}, documentedSupport);
+	}, documentedSupport, row.providerOptions);
 }
 /**
 * Generic rows for model IDs that are not in the matrix. A row cannot vary by
@@ -2231,6 +2710,7 @@ const unknownModel = {
 	configurationUpdates: false,
 	promptCacheRetention: true,
 	promptCacheOptions: false,
+	promptCacheBreakpoints: "unknown",
 	chatTemperature: true,
 	chatFunctionToolsWithReasoning: true,
 	responsesLogprobsRequireNonReasoning: false,
@@ -2256,6 +2736,7 @@ const unknownReasoningModelEntry = createOpenAILanguageModelEntry({
 	configurationUpdates: true,
 	promptCacheRetention: false,
 	promptCacheOptions: true,
+	promptCacheBreakpoints: true,
 	chatTemperature: true,
 	chatFunctionToolsWithReasoning: true,
 	responsesLogprobsRequireNonReasoning: true,
@@ -2277,7 +2758,7 @@ function isUnlistedReasoningModelId(modelId) {
 * Declares per-option support. Options default to `support`; exceptions reuse
 * the entry's capabilities.
 */
-function withProviderOptions(entry, support) {
+function withProviderOptions(entry, support, exceptions = {}) {
 	const { language } = entry.capabilities;
 	return {
 		...entry,
@@ -2292,7 +2773,8 @@ function withProviderOptions(entry, support) {
 			reasoningContext: language.reasoning.support,
 			reasoningEffortUpdate: language.configurationUpdates,
 			promptCacheOptions: language.promptCache.options,
-			promptCacheRetention: language.promptCache.retention
+			promptCacheRetention: language.promptCache.retention,
+			...exceptions
 		}) }
 	};
 }
@@ -2314,6 +2796,17 @@ const openaiEmbeddingModelEntries = {
 		customDimensions: false
 	} } }
 };
+const dallEOutputFormats = ["png"];
+const gptImageOutputFormats = [
+	"png",
+	"jpeg",
+	"webp"
+];
+const gptImage26OutputFormats = [
+	...gptImageOutputFormats,
+	"gif",
+	"svg"
+];
 const gptImageSizes = [
 	"1024x1024",
 	"1536x1024",
@@ -2323,6 +2816,8 @@ const customImageSizes = { description: "Standard presets and custom dimensions"
 const openaiImageModelEntries = {
 	"gpt-image-2.6-flare": {
 		capabilities: { image: {
+			outputFormats: gptImage26OutputFormats,
+			complexity: true,
 			sizes: customImageSizes,
 			fileInput: true,
 			maskInput: true,
@@ -2332,6 +2827,8 @@ const openaiImageModelEntries = {
 	},
 	"gpt-image-2.6-sunburst": {
 		capabilities: { image: {
+			outputFormats: gptImage26OutputFormats,
+			complexity: true,
 			sizes: customImageSizes,
 			fileInput: true,
 			maskInput: true,
@@ -2341,6 +2838,8 @@ const openaiImageModelEntries = {
 	},
 	"gpt-image-2.5-flare": {
 		capabilities: { image: {
+			outputFormats: gptImageOutputFormats,
+			complexity: false,
 			sizes: customImageSizes,
 			fileInput: true,
 			maskInput: true,
@@ -2350,6 +2849,8 @@ const openaiImageModelEntries = {
 	},
 	"gpt-image-2.5-sunburst": {
 		capabilities: { image: {
+			outputFormats: gptImageOutputFormats,
+			complexity: false,
 			sizes: customImageSizes,
 			fileInput: true,
 			maskInput: true,
@@ -2359,7 +2860,9 @@ const openaiImageModelEntries = {
 	},
 	"gpt-image-2": {
 		capabilities: { image: {
-			sizes: gptImageSizes,
+			outputFormats: gptImageOutputFormats,
+			complexity: false,
+			sizes: customImageSizes,
 			fileInput: true,
 			maskInput: true,
 			maxImagesPerCall: 10
@@ -2367,7 +2870,10 @@ const openaiImageModelEntries = {
 		requestConfig: { image: { responseFormat: "provider-default" } }
 	},
 	"gpt-image-1.5": {
+		discontinued: true,
 		capabilities: { image: {
+			outputFormats: gptImageOutputFormats,
+			complexity: false,
 			sizes: gptImageSizes,
 			fileInput: true,
 			maskInput: true,
@@ -2376,7 +2882,10 @@ const openaiImageModelEntries = {
 		requestConfig: { image: { responseFormat: "provider-default" } }
 	},
 	"gpt-image-1-mini": {
+		discontinued: true,
 		capabilities: { image: {
+			outputFormats: gptImageOutputFormats,
+			complexity: false,
 			sizes: gptImageSizes,
 			fileInput: true,
 			maskInput: true,
@@ -2385,7 +2894,10 @@ const openaiImageModelEntries = {
 		requestConfig: { image: { responseFormat: "provider-default" } }
 	},
 	"gpt-image-1": {
+		discontinued: true,
 		capabilities: { image: {
+			outputFormats: gptImageOutputFormats,
+			complexity: false,
 			sizes: gptImageSizes,
 			fileInput: true,
 			maskInput: true,
@@ -2394,7 +2906,10 @@ const openaiImageModelEntries = {
 		requestConfig: { image: { responseFormat: "provider-default" } }
 	},
 	"dall-e-3": {
+		discontinued: true,
 		capabilities: { image: {
+			outputFormats: dallEOutputFormats,
+			complexity: false,
 			sizes: [
 				"1024x1024",
 				"1792x1024",
@@ -2407,7 +2922,10 @@ const openaiImageModelEntries = {
 		requestConfig: { image: { responseFormat: "b64_json" } }
 	},
 	"dall-e-2": {
+		discontinued: true,
 		capabilities: { image: {
+			outputFormats: dallEOutputFormats,
+			complexity: false,
 			sizes: [
 				"256x256",
 				"512x512",
@@ -2425,6 +2943,8 @@ const imageModelAliases = {
 	"gpt-image-2.5-sunburst-2026-09-08": openaiImageModelEntries["gpt-image-2.5-sunburst"],
 	"chatgpt-image-latest": {
 		capabilities: { image: {
+			outputFormats: gptImageOutputFormats,
+			complexity: false,
 			sizes: { description: "Unknown" },
 			fileInput: true,
 			maskInput: true,
@@ -2455,7 +2975,7 @@ const openaiTranscriptionModelEntries = {
 	"whisper-1": {
 		capabilities: { transcription: {
 			transcription: true,
-			streaming: false,
+			streaming: true,
 			streamingDelay: false,
 			duration: true,
 			segments: true,
@@ -2469,7 +2989,7 @@ const openaiTranscriptionModelEntries = {
 	"gpt-4o-mini-transcribe": {
 		capabilities: { transcription: {
 			transcription: true,
-			streaming: false,
+			streaming: true,
 			streamingDelay: false,
 			duration: false,
 			segments: false,
@@ -2480,7 +3000,7 @@ const openaiTranscriptionModelEntries = {
 	"gpt-4o-transcribe": {
 		capabilities: { transcription: {
 			transcription: true,
-			streaming: false,
+			streaming: true,
 			streamingDelay: false,
 			duration: false,
 			segments: false,
@@ -2508,7 +3028,7 @@ const openaiTranscriptionModelEntries = {
 			transcription: true,
 			streaming: true,
 			streamingDelay: false,
-			duration: false,
+			duration: true,
 			segments: false,
 			language: true
 		} },
@@ -2576,6 +3096,17 @@ const openaiSpeechModelEntries = {
 	"tts-1-1106": void 0,
 	"tts-1-hd-1106": void 0
 };
+const openaiDecisionModelEntries = Object.fromEntries(openaiLanguageModelRows.filter(([, row]) => row.documented && row.endpoints.includes("decision")).map(([modelId]) => [modelId, { capabilities: { decision: {
+	questionTypes: {
+		boolean: true,
+		choice: true,
+		score: true,
+		box: false
+	},
+	inputs: { image: true },
+	reasoning: false,
+	maxOutputTokens: false
+} } }]));
 const liveModelEntry = {
 	capabilities: { realtime: {
 		conversation: "continuous",
@@ -2622,6 +3153,7 @@ const openaiModelCatalog = combineModelEntries([
 	openaiTranscriptionModelEntries,
 	openaiSpeechTranslationModelEntries,
 	openaiSpeechModelEntries,
+	openaiDecisionModelEntries,
 	realtimeModelEntries
 ]);
 function combineModelEntries(catalogs) {
@@ -2630,6 +3162,7 @@ function combineModelEntries(catalogs) {
 		if (entry == null) continue;
 		const previous = entries.get(modelId);
 		entries.set(modelId, {
+			...previous?.discontinued || entry.discontinued ? { discontinued: true } : {},
 			capabilities: {
 				...previous?.capabilities,
 				...entry.capabilities
@@ -2647,11 +3180,117 @@ function combineModelEntries(catalogs) {
 	return Object.fromEntries(entries);
 }
 function findModelEntry(modelId) {
-	return Object.prototype.hasOwnProperty.call(openaiModelCatalog, modelId) ? openaiModelCatalog[modelId] : void 0;
+	if (Object.prototype.hasOwnProperty.call(openaiModelCatalog, modelId)) return openaiModelCatalog[modelId];
+	return Object.prototype.hasOwnProperty.call(imageModelAliases, modelId) ? imageModelAliases[modelId] : void 0;
 }
-function getOpenAILanguageModelEntry(modelId) {
+/**
+* Returns endpoint-specific catalog metadata, or `undefined` for unlisted IDs.
+* Provider options are included where the catalog declares their descriptions
+* and model support (currently the Responses API).
+*/
+function openaiModelCapabilities(modelId) {
+	const entry = findModelEntry(modelId);
+	if (entry == null) return;
+	const { language, realtime, ...operations } = entry.capabilities;
+	const operationEndpoints = Object.fromEntries(Object.entries(operations).map(([operation, capabilities]) => [operation, {
+		operation,
+		capabilities
+	}]));
+	const declaredEndpoints = Object.prototype.hasOwnProperty.call(openaiModelDefinitions, modelId) ? openaiModelDefinitions[modelId].endpoints : [];
+	function languageEndpoint(endpoint) {
+		if (language == null || !declaredEndpoints.includes(endpoint)) return;
+		const { usage, streaming } = language.tools;
+		return {
+			operation: "language",
+			capabilities: {
+				inputs: {
+					...language.inputs,
+					audio: endpoint === "responses" ? language.endpoints.responses.audioUnderstanding : false,
+					video: endpoint === "responses" ? language.endpoints.responses.videoUnderstanding : false
+				},
+				objectGeneration: language.objectGeneration,
+				tools: {
+					usage,
+					streaming,
+					withReasoning: usage === true && language.reasoning.support === true && (endpoint === "responses" || language.endpoints.chat.functionToolsWithReasoning),
+					...endpoint === "responses" ? {
+						async: language.tools.async,
+						videoRead: language.tools.videoRead
+					} : {}
+				},
+				reasoning: {
+					support: language.reasoning.support,
+					efforts: endpoint === "chat" ? language.reasoning.efforts?.filter((effort) => effort !== "max") : language.reasoning.efforts
+				},
+				sampling: {
+					...language.sampling,
+					...endpoint === "chat" && language.reasoning.support === true ? { logprobs: language.reasoning.sampling === "reasoning-effort-none" ? atReasoningEffortNone : false } : {}
+				},
+				serviceTiers: language.serviceTiers,
+				promptCache: language.promptCache,
+				...endpoint === "responses" ? { configurationUpdates: language.configurationUpdates } : {}
+			}
+		};
+	}
+	const responses = languageEndpoint("responses");
+	const chat = languageEndpoint("chat");
+	return {
+		provider: "openai",
+		modelId,
+		endpoints: {
+			...responses == null ? {} : { responses: {
+				...responses,
+				providerOptions: Object.fromEntries(Object.entries(openaiProviderOptions.language).map(([name, definition]) => [name, {
+					...definition,
+					support: entry.providerOptions?.language?.[name] ?? "unknown"
+				}]))
+			} },
+			...chat == null ? {} : { chat },
+			...operationEndpoints,
+			...realtime == null ? {} : entry.requestConfig?.realtime?.api === "live" ? { live: {
+				operation: "realtime",
+				capabilities: realtime
+			} } : { realtime: {
+				operation: "realtime",
+				capabilities: realtime
+			} }
+		}
+	};
+}
+function getOpenAILanguageModelEntry(requestedModelId) {
+	const modelId = requestedModelId.replace(/^(?:(?:global|us|eu|apac|us-gov|jp|au|ca)\.)?openai\./, "");
+	if (Object.prototype.hasOwnProperty.call(openaiListedLanguageModelEntries, modelId)) return openaiListedLanguageModelEntries[modelId];
 	const baseModelId = modelId.replace(/-\d{4}-\d{2}-\d{2}$/, "");
-	for (const id of [modelId, baseModelId]) if (Object.prototype.hasOwnProperty.call(openaiListedLanguageModelEntries, id)) return openaiListedLanguageModelEntries[id];
+	if (baseModelId !== modelId && Object.prototype.hasOwnProperty.call(openaiListedLanguageModelEntries, baseModelId)) {
+		const entry = openaiListedLanguageModelEntries[baseModelId];
+		if (!entry.capabilities.language.endpoints.responses.videoUnderstanding && !entry.capabilities.language.endpoints.responses.audioUnderstanding) return entry;
+		return {
+			...entry,
+			capabilities: {
+				...entry.capabilities,
+				language: {
+					...entry.capabilities.language,
+					inputs: {
+						...entry.capabilities.language.inputs,
+						audio: false,
+						video: false
+					},
+					tools: {
+						...entry.capabilities.language.tools,
+						videoRead: false
+					},
+					endpoints: {
+						...entry.capabilities.language.endpoints,
+						responses: {
+							...entry.capabilities.language.endpoints.responses,
+							videoUnderstanding: false,
+							audioUnderstanding: false
+						}
+					}
+				}
+			}
+		};
+	}
 	return isUnlistedReasoningModelId(modelId) ? unknownReasoningModelEntry : unknownModelEntry;
 }
 function getOpenAIImageModelEntry(modelId) {
@@ -2686,7 +3325,7 @@ function createOpenAIProviderStreamError(frame) {
 	const streamError = parseStreamError(frame);
 	if (streamError == null) return;
 	const statusCode = getStatusCode(streamError);
-	return (0,dist/* createProviderStreamError */.iH)({
+	return (0,utils_iWInHWVk.Lt)({
 		message: streamError.message,
 		type: streamError.type ?? void 0,
 		code: streamError.code ?? void 0,
@@ -2758,7 +3397,7 @@ async function raceWithTimeout(promise, timeoutMs) {
 }
 function createOpenAIStreamError({ frame, url, requestBodyValues, responseHeaders }) {
 	const streamError = createOpenAIProviderStreamError(frame);
-	return new provider_dist/* APICallError */.hL({
+	return new dist/* APICallError */.hL({
 		message: streamError?.message ?? "OpenAI stream failed before any output was generated",
 		url,
 		requestBodyValues,
@@ -2770,18 +3409,19 @@ function createOpenAIStreamError({ frame, url, requestBodyValues, responseHeader
 	});
 }
 function parseStreamError(frame) {
-	const value = asRecord$1(frame);
-	if (value == null) return;
-	if (value.type === "response.failed") {
-		const responseError = asRecord$1(asRecord$1(value.response)?.error);
+	if (!(0,utils_iWInHWVk.$)(frame)) return;
+	if (frame.type === "response.failed") {
+		const response = (0,utils_iWInHWVk.$)(frame.response) ? frame.response : void 0;
+		const responseError = (0,utils_iWInHWVk.$)(response?.error) ? response.error : void 0;
 		return typeof responseError?.message === "string" ? {
 			message: responseError.message,
 			code: getStringOrNumber(responseError.code),
 			type: "response.failed"
 		} : void 0;
 	}
-	const error = asRecord$1(value.error) ?? value;
-	return typeof error.message === "string" && (asRecord$1(value.error) != null || typeof error.type === "string" || "code" in error || "param" in error) ? {
+	const nestedError = (0,utils_iWInHWVk.$)(frame.error) ? frame.error : void 0;
+	const error = nestedError ?? frame;
+	return typeof error.message === "string" && (nestedError != null || typeof error.type === "string" || "code" in error || "param" in error) ? {
 		message: error.message,
 		code: getStringOrNumber(error.code),
 		type: typeof error.type === "string" ? error.type : void 0
@@ -2804,9 +3444,6 @@ function getStatusCode(error) {
 	if (discriminator.includes("timeout")) return 504;
 	return 500;
 }
-function asRecord$1(value) {
-	return typeof value === "object" && value != null ? value : void 0;
-}
 function getStringOrNumber(value) {
 	return typeof value === "string" || typeof value === "number" ? value : void 0;
 }
@@ -2825,6 +3462,73 @@ function isRetryableStreamError(error, statusCode) {
 	return isRetryableStatusCode(statusCode);
 }
 //#endregion
+//#region src/remove-unsupported-prompt-cache-breakpoints.ts
+/**
+* Returns the prompt without prompt cache breakpoints when the model does not
+* support them, and adds a warning when it removed one. A model without
+* support rejects a request that contains a breakpoint.
+*
+* The prompt is returned as is when support is `true`, conditional, or
+* `'unknown'`.
+*/
+function removeUnsupportedPromptCacheBreakpoints({ prompt, providerOptionsNames, support, warnings }) {
+	if (support !== false) return prompt;
+	let removed = false;
+	function withoutBreakpoint(value) {
+		const { providerOptions } = value;
+		const optionsWithoutBreakpoint = {};
+		for (const name of providerOptionsNames) {
+			const options = providerOptions?.[name];
+			if (options?.promptCacheBreakpoint == null) continue;
+			const { promptCacheBreakpoint: _promptCacheBreakpoint, ...rest } = options;
+			optionsWithoutBreakpoint[name] = rest;
+		}
+		if (Object.keys(optionsWithoutBreakpoint).length === 0) return value;
+		removed = true;
+		return {
+			...value,
+			providerOptions: {
+				...providerOptions,
+				...optionsWithoutBreakpoint
+			}
+		};
+	}
+	function withoutToolResultBreakpoints(part) {
+		const { output } = part;
+		return {
+			...withoutBreakpoint(part),
+			output: output.type === "content" ? {
+				...output,
+				value: output.value.map(withoutBreakpoint)
+			} : withoutBreakpoint(output)
+		};
+	}
+	const promptWithoutBreakpoints = prompt.map((message) => {
+		switch (message.role) {
+			case "system": return withoutBreakpoint(message);
+			case "user": return {
+				...withoutBreakpoint(message),
+				content: message.content.map(withoutBreakpoint)
+			};
+			case "assistant": return {
+				...withoutBreakpoint(message),
+				content: message.content.map((part) => part.type === "tool-result" ? withoutToolResultBreakpoints(part) : withoutBreakpoint(part))
+			};
+			case "tool": return {
+				...withoutBreakpoint(message),
+				content: message.content.map((part) => part.type === "tool-result" ? withoutToolResultBreakpoints(part) : withoutBreakpoint(part))
+			};
+		}
+	});
+	if (!removed) return prompt;
+	warnings.push({
+		type: "unsupported",
+		feature: "promptCacheBreakpoint",
+		details: "This model does not support prompt cache breakpoints, so they were not sent."
+	});
+	return promptWithoutBreakpoints;
+}
+//#endregion
 //#region src/resolve-openai-reasoning-effort.ts
 const allOpenAIReasoningEfforts = [
 	"none",
@@ -2837,7 +3541,7 @@ const allOpenAIReasoningEfforts = [
 ];
 /** Resolve portable reasoning against the efforts declared by the catalog. */
 function resolveOpenAIReasoningEffort({ providerReasoningEffort, reasoning, supportedReasoningEfforts, warnings }) {
-	return (0,dist/* mapReasoningToProviderEffort */.jv)({
+	return (0,utils_iWInHWVk.q)({
 		reasoning,
 		providerOptionsEffort: providerReasoningEffort,
 		effortMap: Object.fromEntries((supportedReasoningEfforts ?? allOpenAIReasoningEfforts).map((effort) => [effort, effort])),
@@ -2847,7 +3551,7 @@ function resolveOpenAIReasoningEffort({ providerReasoningEffort, reasoning, supp
 //#endregion
 //#region src/chat/convert-openai-chat-usage.ts
 function convertOpenAIChatUsage(usage) {
-	if (usage == null) return (0,dist/* createNullLanguageModelUsage */.EK)();
+	if (usage == null) return (0,utils_iWInHWVk.Vt)();
 	const promptTokens = usage.prompt_tokens ?? 0;
 	const completionTokens = usage.completion_tokens ?? 0;
 	const cachedTokens = usage.prompt_tokens_details?.cached_tokens ?? 0;
@@ -2870,14 +3574,14 @@ function convertOpenAIChatUsage(usage) {
 }
 //#endregion
 //#region src/chat/openai-chat-language-model-options.ts
-const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
+const openaiLanguageModelChatOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* Modify the likelihood of specified tokens appearing in the completion.
 	*
 	* Accepts a JSON object that maps tokens (specified by their token ID in
 	* the GPT tokenizer) to an associated bias value from -100 to 100.
 	*/
-	logitBias: classic_schemas/* record */.g1P(number(), classic_schemas/* number */.aig()).optional(),
+	logitBias: schemas/* record */.g1P(number(), schemas/* number */.aig()).optional(),
 	/**
 	* Return the log probabilities of the tokens.
 	*
@@ -2887,20 +3591,20 @@ const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist
 	* Setting to a number will return the log probabilities of the top n
 	* tokens that were generated.
 	*/
-	logprobs: classic_schemas/* union */.KCZ([classic_schemas/* boolean */.zMY(), classic_schemas/* number */.aig()]).optional(),
+	logprobs: schemas/* union */.KCZ([schemas/* boolean */.zMY(), schemas/* number */.aig()]).optional(),
 	/**
 	* Whether to enable parallel function calling during tool use. Default to true.
 	*/
-	parallelToolCalls: classic_schemas/* boolean */.zMY().optional(),
+	parallelToolCalls: schemas/* boolean */.zMY().optional(),
 	/**
 	* A unique identifier representing your end-user, which can help OpenAI to
 	* monitor and detect abuse.
 	*/
-	user: classic_schemas/* string */.YjP().optional(),
+	user: schemas/* string */.YjP().optional(),
 	/**
 	* Reasoning effort for reasoning models. Defaults to `medium`.
 	*/
-	reasoningEffort: classic_schemas/* enum */.k5n([
+	reasoningEffort: schemas/* enum */.k5n([
 		"none",
 		"minimal",
 		"low",
@@ -2912,19 +3616,19 @@ const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist
 	/**
 	* Maximum number of completion tokens to generate. Useful for reasoning models.
 	*/
-	maxCompletionTokens: classic_schemas/* number */.aig().optional(),
+	maxCompletionTokens: schemas/* number */.aig().optional(),
 	/**
 	* Whether to enable persistence in responses API.
 	*/
-	store: classic_schemas/* boolean */.zMY().optional(),
+	store: schemas/* boolean */.zMY().optional(),
 	/**
 	* Metadata to associate with the request.
 	*/
-	metadata: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP().max(64), classic_schemas/* string */.YjP().max(512)).optional(),
+	metadata: schemas/* record */.g1P(schemas/* string */.YjP().max(64), schemas/* string */.YjP().max(512)).optional(),
 	/**
 	* Parameters for prediction mode.
 	*/
-	prediction: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* any */.bzn()).optional(),
+	prediction: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* any */.bzn()).optional(),
 	/**
 	* Service tier for the request.
 	* - 'auto': Default service tier. The request will be processed with the service tier configured in the
@@ -2937,7 +3641,7 @@ const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist
 	*
 	* @default 'auto'
 	*/
-	serviceTier: classic_schemas/* enum */.k5n([
+	serviceTier: schemas/* enum */.k5n([
 		"auto",
 		"flex",
 		"priority",
@@ -2950,12 +3654,12 @@ const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist
 	*
 	* @default true
 	*/
-	strictJsonSchema: classic_schemas/* boolean */.zMY().optional(),
+	strictJsonSchema: schemas/* boolean */.zMY().optional(),
 	/**
 	* Controls the verbosity of the model's responses.
 	* Lower values will result in more concise responses, while higher values will result in more verbose responses.
 	*/
-	textVerbosity: classic_schemas/* enum */.k5n([
+	textVerbosity: schemas/* enum */.k5n([
 		"low",
 		"medium",
 		"high"
@@ -2964,15 +3668,15 @@ const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist
 	* A cache key for prompt caching. Allows manual control over prompt caching behavior.
 	* Useful for improving cache hit rates and working around automatic caching issues.
 	*/
-	promptCacheKey: classic_schemas/* string */.YjP().optional(),
+	promptCacheKey: schemas/* string */.YjP().optional(),
 	/**
 	* Prompt cache behavior for GPT-5.6 and later models.
 	* `mode` controls whether OpenAI also places an implicit breakpoint.
 	* `ttl` sets the minimum cache lifetime and currently only supports 30 minutes.
 	*/
-	promptCacheOptions: classic_schemas/* object */.Ikc({
-		mode: classic_schemas/* enum */.k5n(["implicit", "explicit"]).optional(),
-		ttl: classic_schemas/* literal */.euz("30m").optional()
+	promptCacheOptions: schemas/* object */.Ikc({
+		mode: schemas/* enum */.k5n(["implicit", "explicit"]).optional(),
+		ttl: schemas/* literal */.euz("30m").optional()
 	}).optional(),
 	/**
 	* The retention policy for the prompt cache.
@@ -2984,7 +3688,7 @@ const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist
 	*
 	* @default 'in_memory'
 	*/
-	promptCacheRetention: classic_schemas/* enum */.k5n(["in_memory", "24h"]).optional(),
+	promptCacheRetention: schemas/* enum */.k5n(["in_memory", "24h"]).optional(),
 	/**
 	* A stable identifier used to help detect users of your application
 	* that may be violating OpenAI's usage policies. The IDs should be a
@@ -2992,7 +3696,7 @@ const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist
 	* username or email address, in order to avoid sending us any identifying
 	* information.
 	*/
-	safetyIdentifier: classic_schemas/* string */.YjP().optional(),
+	safetyIdentifier: schemas/* string */.YjP().optional(),
 	/**
 	* Override the system message mode for this model.
 	* - 'system': Use the 'system' role for system messages (default for most models)
@@ -3001,7 +3705,7 @@ const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist
 	*
 	* If not specified, the mode is automatically determined based on the model.
 	*/
-	systemMessageMode: classic_schemas/* enum */.k5n([
+	systemMessageMode: schemas/* enum */.k5n([
 		"system",
 		"developer",
 		"remove"
@@ -3015,31 +3719,36 @@ const openaiLanguageModelChatOptions = (0,dist/* lazySchema */.ID)(() => (0,dist
 	* When enabled, the SDK applies reasoning-model parameter compatibility rules
 	* and defaults `systemMessageMode` to `developer` unless overridden.
 	*/
-	forceReasoning: classic_schemas/* boolean */.zMY().optional()
+	forceReasoning: schemas/* boolean */.zMY().optional()
 })));
-const openaiChatMessageProviderOptions = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ 
+const openaiChatMessageProviderOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ 
 /** The participant name on a system, developer, user, or assistant message. */
-name: classic_schemas/* string */.YjP().optional() })));
+name: schemas/* string */.YjP().optional() })));
 //#endregion
 //#region src/chat/convert-to-openai-chat-messages.ts
 function serializeToolCallArguments$1(input) {
 	if (typeof input === "string") try {
-		const parsed = (0,dist/* secureJsonParse */.ZA)(input);
+		const parsed = (0,utils_iWInHWVk.H)(input);
 		if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return "{}";
 		return input;
 	} catch {
 		return "{}";
 	}
-	return (0,dist/* stringifyWithBigIntAndCycles */.f3)(typeof input === "object" && input !== null && !Array.isArray(input) ? input : {});
+	return (0,utils_iWInHWVk.t)(typeof input === "object" && input !== null && !Array.isArray(input) ? input : {});
 }
-function getPromptCacheBreakpoint$1(providerOptions) {
-	return providerOptions?.openai?.promptCacheBreakpoint;
+function getProviderOption(providerOptions, namespaces, key) {
+	let value;
+	for (const namespace of namespaces) value = providerOptions?.[namespace]?.[key] ?? value;
+	return value;
 }
-async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system" }) {
+function getPromptCacheBreakpoint$1(providerOptions, namespaces) {
+	return getProviderOption(providerOptions, namespaces, "promptCacheBreakpoint");
+}
+async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system", providerOptionsNames = ["openai"] }) {
 	const messages = [];
 	const warnings = [];
 	for (const { role, content, providerOptions } of prompt) {
-		const name = (await (0,dist/* parseProviderOptions */.xI)({
+		const name = (await (0,validate_v5KA7GSt.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiChatMessageProviderOptions
@@ -3048,7 +3757,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 			case "system":
 				switch (systemMessageMode) {
 					case "system": {
-						const promptCacheBreakpoint = getPromptCacheBreakpoint$1(providerOptions);
+						const promptCacheBreakpoint = getPromptCacheBreakpoint$1(providerOptions, providerOptionsNames);
 						messages.push({
 							role: "system",
 							...name != null && { name },
@@ -3061,7 +3770,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 						break;
 					}
 					case "developer": {
-						const promptCacheBreakpoint = getPromptCacheBreakpoint$1(providerOptions);
+						const promptCacheBreakpoint = getPromptCacheBreakpoint$1(providerOptions, providerOptionsNames);
 						messages.push({
 							role: "developer",
 							...name != null && { name },
@@ -3083,7 +3792,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 				}
 				break;
 			case "user":
-				if (content.length === 1 && content[0].type === "text" && getPromptCacheBreakpoint$1(content[0].providerOptions) == null) {
+				if (content.length === 1 && content[0].type === "text" && getPromptCacheBreakpoint$1(content[0].providerOptions, providerOptionsNames) == null) {
 					messages.push({
 						role: "user",
 						content: content[0].text,
@@ -3097,7 +3806,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 					content: content.map((part, index) => {
 						switch (part.type) {
 							case "text": {
-								const promptCacheBreakpoint = getPromptCacheBreakpoint$1(part.providerOptions);
+								const promptCacheBreakpoint = getPromptCacheBreakpoint$1(part.providerOptions, providerOptionsNames);
 								return {
 									type: "text",
 									text: part.text,
@@ -3105,36 +3814,36 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 								};
 							}
 							case "file": {
-								const promptCacheBreakpoint = getPromptCacheBreakpoint$1(part.providerOptions);
+								const promptCacheBreakpoint = getPromptCacheBreakpoint$1(part.providerOptions, providerOptionsNames);
 								switch (part.data.type) {
 									case "reference": return {
 										type: "file",
-										file: { file_id: (0,dist/* resolveProviderReference */.p5)({
+										file: { file_id: (0,utils_iWInHWVk.D)({
 											reference: part.data.reference,
 											provider: "openai"
 										}) },
 										...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 									};
-									case "text": throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "text file parts" });
+									case "text": throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "text file parts" });
 									case "url":
 									case "data": {
-										const topLevel = (0,dist/* getTopLevelMediaType */.yu)(part.mediaType);
+										const topLevel = (0,utils_iWInHWVk.Et)(part.mediaType);
 										if (topLevel === "image") return {
 											type: "image_url",
 											image_url: {
-												url: part.data.type === "url" ? part.data.url.toString() : `data:${(0,dist/* resolveFullMediaType */.SL)({ part })};base64,${(0,dist/* convertToBase64 */.ej)(part.data.data)}`,
-												detail: part.providerOptions?.openai?.imageDetail
+												url: part.data.type === "url" ? part.data.url.toString() : `data:${(0,utils_iWInHWVk.O)({ part })};base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}`,
+												detail: getProviderOption(part.providerOptions, providerOptionsNames, "imageDetail")
 											},
 											...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 										};
 										else if (topLevel === "audio") {
-											if (part.data.type === "url") throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "audio file parts with URLs" });
-											const fullMediaType = (0,dist/* resolveFullMediaType */.SL)({ part });
+											if (part.data.type === "url") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "audio file parts with URLs" });
+											const fullMediaType = (0,utils_iWInHWVk.O)({ part });
 											switch (fullMediaType) {
 												case "audio/wav": return {
 													type: "input_audio",
 													input_audio: {
-														data: (0,dist/* convertToBase64 */.ej)(part.data.data),
+														data: (0,utils_iWInHWVk.Jt)(part.data.data),
 														format: "wav"
 													},
 													...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
@@ -3143,23 +3852,23 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 												case "audio/mpeg": return {
 													type: "input_audio",
 													input_audio: {
-														data: (0,dist/* convertToBase64 */.ej)(part.data.data),
+														data: (0,utils_iWInHWVk.Jt)(part.data.data),
 														format: "mp3"
 													},
 													...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 												};
-												default: throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `audio content parts with media type ${fullMediaType}` });
+												default: throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `audio content parts with media type ${fullMediaType}` });
 											}
 										}
 										{
-											const fullMediaType = (0,dist/* resolveFullMediaType */.SL)({ part });
-											if (fullMediaType !== "application/pdf") throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `file part media type ${fullMediaType}` });
-											if (part.data.type === "url") throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "PDF file parts with URLs" });
+											const fullMediaType = (0,utils_iWInHWVk.O)({ part });
+											if (fullMediaType !== "application/pdf") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `file part media type ${fullMediaType}` });
+											if (part.data.type === "url") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "PDF file parts with URLs" });
 											return {
 												type: "file",
 												file: {
 													filename: part.filename ?? `part-${index}.pdf`,
-													file_data: `data:application/pdf;base64,${(0,dist/* convertToBase64 */.ej)(part.data.data)}`
+													file_data: `data:application/pdf;base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}`
 												},
 												...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 											};
@@ -3178,7 +3887,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 				const toolCalls = [];
 				for (const part of content) switch (part.type) {
 					case "text": {
-						const promptCacheBreakpoint = getPromptCacheBreakpoint$1(part.providerOptions);
+						const promptCacheBreakpoint = getPromptCacheBreakpoint$1(part.providerOptions, providerOptionsNames);
 						text += part.text;
 						textParts.push({
 							type: "text",
@@ -3213,7 +3922,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 				for (const toolResponse of content) {
 					if (toolResponse.type === "tool-approval-response") continue;
 					const output = toolResponse.output;
-					const promptCacheBreakpoint = (output.type === "content" ? output.value.map((part) => getPromptCacheBreakpoint$1(part.providerOptions)).find((breakpoint) => breakpoint != null) : getPromptCacheBreakpoint$1(output.providerOptions)) ?? getPromptCacheBreakpoint$1(toolResponse.providerOptions);
+					const promptCacheBreakpoint = (output.type === "content" ? output.value.map((part) => getPromptCacheBreakpoint$1(part.providerOptions, providerOptionsNames)).find((breakpoint) => breakpoint != null) : getPromptCacheBreakpoint$1(output.providerOptions, providerOptionsNames)) ?? getPromptCacheBreakpoint$1(toolResponse.providerOptions, providerOptionsNames);
 					let contentValue;
 					switch (output.type) {
 						case "text":
@@ -3221,13 +3930,13 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 							break;
 						case "error-text":
 						case "error-json":
-							contentValue = (0,dist/* stringifyWithBigIntAndCycles */.f3)({ error: output.value });
+							contentValue = (0,utils_iWInHWVk.t)({ error: output.value });
 							break;
 						case "execution-denied":
 							contentValue = output.reason ?? "Tool call execution denied.";
 							break;
 						case "content":
-						case "json": contentValue = (0,dist/* stringifyWithBigIntAndCycles */.f3)(output.value);
+						case "json": contentValue = (0,utils_iWInHWVk.t)(output.value);
 					}
 					messages.push({
 						role: "tool",
@@ -3251,7 +3960,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 //#endregion
 //#region src/chat/get-response-metadata.ts
 function getResponseMetadata$1({ id, model, created }) {
-	return (0,dist/* createLanguageModelResponseMetadata */.qX)({
+	return (0,utils_iWInHWVk.Ht)({
 		id,
 		model,
 		created: created || void 0
@@ -3271,131 +3980,131 @@ function mapOpenAIFinishReason$1({ finishReason, hasRefusal = false }) {
 }
 //#endregion
 //#region src/chat/openai-chat-api.ts
-const openaiChatResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP().nullish(),
-	created: classic_schemas/* number */.aig().nullish(),
-	model: classic_schemas/* string */.YjP().nullish(),
-	choices: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		message: classic_schemas/* object */.Ikc({
-			role: classic_schemas/* literal */.euz("assistant").nullish(),
-			content: classic_schemas/* string */.YjP().nullish(),
-			refusal: classic_schemas/* string */.YjP().nullish(),
-			audio: classic_schemas/* object */.Ikc({ transcript: classic_schemas/* string */.YjP().nullish() }).nullish(),
-			tool_calls: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				id: classic_schemas/* string */.YjP().nullish(),
-				type: classic_schemas/* literal */.euz("function"),
-				function: classic_schemas/* object */.Ikc({
-					name: classic_schemas/* string */.YjP(),
-					arguments: classic_schemas/* string */.YjP()
+const openaiChatResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	id: schemas/* string */.YjP().nullish(),
+	created: schemas/* number */.aig().nullish(),
+	model: schemas/* string */.YjP().nullish(),
+	choices: schemas/* array */.YOg(schemas/* object */.Ikc({
+		message: schemas/* object */.Ikc({
+			role: schemas/* literal */.euz("assistant").nullish(),
+			content: schemas/* string */.YjP().nullish(),
+			refusal: schemas/* string */.YjP().nullish(),
+			audio: schemas/* object */.Ikc({ transcript: schemas/* string */.YjP().nullish() }).nullish(),
+			tool_calls: schemas/* array */.YOg(schemas/* object */.Ikc({
+				id: schemas/* string */.YjP().nullish(),
+				type: schemas/* literal */.euz("function"),
+				function: schemas/* object */.Ikc({
+					name: schemas/* string */.YjP(),
+					arguments: schemas/* string */.YjP()
 				})
 			})).nullish(),
-			annotations: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("url_citation"),
-				url_citation: classic_schemas/* object */.Ikc({
-					start_index: classic_schemas/* number */.aig(),
-					end_index: classic_schemas/* number */.aig(),
-					url: classic_schemas/* string */.YjP(),
-					title: classic_schemas/* string */.YjP()
+			annotations: schemas/* array */.YOg(schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("url_citation"),
+				url_citation: schemas/* object */.Ikc({
+					start_index: schemas/* number */.aig(),
+					end_index: schemas/* number */.aig(),
+					url: schemas/* string */.YjP(),
+					title: schemas/* string */.YjP()
 				})
 			})).nullish()
 		}),
-		index: classic_schemas/* number */.aig(),
-		logprobs: classic_schemas/* object */.Ikc({
-			content: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				token: classic_schemas/* string */.YjP(),
-				logprob: classic_schemas/* number */.aig(),
-				top_logprobs: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-					token: classic_schemas/* string */.YjP(),
-					logprob: classic_schemas/* number */.aig()
+		index: schemas/* number */.aig(),
+		logprobs: schemas/* object */.Ikc({
+			content: schemas/* array */.YOg(schemas/* object */.Ikc({
+				token: schemas/* string */.YjP(),
+				logprob: schemas/* number */.aig(),
+				top_logprobs: schemas/* array */.YOg(schemas/* object */.Ikc({
+					token: schemas/* string */.YjP(),
+					logprob: schemas/* number */.aig()
 				}))
 			})).nullish(),
-			refusal: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				token: classic_schemas/* string */.YjP(),
-				logprob: classic_schemas/* number */.aig(),
-				top_logprobs: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-					token: classic_schemas/* string */.YjP(),
-					logprob: classic_schemas/* number */.aig()
+			refusal: schemas/* array */.YOg(schemas/* object */.Ikc({
+				token: schemas/* string */.YjP(),
+				logprob: schemas/* number */.aig(),
+				top_logprobs: schemas/* array */.YOg(schemas/* object */.Ikc({
+					token: schemas/* string */.YjP(),
+					logprob: schemas/* number */.aig()
 				}))
 			})).nullish()
 		}).nullish(),
-		finish_reason: classic_schemas/* string */.YjP().nullish()
+		finish_reason: schemas/* string */.YjP().nullish()
 	})),
-	usage: classic_schemas/* object */.Ikc({
-		prompt_tokens: classic_schemas/* number */.aig().nullish(),
-		completion_tokens: classic_schemas/* number */.aig().nullish(),
-		total_tokens: classic_schemas/* number */.aig().nullish(),
-		prompt_tokens_details: classic_schemas/* object */.Ikc({
-			cached_tokens: classic_schemas/* number */.aig().nullish(),
-			cache_write_tokens: classic_schemas/* number */.aig().nullish()
+	usage: schemas/* object */.Ikc({
+		prompt_tokens: schemas/* number */.aig().nullish(),
+		completion_tokens: schemas/* number */.aig().nullish(),
+		total_tokens: schemas/* number */.aig().nullish(),
+		prompt_tokens_details: schemas/* object */.Ikc({
+			cached_tokens: schemas/* number */.aig().nullish(),
+			cache_write_tokens: schemas/* number */.aig().nullish()
 		}).nullish(),
-		completion_tokens_details: classic_schemas/* object */.Ikc({
-			reasoning_tokens: classic_schemas/* number */.aig().nullish(),
-			accepted_prediction_tokens: classic_schemas/* number */.aig().nullish(),
-			rejected_prediction_tokens: classic_schemas/* number */.aig().nullish()
+		completion_tokens_details: schemas/* object */.Ikc({
+			reasoning_tokens: schemas/* number */.aig().nullish(),
+			accepted_prediction_tokens: schemas/* number */.aig().nullish(),
+			rejected_prediction_tokens: schemas/* number */.aig().nullish()
 		}).nullish()
 	}).nullish()
 })));
-const openaiChatChunkSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* union */.KCZ([classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP().nullish(),
-	created: classic_schemas/* number */.aig().nullish(),
-	model: classic_schemas/* string */.YjP().nullish(),
-	choices: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		delta: classic_schemas/* object */.Ikc({
-			role: classic_schemas/* enum */.k5n(["assistant"]).nullish(),
-			content: classic_schemas/* string */.YjP().nullish(),
-			refusal: classic_schemas/* string */.YjP().nullish(),
-			tool_calls: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				index: classic_schemas/* number */.aig(),
-				id: classic_schemas/* string */.YjP().nullish(),
-				type: classic_schemas/* literal */.euz("function").nullish(),
-				function: classic_schemas/* object */.Ikc({
-					name: classic_schemas/* string */.YjP().nullish(),
-					arguments: classic_schemas/* string */.YjP().nullish()
+const openaiChatChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* union */.KCZ([schemas/* object */.Ikc({
+	id: schemas/* string */.YjP().nullish(),
+	created: schemas/* number */.aig().nullish(),
+	model: schemas/* string */.YjP().nullish(),
+	choices: schemas/* array */.YOg(schemas/* object */.Ikc({
+		delta: schemas/* object */.Ikc({
+			role: schemas/* enum */.k5n(["assistant"]).nullish(),
+			content: schemas/* string */.YjP().nullish(),
+			refusal: schemas/* string */.YjP().nullish(),
+			tool_calls: schemas/* array */.YOg(schemas/* object */.Ikc({
+				index: schemas/* number */.aig(),
+				id: schemas/* string */.YjP().nullish(),
+				type: schemas/* literal */.euz("function").nullish(),
+				function: schemas/* object */.Ikc({
+					name: schemas/* string */.YjP().nullish(),
+					arguments: schemas/* string */.YjP().nullish()
 				})
 			})).nullish(),
-			annotations: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("url_citation"),
-				url_citation: classic_schemas/* object */.Ikc({
-					start_index: classic_schemas/* number */.aig(),
-					end_index: classic_schemas/* number */.aig(),
-					url: classic_schemas/* string */.YjP(),
-					title: classic_schemas/* string */.YjP()
+			annotations: schemas/* array */.YOg(schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("url_citation"),
+				url_citation: schemas/* object */.Ikc({
+					start_index: schemas/* number */.aig(),
+					end_index: schemas/* number */.aig(),
+					url: schemas/* string */.YjP(),
+					title: schemas/* string */.YjP()
 				})
 			})).nullish()
 		}).nullish(),
-		logprobs: classic_schemas/* object */.Ikc({
-			content: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				token: classic_schemas/* string */.YjP(),
-				logprob: classic_schemas/* number */.aig(),
-				top_logprobs: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-					token: classic_schemas/* string */.YjP(),
-					logprob: classic_schemas/* number */.aig()
+		logprobs: schemas/* object */.Ikc({
+			content: schemas/* array */.YOg(schemas/* object */.Ikc({
+				token: schemas/* string */.YjP(),
+				logprob: schemas/* number */.aig(),
+				top_logprobs: schemas/* array */.YOg(schemas/* object */.Ikc({
+					token: schemas/* string */.YjP(),
+					logprob: schemas/* number */.aig()
 				}))
 			})).nullish(),
-			refusal: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				token: classic_schemas/* string */.YjP(),
-				logprob: classic_schemas/* number */.aig(),
-				top_logprobs: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-					token: classic_schemas/* string */.YjP(),
-					logprob: classic_schemas/* number */.aig()
+			refusal: schemas/* array */.YOg(schemas/* object */.Ikc({
+				token: schemas/* string */.YjP(),
+				logprob: schemas/* number */.aig(),
+				top_logprobs: schemas/* array */.YOg(schemas/* object */.Ikc({
+					token: schemas/* string */.YjP(),
+					logprob: schemas/* number */.aig()
 				}))
 			})).nullish()
 		}).nullish(),
-		finish_reason: classic_schemas/* string */.YjP().nullish(),
-		index: classic_schemas/* number */.aig()
+		finish_reason: schemas/* string */.YjP().nullish(),
+		index: schemas/* number */.aig()
 	})),
-	usage: classic_schemas/* object */.Ikc({
-		prompt_tokens: classic_schemas/* number */.aig().nullish(),
-		completion_tokens: classic_schemas/* number */.aig().nullish(),
-		total_tokens: classic_schemas/* number */.aig().nullish(),
-		prompt_tokens_details: classic_schemas/* object */.Ikc({
-			cached_tokens: classic_schemas/* number */.aig().nullish(),
-			cache_write_tokens: classic_schemas/* number */.aig().nullish()
+	usage: schemas/* object */.Ikc({
+		prompt_tokens: schemas/* number */.aig().nullish(),
+		completion_tokens: schemas/* number */.aig().nullish(),
+		total_tokens: schemas/* number */.aig().nullish(),
+		prompt_tokens_details: schemas/* object */.Ikc({
+			cached_tokens: schemas/* number */.aig().nullish(),
+			cache_write_tokens: schemas/* number */.aig().nullish()
 		}).nullish(),
-		completion_tokens_details: classic_schemas/* object */.Ikc({
-			reasoning_tokens: classic_schemas/* number */.aig().nullish(),
-			accepted_prediction_tokens: classic_schemas/* number */.aig().nullish(),
-			rejected_prediction_tokens: classic_schemas/* number */.aig().nullish()
+		completion_tokens_details: schemas/* object */.Ikc({
+			reasoning_tokens: schemas/* number */.aig().nullish(),
+			accepted_prediction_tokens: schemas/* number */.aig().nullish(),
+			rejected_prediction_tokens: schemas/* number */.aig().nullish()
 		}).nullish()
 	}).nullish()
 }), openaiErrorDataSchema()])));
@@ -3438,7 +4147,7 @@ function normalizeOpenAIJsonSchema(schema) {
 	function normalizeSchema(schema, isRoot = false) {
 		const propertyNames = schema.propertyNames;
 		if (propertyNames != null) {
-			if (typeof propertyNames === "boolean" || propertyNames.type != null && propertyNames.type !== "string") throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "JSON Schema propertyNames that does not use a string schema" });
+			if (typeof propertyNames === "boolean" || propertyNames.type != null && propertyNames.type !== "string") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "JSON Schema propertyNames that does not use a string schema" });
 			removedPropertyNames = true;
 		}
 		const normalizedSchema = { ...schema };
@@ -3584,14 +4293,14 @@ function prepareChatTools({ tools, toolChoice }) {
 			},
 			toolWarnings
 		};
-		default: throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `tool choice type: ${type}` });
+		default: throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `tool choice type: ${type}` });
 	}
 }
 //#endregion
 //#region src/chat/openai-chat-language-model.ts
 var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,dist/* serializeModelOptions */.Qf)({
+		return (0,utils_iWInHWVk.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -3611,7 +4320,7 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 	async getArgs({ prompt, maxOutputTokens, temperature, topP, topK, frequencyPenalty, presencePenalty, stopSequences, responseFormat, seed, tools, toolChoice, reasoning, providerOptions }) {
 		const warnings = [];
 		const providerOptionsNames = this.config.provider.includes("azure") ? ["openai", "azure"] : ["openai"];
-		const openaiOptions = (await (0,dist/* resolveProviderOptions */.Wo)({
+		const openaiOptions = (await (0,validate_v5KA7GSt.t)({
 			providerOptions,
 			namespaces: providerOptionsNames,
 			resolution: "merge",
@@ -3619,7 +4328,8 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 		})).options ?? {};
 		const { capabilities: { language: modelCapabilities }, requestConfig: { language: modelRequestConfig } } = getOpenAILanguageModelEntry(this.modelId);
 		const requiresNoReasoningEffort = !modelCapabilities.endpoints.chat.functionToolsWithReasoning && openaiOptions.reasoningEffort == null && (tools?.some((tool) => tool.type === "function") ?? false);
-		if (requiresNoReasoningEffort && (0,dist/* isCustomReasoning */.g6)(reasoning) && reasoning !== "none") warnings.push({
+		if (requiresNoReasoningEffort && modelCapabilities.reasoning.efforts?.includes("none") === false) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `function tools with ${this.modelId} in the Chat Completions API; use the Responses API instead` });
+		if (requiresNoReasoningEffort && (0,utils_iWInHWVk.G)(reasoning) && reasoning !== "none") warnings.push({
 			type: "compatibility",
 			feature: "reasoning",
 			details: `${this.modelId} does not support function tools with reasoning in the Chat Completions API. reasoning effort set to "none". Use the Responses API to combine reasoning with function tools.`
@@ -3641,8 +4351,14 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 			details: "reasoningSummary is only supported by the Responses API, not the Chat Completions API"
 		});
 		const { messages, warnings: messageWarnings } = await convertToOpenAIChatMessages({
-			prompt,
-			systemMessageMode: openaiOptions.systemMessageMode ?? (isReasoningModel ? "developer" : modelRequestConfig.systemMessageMode)
+			prompt: removeUnsupportedPromptCacheBreakpoints({
+				prompt,
+				providerOptionsNames,
+				support: modelCapabilities.promptCache.breakpoints,
+				warnings
+			}),
+			systemMessageMode: openaiOptions.systemMessageMode ?? (isReasoningModel ? "developer" : modelRequestConfig.systemMessageMode),
+			providerOptionsNames
 		});
 		warnings.push(...messageWarnings);
 		const strictJsonSchema = openaiOptions.strictJsonSchema ?? true;
@@ -3797,17 +4513,17 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 			path: "/chat/completions",
 			modelId: this.config.requestModelId ?? this.modelId
 		});
-		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,dist/* postJsonToApi */.GU)({
+		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
 			url,
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
 			body,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiChatResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiChatResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
 		const choice = response.choices[0];
-		if (choice == null) throw new provider_dist/* InvalidResponseDataError */.xn({
+		if (choice == null) throw new dist/* InvalidResponseDataError */.xn({
 			data: rawResponse,
 			message: "Response did not contain any choices."
 		});
@@ -3825,14 +4541,14 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 		});
 		for (const toolCall of choice.message.tool_calls ?? []) content.push({
 			type: "tool-call",
-			toolCallId: toolCall.id || (0,dist/* generateId */.$C)(),
+			toolCallId: toolCall.id || (0,utils_iWInHWVk.ct)(),
 			toolName: toolCall.function.name,
 			input: toolCall.function.arguments
 		});
 		for (const annotation of choice.message.annotations ?? []) content.push({
 			type: "source",
 			sourceType: "url",
-			id: (0,dist/* generateId */.$C)(),
+			id: (0,utils_iWInHWVk.ct)(),
 			url: annotation.url_citation.url,
 			title: annotation.url_citation.title
 		});
@@ -3877,12 +4593,12 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 			path: "/chat/completions",
 			modelId: this.config.requestModelId ?? this.modelId
 		});
-		const { responseHeaders, value: response } = await (0,dist/* postJsonToApi */.GU)({
+		const { responseHeaders, value: response } = await (0,utils_iWInHWVk.z)({
 			url,
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
 			body,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createEventSourceResponseHandler */.Ds)(openaiChatChunkSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.r)(openaiChatChunkSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -3910,8 +4626,8 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 		return {
 			stream: checkedResponse.pipeThrough(new TransformStream({
 				start(controller) {
-					toolCallTracker = new dist/* StreamingToolCallTracker */.HE(controller, {
-						generateId: dist/* generateId */.$C,
+					toolCallTracker = new utils_iWInHWVk.m(controller, {
+						generateId: utils_iWInHWVk.ct,
 						typeValidation: "if-present"
 					});
 					controller.enqueue({
@@ -4001,7 +4717,7 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 					if (delta.annotations != null) for (const annotation of delta.annotations) controller.enqueue({
 						type: "source",
 						sourceType: "url",
-						id: (0,dist/* generateId */.$C)(),
+						id: (0,utils_iWInHWVk.ct)(),
 						url: annotation.url_citation.url,
 						title: annotation.url_citation.title
 					});
@@ -4046,7 +4762,7 @@ function isOpenAIChatOutputChunk(chunk) {
 //#endregion
 //#region src/completion/convert-openai-completion-usage.ts
 function convertOpenAICompletionUsage(usage) {
-	if (usage == null) return (0,dist/* createNullLanguageModelUsage */.EK)();
+	if (usage == null) return (0,utils_iWInHWVk.Vt)();
 	const promptTokens = usage.prompt_tokens ?? 0;
 	const completionTokens = usage.completion_tokens ?? 0;
 	return {
@@ -4073,7 +4789,7 @@ function convertToOpenAICompletionPrompt({ prompt, user = "user", assistant = "a
 		prompt = prompt.slice(1);
 	}
 	for (const { role, content } of prompt) switch (role) {
-		case "system": throw new provider_dist/* InvalidPromptError */.M3({
+		case "system": throw new dist/* InvalidPromptError */.M3({
 			message: `Unexpected system message in prompt: ${content}`,
 			prompt
 		});
@@ -4090,13 +4806,13 @@ function convertToOpenAICompletionPrompt({ prompt, user = "user", assistant = "a
 			const assistantMessage = content.map((part) => {
 				switch (part.type) {
 					case "text": return part.text;
-					case "tool-call": throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "tool-call messages" });
+					case "tool-call": throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "tool-call messages" });
 				}
 			}).join("");
 			text += `${assistant}:\n${assistantMessage}\n\n`;
 			break;
 		}
-		case "tool": throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "tool messages" });
+		case "tool": throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "tool messages" });
 		default: throw new Error(`Unsupported role: ${role}`);
 	}
 	text += `${assistant}:\n`;
@@ -4119,52 +4835,52 @@ function mapOpenAIFinishReason(finishReason) {
 }
 //#endregion
 //#region src/completion/openai-completion-api.ts
-const openaiCompletionResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP().nullish(),
-	created: classic_schemas/* number */.aig().nullish(),
-	model: classic_schemas/* string */.YjP().nullish(),
-	choices: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		text: classic_schemas/* string */.YjP(),
-		finish_reason: classic_schemas/* string */.YjP(),
-		logprobs: classic_schemas/* object */.Ikc({
-			tokens: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-			token_logprobs: classic_schemas/* array */.YOg(classic_schemas/* number */.aig()),
-			top_logprobs: classic_schemas/* array */.YOg(classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* number */.aig())).nullish()
+const openaiCompletionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	id: schemas/* string */.YjP().nullish(),
+	created: schemas/* number */.aig().nullish(),
+	model: schemas/* string */.YjP().nullish(),
+	choices: schemas/* array */.YOg(schemas/* object */.Ikc({
+		text: schemas/* string */.YjP(),
+		finish_reason: schemas/* string */.YjP(),
+		logprobs: schemas/* object */.Ikc({
+			tokens: schemas/* array */.YOg(schemas/* string */.YjP()),
+			token_logprobs: schemas/* array */.YOg(schemas/* number */.aig()),
+			top_logprobs: schemas/* array */.YOg(schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* number */.aig())).nullish()
 		}).nullish()
 	})),
-	usage: classic_schemas/* object */.Ikc({
-		prompt_tokens: classic_schemas/* number */.aig(),
-		completion_tokens: classic_schemas/* number */.aig(),
-		total_tokens: classic_schemas/* number */.aig()
+	usage: schemas/* object */.Ikc({
+		prompt_tokens: schemas/* number */.aig(),
+		completion_tokens: schemas/* number */.aig(),
+		total_tokens: schemas/* number */.aig()
 	}).nullish()
 })));
-const openaiCompletionChunkSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* union */.KCZ([classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP().nullish(),
-	created: classic_schemas/* number */.aig().nullish(),
-	model: classic_schemas/* string */.YjP().nullish(),
-	choices: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		text: classic_schemas/* string */.YjP(),
-		finish_reason: classic_schemas/* string */.YjP().nullish(),
-		index: classic_schemas/* number */.aig(),
-		logprobs: classic_schemas/* object */.Ikc({
-			tokens: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-			token_logprobs: classic_schemas/* array */.YOg(classic_schemas/* number */.aig()),
-			top_logprobs: classic_schemas/* array */.YOg(classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* number */.aig())).nullish()
+const openaiCompletionChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* union */.KCZ([schemas/* object */.Ikc({
+	id: schemas/* string */.YjP().nullish(),
+	created: schemas/* number */.aig().nullish(),
+	model: schemas/* string */.YjP().nullish(),
+	choices: schemas/* array */.YOg(schemas/* object */.Ikc({
+		text: schemas/* string */.YjP(),
+		finish_reason: schemas/* string */.YjP().nullish(),
+		index: schemas/* number */.aig(),
+		logprobs: schemas/* object */.Ikc({
+			tokens: schemas/* array */.YOg(schemas/* string */.YjP()),
+			token_logprobs: schemas/* array */.YOg(schemas/* number */.aig()),
+			top_logprobs: schemas/* array */.YOg(schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* number */.aig())).nullish()
 		}).nullish()
 	})),
-	usage: classic_schemas/* object */.Ikc({
-		prompt_tokens: classic_schemas/* number */.aig(),
-		completion_tokens: classic_schemas/* number */.aig(),
-		total_tokens: classic_schemas/* number */.aig()
+	usage: schemas/* object */.Ikc({
+		prompt_tokens: schemas/* number */.aig(),
+		completion_tokens: schemas/* number */.aig(),
+		total_tokens: schemas/* number */.aig()
 	}).nullish()
 }), openaiErrorDataSchema()])));
 //#endregion
 //#region src/completion/openai-completion-language-model-options.ts
-const openaiLanguageModelCompletionOptions = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
+const openaiLanguageModelCompletionOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* Echo back the prompt in addition to the completion.
 	*/
-	echo: classic_schemas/* boolean */.zMY().optional(),
+	echo: schemas/* boolean */.zMY().optional(),
 	/**
 	* Modify the likelihood of specified tokens appearing in the completion.
 	*
@@ -4179,16 +4895,16 @@ const openaiLanguageModelCompletionOptions = (0,dist/* lazySchema */.ID)(() => (
 	* As an example, you can pass {"50256": -100} to prevent the <|endoftext|>
 	* token from being generated.
 	*/
-	logitBias: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* number */.aig()).optional(),
+	logitBias: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* number */.aig()).optional(),
 	/**
 	* The suffix that comes after a completion of inserted text.
 	*/
-	suffix: classic_schemas/* string */.YjP().optional(),
+	suffix: schemas/* string */.YjP().optional(),
 	/**
 	* A unique identifier representing your end-user, which can help OpenAI to
 	* monitor and detect abuse. Learn more.
 	*/
-	user: classic_schemas/* string */.YjP().optional(),
+	user: schemas/* string */.YjP().optional(),
 	/**
 	* Return the log probabilities of the tokens. Including logprobs will increase
 	* the response size and can slow down response times. However, it can
@@ -4198,7 +4914,7 @@ const openaiLanguageModelCompletionOptions = (0,dist/* lazySchema */.ID)(() => (
 	* Setting to a number will return the log probabilities of the top n
 	* tokens that were generated.
 	*/
-	logprobs: classic_schemas/* union */.KCZ([classic_schemas/* boolean */.zMY(), classic_schemas/* number */.aig()]).optional()
+	logprobs: schemas/* union */.KCZ([schemas/* boolean */.zMY(), schemas/* number */.aig()]).optional()
 })));
 //#endregion
 //#region src/completion/openai-completion-language-model.ts
@@ -4207,7 +4923,7 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 		return this.config.provider.split(".")[0].trim();
 	}
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,dist/* serializeModelOptions */.Qf)({
+		return (0,utils_iWInHWVk.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -4226,7 +4942,7 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 	}
 	async getArgs({ prompt, maxOutputTokens, temperature, topP, topK, frequencyPenalty, presencePenalty, stopSequences: userStopSequences, responseFormat, tools, toolChoice, seed, providerOptions }) {
 		const warnings = [];
-		const openaiOptions = (await (0,dist/* resolveProviderOptions */.Wo)({
+		const openaiOptions = (await (0,validate_v5KA7GSt.t)({
 			providerOptions,
 			namespaces: ["openai", this.providerOptionsName],
 			resolution: "merge",
@@ -4273,15 +4989,15 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 	}
 	async doGenerate(options) {
 		const { args, warnings } = await this.getArgs(options);
-		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,dist/* postJsonToApi */.GU)({
+		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
 			url: this.config.url({
 				path: "/completions",
 				modelId: this.config.requestModelId ?? this.modelId
 			}),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
 			body: args,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiCompletionResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiCompletionResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -4300,7 +5016,7 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 			},
 			request: { body: args },
 			response: {
-				...(0,dist/* createLanguageModelResponseMetadata */.qX)(response),
+				...(0,utils_iWInHWVk.Ht)(response),
 				headers: responseHeaders,
 				body: rawResponse
 			},
@@ -4319,12 +5035,12 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 			path: "/completions",
 			modelId: this.config.requestModelId ?? this.modelId
 		});
-		const { responseHeaders, value: response } = await (0,dist/* postJsonToApi */.GU)({
+		const { responseHeaders, value: response } = await (0,utils_iWInHWVk.z)({
 			url,
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
 			body,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createEventSourceResponseHandler */.Ds)(openaiCompletionChunkSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.r)(openaiCompletionChunkSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -4383,7 +5099,7 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 						isFirstChunk = false;
 						controller.enqueue({
 							type: "response-metadata",
-							...(0,dist/* createLanguageModelResponseMetadata */.qX)(value)
+							...(0,utils_iWInHWVk.Ht)(value)
 						});
 						controller.enqueue({
 							type: "text-start",
@@ -4426,29 +5142,29 @@ function isOpenAICompletionOutputChunk(chunk) {
 }
 //#endregion
 //#region src/embedding/openai-embedding-model-options.ts
-const openaiEmbeddingModelOptions = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
+const openaiEmbeddingModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* The number of dimensions the resulting output embeddings should have.
 	* Only supported in text-embedding-3 and later models.
 	*/
-	dimensions: classic_schemas/* number */.aig().optional(),
+	dimensions: schemas/* number */.aig().optional(),
 	/**
 	* A unique identifier representing your end-user, which can help OpenAI to
 	* monitor and detect abuse. Learn more.
 	*/
-	user: classic_schemas/* string */.YjP().optional()
+	user: schemas/* string */.YjP().optional()
 })));
 //#endregion
 //#region src/embedding/openai-embedding-api.ts
-const openaiTextEmbeddingResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	data: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({ embedding: classic_schemas/* array */.YOg(classic_schemas/* number */.aig()) })),
-	usage: classic_schemas/* object */.Ikc({ prompt_tokens: classic_schemas/* number */.aig() }).nullish()
+const openaiTextEmbeddingResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	data: schemas/* array */.YOg(schemas/* object */.Ikc({ embedding: schemas/* array */.YOg(schemas/* number */.aig()) })),
+	usage: schemas/* object */.Ikc({ prompt_tokens: schemas/* number */.aig() }).nullish()
 })));
 //#endregion
 //#region src/embedding/openai-embedding-model.ts
 var OpenAIEmbeddingModel = class OpenAIEmbeddingModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,dist/* serializeModelOptions */.Qf)({
+		return (0,utils_iWInHWVk.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -4462,29 +5178,29 @@ var OpenAIEmbeddingModel = class OpenAIEmbeddingModel {
 	constructor(modelId, config) {
 		this.specificationVersion = "v4";
 		this.maxEmbeddingsPerCall = 2048;
-		this[dist/* EXPERIMENTAL_EMBEDDING_MODEL_MAX_INPUT_BYTES_PER_CALL */.cI] = 3e5;
+		this[utils_iWInHWVk.ft] = 3e5;
 		this.supportsParallelCalls = true;
 		this.modelId = modelId;
 		this.config = config;
 	}
 	async doEmbed({ values, dimensions, headers, abortSignal, providerOptions }) {
-		if (values.length > this.maxEmbeddingsPerCall) throw new provider_dist/* TooManyEmbeddingValuesForCallError */.Ch({
+		if (values.length > this.maxEmbeddingsPerCall) throw new dist/* TooManyEmbeddingValuesForCallError */.Ch({
 			provider: this.provider,
 			modelId: this.modelId,
 			maxEmbeddingsPerCall: this.maxEmbeddingsPerCall,
 			values
 		});
-		const openaiOptions = await (0,dist/* parseProviderOptions */.xI)({
+		const openaiOptions = await (0,validate_v5KA7GSt.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiEmbeddingModelOptions
 		}) ?? {};
-		const { responseHeaders, value: response, rawValue } = await (0,dist/* postJsonToApi */.GU)({
+		const { responseHeaders, value: response, rawValue } = await (0,utils_iWInHWVk.z)({
 			url: this.config.url({
 				path: "/embeddings",
 				modelId: this.modelId
 			}),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers),
 			body: {
 				model: this.modelId,
 				input: values,
@@ -4493,7 +5209,7 @@ var OpenAIEmbeddingModel = class OpenAIEmbeddingModel {
 				user: openaiOptions.user
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiTextEmbeddingResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiTextEmbeddingResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
@@ -4510,26 +5226,26 @@ var OpenAIEmbeddingModel = class OpenAIEmbeddingModel {
 };
 //#endregion
 //#region src/files/openai-files-api.ts
-const openaiFilesResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP(),
-	object: classic_schemas/* string */.YjP().nullish(),
-	bytes: classic_schemas/* number */.aig().nullish(),
-	created_at: classic_schemas/* number */.aig().nullish(),
-	filename: classic_schemas/* string */.YjP().nullish(),
-	purpose: classic_schemas/* string */.YjP().nullish(),
-	status: classic_schemas/* string */.YjP().nullish(),
-	expires_at: classic_schemas/* number */.aig().nullish()
+const openaiFilesResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	id: schemas/* string */.YjP(),
+	object: schemas/* string */.YjP().nullish(),
+	bytes: schemas/* number */.aig().nullish(),
+	created_at: schemas/* number */.aig().nullish(),
+	filename: schemas/* string */.YjP().nullish(),
+	purpose: schemas/* string */.YjP().nullish(),
+	status: schemas/* string */.YjP().nullish(),
+	expires_at: schemas/* number */.aig().nullish()
 })));
-const openaiFileDeleteResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP(),
-	object: classic_schemas/* string */.YjP().nullish(),
-	deleted: classic_schemas/* boolean */.zMY()
+const openaiFileDeleteResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	id: schemas/* string */.YjP(),
+	object: schemas/* string */.YjP().nullish(),
+	deleted: schemas/* boolean */.zMY()
 })));
 //#endregion
 //#region src/files/openai-files-options.ts
-const openaiFilesOptionsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	purpose: classic_schemas/* string */.YjP().optional(),
-	expiresAfter: classic_schemas/* number */.aig().optional()
+const openaiFilesOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	purpose: schemas/* string */.YjP().optional(),
+	expiresAfter: schemas/* number */.aig().optional()
 })));
 //#endregion
 //#region src/files/openai-files.ts
@@ -4543,19 +5259,19 @@ var OpenAIFiles = class {
 	}
 	getFileId(file) {
 		const fileId = file.openai;
-		if (fileId == null || fileId.trim() === "") throw new provider_dist/* InvalidArgumentError */.Di({
+		if (fileId == null || fileId.trim() === "") throw new dist/* InvalidArgumentError */.Di({
 			argument: "file",
 			message: "file reference is missing an 'openai' file id."
 		});
 		return fileId;
 	}
 	async getHeaders(headers) {
-		return (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), headers);
+		return (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers);
 	}
 	async uploadFile({ data, mediaType, filename, abortSignal, headers, providerOptions }) {
 		let openaiOptions;
 		try {
-			openaiOptions = await (0,dist/* parseProviderOptions */.xI)({
+			openaiOptions = await (0,validate_v5KA7GSt.n)({
 				provider: "openai",
 				providerOptions,
 				schema: openaiFilesOptionsSchema
@@ -4590,17 +5306,17 @@ var OpenAIFiles = class {
 				mediaType,
 				content: data.stream
 			});
-			({value: response} = await (0,dist/* postMultipartStreamToApi */.st)({
+			({value: response} = await (0,utils_iWInHWVk.V)({
 				url,
 				headers: requestHeaders,
 				parts,
 				failedResponseHandler: openaiFailedResponseHandler,
-				successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiFilesResponseSchema),
+				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFilesResponseSchema),
 				abortSignal,
 				fetch: this.config.fetch
 			}));
 		} else {
-			const fileBytes = (0,dist/* convertInlineFileDataToUint8Array */.XQ)(data);
+			const fileBytes = (0,utils_iWInHWVk.Kt)(data);
 			const blob = new Blob([fileBytes], { type: mediaType });
 			const formData = new FormData();
 			if (filename != null) formData.append("file", blob, filename);
@@ -4610,12 +5326,12 @@ var OpenAIFiles = class {
 				formData.append("expires_after[anchor]", "created_at");
 				formData.append("expires_after[seconds]", String(openaiOptions.expiresAfter));
 			}
-			({value: response} = await (0,dist/* postFormDataToApi */.S)({
+			({value: response} = await (0,utils_iWInHWVk.R)({
 				url,
 				headers: requestHeaders,
 				formData,
 				failedResponseHandler: openaiFailedResponseHandler,
-				successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiFilesResponseSchema),
+				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFilesResponseSchema),
 				abortSignal,
 				fetch: this.config.fetch
 			}));
@@ -4633,11 +5349,11 @@ var OpenAIFiles = class {
 	}
 	async getFileMetadata({ file, abortSignal, headers }) {
 		const fileId = this.getFileId(file);
-		const { value: response } = await (0,dist/* getFromApi */.$b)({
-			url: `${this.config.baseURL}/files/${(0,dist/* encodePathSegment */.$9)(fileId)}`,
+		const { value: response } = await (0,utils_iWInHWVk.at)({
+			url: `${this.config.baseURL}/files/${(0,utils_iWInHWVk.dt)(fileId)}`,
 			headers: await this.getHeaders(headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiFilesResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFilesResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch,
 			validateUrl: false
@@ -4654,11 +5370,11 @@ var OpenAIFiles = class {
 	}
 	async downloadFile({ file, abortSignal, headers }) {
 		const fileId = this.getFileId(file);
-		const { value: content, responseHeaders } = await (0,dist/* getFromApi */.$b)({
-			url: `${this.config.baseURL}/files/${(0,dist/* encodePathSegment */.$9)(fileId)}/content`,
+		const { value: content, responseHeaders } = await (0,utils_iWInHWVk.at)({
+			url: `${this.config.baseURL}/files/${(0,utils_iWInHWVk.dt)(fileId)}/content`,
 			headers: await this.getHeaders(headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createBinaryStreamResponseHandler */.JM)(),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.n)(),
 			abortSignal,
 			fetch: this.config.fetch,
 			validateUrl: false
@@ -4672,11 +5388,11 @@ var OpenAIFiles = class {
 	}
 	async deleteFile({ file, abortSignal, headers }) {
 		const fileId = this.getFileId(file);
-		const { value: response } = await (0,dist/* deleteFromApi */._$)({
-			url: `${this.config.baseURL}/files/${(0,dist/* encodePathSegment */.$9)(fileId)}`,
+		const { value: response } = await (0,utils_iWInHWVk.Ot)({
+			url: `${this.config.baseURL}/files/${(0,utils_iWInHWVk.dt)(fileId)}`,
 			headers: await this.getHeaders(headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiFileDeleteResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFileDeleteResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
@@ -4699,23 +5415,30 @@ var OpenAIFiles = class {
 };
 //#endregion
 //#region src/image/openai-image-api.ts
-const openaiImageResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	created: classic_schemas/* number */.aig().nullish(),
-	data: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		b64_json: classic_schemas/* string */.YjP(),
-		revised_prompt: classic_schemas/* string */.YjP().nullish()
+const openaiImageResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	created: schemas/* number */.aig().nullish(),
+	data: schemas/* array */.YOg(schemas/* object */.Ikc({
+		b64_json: schemas/* string */.YjP(),
+		revised_prompt: schemas/* string */.YjP().nullish()
 	})),
-	background: classic_schemas/* string */.YjP().nullish(),
-	output_format: classic_schemas/* string */.YjP().nullish(),
-	size: classic_schemas/* string */.YjP().nullish(),
-	quality: classic_schemas/* string */.YjP().nullish(),
-	usage: classic_schemas/* object */.Ikc({
-		input_tokens: classic_schemas/* number */.aig().nullish(),
-		output_tokens: classic_schemas/* number */.aig().nullish(),
-		total_tokens: classic_schemas/* number */.aig().nullish(),
-		input_tokens_details: classic_schemas/* object */.Ikc({
-			image_tokens: classic_schemas/* number */.aig().nullish(),
-			text_tokens: classic_schemas/* number */.aig().nullish()
+	background: schemas/* string */.YjP().nullish(),
+	output_format: schemas/* string */.YjP().nullish(),
+	size: schemas/* string */.YjP().nullish(),
+	quality: schemas/* string */.YjP().nullish(),
+	svg_usage: schemas/* object */.Ikc({
+		model: schemas/* string */.YjP().nullish(),
+		input_tokens: schemas/* number */.aig().nullish(),
+		output_tokens: schemas/* number */.aig().nullish(),
+		reasoning_tokens: schemas/* number */.aig().nullish(),
+		total_tokens: schemas/* number */.aig().nullish()
+	}).nullish(),
+	usage: schemas/* object */.Ikc({
+		input_tokens: schemas/* number */.aig().nullish(),
+		output_tokens: schemas/* number */.aig().nullish(),
+		total_tokens: schemas/* number */.aig().nullish(),
+		input_tokens_details: schemas/* object */.Ikc({
+			image_tokens: schemas/* number */.aig().nullish(),
+			text_tokens: schemas/* number */.aig().nullish()
 		}).nullish()
 	}).nullish()
 })));
@@ -4727,14 +5450,14 @@ function hasDefaultResponseFormat(modelId) {
 function getMaxImagesPerCall(modelId) {
 	return getOpenAIImageModelEntry(modelId).capabilities.image.maxImagesPerCall ?? 1;
 }
-const baseImageModelOptionsObject = () => classic_schemas/* object */.Ikc({
+const baseImageModelOptionsObject = () => schemas/* object */.Ikc({
 	/**
 	* Quality of the generated image(s).
 	*
 	* Valid values: `standard`, `hd`, `low`, `medium`, `high`, `xhigh`, `max`, `auto`.
 	* `xhigh` and `max` are supported by GPT Image 2.5 models.
 	*/
-	quality: classic_schemas/* enum */.k5n([
+	quality: schemas/* enum */.k5n([
 		"standard",
 		"hd",
 		"low",
@@ -4750,24 +5473,57 @@ const baseImageModelOptionsObject = () => classic_schemas/* object */.Ikc({
 	* If `transparent`, the output format must support transparency
 	* (i.e. `png` or `webp`).
 	*/
-	background: classic_schemas/* enum */.k5n([
+	background: schemas/* enum */.k5n([
 		"transparent",
 		"opaque",
 		"auto"
 	]).optional(),
 	/**
-	* Format in which the generated image(s) are returned.
+	* Format in which the generated image(s) are returned. `svg` produces a
+	* static vector SVG and is supported by GPT Image 2.6 models.
 	*/
-	outputFormat: classic_schemas/* enum */.k5n([
+	outputFormat: schemas/* enum */.k5n([
 		"png",
 		"jpeg",
-		"webp"
+		"webp",
+		"svg"
 	]).optional(),
+	/**
+	* Selects the model and reasoning effort used to author SVG output.
+	* Requires `outputFormat: 'svg'` and project access to SVG model selection.
+	* When model selection is enabled, supply `svg.model`; otherwise omit this
+	* object.
+	*/
+	svg: schemas/* object */.Ikc({
+		/**
+		* Model used to author the SVG. Required when SVG model selection is
+		* enabled.
+		*/
+		model: schemas/* string */.YjP().min(1).optional(),
+		/**
+		* Reasoning settings for the SVG author, independent of image
+		* `complexity`.
+		*/
+		reasoning: schemas/* object */.Ikc({ 
+		/**
+		* Controls how much effort the SVG author spends on reasoning.
+		* Uses the author model's default when omitted.
+		*/
+effort: schemas/* enum */.k5n([
+			"none",
+			"minimal",
+			"low",
+			"medium",
+			"high",
+			"xhigh",
+			"max"
+		]).optional() }).optional()
+	}).optional(),
 	/**
 	* How much detail the model puts into the image. Supported by GPT Image
 	* 2.6 models. The API defaults to `high`.
 	*/
-	complexity: classic_schemas/* enum */.k5n([
+	complexity: schemas/* enum */.k5n([
 		"low",
 		"medium",
 		"high"
@@ -4776,20 +5532,20 @@ const baseImageModelOptionsObject = () => classic_schemas/* object */.Ikc({
 	* Compression level (0-100) for the generated image(s). Applies to the
 	* `jpeg` and `webp` output formats.
 	*/
-	outputCompression: classic_schemas/* number */.aig().int().min(0).max(100).optional(),
+	outputCompression: schemas/* number */.aig().int().min(0).max(100).optional(),
 	/**
 	* A unique identifier representing your end-user, which can help OpenAI
 	* to monitor and detect abuse.
 	*/
-	user: classic_schemas/* string */.YjP().optional(),
+	user: schemas/* string */.YjP().optional(),
 	/**
 	* A stable identifier used to help detect users of your application that
 	* may be violating OpenAI's usage policies. Should be a hashed username
 	* or email address.
 	*/
-	safetyIdentifier: classic_schemas/* string */.YjP().max(128).optional()
+	safetyIdentifier: schemas/* string */.YjP().max(128).optional()
 });
-(0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(baseImageModelOptionsObject()));
+(0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(baseImageModelOptionsObject()));
 /**
 * Shape of the OpenAI image generation options. Exported so that routers
 * that also call the OpenAI image API (e.g. Azure) can accept these options
@@ -4801,35 +5557,37 @@ const openaiImageModelGenerationOptionsShape = () => baseImageModelOptionsObject
 	* dramatic images; `natural` produces more subdued, less hyper-real
 	* looking images.
 	*/
-	style: classic_schemas/* enum */.k5n(["vivid", "natural"]).optional(),
+	style: schemas/* enum */.k5n(["vivid", "natural"]).optional(),
 	/**
 	* Format in which the generated image(s) are returned. `gif` produces
-	* an animated GIF and is supported by GPT Image 2.6 models.
+	* an animated GIF and `svg` produces a vector SVG; both are supported
+	* by GPT Image 2.6 models.
 	*/
-	outputFormat: classic_schemas/* enum */.k5n([
+	outputFormat: schemas/* enum */.k5n([
 		"png",
 		"jpeg",
 		"webp",
-		"gif"
+		"gif",
+		"svg"
 	]).optional(),
 	/**
 	* Number of frames (2-64) of an animated GIF. Only applies to the `gif`
 	* output format. The API defaults to 9.
 	*/
-	frameCount: classic_schemas/* number */.aig().int().min(2).max(64).optional(),
+	frameCount: schemas/* number */.aig().int().min(2).max(64).optional(),
 	/**
 	* Duration of each frame in milliseconds (20-2000) of an animated GIF.
 	* The API rounds it to the nearest 10 ms. Only applies to the `gif`
 	* output format. The API defaults to 200.
 	*/
-	frameDurationMs: classic_schemas/* number */.aig().int().min(20).max(2e3).optional(),
+	frameDurationMs: schemas/* number */.aig().int().min(20).max(2e3).optional(),
 	/**
 	* Content moderation level for the generated image(s). `low` applies
 	* less restrictive filtering.
 	*/
-	moderation: classic_schemas/* enum */.k5n(["auto", "low"]).optional()
+	moderation: schemas/* enum */.k5n(["auto", "low"]).optional()
 }).shape;
-const openaiImageModelGenerationOptions = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc(openaiImageModelGenerationOptionsShape())));
+const openaiImageModelGenerationOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc(openaiImageModelGenerationOptionsShape())));
 /**
 * Shape of the OpenAI image edit options. Exported so that routers can accept
 * these options under their own providerOptions key.
@@ -4838,26 +5596,26 @@ const openaiImageModelEditOptionsShape = () => baseImageModelOptionsObject().ext
 	/**
 	* Fidelity of the output image(s) to the input image(s).
 	*/
-	inputFidelity: classic_schemas/* enum */.k5n(["high", "low"]).optional(),
+	inputFidelity: schemas/* enum */.k5n(["high", "low"]).optional(),
 	/**
 	* A transparent PNG overlaid on the first input image to mark up the
 	* regions to change, as an HTTPS URL or a base64 data URL. It must match
 	* the dimensions of the first image. Supported by GPT Image 2.5 and 2.6
 	* models. Cannot be combined with a `mask`.
 	*/
-	markup: classic_schemas/* string */.YjP().optional(),
+	markup: schemas/* string */.YjP().optional(),
 	/**
 	* Content moderation level for the edited image(s). `low` applies
 	* less restrictive filtering. Supported by GPT Image models.
 	*/
-	moderation: classic_schemas/* enum */.k5n(["auto", "low"]).optional()
+	moderation: schemas/* enum */.k5n(["auto", "low"]).optional()
 }).shape;
-const openaiImageModelEditOptions = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc(openaiImageModelEditOptionsShape())));
+const openaiImageModelEditOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc(openaiImageModelEditOptionsShape())));
 //#endregion
 //#region src/image/openai-image-model.ts
 var OpenAIImageModel = class OpenAIImageModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,dist/* serializeModelOptions */.Qf)({
+		return (0,utils_iWInHWVk.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -4899,25 +5657,29 @@ var OpenAIImageModel = class OpenAIImageModel {
 		});
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		if (files != null) {
-			const openaiOptions = await (0,dist/* parseProviderOptions */.xI)({
+			const openaiOptions = await (0,validate_v5KA7GSt.n)({
 				provider: "openai",
 				providerOptions,
 				schema: openaiImageModelEditOptions
 			}) ?? {};
-			if (mask != null && openaiOptions.markup != null) throw new provider_dist/* InvalidArgumentError */.Di({
+			if (mask != null && openaiOptions.markup != null) throw new dist/* InvalidArgumentError */.Di({
 				argument: "providerOptions.openai.markup",
 				message: "`markup` cannot be combined with `mask`."
 			});
-			const { value: response, responseHeaders } = await (0,dist/* postFormDataToApi */.S)({
+			if (openaiOptions.outputFormat === "svg" && n > 1) throw new dist/* InvalidArgumentError */.Di({
+				argument: "n",
+				message: "OpenAI SVG output only supports `n: 1` per request. Set `maxImagesPerCall: 1` in `generateImage` to generate multiple SVGs."
+			});
+			const { value: response, responseHeaders } = await (0,utils_iWInHWVk.R)({
 				url: this.config.url({
 					path: "/images/edits",
 					modelId: this.modelId
 				}),
-				headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), headers),
-				formData: (0,dist/* convertToFormData */.jW)({
+				headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers),
+				formData: (0,utils_iWInHWVk.Ut)({
 					model: this.modelId,
 					prompt,
-					image: await Promise.all(files.map((file) => file.type === "file" ? new Blob([file.data instanceof Uint8Array ? new Blob([file.data], { type: file.mediaType }) : new Blob([(0,dist/* convertBase64ToUint8Array */.Z9)(file.data)], { type: file.mediaType })], { type: file.mediaType }) : (0,dist/* downloadBlob */.WN)(file.url, {
+					image: await Promise.all(files.map((file) => file.type === "file" ? new Blob([file.data instanceof Uint8Array ? new Blob([file.data], { type: file.mediaType }) : new Blob([(0,utils_iWInHWVk.qt)(file.data)], { type: file.mediaType })], { type: file.mediaType }) : (0,utils_iWInHWVk.mt)(file.url, {
 						abortSignal,
 						fetch: this.config.downloadFetch ?? this.config.fetch
 					}))),
@@ -4930,18 +5692,22 @@ var OpenAIImageModel = class OpenAIImageModel {
 					output_format: openaiOptions.outputFormat,
 					output_compression: openaiOptions.outputCompression,
 					complexity: openaiOptions.complexity,
+					"svg[model]": openaiOptions.svg?.model,
+					"svg[reasoning][effort]": openaiOptions.svg?.reasoning?.effort,
 					input_fidelity: openaiOptions.inputFidelity,
 					moderation: openaiOptions.moderation,
 					user: openaiOptions.user,
 					safety_identifier: openaiOptions.safetyIdentifier
 				}),
 				failedResponseHandler: openaiFailedResponseHandler,
-				successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiImageResponseSchema),
+				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiImageResponseSchema),
 				abortSignal,
 				fetch: this.config.fetch
 			});
+			const resolvedMediaType = getImageMediaType(response.output_format ?? (openaiOptions.outputFormat === "svg" ? "svg" : void 0));
 			return {
 				images: response.data.map((item) => item.b64_json),
+				...resolvedMediaType != null ? { mediaTypes: response.data.map(() => resolvedMediaType) } : {},
 				warnings,
 				usage: response.usage != null ? {
 					inputTokens: response.usage.input_tokens ?? void 0,
@@ -4960,21 +5726,26 @@ var OpenAIImageModel = class OpenAIImageModel {
 					quality: response.quality ?? void 0,
 					background: response.background ?? void 0,
 					outputFormat: response.output_format ?? void 0,
+					...mapSvgUsage(response.svg_usage),
 					...distributeTokenDetails(response.usage?.input_tokens_details, index, response.data.length)
 				})) } }
 			};
 		}
-		const openaiOptions = await (0,dist/* parseProviderOptions */.xI)({
+		const openaiOptions = await (0,validate_v5KA7GSt.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiImageModelGenerationOptions
 		}) ?? {};
-		const { value: response, responseHeaders } = await (0,dist/* postJsonToApi */.GU)({
+		if (openaiOptions.outputFormat === "svg" && n > 1) throw new dist/* InvalidArgumentError */.Di({
+			argument: "n",
+			message: "OpenAI SVG output only supports `n: 1` per request. Set `maxImagesPerCall: 1` in `generateImage` to generate multiple SVGs."
+		});
+		const { value: response, responseHeaders } = await (0,utils_iWInHWVk.z)({
 			url: this.config.url({
 				path: "/images/generations",
 				modelId: this.modelId
 			}),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers),
 			body: {
 				model: this.modelId,
 				prompt,
@@ -4987,6 +5758,7 @@ var OpenAIImageModel = class OpenAIImageModel {
 				output_format: openaiOptions.outputFormat,
 				output_compression: openaiOptions.outputCompression,
 				complexity: openaiOptions.complexity,
+				svg: openaiOptions.svg,
 				frame_count: openaiOptions.frameCount,
 				frame_duration_ms: openaiOptions.frameDurationMs,
 				user: openaiOptions.user,
@@ -4994,12 +5766,14 @@ var OpenAIImageModel = class OpenAIImageModel {
 				...!hasDefaultResponseFormat(this.modelId) ? { response_format: "b64_json" } : {}
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiImageResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiImageResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
+		const resolvedMediaType = getImageMediaType(response.output_format ?? (openaiOptions.outputFormat === "svg" ? "svg" : void 0));
 		return {
 			images: response.data.map((item) => item.b64_json),
+			...resolvedMediaType != null ? { mediaTypes: response.data.map(() => resolvedMediaType) } : {},
 			warnings,
 			usage: response.usage != null ? {
 				inputTokens: response.usage.input_tokens ?? void 0,
@@ -5018,11 +5792,32 @@ var OpenAIImageModel = class OpenAIImageModel {
 				quality: response.quality ?? void 0,
 				background: response.background ?? void 0,
 				outputFormat: response.output_format ?? void 0,
+				...mapSvgUsage(response.svg_usage),
 				...distributeTokenDetails(response.usage?.input_tokens_details, index, response.data.length)
 			})) } }
 		};
 	}
 };
+function mapSvgUsage(svgUsage) {
+	if (svgUsage == null) return {};
+	return { svgUsage: {
+		...svgUsage.model != null ? { model: svgUsage.model } : {},
+		...svgUsage.input_tokens != null ? { inputTokens: svgUsage.input_tokens } : {},
+		...svgUsage.output_tokens != null ? { outputTokens: svgUsage.output_tokens } : {},
+		...svgUsage.reasoning_tokens != null ? { reasoningTokens: svgUsage.reasoning_tokens } : {},
+		...svgUsage.total_tokens != null ? { totalTokens: svgUsage.total_tokens } : {}
+	} };
+}
+function getImageMediaType(outputFormat) {
+	switch (outputFormat) {
+		case "png": return "image/png";
+		case "jpeg": return "image/jpeg";
+		case "webp": return "image/webp";
+		case "gif": return "image/gif";
+		case "svg": return "image/svg+xml";
+		default: return;
+	}
+}
 /**
 * Distributes input token details evenly across images, with the remainder
 * assigned to the last image so that summing across all entries gives the
@@ -5045,23 +5840,23 @@ function distributeTokenDetails(details, index, total) {
 }
 async function markupToBlob(markup, abortSignal, fetch) {
 	const dataUrl = /^data:([^;,]*)(;base64)?,(.*)$/s.exec(markup);
-	if (dataUrl == null) return (0,dist/* downloadBlob */.WN)(markup, {
+	if (dataUrl == null) return (0,utils_iWInHWVk.mt)(markup, {
 		abortSignal,
 		fetch
 	});
-	if (dataUrl[2] == null) throw new provider_dist/* InvalidArgumentError */.Di({
+	if (dataUrl[2] == null) throw new dist/* InvalidArgumentError */.Di({
 		argument: "providerOptions.openai.markup",
 		message: "`markup` data URLs must be base64 encoded."
 	});
-	return new Blob([(0,dist/* convertBase64ToUint8Array */.Z9)(dataUrl[3])], { type: dataUrl[1] || "image/png" });
+	return new Blob([(0,utils_iWInHWVk.qt)(dataUrl[3])], { type: dataUrl[1] || "image/png" });
 }
 async function fileToBlob(file, abortSignal, fetch) {
 	if (!file) return void 0;
-	if (file.type === "url") return (0,dist/* downloadBlob */.WN)(file.url, {
+	if (file.type === "url") return (0,utils_iWInHWVk.mt)(file.url, {
 		abortSignal,
 		fetch
 	});
-	const data = file.data instanceof Uint8Array ? file.data : (0,dist/* convertBase64ToUint8Array */.Z9)(file.data);
+	const data = file.data instanceof Uint8Array ? file.data : (0,utils_iWInHWVk.qt)(file.data);
 	return new Blob([data], { type: file.mediaType });
 }
 //#endregion
@@ -5072,40 +5867,40 @@ async function fileToBlob(file, abortSignal, fetch) {
 * Refer the official spec here: https://platform.openai.com/docs/api-reference/responses/create#responses_create-input-input_item_list-item-apply_patch_tool_call
 *
 */
-const applyPatchInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	callId: classic_schemas/* string */.YjP(),
-	operation: classic_schemas/* discriminatedUnion */.gMt("type", [
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("create_file"),
-			path: classic_schemas/* string */.YjP(),
-			diff: classic_schemas/* string */.YjP()
+const applyPatchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	callId: schemas/* string */.YjP(),
+	operation: schemas/* discriminatedUnion */.gMt("type", [
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("create_file"),
+			path: schemas/* string */.YjP(),
+			diff: schemas/* string */.YjP()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("delete_file"),
-			path: classic_schemas/* string */.YjP()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("delete_file"),
+			path: schemas/* string */.YjP()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("update_file"),
-			path: classic_schemas/* string */.YjP(),
-			diff: classic_schemas/* string */.YjP()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("update_file"),
+			path: schemas/* string */.YjP(),
+			diff: schemas/* string */.YjP()
 		})
 	])
 })));
 /**
 * Schema for the apply_patch output - what we send back.
 */
-const applyPatchOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	status: classic_schemas/* enum */.k5n(["completed", "failed"]),
-	output: classic_schemas/* string */.YjP().optional()
+const applyPatchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	status: schemas/* enum */.k5n(["completed", "failed"]),
+	output: schemas/* string */.YjP().optional()
 })));
-(0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({})));
+(0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
 /**
 * The apply_patch tool lets GPT-5.1 create, update, and delete files in your
 * codebase using structured diffs. Instead of just suggesting edits, the model
 * emits patch operations that your application applies and then reports back on,
 * enabling iterative, multi-step code editing workflows.
 */
-const applyPatch = (0,dist/* createProviderDefinedToolFactoryWithOutputSchema */.J2)({
+const applyPatch = (0,utils_iWInHWVk.N)({
 	id: "openai.apply_patch",
 	inputSchema: applyPatchInputSchema,
 	outputSchema: applyPatchOutputSchema
@@ -5117,22 +5912,22 @@ function redactOpenAIToolArgs(type, args, wireFormat = false) {
 	if (type === "mcp") return {
 		...args,
 		...args.authorization != null ? { authorization: "[redacted]" } : {},
-		...isRecord$1(args.headers) ? { headers: Object.fromEntries(Object.keys(args.headers).map((name) => [name, "[redacted]"])) } : {}
+		...(0,utils_iWInHWVk.$)(args.headers) ? { headers: Object.fromEntries(Object.keys(args.headers).map((name) => [name, "[redacted]"])) } : {}
 	};
 	const key = type === "code_interpreter" ? "container" : type === "shell" ? "environment" : void 0;
-	if (key == null || !isRecord$1(args[key])) return args;
+	if (key == null || !(0,utils_iWInHWVk.$)(args[key])) return args;
 	const container = args[key];
 	const policyKey = wireFormat ? "network_policy" : "networkPolicy";
 	const secretsKey = wireFormat ? "domain_secrets" : "domainSecrets";
 	const policy = container[policyKey];
-	if (!isRecord$1(policy) || !Array.isArray(policy[secretsKey])) return args;
+	if (!(0,utils_iWInHWVk.$)(policy) || !Array.isArray(policy[secretsKey])) return args;
 	return {
 		...args,
 		[key]: {
 			...container,
 			[policyKey]: {
 				...policy,
-				[secretsKey]: policy[secretsKey].map((secret) => isRecord$1(secret) && "value" in secret ? {
+				[secretsKey]: policy[secretsKey].map((secret) => (0,utils_iWInHWVk.$)(secret) && "value" in secret ? {
 					...secret,
 					value: "[redacted]"
 				} : secret)
@@ -5142,47 +5937,44 @@ function redactOpenAIToolArgs(type, args, wireFormat = false) {
 }
 /** Preserve raw request/response bodies while providing a safe telemetry view. */
 function withOpenAIResponseRedaction(value) {
-	if (!isRecord$1(value) || !Array.isArray(value.tools)) return value;
-	return (0,dist/* withTelemetryRedaction */.jN)(value, (body) => ({
+	if (!(0,utils_iWInHWVk.$)(value) || !Array.isArray(value.tools)) return value;
+	return (0,utils_iWInHWVk.F)(value, (body) => ({
 		...body,
-		tools: body.tools.map((tool) => isRecord$1(tool) ? redactOpenAIToolArgs(tool.type, tool, true) : tool)
+		tools: body.tools.map((tool) => (0,utils_iWInHWVk.$)(tool) ? redactOpenAIToolArgs(tool.type, tool, true) : tool)
 	}));
-}
-function isRecord$1(value) {
-	return value != null && typeof value === "object" && !Array.isArray(value);
 }
 //#endregion
 //#region src/tool/code-interpreter.ts
-const codeInterpreterInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	code: classic_schemas/* string */.YjP().nullish(),
-	containerId: classic_schemas/* string */.YjP()
+const codeInterpreterInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	code: schemas/* string */.YjP().nullish(),
+	containerId: schemas/* string */.YjP()
 })));
-const codeInterpreterOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ outputs: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("logs"),
-	logs: classic_schemas/* string */.YjP()
-}), classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("image"),
-	url: classic_schemas/* string */.YjP()
+const codeInterpreterOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ outputs: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("logs"),
+	logs: schemas/* string */.YjP()
+}), schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("image"),
+	url: schemas/* string */.YjP()
 })])).nullish() })));
-const codeInterpreterArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ container: classic_schemas/* union */.KCZ([classic_schemas/* string */.YjP(), classic_schemas/* object */.Ikc({
-	fileIds: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional(),
-	memoryLimit: classic_schemas/* enum */.k5n([
+const codeInterpreterArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ container: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
+	fileIds: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
+	memoryLimit: schemas/* enum */.k5n([
 		"1g",
 		"4g",
 		"16g",
 		"64g"
 	]).optional(),
-	networkPolicy: classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("disabled") }), classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("allowlist"),
-		allowedDomains: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-		domainSecrets: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-			domain: classic_schemas/* string */.YjP(),
-			name: classic_schemas/* string */.YjP(),
-			value: classic_schemas/* string */.YjP()
+	networkPolicy: schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* literal */.euz("disabled") }), schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("allowlist"),
+		allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()),
+		domainSecrets: schemas/* array */.YOg(schemas/* object */.Ikc({
+			domain: schemas/* string */.YjP(),
+			name: schemas/* string */.YjP(),
+			value: schemas/* string */.YjP()
 		})).optional()
 	})]).optional()
 })]).optional() })));
-const codeInterpreterToolFactory = (0,dist/* createProviderExecutedToolFactory */.z)({
+const codeInterpreterToolFactory = (0,utils_iWInHWVk.j)({
 	id: "openai.code_interpreter",
 	redactArgs: (args) => redactOpenAIToolArgs("code_interpreter", args),
 	inputSchema: codeInterpreterInputSchema,
@@ -5193,98 +5985,98 @@ const codeInterpreter = (args = {}) => {
 };
 //#endregion
 //#region src/tool/computer.ts
-const safetyCheckSchema = () => classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP(),
-	code: classic_schemas/* string */.YjP().optional(),
-	message: classic_schemas/* string */.YjP().optional()
+const safetyCheckSchema = () => schemas/* object */.Ikc({
+	id: schemas/* string */.YjP(),
+	code: schemas/* string */.YjP().optional(),
+	message: schemas/* string */.YjP().optional()
 });
-const computerActionSchema = () => classic_schemas/* discriminatedUnion */.gMt("type", [
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("click"),
-		button: classic_schemas/* enum */.k5n([
+const computerActionSchema = () => schemas/* discriminatedUnion */.gMt("type", [
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("click"),
+		button: schemas/* enum */.k5n([
 			"left",
 			"right",
 			"wheel",
 			"back",
 			"forward"
 		]),
-		x: classic_schemas/* number */.aig(),
-		y: classic_schemas/* number */.aig(),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional()
+		x: schemas/* number */.aig(),
+		y: schemas/* number */.aig(),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("double_click"),
-		x: classic_schemas/* number */.aig(),
-		y: classic_schemas/* number */.aig(),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("double_click"),
+		x: schemas/* number */.aig(),
+		y: schemas/* number */.aig(),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("drag"),
-		path: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-			x: classic_schemas/* number */.aig(),
-			y: classic_schemas/* number */.aig()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("drag"),
+		path: schemas/* array */.YOg(schemas/* object */.Ikc({
+			x: schemas/* number */.aig(),
+			y: schemas/* number */.aig()
 		})),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional()
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("keypress"),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP())
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("keypress"),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP())
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("move"),
-		x: classic_schemas/* number */.aig(),
-		y: classic_schemas/* number */.aig(),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("move"),
+		x: schemas/* number */.aig(),
+		y: schemas/* number */.aig(),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	}),
-	classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("screenshot") }),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("scroll"),
-		x: classic_schemas/* number */.aig(),
-		y: classic_schemas/* number */.aig(),
-		scrollX: classic_schemas/* number */.aig(),
-		scrollY: classic_schemas/* number */.aig(),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional()
+	schemas/* object */.Ikc({ type: schemas/* literal */.euz("screenshot") }),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("scroll"),
+		x: schemas/* number */.aig(),
+		y: schemas/* number */.aig(),
+		scrollX: schemas/* number */.aig(),
+		scrollY: schemas/* number */.aig(),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("type"),
-		text: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("type"),
+		text: schemas/* string */.YjP()
 	}),
-	classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("wait") })
+	schemas/* object */.Ikc({ type: schemas/* literal */.euz("wait") })
 ]);
-const computerInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	actions: classic_schemas/* array */.YOg(computerActionSchema()),
-	pendingSafetyChecks: classic_schemas/* array */.YOg(safetyCheckSchema()),
-	status: classic_schemas/* enum */.k5n([
+const computerInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	actions: schemas/* array */.YOg(computerActionSchema()),
+	pendingSafetyChecks: schemas/* array */.YOg(safetyCheckSchema()),
+	status: schemas/* enum */.k5n([
 		"in_progress",
 		"completed",
 		"incomplete"
 	])
 })));
-const computerOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	output: classic_schemas/* union */.KCZ([classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("computer_screenshot"),
-		imageUrl: classic_schemas/* string */.YjP(),
-		fileId: classic_schemas/* string */.YjP().optional(),
-		detail: classic_schemas/* enum */.k5n([
+const computerOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	output: schemas/* union */.KCZ([schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("computer_screenshot"),
+		imageUrl: schemas/* string */.YjP(),
+		fileId: schemas/* string */.YjP().optional(),
+		detail: schemas/* enum */.k5n([
 			"auto",
 			"low",
 			"high",
 			"original"
 		]).optional()
-	}), classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("computer_screenshot"),
-		fileId: classic_schemas/* string */.YjP(),
-		imageUrl: classic_schemas/* string */.YjP().optional(),
-		detail: classic_schemas/* enum */.k5n([
+	}), schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("computer_screenshot"),
+		fileId: schemas/* string */.YjP(),
+		imageUrl: schemas/* string */.YjP().optional(),
+		detail: schemas/* enum */.k5n([
 			"auto",
 			"low",
 			"high",
 			"original"
 		]).optional()
 	})]),
-	acknowledgedSafetyChecks: classic_schemas/* array */.YOg(safetyCheckSchema()).optional()
+	acknowledgedSafetyChecks: schemas/* array */.YOg(safetyCheckSchema()).optional()
 })));
-const computerToolFactory = (0,dist/* createProviderDefinedToolFactoryWithOutputSchema */.J2)({
+const computerToolFactory = (0,utils_iWInHWVk.N)({
 	id: "openai.computer",
 	inputSchema: computerInputSchema,
 	outputSchema: computerOutputSchema
@@ -5292,26 +6084,26 @@ const computerToolFactory = (0,dist/* createProviderDefinedToolFactoryWithOutput
 const computer = (options = {}) => computerToolFactory(options);
 //#endregion
 //#region src/tool/custom.ts
-const customArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	description: classic_schemas/* string */.YjP().optional(),
-	async: classic_schemas/* boolean */.zMY().optional(),
-	format: classic_schemas/* union */.KCZ([classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("grammar"),
-		syntax: classic_schemas/* enum */.k5n(["regex", "lark"]),
-		definition: classic_schemas/* string */.YjP()
-	}), classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("text") })]).optional()
+const customArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	description: schemas/* string */.YjP().optional(),
+	async: schemas/* boolean */.zMY().optional(),
+	format: schemas/* union */.KCZ([schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("grammar"),
+		syntax: schemas/* enum */.k5n(["regex", "lark"]),
+		definition: schemas/* string */.YjP()
+	}), schemas/* object */.Ikc({ type: schemas/* literal */.euz("text") })]).optional()
 })));
-const customInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* string */.YjP()));
-const customToolFactory = (0,dist/* createProviderDefinedToolFactory */.hL)({
+const customInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* string */.YjP()));
+const customToolFactory = (0,utils_iWInHWVk.M)({
 	id: "openai.custom",
 	inputSchema: customInputSchema
 });
 const customTool = (args) => customToolFactory(args);
 //#endregion
 //#region src/tool/file-search.ts
-const comparisonFilterSchema = () => classic_schemas/* object */.Ikc({
-	key: classic_schemas/* string */.YjP(),
-	type: classic_schemas/* enum */.k5n([
+const comparisonFilterSchema = () => schemas/* object */.Ikc({
+	key: schemas/* string */.YjP(),
+	type: schemas/* enum */.k5n([
 		"eq",
 		"ne",
 		"gt",
@@ -5321,70 +6113,70 @@ const comparisonFilterSchema = () => classic_schemas/* object */.Ikc({
 		"in",
 		"nin"
 	]),
-	value: classic_schemas/* union */.KCZ([
-		classic_schemas/* string */.YjP(),
-		classic_schemas/* number */.aig(),
-		classic_schemas/* boolean */.zMY(),
-		classic_schemas/* array */.YOg(classic_schemas/* string */.YjP())
+	value: schemas/* union */.KCZ([
+		schemas/* string */.YjP(),
+		schemas/* number */.aig(),
+		schemas/* boolean */.zMY(),
+		schemas/* array */.YOg(schemas/* string */.YjP())
 	])
 });
 let cachedCompoundFilterSchema;
-const compoundFilterSchema = () => cachedCompoundFilterSchema ??= classic_schemas/* object */.Ikc({
-	type: classic_schemas/* enum */.k5n(["and", "or"]),
-	filters: classic_schemas/* array */.YOg(classic_schemas/* union */.KCZ([comparisonFilterSchema(), classic_schemas/* lazy */.RZV(() => compoundFilterSchema())]))
+const compoundFilterSchema = () => cachedCompoundFilterSchema ??= schemas/* object */.Ikc({
+	type: schemas/* enum */.k5n(["and", "or"]),
+	filters: schemas/* array */.YOg(schemas/* union */.KCZ([comparisonFilterSchema(), schemas/* lazy */.RZV(() => compoundFilterSchema())]))
 });
-const fileSearchArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	vectorStoreIds: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-	maxNumResults: classic_schemas/* number */.aig().optional(),
-	ranking: classic_schemas/* object */.Ikc({
-		ranker: classic_schemas/* string */.YjP().optional(),
-		scoreThreshold: classic_schemas/* number */.aig().optional()
+const fileSearchArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	vectorStoreIds: schemas/* array */.YOg(schemas/* string */.YjP()),
+	maxNumResults: schemas/* number */.aig().optional(),
+	ranking: schemas/* object */.Ikc({
+		ranker: schemas/* string */.YjP().optional(),
+		scoreThreshold: schemas/* number */.aig().optional()
 	}).optional(),
-	filters: classic_schemas/* union */.KCZ([comparisonFilterSchema(), compoundFilterSchema()]).optional()
+	filters: schemas/* union */.KCZ([comparisonFilterSchema(), compoundFilterSchema()]).optional()
 })));
-const fileSearchOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	queries: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-	results: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		attributes: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* unknown */.L5J()),
-		fileId: classic_schemas/* string */.YjP(),
-		filename: classic_schemas/* string */.YjP(),
-		score: classic_schemas/* number */.aig(),
-		text: classic_schemas/* string */.YjP()
+const fileSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	queries: schemas/* array */.YOg(schemas/* string */.YjP()),
+	results: schemas/* array */.YOg(schemas/* object */.Ikc({
+		attributes: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* unknown */.L5J()),
+		fileId: schemas/* string */.YjP(),
+		filename: schemas/* string */.YjP(),
+		score: schemas/* number */.aig(),
+		text: schemas/* string */.YjP()
 	})).nullable()
 })));
-const fileSearch = (0,dist/* createProviderExecutedToolFactory */.z)({
+const fileSearch = (0,utils_iWInHWVk.j)({
 	id: "openai.file_search",
-	inputSchema: classic_schemas/* object */.Ikc({}),
+	inputSchema: schemas/* object */.Ikc({}),
 	outputSchema: fileSearchOutputSchema
 });
 //#endregion
 //#region src/tool/image-generation.ts
-const imageGenerationArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	action: classic_schemas/* enum */.k5n([
+const imageGenerationArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	action: schemas/* enum */.k5n([
 		"generate",
 		"edit",
 		"auto"
 	]).optional(),
-	background: classic_schemas/* enum */.k5n([
+	background: schemas/* enum */.k5n([
 		"auto",
 		"opaque",
 		"transparent"
 	]).optional(),
-	inputFidelity: classic_schemas/* enum */.k5n(["low", "high"]).optional(),
-	inputImageMask: classic_schemas/* object */.Ikc({
-		fileId: classic_schemas/* string */.YjP().optional(),
-		imageUrl: classic_schemas/* string */.YjP().optional()
+	inputFidelity: schemas/* enum */.k5n(["low", "high"]).optional(),
+	inputImageMask: schemas/* object */.Ikc({
+		fileId: schemas/* string */.YjP().optional(),
+		imageUrl: schemas/* string */.YjP().optional()
 	}).optional(),
-	model: classic_schemas/* string */.YjP().optional(),
-	moderation: classic_schemas/* enum */.k5n(["auto", "low"]).optional(),
-	outputCompression: classic_schemas/* number */.aig().int().min(0).max(100).optional(),
-	outputFormat: classic_schemas/* enum */.k5n([
+	model: schemas/* string */.YjP().optional(),
+	moderation: schemas/* enum */.k5n(["auto", "low"]).optional(),
+	outputCompression: schemas/* number */.aig().int().min(0).max(100).optional(),
+	outputFormat: schemas/* enum */.k5n([
 		"png",
 		"jpeg",
 		"webp"
 	]).optional(),
-	partialImages: classic_schemas/* number */.aig().int().min(0).max(3).optional(),
-	quality: classic_schemas/* enum */.k5n([
+	partialImages: schemas/* number */.aig().int().min(0).max(3).optional(),
+	quality: schemas/* enum */.k5n([
 		"auto",
 		"low",
 		"medium",
@@ -5392,16 +6184,16 @@ const imageGenerationArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zo
 		"xhigh",
 		"max"
 	]).optional(),
-	size: classic_schemas/* union */.KCZ([classic_schemas/* enum */.k5n([
+	size: schemas/* union */.KCZ([schemas/* enum */.k5n([
 		"1024x1024",
 		"1024x1536",
 		"1536x1024",
 		"auto"
-	]), classic_schemas/* string */.YjP().regex(/^\d+x\d+$/)]).optional()
+	]), schemas/* string */.YjP().regex(/^\d+x\d+$/)]).optional()
 }).strict()));
-const imageGenerationInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({})));
-const imageGenerationOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ result: classic_schemas/* string */.YjP() })));
-const imageGenerationToolFactory = (0,dist/* createProviderExecutedToolFactory */.z)({
+const imageGenerationInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
+const imageGenerationOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ result: schemas/* string */.YjP() })));
+const imageGenerationToolFactory = (0,utils_iWInHWVk.j)({
 	id: "openai.image_generation",
 	inputSchema: imageGenerationInputSchema,
 	outputSchema: imageGenerationOutputSchema
@@ -5411,87 +6203,87 @@ const imageGeneration = (args = {}) => {
 };
 //#endregion
 //#region src/tool/local-shell.ts
-const localShellInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ action: classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("exec"),
-	command: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-	timeoutMs: classic_schemas/* number */.aig().optional(),
-	user: classic_schemas/* string */.YjP().optional(),
-	workingDirectory: classic_schemas/* string */.YjP().optional(),
-	env: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* string */.YjP()).optional()
+const localShellInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ action: schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("exec"),
+	command: schemas/* array */.YOg(schemas/* string */.YjP()),
+	timeoutMs: schemas/* number */.aig().optional(),
+	user: schemas/* string */.YjP().optional(),
+	workingDirectory: schemas/* string */.YjP().optional(),
+	env: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* string */.YjP()).optional()
 }) })));
-const localShellOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ output: classic_schemas/* string */.YjP() })));
-const localShell = (0,dist/* createProviderDefinedToolFactoryWithOutputSchema */.J2)({
+const localShellOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ output: schemas/* string */.YjP() })));
+const localShell = (0,utils_iWInHWVk.N)({
 	id: "openai.local_shell",
 	inputSchema: localShellInputSchema,
 	outputSchema: localShellOutputSchema
 });
 //#endregion
 //#region src/tool/shell.ts
-const shellInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ action: classic_schemas/* object */.Ikc({
-	commands: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-	timeoutMs: classic_schemas/* number */.aig().optional(),
-	maxOutputLength: classic_schemas/* number */.aig().optional()
+const shellInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ action: schemas/* object */.Ikc({
+	commands: schemas/* array */.YOg(schemas/* string */.YjP()),
+	timeoutMs: schemas/* number */.aig().optional(),
+	maxOutputLength: schemas/* number */.aig().optional()
 }) })));
-const shellOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	maxOutputLength: classic_schemas/* number */.aig().optional(),
-	output: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		stdout: classic_schemas/* string */.YjP(),
-		stderr: classic_schemas/* string */.YjP(),
-		outcome: classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("timeout") }), classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("exit"),
-			exitCode: classic_schemas/* number */.aig()
+const shellOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	maxOutputLength: schemas/* number */.aig().optional(),
+	output: schemas/* array */.YOg(schemas/* object */.Ikc({
+		stdout: schemas/* string */.YjP(),
+		stderr: schemas/* string */.YjP(),
+		outcome: schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* literal */.euz("timeout") }), schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("exit"),
+			exitCode: schemas/* number */.aig()
 		})])
 	}))
 })));
-const shellSkillsSchema = () => classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("skillReference"),
-	providerReference: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* string */.YjP()),
-	version: classic_schemas/* string */.YjP().optional()
-}), classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("inline"),
-	name: classic_schemas/* string */.YjP(),
-	description: classic_schemas/* string */.YjP(),
-	source: classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("base64"),
-		mediaType: classic_schemas/* literal */.euz("application/zip"),
-		data: classic_schemas/* string */.YjP()
+const shellSkillsSchema = () => schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("skillReference"),
+	providerReference: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* string */.YjP()),
+	version: schemas/* string */.YjP().optional()
+}), schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("inline"),
+	name: schemas/* string */.YjP(),
+	description: schemas/* string */.YjP(),
+	source: schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("base64"),
+		mediaType: schemas/* literal */.euz("application/zip"),
+		data: schemas/* string */.YjP()
 	})
 })])).optional();
-const shellArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ environment: classic_schemas/* union */.KCZ([
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("containerAuto"),
-		fileIds: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional(),
-		memoryLimit: classic_schemas/* enum */.k5n([
+const shellArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ environment: schemas/* union */.KCZ([
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("containerAuto"),
+		fileIds: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
+		memoryLimit: schemas/* enum */.k5n([
 			"1g",
 			"4g",
 			"16g",
 			"64g"
 		]).optional(),
-		networkPolicy: classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("disabled") }), classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("allowlist"),
-			allowedDomains: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-			domainSecrets: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				domain: classic_schemas/* string */.YjP(),
-				name: classic_schemas/* string */.YjP(),
-				value: classic_schemas/* string */.YjP()
+		networkPolicy: schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* literal */.euz("disabled") }), schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("allowlist"),
+			allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()),
+			domainSecrets: schemas/* array */.YOg(schemas/* object */.Ikc({
+				domain: schemas/* string */.YjP(),
+				name: schemas/* string */.YjP(),
+				value: schemas/* string */.YjP()
 			})).optional()
 		})]).optional(),
 		skills: shellSkillsSchema()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("containerReference"),
-		containerId: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("containerReference"),
+		containerId: schemas/* string */.YjP()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("local").optional(),
-		skills: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-			name: classic_schemas/* string */.YjP(),
-			description: classic_schemas/* string */.YjP(),
-			path: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("local").optional(),
+		skills: schemas/* array */.YOg(schemas/* object */.Ikc({
+			name: schemas/* string */.YjP(),
+			description: schemas/* string */.YjP(),
+			path: schemas/* string */.YjP()
 		})).optional()
 	})
 ]).optional() })));
-const shell = (0,dist/* createProviderDefinedToolFactoryWithOutputSchema */.J2)({
+const shell = (0,utils_iWInHWVk.N)({
 	id: "openai.shell",
 	redactArgs: (args) => redactOpenAIToolArgs("shell", args),
 	inputSchema: shellInputSchema,
@@ -5499,70 +6291,153 @@ const shell = (0,dist/* createProviderDefinedToolFactoryWithOutputSchema */.J2)(
 });
 //#endregion
 //#region src/tool/tool-search.ts
-const toolSearchArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	execution: classic_schemas/* enum */.k5n(["server", "client"]).optional(),
-	description: classic_schemas/* string */.YjP().optional(),
-	parameters: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* unknown */.L5J()).optional()
+const toolSearchArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	execution: schemas/* enum */.k5n(["server", "client"]).optional(),
+	description: schemas/* string */.YjP().optional(),
+	parameters: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* unknown */.L5J()).optional()
 })));
-const toolSearchInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	arguments: classic_schemas/* unknown */.L5J().optional(),
-	call_id: classic_schemas/* string */.YjP().nullish()
+const toolSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	arguments: schemas/* unknown */.L5J().optional(),
+	call_id: schemas/* string */.YjP().nullish()
 })));
-const toolSearchOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ tools: classic_schemas/* array */.YOg(classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* unknown */.L5J())) })));
-const toolSearchToolFactory = (0,dist/* createProviderDefinedToolFactoryWithOutputSchema */.J2)({
+const toolSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ tools: schemas/* array */.YOg(schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* unknown */.L5J())) })));
+const toolSearchToolFactory = (0,utils_iWInHWVk.N)({
 	id: "openai.tool_search",
 	inputSchema: toolSearchInputSchema,
 	outputSchema: toolSearchOutputSchema
 });
 const toolSearch = (args = {}) => toolSearchToolFactory(args);
 //#endregion
+//#region src/tool/video-read.ts
+const videoReadExecutionSchema = () => schemas/* enum */.k5n(["server", "client"]);
+const videoFrameCropSchema = () => schemas/* object */.Ikc({
+	x: schemas/* number */.aig(),
+	y: schemas/* number */.aig(),
+	width: schemas/* number */.aig(),
+	height: schemas/* number */.aig()
+});
+const videoFrameSizeSchema = () => schemas/* object */.Ikc({
+	width: schemas/* number */.aig(),
+	height: schemas/* number */.aig()
+});
+const videoFrameOptionsSchema = () => schemas/* object */.Ikc({
+	fps: schemas/* number */.aig(),
+	crop: videoFrameCropSchema().optional(),
+	size: videoFrameSizeSchema().optional()
+});
+const videoReadArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ 
+/**
+* Where to read the video source.
+* - `'server'` (default): OpenAI reads an uploaded Files API video.
+* - `'client'`: The model emits `video_metadata_call` and `video_read_call`
+*   tool calls that your `execute` function fulfills locally.
+*/
+execution: videoReadExecutionSchema().optional() })));
+const videoReadInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("metadata"),
+	execution: videoReadExecutionSchema(),
+	fileId: schemas/* string */.YjP().optional(),
+	videoId: schemas/* string */.YjP().optional()
+}), schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("read"),
+	execution: videoReadExecutionSchema(),
+	status: schemas/* literal */.euz("completed").optional(),
+	fileId: schemas/* string */.YjP().optional(),
+	videoId: schemas/* string */.YjP().optional(),
+	startSeconds: schemas/* number */.aig(),
+	endSeconds: schemas/* number */.aig(),
+	modalities: schemas/* array */.YOg(schemas/* enum */.k5n(["frames", "audio"])),
+	frames: videoFrameOptionsSchema().optional(),
+	compression: schemas/* number */.aig().optional()
+})])));
+const videoMetadataSchema = () => schemas/* object */.Ikc({
+	durationSeconds: schemas/* number */.aig(),
+	width: schemas/* number */.aig(),
+	height: schemas/* number */.aig(),
+	sourceFps: schemas/* number */.aig(),
+	hasAudio: schemas/* boolean */.zMY()
+});
+const videoReadOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* union */.KCZ([
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("metadata"),
+		execution: schemas/* literal */.euz("client").optional(),
+		output: videoMetadataSchema()
+	}),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("metadata"),
+		execution: schemas/* literal */.euz("server"),
+		output: schemas/* union */.KCZ([schemas/* string */.YjP(), videoMetadataSchema().partial({ sourceFps: true })])
+	}),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("read"),
+		execution: videoReadExecutionSchema().optional(),
+		status: schemas/* literal */.euz("completed").optional(),
+		output: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
+			frames: schemas/* array */.YOg(schemas/* object */.Ikc({
+				timestampSeconds: schemas/* number */.aig(),
+				imageUrl: schemas/* string */.YjP().optional()
+			})).optional(),
+			audio: schemas/* object */.Ikc({
+				startSeconds: schemas/* number */.aig(),
+				audioUrl: schemas/* string */.YjP().optional()
+			}).optional()
+		})]).optional()
+	})
+])));
+const videoReadToolFactory = (0,utils_iWInHWVk.N)({
+	id: "openai.video_read",
+	inputSchema: videoReadInputSchema,
+	outputSchema: videoReadOutputSchema
+});
+const videoRead = (args = {}) => videoReadToolFactory(args);
+//#endregion
 //#region src/tool/web-search.ts
-const webSearchArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	externalWebAccess: classic_schemas/* boolean */.zMY().optional(),
-	filters: classic_schemas/* object */.Ikc({
-		allowedDomains: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional(),
-		blockedDomains: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional()
+const webSearchArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	externalWebAccess: schemas/* boolean */.zMY().optional(),
+	filters: schemas/* object */.Ikc({
+		allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
+		blockedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	}).optional(),
-	searchContextSize: classic_schemas/* enum */.k5n([
+	searchContextSize: schemas/* enum */.k5n([
 		"low",
 		"medium",
 		"high"
 	]).optional(),
-	userLocation: classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("approximate"),
-		country: classic_schemas/* string */.YjP().optional(),
-		city: classic_schemas/* string */.YjP().optional(),
-		region: classic_schemas/* string */.YjP().optional(),
-		timezone: classic_schemas/* string */.YjP().optional()
+	userLocation: schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("approximate"),
+		country: schemas/* string */.YjP().optional(),
+		city: schemas/* string */.YjP().optional(),
+		region: schemas/* string */.YjP().optional(),
+		timezone: schemas/* string */.YjP().optional()
 	}).optional()
 })));
-const webSearchInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({})));
-const webSearchOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	action: classic_schemas/* discriminatedUnion */.gMt("type", [
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("search"),
-			query: classic_schemas/* string */.YjP().optional(),
-			queries: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional()
+const webSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
+const webSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	action: schemas/* discriminatedUnion */.gMt("type", [
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("search"),
+			query: schemas/* string */.YjP().optional(),
+			queries: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("openPage"),
-			url: classic_schemas/* string */.YjP().nullish()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("openPage"),
+			url: schemas/* string */.YjP().nullish()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("findInPage"),
-			url: classic_schemas/* string */.YjP().nullish(),
-			pattern: classic_schemas/* string */.YjP().nullish()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("findInPage"),
+			url: schemas/* string */.YjP().nullish(),
+			pattern: schemas/* string */.YjP().nullish()
 		})
 	]).optional(),
-	sources: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("url"),
-		url: classic_schemas/* string */.YjP()
-	}), classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("api"),
-		name: classic_schemas/* string */.YjP()
+	sources: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("url"),
+		url: schemas/* string */.YjP()
+	}), schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("api"),
+		name: schemas/* string */.YjP()
 	})])).optional()
 })));
-const webSearchToolFactory = (0,dist/* createProviderExecutedToolFactory */.z)({
+const webSearchToolFactory = (0,utils_iWInHWVk.j)({
 	id: "openai.web_search",
 	inputSchema: webSearchInputSchema,
 	outputSchema: webSearchOutputSchema
@@ -5570,37 +6445,37 @@ const webSearchToolFactory = (0,dist/* createProviderExecutedToolFactory */.z)({
 const webSearch = (args = {}) => webSearchToolFactory(args);
 //#endregion
 //#region src/tool/web-search-preview.ts
-const webSearchPreviewArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	searchContextSize: classic_schemas/* enum */.k5n([
+const webSearchPreviewArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	searchContextSize: schemas/* enum */.k5n([
 		"low",
 		"medium",
 		"high"
 	]).optional(),
-	userLocation: classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("approximate"),
-		country: classic_schemas/* string */.YjP().optional(),
-		city: classic_schemas/* string */.YjP().optional(),
-		region: classic_schemas/* string */.YjP().optional(),
-		timezone: classic_schemas/* string */.YjP().optional()
+	userLocation: schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("approximate"),
+		country: schemas/* string */.YjP().optional(),
+		city: schemas/* string */.YjP().optional(),
+		region: schemas/* string */.YjP().optional(),
+		timezone: schemas/* string */.YjP().optional()
 	}).optional()
 })));
-const webSearchPreviewInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({})));
-const webSearchPreviewOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ action: classic_schemas/* discriminatedUnion */.gMt("type", [
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("search"),
-		query: classic_schemas/* string */.YjP().optional()
+const webSearchPreviewInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
+const webSearchPreviewOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ action: schemas/* discriminatedUnion */.gMt("type", [
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("search"),
+		query: schemas/* string */.YjP().optional()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("openPage"),
-		url: classic_schemas/* string */.YjP().nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("openPage"),
+		url: schemas/* string */.YjP().nullish()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("findInPage"),
-		url: classic_schemas/* string */.YjP().nullish(),
-		pattern: classic_schemas/* string */.YjP().nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("findInPage"),
+		url: schemas/* string */.YjP().nullish(),
+		pattern: schemas/* string */.YjP().nullish()
 	})
 ]).optional() })));
-const webSearchPreview = (0,dist/* createProviderExecutedToolFactory */.z)({
+const webSearchPreview = (0,utils_iWInHWVk.j)({
 	id: "openai.web_search_preview",
 	inputSchema: webSearchPreviewInputSchema,
 	outputSchema: webSearchPreviewOutputSchema
@@ -5608,38 +6483,38 @@ const webSearchPreview = (0,dist/* createProviderExecutedToolFactory */.z)({
 //#endregion
 //#region src/tool/mcp.ts
 let cachedJsonValueSchema$1;
-const jsonValueSchema$1 = () => cachedJsonValueSchema$1 ??= classic_schemas/* lazy */.RZV(() => classic_schemas/* union */.KCZ([
-	classic_schemas/* string */.YjP(),
-	classic_schemas/* number */.aig(),
-	classic_schemas/* boolean */.zMY(),
-	classic_schemas/* null */.chJ(),
-	classic_schemas/* array */.YOg(jsonValueSchema$1()),
-	classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), jsonValueSchema$1())
+const jsonValueSchema$1 = () => cachedJsonValueSchema$1 ??= schemas/* lazy */.RZV(() => schemas/* union */.KCZ([
+	schemas/* string */.YjP(),
+	schemas/* number */.aig(),
+	schemas/* boolean */.zMY(),
+	schemas/* null */.chJ(),
+	schemas/* array */.YOg(jsonValueSchema$1()),
+	schemas/* record */.g1P(schemas/* string */.YjP(), jsonValueSchema$1())
 ]));
-const mcpArgsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	serverLabel: classic_schemas/* string */.YjP(),
-	allowedTools: classic_schemas/* union */.KCZ([classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()), classic_schemas/* object */.Ikc({
-		readOnly: classic_schemas/* boolean */.zMY().optional(),
-		toolNames: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional()
+const mcpArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	serverLabel: schemas/* string */.YjP(),
+	allowedTools: schemas/* union */.KCZ([schemas/* array */.YOg(schemas/* string */.YjP()), schemas/* object */.Ikc({
+		readOnly: schemas/* boolean */.zMY().optional(),
+		toolNames: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	})]).optional(),
-	authorization: classic_schemas/* string */.YjP().optional(),
-	connectorId: classic_schemas/* string */.YjP().optional(),
-	headers: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* string */.YjP()).optional(),
-	requireApproval: classic_schemas/* union */.KCZ([classic_schemas/* enum */.k5n(["always", "never"]), classic_schemas/* object */.Ikc({ never: classic_schemas/* object */.Ikc({ toolNames: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional() }).optional() })]).optional(),
-	serverDescription: classic_schemas/* string */.YjP().optional(),
-	serverUrl: classic_schemas/* string */.YjP().optional(),
-	tunnelId: classic_schemas/* string */.YjP().optional()
+	authorization: schemas/* string */.YjP().optional(),
+	connectorId: schemas/* string */.YjP().optional(),
+	headers: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* string */.YjP()).optional(),
+	requireApproval: schemas/* union */.KCZ([schemas/* enum */.k5n(["always", "never"]), schemas/* object */.Ikc({ never: schemas/* object */.Ikc({ toolNames: schemas/* array */.YOg(schemas/* string */.YjP()).optional() }).optional() })]).optional(),
+	serverDescription: schemas/* string */.YjP().optional(),
+	serverUrl: schemas/* string */.YjP().optional(),
+	tunnelId: schemas/* string */.YjP().optional()
 }).refine((v) => v.serverUrl != null || v.connectorId != null || v.tunnelId != null, "One of serverUrl, connectorId, or tunnelId must be provided.").refine((v) => v.tunnelId == null || v.serverUrl == null && v.connectorId == null, "tunnelId cannot be combined with serverUrl or connectorId.")));
-const mcpInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({})));
-const mcpOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("call"),
-	serverLabel: classic_schemas/* string */.YjP(),
-	name: classic_schemas/* string */.YjP(),
-	arguments: classic_schemas/* string */.YjP(),
-	output: classic_schemas/* string */.YjP().nullish(),
-	error: classic_schemas/* union */.KCZ([classic_schemas/* string */.YjP(), jsonValueSchema$1()]).optional()
+const mcpInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
+const mcpOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("call"),
+	serverLabel: schemas/* string */.YjP(),
+	name: schemas/* string */.YjP(),
+	arguments: schemas/* string */.YjP(),
+	output: schemas/* string */.YjP().nullish(),
+	error: schemas/* union */.KCZ([schemas/* string */.YjP(), jsonValueSchema$1()]).optional()
 })));
-const mcpToolFactory = (0,dist/* createProviderExecutedToolFactory */.z)({
+const mcpToolFactory = (0,utils_iWInHWVk.j)({
 	id: "openai.mcp",
 	redactArgs: (args) => redactOpenAIToolArgs("mcp", args),
 	inputSchema: mcpInputSchema,
@@ -5648,21 +6523,21 @@ const mcpToolFactory = (0,dist/* createProviderExecutedToolFactory */.z)({
 const mcp = (args) => mcpToolFactory(args);
 //#endregion
 //#region src/tool/programmatic-tool-calling.ts
-const programmaticToolCallingInputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	code: classic_schemas/* string */.YjP(),
-	fingerprint: classic_schemas/* string */.YjP()
+const programmaticToolCallingInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	code: schemas/* string */.YjP(),
+	fingerprint: schemas/* string */.YjP()
 })));
-const programmaticToolCallingOutputSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	result: classic_schemas/* string */.YjP(),
-	status: classic_schemas/* enum */.k5n(["completed", "incomplete"])
+const programmaticToolCallingOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	result: schemas/* string */.YjP(),
+	status: schemas/* enum */.k5n(["completed", "incomplete"])
 })));
-const programmaticToolCallingFactory = (0,dist/* createProviderExecutedToolFactory */.z)({
+const programmaticToolCallingFactory = (0,utils_iWInHWVk.j)({
 	id: "openai.programmatic_tool_calling",
 	inputSchema: programmaticToolCallingInputSchema,
 	outputSchema: programmaticToolCallingOutputSchema,
 	supportsDeferredResults: true
 });
-const programmaticToolCalling = () => (0,dist/* experimental_toolCaller */.rV)(programmaticToolCallingFactory({}), {
+const programmaticToolCalling = () => (0,utils_iWInHWVk.r)(programmaticToolCallingFactory({}), {
 	type: "provider",
 	prepareProviderOptions: (providerOptions) => {
 		const openaiOptions = providerOptions?.openai;
@@ -5808,12 +6683,20 @@ const openaiTools = {
 	* in the tools array. The model will use tool search to load these tools
 	* when it determines they are needed.
 	*/
-	toolSearch
+	toolSearch,
+	/**
+	* The video_read tool lets `gpt-6.3-astra` inspect video files agentically
+	* in the Responses API, either through OpenAI-hosted reads (`execution: 'server'`)
+	* or client-side reads (`execution: 'client'`).
+	*
+	* @param execution - Whether video reads run on OpenAI's servers (`'server'`, default) or in your application (`'client'`).
+	*/
+	videoRead
 };
 //#endregion
 //#region src/responses/convert-openai-responses-usage.ts
 function convertOpenAIResponsesUsage(usage) {
-	if (usage == null) return (0,dist/* createNullLanguageModelUsage */.EK)();
+	if (usage == null) return (0,utils_iWInHWVk.Vt)();
 	const inputTokens = usage.input_tokens;
 	const outputTokens = usage.output_tokens;
 	const cachedTokens = usage.input_tokens_details?.cached_tokens ?? 0;
@@ -5850,164 +6733,240 @@ function mapOpenAIResponseFinishReason({ finishReason, hasFunctionCall, hasRefus
 //#endregion
 //#region src/responses/openai-responses-api.ts
 let cachedJsonValueSchema;
-const jsonValueSchema = () => cachedJsonValueSchema ??= classic_schemas/* lazy */.RZV(() => classic_schemas/* union */.KCZ([
-	classic_schemas/* string */.YjP(),
-	classic_schemas/* number */.aig(),
-	classic_schemas/* boolean */.zMY(),
-	classic_schemas/* null */.chJ(),
-	classic_schemas/* array */.YOg(jsonValueSchema()),
-	classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), jsonValueSchema().optional())
+const jsonValueSchema = () => cachedJsonValueSchema ??= schemas/* lazy */.RZV(() => schemas/* union */.KCZ([
+	schemas/* string */.YjP(),
+	schemas/* number */.aig(),
+	schemas/* boolean */.zMY(),
+	schemas/* null */.chJ(),
+	schemas/* array */.YOg(jsonValueSchema()),
+	schemas/* record */.g1P(schemas/* string */.YjP(), jsonValueSchema().optional())
 ]));
-const jsonObjectSchema = () => classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), jsonValueSchema().optional());
-const openaiResponsesInputTransformationSchema = () => classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP().nullish(),
-	type: classic_schemas/* string */.YjP(),
-	action: classic_schemas/* string */.YjP(),
-	reason: classic_schemas/* string */.YjP()
+const jsonObjectSchema = () => schemas/* record */.g1P(schemas/* string */.YjP(), jsonValueSchema().optional());
+const openaiResponsesInputTransformationSchema = () => schemas/* object */.Ikc({
+	id: schemas/* string */.YjP().nullish(),
+	type: schemas/* string */.YjP(),
+	action: schemas/* string */.YjP(),
+	reason: schemas/* string */.YjP()
 });
-const openaiResponsesPromptCacheDiagnosticsSchema = () => classic_schemas/* object */.Ikc({
-	type: classic_schemas/* string */.YjP(),
-	reason: classic_schemas/* string */.YjP().nullish(),
-	cache_missed_tokens: classic_schemas/* number */.aig().nullish(),
-	comparison_reusable_tokens: classic_schemas/* number */.aig().nullish()
+const openaiResponsesPromptCacheDiagnosticsSchema = () => schemas/* object */.Ikc({
+	type: schemas/* string */.YjP(),
+	reason: schemas/* string */.YjP().nullish(),
+	cache_missed_tokens: schemas/* number */.aig().nullish(),
+	comparison_reusable_tokens: schemas/* number */.aig().nullish()
 });
-const openaiResponsesUsageSchema = () => classic_schemas/* intersection */.E$q(jsonObjectSchema(), classic_schemas/* object */.Ikc({
-	input_tokens: classic_schemas/* number */.aig(),
-	input_tokens_details: classic_schemas/* intersection */.E$q(jsonObjectSchema(), classic_schemas/* object */.Ikc({
-		cached_tokens: classic_schemas/* number */.aig().nullish(),
-		cache_write_tokens: classic_schemas/* number */.aig().nullish(),
-		cache_write_tokens_details: classic_schemas/* intersection */.E$q(jsonObjectSchema(), classic_schemas/* object */.Ikc({
-			ttl_30m_tokens: classic_schemas/* number */.aig().nullish(),
-			ttl_12h_tokens: classic_schemas/* number */.aig().nullish()
+const openaiResponsesUsageSchema = () => schemas/* intersection */.E$q(jsonObjectSchema(), schemas/* object */.Ikc({
+	input_tokens: schemas/* number */.aig(),
+	input_tokens_details: schemas/* intersection */.E$q(jsonObjectSchema(), schemas/* object */.Ikc({
+		cached_tokens: schemas/* number */.aig().nullish(),
+		cache_write_tokens: schemas/* number */.aig().nullish(),
+		cache_write_tokens_details: schemas/* intersection */.E$q(jsonObjectSchema(), schemas/* object */.Ikc({
+			ttl_30m_tokens: schemas/* number */.aig().nullish(),
+			ttl_12h_tokens: schemas/* number */.aig().nullish()
 		})).nullish(),
-		orchestration_input_tokens: classic_schemas/* number */.aig().nullish(),
-		orchestration_input_cached_tokens: classic_schemas/* number */.aig().nullish()
+		orchestration_input_tokens: schemas/* number */.aig().nullish(),
+		orchestration_input_cached_tokens: schemas/* number */.aig().nullish()
 	})).nullish(),
-	output_tokens: classic_schemas/* number */.aig(),
-	output_tokens_details: classic_schemas/* intersection */.E$q(jsonObjectSchema(), classic_schemas/* object */.Ikc({
-		reasoning_tokens: classic_schemas/* number */.aig().nullish(),
-		orchestration_output_tokens: classic_schemas/* number */.aig().nullish()
+	output_tokens: schemas/* number */.aig(),
+	output_tokens_details: schemas/* intersection */.E$q(jsonObjectSchema(), schemas/* object */.Ikc({
+		reasoning_tokens: schemas/* number */.aig().nullish(),
+		orchestration_output_tokens: schemas/* number */.aig().nullish()
 	})).nullish(),
-	total_tokens: classic_schemas/* number */.aig().optional()
+	total_tokens: schemas/* number */.aig().optional()
 }));
-const openaiResponsesComputerSafetyCheckSchema = () => classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP(),
-	code: classic_schemas/* string */.YjP().nullish(),
-	message: classic_schemas/* string */.YjP().nullish()
+const openaiResponsesComputerSafetyCheckSchema = () => schemas/* object */.Ikc({
+	id: schemas/* string */.YjP(),
+	code: schemas/* string */.YjP().nullish(),
+	message: schemas/* string */.YjP().nullish()
 });
-const openaiResponsesComputerActionSchema = () => classic_schemas/* discriminatedUnion */.gMt("type", [
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("click"),
-		button: classic_schemas/* enum */.k5n([
+const openaiResponsesComputerActionSchema = () => schemas/* discriminatedUnion */.gMt("type", [
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("click"),
+		button: schemas/* enum */.k5n([
 			"left",
 			"right",
 			"wheel",
 			"back",
 			"forward"
 		]),
-		x: classic_schemas/* number */.aig(),
-		y: classic_schemas/* number */.aig(),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).nullish()
+		x: schemas/* number */.aig(),
+		y: schemas/* number */.aig(),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).nullish()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("double_click"),
-		x: classic_schemas/* number */.aig(),
-		y: classic_schemas/* number */.aig(),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("double_click"),
+		x: schemas/* number */.aig(),
+		y: schemas/* number */.aig(),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).nullish()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("drag"),
-		path: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-			x: classic_schemas/* number */.aig(),
-			y: classic_schemas/* number */.aig()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("drag"),
+		path: schemas/* array */.YOg(schemas/* object */.Ikc({
+			x: schemas/* number */.aig(),
+			y: schemas/* number */.aig()
 		})),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).nullish()
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).nullish()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("keypress"),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP())
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("keypress"),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP())
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("move"),
-		x: classic_schemas/* number */.aig(),
-		y: classic_schemas/* number */.aig(),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("move"),
+		x: schemas/* number */.aig(),
+		y: schemas/* number */.aig(),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).nullish()
 	}),
-	classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("screenshot") }),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("scroll"),
-		x: classic_schemas/* number */.aig(),
-		y: classic_schemas/* number */.aig(),
-		scroll_x: classic_schemas/* number */.aig(),
-		scroll_y: classic_schemas/* number */.aig(),
-		keys: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).nullish()
+	schemas/* object */.Ikc({ type: schemas/* literal */.euz("screenshot") }),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("scroll"),
+		x: schemas/* number */.aig(),
+		y: schemas/* number */.aig(),
+		scroll_x: schemas/* number */.aig(),
+		scroll_y: schemas/* number */.aig(),
+		keys: schemas/* array */.YOg(schemas/* string */.YjP()).nullish()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("type"),
-		text: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("type"),
+		text: schemas/* string */.YjP()
 	}),
-	classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("wait") })
+	schemas/* object */.Ikc({ type: schemas/* literal */.euz("wait") })
 ]);
-const openaiResponsesComputerCallSchema = () => classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("computer_call"),
-	id: classic_schemas/* string */.YjP(),
-	call_id: classic_schemas/* string */.YjP().nullish(),
-	status: classic_schemas/* enum */.k5n([
+const openaiResponsesComputerCallSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("computer_call"),
+	id: schemas/* string */.YjP(),
+	call_id: schemas/* string */.YjP().nullish(),
+	status: schemas/* enum */.k5n([
 		"in_progress",
 		"completed",
 		"incomplete"
 	]),
 	action: openaiResponsesComputerActionSchema().nullish(),
-	actions: classic_schemas/* array */.YOg(openaiResponsesComputerActionSchema()).nullish(),
-	pending_safety_checks: classic_schemas/* array */.YOg(openaiResponsesComputerSafetyCheckSchema()).nullish()
+	actions: schemas/* array */.YOg(openaiResponsesComputerActionSchema()).nullish(),
+	pending_safety_checks: schemas/* array */.YOg(openaiResponsesComputerSafetyCheckSchema()).nullish()
 });
-const openaiResponsesToolCallerSchema = () => classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("direct") }), classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("program"),
-	caller_id: classic_schemas/* string */.YjP()
+const openaiResponsesToolCallerSchema = () => schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* literal */.euz("direct") }), schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("program"),
+	caller_id: schemas/* string */.YjP()
 })]);
-const openaiResponsesProgramSchema = () => classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("program"),
-	id: classic_schemas/* string */.YjP(),
-	call_id: classic_schemas/* string */.YjP(),
-	code: classic_schemas/* string */.YjP(),
-	fingerprint: classic_schemas/* string */.YjP()
+const openaiResponsesProgramSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("program"),
+	id: schemas/* string */.YjP(),
+	call_id: schemas/* string */.YjP(),
+	code: schemas/* string */.YjP(),
+	fingerprint: schemas/* string */.YjP()
 });
-const openaiResponsesProgramOutputSchema = () => classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("program_output"),
-	id: classic_schemas/* string */.YjP(),
-	call_id: classic_schemas/* string */.YjP(),
-	result: classic_schemas/* string */.YjP(),
-	status: classic_schemas/* enum */.k5n(["completed", "incomplete"])
+const openaiResponsesProgramOutputSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("program_output"),
+	id: schemas/* string */.YjP(),
+	call_id: schemas/* string */.YjP(),
+	result: schemas/* string */.YjP(),
+	status: schemas/* enum */.k5n(["completed", "incomplete"])
 });
-const openaiResponsesLocalShellCallSchema = () => classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("local_shell_call"),
-	id: classic_schemas/* string */.YjP(),
-	call_id: classic_schemas/* string */.YjP(),
-	action: classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("exec"),
-		command: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-		timeout_ms: classic_schemas/* number */.aig().optional(),
-		user: classic_schemas/* string */.YjP().optional(),
-		working_directory: classic_schemas/* string */.YjP().optional(),
-		env: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* string */.YjP()).optional()
+const openaiResponsesVideoFrameCropSchema = () => schemas/* object */.Ikc({
+	x: schemas/* number */.aig(),
+	y: schemas/* number */.aig(),
+	width: schemas/* number */.aig(),
+	height: schemas/* number */.aig()
+});
+const openaiResponsesVideoFrameSizeSchema = () => schemas/* object */.Ikc({
+	width: schemas/* number */.aig(),
+	height: schemas/* number */.aig()
+});
+const openaiResponsesVideoMetadataCallSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("video_metadata_call"),
+	id: schemas/* string */.YjP(),
+	call_id: schemas/* string */.YjP(),
+	execution: schemas/* enum */.k5n(["client", "server"]),
+	file_id: schemas/* string */.YjP().nullish(),
+	video_id: schemas/* string */.YjP().nullish()
+});
+const openaiResponsesVideoMetadataOutputSchema = () => schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
+	duration_seconds: schemas/* number */.aig(),
+	has_audio: schemas/* boolean */.zMY(),
+	height: schemas/* number */.aig(),
+	width: schemas/* number */.aig(),
+	source_fps: schemas/* number */.aig().nullish()
+})]);
+const openaiResponsesVideoMetadataCallOutputSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("video_metadata_call_output"),
+	id: schemas/* string */.YjP(),
+	call_id: schemas/* string */.YjP(),
+	execution: schemas/* enum */.k5n(["client", "server"]),
+	output: openaiResponsesVideoMetadataOutputSchema().nullish()
+});
+const openaiResponsesVideoReadCallSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("video_read_call"),
+	id: schemas/* string */.YjP(),
+	call_id: schemas/* string */.YjP(),
+	status: schemas/* enum */.k5n([
+		"in_progress",
+		"completed",
+		"incomplete"
+	]),
+	execution: schemas/* enum */.k5n(["client", "server"]).nullish(),
+	file_id: schemas/* string */.YjP().nullish(),
+	video_id: schemas/* string */.YjP().nullish(),
+	start_seconds: schemas/* number */.aig().nullish(),
+	end_seconds: schemas/* number */.aig().nullish(),
+	modalities: schemas/* array */.YOg(schemas/* enum */.k5n(["frames", "audio"])).nullish(),
+	frames: schemas/* object */.Ikc({
+		fps: schemas/* number */.aig(),
+		crop: openaiResponsesVideoFrameCropSchema().nullish(),
+		size: openaiResponsesVideoFrameSizeSchema().nullish()
+	}).nullish(),
+	compression: schemas/* number */.aig().nullish()
+});
+const openaiResponsesVideoReadOutputSchema = () => schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
+	frames: schemas/* array */.YOg(schemas/* object */.Ikc({
+		timestamp_seconds: schemas/* number */.aig(),
+		image_url: schemas/* string */.YjP().nullish()
+	})).nullish(),
+	audio: schemas/* object */.Ikc({
+		start_seconds: schemas/* number */.aig(),
+		audio_url: schemas/* string */.YjP().nullish()
+	}).nullish()
+})]);
+const openaiResponsesVideoReadCallOutputSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("video_read_call_output"),
+	id: schemas/* string */.YjP(),
+	call_id: schemas/* string */.YjP(),
+	execution: schemas/* enum */.k5n(["client", "server"]),
+	status: schemas/* enum */.k5n([
+		"in_progress",
+		"completed",
+		"incomplete"
+	]),
+	output: openaiResponsesVideoReadOutputSchema().nullish()
+});
+const openaiResponsesLocalShellCallSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("local_shell_call"),
+	id: schemas/* string */.YjP(),
+	call_id: schemas/* string */.YjP(),
+	action: schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("exec"),
+		command: schemas/* array */.YOg(schemas/* string */.YjP()),
+		timeout_ms: schemas/* number */.aig().optional(),
+		user: schemas/* string */.YjP().optional(),
+		working_directory: schemas/* string */.YjP().optional(),
+		env: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* string */.YjP()).optional()
 	})
 });
-const openaiResponsesNestedErrorChunkSchema = () => classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("error"),
-	sequence_number: classic_schemas/* number */.aig(),
-	error: classic_schemas/* object */.Ikc({
-		type: classic_schemas/* string */.YjP(),
-		code: classic_schemas/* string */.YjP().nullish(),
-		message: classic_schemas/* string */.YjP(),
-		param: classic_schemas/* string */.YjP().nullish()
+const openaiResponsesNestedErrorChunkSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("error"),
+	sequence_number: schemas/* number */.aig(),
+	error: schemas/* object */.Ikc({
+		type: schemas/* string */.YjP(),
+		code: schemas/* string */.YjP().nullish(),
+		message: schemas/* string */.YjP(),
+		param: schemas/* string */.YjP().nullish()
 	})
 });
-const openaiResponsesErrorChunkSchema = () => classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("error"),
-	sequence_number: classic_schemas/* number */.aig(),
-	code: classic_schemas/* string */.YjP().nullish(),
-	message: classic_schemas/* string */.YjP(),
-	param: classic_schemas/* string */.YjP().nullish()
+const openaiResponsesErrorChunkSchema = () => schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("error"),
+	sequence_number: schemas/* number */.aig(),
+	code: schemas/* string */.YjP().nullish(),
+	message: schemas/* string */.YjP(),
+	param: schemas/* string */.YjP().nullish()
 });
 /**
 * Chunk types explicitly modeled by openaiResponsesChunkSchema. Keep this set
@@ -6065,881 +7024,897 @@ const openaiResponsesModeledOutputItemTypes = /* @__PURE__ */ new Set([
 	"shell_call_output",
 	"tool_search_call",
 	"tool_search_output",
+	"video_metadata_call",
+	"video_metadata_call_output",
+	"video_read_call",
+	"video_read_call_output",
 	"web_search_call"
 ]);
 function isModeledOpenAIResponsesChunk(value) {
 	if (typeof value.type !== "string" || !openaiResponsesModeledChunkTypes.has(value.type)) return false;
 	if (value.type !== "response.output_item.added" && value.type !== "response.output_item.done") return true;
-	if (!(0,dist/* isRecord */.u4)(value.item) || typeof value.item.type !== "string") return true;
+	if (!(0,utils_iWInHWVk.$)(value.item) || typeof value.item.type !== "string") return true;
 	return openaiResponsesModeledOutputItemTypes.has(value.item.type);
 }
-const openaiResponsesChunkSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* union */.KCZ([
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.output_text.delta"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig().nullish(),
-		delta: classic_schemas/* string */.YjP(),
-		logprobs: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-			token: classic_schemas/* string */.YjP(),
-			logprob: classic_schemas/* number */.aig(),
-			top_logprobs: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				token: classic_schemas/* string */.YjP(),
-				logprob: classic_schemas/* number */.aig()
+const openaiResponsesChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* union */.KCZ([
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.output_text.delta"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig().nullish(),
+		delta: schemas/* string */.YjP(),
+		logprobs: schemas/* array */.YOg(schemas/* object */.Ikc({
+			token: schemas/* string */.YjP(),
+			logprob: schemas/* number */.aig(),
+			top_logprobs: schemas/* array */.YOg(schemas/* object */.Ikc({
+				token: schemas/* string */.YjP(),
+				logprob: schemas/* number */.aig()
 			}))
 		})).nullish()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.refusal.delta"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig().nullish(),
-		content_index: classic_schemas/* number */.aig().nullish(),
-		delta: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.refusal.delta"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig().nullish(),
+		content_index: schemas/* number */.aig().nullish(),
+		delta: schemas/* string */.YjP()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.refusal.done"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig().nullish(),
-		content_index: classic_schemas/* number */.aig().nullish(),
-		refusal: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.refusal.done"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig().nullish(),
+		content_index: schemas/* number */.aig().nullish(),
+		refusal: schemas/* string */.YjP()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* enum */.k5n(["response.completed", "response.incomplete"]),
-		response: classic_schemas/* object */.Ikc({
+	schemas/* object */.Ikc({
+		type: schemas/* enum */.k5n(["response.completed", "response.incomplete"]),
+		response: schemas/* object */.Ikc({
 			prompt_cache_diagnostics: openaiResponsesPromptCacheDiagnosticsSchema().nullish(),
-			input_transformations: classic_schemas/* array */.YOg(openaiResponsesInputTransformationSchema()).nullish(),
-			incomplete_details: classic_schemas/* object */.Ikc({ reason: classic_schemas/* string */.YjP() }).nullish(),
+			input_transformations: schemas/* array */.YOg(openaiResponsesInputTransformationSchema()).nullish(),
+			incomplete_details: schemas/* object */.Ikc({ reason: schemas/* string */.YjP() }).nullish(),
 			usage: openaiResponsesUsageSchema().nullish(),
-			reasoning: classic_schemas/* object */.Ikc({ context: classic_schemas/* string */.YjP().nullish() }).nullish(),
-			service_tier: classic_schemas/* string */.YjP().nullish()
+			reasoning: schemas/* object */.Ikc({ context: schemas/* string */.YjP().nullish() }).nullish(),
+			service_tier: schemas/* string */.YjP().nullish()
 		})
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.failed"),
-		sequence_number: classic_schemas/* number */.aig(),
-		response: classic_schemas/* object */.Ikc({
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.failed"),
+		sequence_number: schemas/* number */.aig(),
+		response: schemas/* object */.Ikc({
 			prompt_cache_diagnostics: openaiResponsesPromptCacheDiagnosticsSchema().nullish(),
-			input_transformations: classic_schemas/* array */.YOg(openaiResponsesInputTransformationSchema()).nullish(),
-			error: classic_schemas/* object */.Ikc({
-				code: classic_schemas/* string */.YjP().nullish(),
-				message: classic_schemas/* string */.YjP()
+			input_transformations: schemas/* array */.YOg(openaiResponsesInputTransformationSchema()).nullish(),
+			error: schemas/* object */.Ikc({
+				code: schemas/* string */.YjP().nullish(),
+				message: schemas/* string */.YjP()
 			}).nullish(),
-			incomplete_details: classic_schemas/* object */.Ikc({ reason: classic_schemas/* string */.YjP() }).nullish(),
+			incomplete_details: schemas/* object */.Ikc({ reason: schemas/* string */.YjP() }).nullish(),
 			usage: openaiResponsesUsageSchema().nullish(),
-			reasoning: classic_schemas/* object */.Ikc({ context: classic_schemas/* string */.YjP().nullish() }).nullish(),
-			service_tier: classic_schemas/* string */.YjP().nullish()
+			reasoning: schemas/* object */.Ikc({ context: schemas/* string */.YjP().nullish() }).nullish(),
+			service_tier: schemas/* string */.YjP().nullish()
 		})
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.created"),
-		response: classic_schemas/* object */.Ikc({
-			id: classic_schemas/* string */.YjP(),
-			created_at: classic_schemas/* number */.aig(),
-			model: classic_schemas/* string */.YjP(),
-			service_tier: classic_schemas/* string */.YjP().nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.created"),
+		response: schemas/* object */.Ikc({
+			id: schemas/* string */.YjP(),
+			created_at: schemas/* number */.aig(),
+			model: schemas/* string */.YjP(),
+			service_tier: schemas/* string */.YjP().nullish()
 		})
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.in_progress"),
-		response: classic_schemas/* object */.Ikc({
-			id: classic_schemas/* string */.YjP(),
-			created_at: classic_schemas/* number */.aig(),
-			model: classic_schemas/* string */.YjP(),
-			service_tier: classic_schemas/* string */.YjP().nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.in_progress"),
+		response: schemas/* object */.Ikc({
+			id: schemas/* string */.YjP(),
+			created_at: schemas/* number */.aig(),
+			model: schemas/* string */.YjP(),
+			service_tier: schemas/* string */.YjP().nullish()
 		})
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.output_item.added"),
-		output_index: classic_schemas/* number */.aig(),
-		item: classic_schemas/* discriminatedUnion */.gMt("type", [
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("message"),
-				id: classic_schemas/* string */.YjP(),
-				phase: classic_schemas/* enum */.k5n(["commentary", "final_answer"]).nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.output_item.added"),
+		output_index: schemas/* number */.aig(),
+		item: schemas/* discriminatedUnion */.gMt("type", [
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("message"),
+				id: schemas/* string */.YjP(),
+				phase: schemas/* enum */.k5n(["commentary", "final_answer"]).nullish()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("reasoning"),
-				id: classic_schemas/* string */.YjP(),
-				encrypted_content: classic_schemas/* string */.YjP().nullish()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("reasoning"),
+				id: schemas/* string */.YjP(),
+				encrypted_content: schemas/* string */.YjP().nullish()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("function_call"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				name: classic_schemas/* string */.YjP(),
-				arguments: classic_schemas/* string */.YjP(),
-				async: classic_schemas/* boolean */.zMY().nullish(),
-				namespace: classic_schemas/* string */.YjP().nullish(),
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("function_call"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				name: schemas/* string */.YjP(),
+				arguments: schemas/* string */.YjP(),
+				async: schemas/* boolean */.zMY().nullish(),
+				namespace: schemas/* string */.YjP().nullish(),
 				caller: openaiResponsesToolCallerSchema().nullish()
 			}),
 			openaiResponsesProgramSchema(),
 			openaiResponsesProgramOutputSchema(),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("web_search_call"),
-				id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("web_search_call"),
+				id: schemas/* string */.YjP(),
+				status: schemas/* string */.YjP()
 			}),
 			openaiResponsesComputerCallSchema(),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("file_search_call"),
-				id: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("file_search_call"),
+				id: schemas/* string */.YjP()
 			}),
 			openaiResponsesLocalShellCallSchema(),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("image_generation_call"),
-				id: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("image_generation_call"),
+				id: schemas/* string */.YjP()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("code_interpreter_call"),
-				id: classic_schemas/* string */.YjP(),
-				container_id: classic_schemas/* string */.YjP(),
-				code: classic_schemas/* string */.YjP().nullable(),
-				outputs: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("logs"),
-					logs: classic_schemas/* string */.YjP()
-				}), classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("image"),
-					url: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("code_interpreter_call"),
+				id: schemas/* string */.YjP(),
+				container_id: schemas/* string */.YjP(),
+				code: schemas/* string */.YjP().nullable(),
+				outputs: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("logs"),
+					logs: schemas/* string */.YjP()
+				}), schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("image"),
+					url: schemas/* string */.YjP()
 				})])).nullable(),
-				status: classic_schemas/* string */.YjP()
+				status: schemas/* string */.YjP()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("mcp_call"),
-				id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* string */.YjP(),
-				approval_request_id: classic_schemas/* string */.YjP().nullish()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("mcp_call"),
+				id: schemas/* string */.YjP(),
+				status: schemas/* string */.YjP(),
+				approval_request_id: schemas/* string */.YjP().nullish()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("mcp_list_tools"),
-				id: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("mcp_list_tools"),
+				id: schemas/* string */.YjP()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("mcp_approval_request"),
-				id: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("mcp_approval_request"),
+				id: schemas/* string */.YjP()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("apply_patch_call"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* enum */.k5n(["in_progress", "completed"]),
-				operation: classic_schemas/* discriminatedUnion */.gMt("type", [
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("create_file"),
-						path: classic_schemas/* string */.YjP(),
-						diff: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("apply_patch_call"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				status: schemas/* enum */.k5n(["in_progress", "completed"]),
+				operation: schemas/* discriminatedUnion */.gMt("type", [
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("create_file"),
+						path: schemas/* string */.YjP(),
+						diff: schemas/* string */.YjP()
 					}),
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("delete_file"),
-						path: classic_schemas/* string */.YjP()
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("delete_file"),
+						path: schemas/* string */.YjP()
 					}),
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("update_file"),
-						path: classic_schemas/* string */.YjP(),
-						diff: classic_schemas/* string */.YjP()
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("update_file"),
+						path: schemas/* string */.YjP(),
+						diff: schemas/* string */.YjP()
 					})
 				])
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("custom_tool_call"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				name: classic_schemas/* string */.YjP(),
-				input: classic_schemas/* string */.YjP(),
-				async: classic_schemas/* boolean */.zMY().nullish()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("custom_tool_call"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				name: schemas/* string */.YjP(),
+				input: schemas/* string */.YjP(),
+				async: schemas/* boolean */.zMY().nullish()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("shell_call"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* enum */.k5n([
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("shell_call"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				status: schemas/* enum */.k5n([
 					"in_progress",
 					"completed",
 					"incomplete"
 				]),
-				action: classic_schemas/* object */.Ikc({
-					commands: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-					timeout_ms: classic_schemas/* number */.aig().nullish(),
-					max_output_length: classic_schemas/* number */.aig().nullish()
+				action: schemas/* object */.Ikc({
+					commands: schemas/* array */.YOg(schemas/* string */.YjP()),
+					timeout_ms: schemas/* number */.aig().nullish(),
+					max_output_length: schemas/* number */.aig().nullish()
 				})
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("compaction"),
-				id: classic_schemas/* string */.YjP(),
-				encrypted_content: classic_schemas/* string */.YjP().nullish()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("compaction"),
+				id: schemas/* string */.YjP(),
+				encrypted_content: schemas/* string */.YjP().nullish()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("shell_call_output"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* enum */.k5n([
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("shell_call_output"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				status: schemas/* enum */.k5n([
 					"in_progress",
 					"completed",
 					"incomplete"
 				]),
-				max_output_length: classic_schemas/* number */.aig().nullish(),
-				output: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-					stdout: classic_schemas/* string */.YjP(),
-					stderr: classic_schemas/* string */.YjP(),
-					outcome: classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("timeout") }), classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("exit"),
-						exit_code: classic_schemas/* number */.aig()
+				max_output_length: schemas/* number */.aig().nullish(),
+				output: schemas/* array */.YOg(schemas/* object */.Ikc({
+					stdout: schemas/* string */.YjP(),
+					stderr: schemas/* string */.YjP(),
+					outcome: schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* literal */.euz("timeout") }), schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("exit"),
+						exit_code: schemas/* number */.aig()
 					})])
 				}))
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("tool_search_call"),
-				id: classic_schemas/* string */.YjP(),
-				execution: classic_schemas/* enum */.k5n(["server", "client"]),
-				call_id: classic_schemas/* string */.YjP().nullable(),
-				status: classic_schemas/* enum */.k5n([
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("tool_search_call"),
+				id: schemas/* string */.YjP(),
+				execution: schemas/* enum */.k5n(["server", "client"]),
+				call_id: schemas/* string */.YjP().nullable(),
+				status: schemas/* enum */.k5n([
 					"in_progress",
 					"completed",
 					"incomplete"
 				]),
-				arguments: classic_schemas/* unknown */.L5J()
+				arguments: schemas/* unknown */.L5J()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("tool_search_output"),
-				id: classic_schemas/* string */.YjP(),
-				execution: classic_schemas/* enum */.k5n(["server", "client"]),
-				call_id: classic_schemas/* string */.YjP().nullable(),
-				status: classic_schemas/* enum */.k5n([
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("tool_search_output"),
+				id: schemas/* string */.YjP(),
+				execution: schemas/* enum */.k5n(["server", "client"]),
+				call_id: schemas/* string */.YjP().nullable(),
+				status: schemas/* enum */.k5n([
 					"in_progress",
 					"completed",
 					"incomplete"
 				]),
-				tools: classic_schemas/* array */.YOg(classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), jsonValueSchema().optional()))
-			})
+				tools: schemas/* array */.YOg(schemas/* record */.g1P(schemas/* string */.YjP(), jsonValueSchema().optional()))
+			}),
+			openaiResponsesVideoMetadataCallSchema(),
+			openaiResponsesVideoMetadataCallOutputSchema(),
+			openaiResponsesVideoReadCallSchema(),
+			openaiResponsesVideoReadCallOutputSchema()
 		])
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.output_item.done"),
-		output_index: classic_schemas/* number */.aig(),
-		item: classic_schemas/* discriminatedUnion */.gMt("type", [
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("message"),
-				id: classic_schemas/* string */.YjP(),
-				phase: classic_schemas/* enum */.k5n(["commentary", "final_answer"]).nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.output_item.done"),
+		output_index: schemas/* number */.aig(),
+		item: schemas/* discriminatedUnion */.gMt("type", [
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("message"),
+				id: schemas/* string */.YjP(),
+				phase: schemas/* enum */.k5n(["commentary", "final_answer"]).nullish()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("reasoning"),
-				id: classic_schemas/* string */.YjP(),
-				encrypted_content: classic_schemas/* string */.YjP().nullish()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("reasoning"),
+				id: schemas/* string */.YjP(),
+				encrypted_content: schemas/* string */.YjP().nullish()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("function_call"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				name: classic_schemas/* string */.YjP(),
-				arguments: classic_schemas/* string */.YjP(),
-				async: classic_schemas/* boolean */.zMY().nullish(),
-				status: classic_schemas/* enum */.k5n([
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("function_call"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				name: schemas/* string */.YjP(),
+				arguments: schemas/* string */.YjP(),
+				async: schemas/* boolean */.zMY().nullish(),
+				status: schemas/* enum */.k5n([
 					"in_progress",
 					"completed",
 					"incomplete"
 				]),
-				namespace: classic_schemas/* string */.YjP().nullish(),
+				namespace: schemas/* string */.YjP().nullish(),
 				caller: openaiResponsesToolCallerSchema().nullish()
 			}),
 			openaiResponsesProgramSchema(),
 			openaiResponsesProgramOutputSchema(),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("custom_tool_call"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				name: classic_schemas/* string */.YjP(),
-				input: classic_schemas/* string */.YjP(),
-				async: classic_schemas/* boolean */.zMY().nullish(),
-				status: classic_schemas/* literal */.euz("completed")
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("custom_tool_call"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				name: schemas/* string */.YjP(),
+				input: schemas/* string */.YjP(),
+				async: schemas/* boolean */.zMY().nullish(),
+				status: schemas/* literal */.euz("completed")
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("code_interpreter_call"),
-				id: classic_schemas/* string */.YjP(),
-				code: classic_schemas/* string */.YjP().nullable(),
-				container_id: classic_schemas/* string */.YjP(),
-				outputs: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("logs"),
-					logs: classic_schemas/* string */.YjP()
-				}), classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("image"),
-					url: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("code_interpreter_call"),
+				id: schemas/* string */.YjP(),
+				code: schemas/* string */.YjP().nullable(),
+				container_id: schemas/* string */.YjP(),
+				outputs: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("logs"),
+					logs: schemas/* string */.YjP()
+				}), schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("image"),
+					url: schemas/* string */.YjP()
 				})])).nullable()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("image_generation_call"),
-				id: classic_schemas/* string */.YjP(),
-				result: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("image_generation_call"),
+				id: schemas/* string */.YjP(),
+				result: schemas/* string */.YjP()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("web_search_call"),
-				id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* string */.YjP(),
-				action: classic_schemas/* discriminatedUnion */.gMt("type", [
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("search"),
-						query: classic_schemas/* string */.YjP().nullish(),
-						queries: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).nullish(),
-						sources: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({
-							type: classic_schemas/* literal */.euz("url"),
-							url: classic_schemas/* string */.YjP()
-						}), classic_schemas/* object */.Ikc({
-							type: classic_schemas/* literal */.euz("api"),
-							name: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("web_search_call"),
+				id: schemas/* string */.YjP(),
+				status: schemas/* string */.YjP(),
+				action: schemas/* discriminatedUnion */.gMt("type", [
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("search"),
+						query: schemas/* string */.YjP().nullish(),
+						queries: schemas/* array */.YOg(schemas/* string */.YjP()).nullish(),
+						sources: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+							type: schemas/* literal */.euz("url"),
+							url: schemas/* string */.YjP()
+						}), schemas/* object */.Ikc({
+							type: schemas/* literal */.euz("api"),
+							name: schemas/* string */.YjP()
 						})])).nullish()
 					}),
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("open_page"),
-						url: classic_schemas/* string */.YjP().nullish()
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("open_page"),
+						url: schemas/* string */.YjP().nullish()
 					}),
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("find_in_page"),
-						url: classic_schemas/* string */.YjP().nullish(),
-						pattern: classic_schemas/* string */.YjP().nullish()
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("find_in_page"),
+						url: schemas/* string */.YjP().nullish(),
+						pattern: schemas/* string */.YjP().nullish()
 					})
 				]).nullish()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("file_search_call"),
-				id: classic_schemas/* string */.YjP(),
-				queries: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-				results: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-					attributes: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* union */.KCZ([
-						classic_schemas/* string */.YjP(),
-						classic_schemas/* number */.aig(),
-						classic_schemas/* boolean */.zMY()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("file_search_call"),
+				id: schemas/* string */.YjP(),
+				queries: schemas/* array */.YOg(schemas/* string */.YjP()),
+				results: schemas/* array */.YOg(schemas/* object */.Ikc({
+					attributes: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* union */.KCZ([
+						schemas/* string */.YjP(),
+						schemas/* number */.aig(),
+						schemas/* boolean */.zMY()
 					])),
-					file_id: classic_schemas/* string */.YjP(),
-					filename: classic_schemas/* string */.YjP(),
-					score: classic_schemas/* number */.aig(),
-					text: classic_schemas/* string */.YjP()
+					file_id: schemas/* string */.YjP(),
+					filename: schemas/* string */.YjP(),
+					score: schemas/* number */.aig(),
+					text: schemas/* string */.YjP()
 				})).nullish()
 			}),
 			openaiResponsesLocalShellCallSchema(),
 			openaiResponsesComputerCallSchema(),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("mcp_call"),
-				id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* string */.YjP(),
-				arguments: classic_schemas/* string */.YjP(),
-				name: classic_schemas/* string */.YjP(),
-				server_label: classic_schemas/* string */.YjP(),
-				output: classic_schemas/* string */.YjP().nullish(),
-				error: classic_schemas/* union */.KCZ([classic_schemas/* string */.YjP(), classic_schemas/* object */.Ikc({
-					type: classic_schemas/* string */.YjP().optional(),
-					code: classic_schemas/* union */.KCZ([classic_schemas/* number */.aig(), classic_schemas/* string */.YjP()]).optional(),
-					message: classic_schemas/* string */.YjP().optional()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("mcp_call"),
+				id: schemas/* string */.YjP(),
+				status: schemas/* string */.YjP(),
+				arguments: schemas/* string */.YjP(),
+				name: schemas/* string */.YjP(),
+				server_label: schemas/* string */.YjP(),
+				output: schemas/* string */.YjP().nullish(),
+				error: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
+					type: schemas/* string */.YjP().optional(),
+					code: schemas/* union */.KCZ([schemas/* number */.aig(), schemas/* string */.YjP()]).optional(),
+					message: schemas/* string */.YjP().optional()
 				}).loose()]).nullish(),
-				approval_request_id: classic_schemas/* string */.YjP().nullish()
+				approval_request_id: schemas/* string */.YjP().nullish()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("mcp_list_tools"),
-				id: classic_schemas/* string */.YjP(),
-				server_label: classic_schemas/* string */.YjP(),
-				tools: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-					name: classic_schemas/* string */.YjP(),
-					description: classic_schemas/* string */.YjP().optional(),
-					input_schema: classic_schemas/* any */.bzn(),
-					annotations: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* unknown */.L5J()).optional()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("mcp_list_tools"),
+				id: schemas/* string */.YjP(),
+				server_label: schemas/* string */.YjP(),
+				tools: schemas/* array */.YOg(schemas/* object */.Ikc({
+					name: schemas/* string */.YjP(),
+					description: schemas/* string */.YjP().optional(),
+					input_schema: schemas/* any */.bzn(),
+					annotations: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* unknown */.L5J()).optional()
 				})),
-				error: classic_schemas/* union */.KCZ([classic_schemas/* string */.YjP(), classic_schemas/* object */.Ikc({
-					type: classic_schemas/* string */.YjP().optional(),
-					code: classic_schemas/* union */.KCZ([classic_schemas/* number */.aig(), classic_schemas/* string */.YjP()]).optional(),
-					message: classic_schemas/* string */.YjP().optional()
+				error: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
+					type: schemas/* string */.YjP().optional(),
+					code: schemas/* union */.KCZ([schemas/* number */.aig(), schemas/* string */.YjP()]).optional(),
+					message: schemas/* string */.YjP().optional()
 				}).loose()]).optional()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("mcp_approval_request"),
-				id: classic_schemas/* string */.YjP(),
-				server_label: classic_schemas/* string */.YjP(),
-				name: classic_schemas/* string */.YjP(),
-				arguments: classic_schemas/* string */.YjP(),
-				approval_request_id: classic_schemas/* string */.YjP().optional()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("mcp_approval_request"),
+				id: schemas/* string */.YjP(),
+				server_label: schemas/* string */.YjP(),
+				name: schemas/* string */.YjP(),
+				arguments: schemas/* string */.YjP(),
+				approval_request_id: schemas/* string */.YjP().optional()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("apply_patch_call"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* enum */.k5n(["in_progress", "completed"]),
-				operation: classic_schemas/* discriminatedUnion */.gMt("type", [
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("create_file"),
-						path: classic_schemas/* string */.YjP(),
-						diff: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("apply_patch_call"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				status: schemas/* enum */.k5n(["in_progress", "completed"]),
+				operation: schemas/* discriminatedUnion */.gMt("type", [
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("create_file"),
+						path: schemas/* string */.YjP(),
+						diff: schemas/* string */.YjP()
 					}),
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("delete_file"),
-						path: classic_schemas/* string */.YjP()
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("delete_file"),
+						path: schemas/* string */.YjP()
 					}),
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("update_file"),
-						path: classic_schemas/* string */.YjP(),
-						diff: classic_schemas/* string */.YjP()
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("update_file"),
+						path: schemas/* string */.YjP(),
+						diff: schemas/* string */.YjP()
 					})
 				])
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("shell_call"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* enum */.k5n([
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("shell_call"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				status: schemas/* enum */.k5n([
 					"in_progress",
 					"completed",
 					"incomplete"
 				]),
-				action: classic_schemas/* object */.Ikc({
-					commands: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-					timeout_ms: classic_schemas/* number */.aig().nullish(),
-					max_output_length: classic_schemas/* number */.aig().nullish()
+				action: schemas/* object */.Ikc({
+					commands: schemas/* array */.YOg(schemas/* string */.YjP()),
+					timeout_ms: schemas/* number */.aig().nullish(),
+					max_output_length: schemas/* number */.aig().nullish()
 				})
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("compaction"),
-				id: classic_schemas/* string */.YjP(),
-				encrypted_content: classic_schemas/* string */.YjP()
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("compaction"),
+				id: schemas/* string */.YjP(),
+				encrypted_content: schemas/* string */.YjP()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("shell_call_output"),
-				id: classic_schemas/* string */.YjP(),
-				call_id: classic_schemas/* string */.YjP(),
-				status: classic_schemas/* enum */.k5n([
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("shell_call_output"),
+				id: schemas/* string */.YjP(),
+				call_id: schemas/* string */.YjP(),
+				status: schemas/* enum */.k5n([
 					"in_progress",
 					"completed",
 					"incomplete"
 				]),
-				max_output_length: classic_schemas/* number */.aig().nullish(),
-				output: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-					stdout: classic_schemas/* string */.YjP(),
-					stderr: classic_schemas/* string */.YjP(),
-					outcome: classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("timeout") }), classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("exit"),
-						exit_code: classic_schemas/* number */.aig()
+				max_output_length: schemas/* number */.aig().nullish(),
+				output: schemas/* array */.YOg(schemas/* object */.Ikc({
+					stdout: schemas/* string */.YjP(),
+					stderr: schemas/* string */.YjP(),
+					outcome: schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* literal */.euz("timeout") }), schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("exit"),
+						exit_code: schemas/* number */.aig()
 					})])
 				}))
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("tool_search_call"),
-				id: classic_schemas/* string */.YjP(),
-				execution: classic_schemas/* enum */.k5n(["server", "client"]),
-				call_id: classic_schemas/* string */.YjP().nullable(),
-				status: classic_schemas/* enum */.k5n([
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("tool_search_call"),
+				id: schemas/* string */.YjP(),
+				execution: schemas/* enum */.k5n(["server", "client"]),
+				call_id: schemas/* string */.YjP().nullable(),
+				status: schemas/* enum */.k5n([
 					"in_progress",
 					"completed",
 					"incomplete"
 				]),
-				arguments: classic_schemas/* unknown */.L5J()
+				arguments: schemas/* unknown */.L5J()
 			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("tool_search_output"),
-				id: classic_schemas/* string */.YjP(),
-				execution: classic_schemas/* enum */.k5n(["server", "client"]),
-				call_id: classic_schemas/* string */.YjP().nullable(),
-				status: classic_schemas/* enum */.k5n([
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("tool_search_output"),
+				id: schemas/* string */.YjP(),
+				execution: schemas/* enum */.k5n(["server", "client"]),
+				call_id: schemas/* string */.YjP().nullable(),
+				status: schemas/* enum */.k5n([
 					"in_progress",
 					"completed",
 					"incomplete"
 				]),
-				tools: classic_schemas/* array */.YOg(classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), jsonValueSchema().optional()))
+				tools: schemas/* array */.YOg(schemas/* record */.g1P(schemas/* string */.YjP(), jsonValueSchema().optional()))
+			}),
+			openaiResponsesVideoMetadataCallSchema(),
+			openaiResponsesVideoMetadataCallOutputSchema(),
+			openaiResponsesVideoReadCallSchema(),
+			openaiResponsesVideoReadCallOutputSchema()
+		])
+	}),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.function_call_arguments.delta"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig(),
+		delta: schemas/* string */.YjP()
+	}),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.function_call_arguments.done"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig(),
+		arguments: schemas/* string */.YjP()
+	}),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.custom_tool_call_input.delta"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig(),
+		delta: schemas/* string */.YjP()
+	}),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.image_generation_call.partial_image"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig(),
+		partial_image_b64: schemas/* string */.YjP()
+	}),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.code_interpreter_call_code.delta"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig(),
+		delta: schemas/* string */.YjP()
+	}),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.code_interpreter_call_code.done"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig(),
+		code: schemas/* string */.YjP()
+	}),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.output_text.annotation.added"),
+		annotation: schemas/* discriminatedUnion */.gMt("type", [
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("url_citation"),
+				start_index: schemas/* number */.aig(),
+				end_index: schemas/* number */.aig(),
+				url: schemas/* string */.YjP(),
+				title: schemas/* string */.YjP()
+			}),
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("file_citation"),
+				file_id: schemas/* string */.YjP(),
+				filename: schemas/* string */.YjP(),
+				index: schemas/* number */.aig()
+			}),
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("container_file_citation"),
+				container_id: schemas/* string */.YjP(),
+				file_id: schemas/* string */.YjP(),
+				filename: schemas/* string */.YjP(),
+				start_index: schemas/* number */.aig(),
+				end_index: schemas/* number */.aig()
+			}),
+			schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("file_path"),
+				file_id: schemas/* string */.YjP(),
+				index: schemas/* number */.aig()
 			})
 		])
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.function_call_arguments.delta"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig(),
-		delta: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.reasoning_summary_part.added"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig().nullish(),
+		summary_index: schemas/* number */.aig()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.function_call_arguments.done"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig(),
-		arguments: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.reasoning_summary_text.delta"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig().nullish(),
+		summary_index: schemas/* number */.aig(),
+		delta: schemas/* string */.YjP()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.custom_tool_call_input.delta"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig(),
-		delta: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.reasoning_summary_part.done"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig().nullish(),
+		summary_index: schemas/* number */.aig()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.image_generation_call.partial_image"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig(),
-		partial_image_b64: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.apply_patch_call_operation_diff.delta"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig(),
+		delta: schemas/* string */.YjP(),
+		obfuscation: schemas/* string */.YjP().nullish()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.code_interpreter_call_code.delta"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig(),
-		delta: classic_schemas/* string */.YjP()
-	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.code_interpreter_call_code.done"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig(),
-		code: classic_schemas/* string */.YjP()
-	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.output_text.annotation.added"),
-		annotation: classic_schemas/* discriminatedUnion */.gMt("type", [
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("url_citation"),
-				start_index: classic_schemas/* number */.aig(),
-				end_index: classic_schemas/* number */.aig(),
-				url: classic_schemas/* string */.YjP(),
-				title: classic_schemas/* string */.YjP()
-			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("file_citation"),
-				file_id: classic_schemas/* string */.YjP(),
-				filename: classic_schemas/* string */.YjP(),
-				index: classic_schemas/* number */.aig()
-			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("container_file_citation"),
-				container_id: classic_schemas/* string */.YjP(),
-				file_id: classic_schemas/* string */.YjP(),
-				filename: classic_schemas/* string */.YjP(),
-				start_index: classic_schemas/* number */.aig(),
-				end_index: classic_schemas/* number */.aig()
-			}),
-			classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("file_path"),
-				file_id: classic_schemas/* string */.YjP(),
-				index: classic_schemas/* number */.aig()
-			})
-		])
-	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.reasoning_summary_part.added"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig().nullish(),
-		summary_index: classic_schemas/* number */.aig()
-	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.reasoning_summary_text.delta"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig().nullish(),
-		summary_index: classic_schemas/* number */.aig(),
-		delta: classic_schemas/* string */.YjP()
-	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.reasoning_summary_part.done"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig().nullish(),
-		summary_index: classic_schemas/* number */.aig()
-	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.apply_patch_call_operation_diff.delta"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig(),
-		delta: classic_schemas/* string */.YjP(),
-		obfuscation: classic_schemas/* string */.YjP().nullish()
-	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("response.apply_patch_call_operation_diff.done"),
-		item_id: classic_schemas/* string */.YjP(),
-		output_index: classic_schemas/* number */.aig(),
-		diff: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("response.apply_patch_call_operation_diff.done"),
+		item_id: schemas/* string */.YjP(),
+		output_index: schemas/* number */.aig(),
+		diff: schemas/* string */.YjP()
 	}),
 	openaiResponsesNestedErrorChunkSchema(),
 	openaiResponsesErrorChunkSchema(),
-	classic_schemas/* object */.Ikc({ type: classic_schemas/* string */.YjP() }).loose().refine((value) => !isModeledOpenAIResponsesChunk(value), { message: "Known response chunk failed schema validation" }).transform((value) => ({
+	schemas/* object */.Ikc({ type: schemas/* string */.YjP() }).loose().refine((value) => !isModeledOpenAIResponsesChunk(value), { message: "Known response chunk failed schema validation" }).transform((value) => ({
 		type: "unknown_chunk",
 		message: value.type
 	}))
 ])));
-const openaiResponsesResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP().optional(),
-	created_at: classic_schemas/* number */.aig().optional(),
-	error: classic_schemas/* object */.Ikc({
-		message: classic_schemas/* string */.YjP(),
-		type: classic_schemas/* string */.YjP(),
-		param: classic_schemas/* string */.YjP().nullish(),
-		code: classic_schemas/* string */.YjP()
+const openaiResponsesResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	id: schemas/* string */.YjP().optional(),
+	created_at: schemas/* number */.aig().optional(),
+	error: schemas/* object */.Ikc({
+		message: schemas/* string */.YjP(),
+		type: schemas/* string */.YjP(),
+		param: schemas/* string */.YjP().nullish(),
+		code: schemas/* string */.YjP()
 	}).nullish(),
-	model: classic_schemas/* string */.YjP().optional(),
-	output: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("message"),
-			role: classic_schemas/* literal */.euz("assistant"),
-			id: classic_schemas/* string */.YjP(),
-			phase: classic_schemas/* enum */.k5n(["commentary", "final_answer"]).nullish(),
-			content: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("output_text"),
-				text: classic_schemas/* string */.YjP(),
-				logprobs: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-					token: classic_schemas/* string */.YjP(),
-					logprob: classic_schemas/* number */.aig(),
-					top_logprobs: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-						token: classic_schemas/* string */.YjP(),
-						logprob: classic_schemas/* number */.aig()
+	model: schemas/* string */.YjP().optional(),
+	output: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("message"),
+			role: schemas/* literal */.euz("assistant"),
+			id: schemas/* string */.YjP(),
+			phase: schemas/* enum */.k5n(["commentary", "final_answer"]).nullish(),
+			content: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("output_text"),
+				text: schemas/* string */.YjP(),
+				logprobs: schemas/* array */.YOg(schemas/* object */.Ikc({
+					token: schemas/* string */.YjP(),
+					logprob: schemas/* number */.aig(),
+					top_logprobs: schemas/* array */.YOg(schemas/* object */.Ikc({
+						token: schemas/* string */.YjP(),
+						logprob: schemas/* number */.aig()
 					}))
 				})).nullish(),
-				annotations: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("url_citation"),
-						start_index: classic_schemas/* number */.aig(),
-						end_index: classic_schemas/* number */.aig(),
-						url: classic_schemas/* string */.YjP(),
-						title: classic_schemas/* string */.YjP()
+				annotations: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("url_citation"),
+						start_index: schemas/* number */.aig(),
+						end_index: schemas/* number */.aig(),
+						url: schemas/* string */.YjP(),
+						title: schemas/* string */.YjP()
 					}),
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("file_citation"),
-						file_id: classic_schemas/* string */.YjP(),
-						filename: classic_schemas/* string */.YjP(),
-						index: classic_schemas/* number */.aig()
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("file_citation"),
+						file_id: schemas/* string */.YjP(),
+						filename: schemas/* string */.YjP(),
+						index: schemas/* number */.aig()
 					}),
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("container_file_citation"),
-						container_id: classic_schemas/* string */.YjP(),
-						file_id: classic_schemas/* string */.YjP(),
-						filename: classic_schemas/* string */.YjP(),
-						start_index: classic_schemas/* number */.aig(),
-						end_index: classic_schemas/* number */.aig()
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("container_file_citation"),
+						container_id: schemas/* string */.YjP(),
+						file_id: schemas/* string */.YjP(),
+						filename: schemas/* string */.YjP(),
+						start_index: schemas/* number */.aig(),
+						end_index: schemas/* number */.aig()
 					}),
-					classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("file_path"),
-						file_id: classic_schemas/* string */.YjP(),
-						index: classic_schemas/* number */.aig()
+					schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("file_path"),
+						file_id: schemas/* string */.YjP(),
+						index: schemas/* number */.aig()
 					})
 				]))
-			}), classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("refusal"),
-				refusal: classic_schemas/* string */.YjP()
+			}), schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("refusal"),
+				refusal: schemas/* string */.YjP()
 			})]))
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("web_search_call"),
-			id: classic_schemas/* string */.YjP(),
-			status: classic_schemas/* string */.YjP(),
-			action: classic_schemas/* discriminatedUnion */.gMt("type", [
-				classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("search"),
-					query: classic_schemas/* string */.YjP().nullish(),
-					queries: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).nullish(),
-					sources: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("url"),
-						url: classic_schemas/* string */.YjP()
-					}), classic_schemas/* object */.Ikc({
-						type: classic_schemas/* literal */.euz("api"),
-						name: classic_schemas/* string */.YjP()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("web_search_call"),
+			id: schemas/* string */.YjP(),
+			status: schemas/* string */.YjP(),
+			action: schemas/* discriminatedUnion */.gMt("type", [
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("search"),
+					query: schemas/* string */.YjP().nullish(),
+					queries: schemas/* array */.YOg(schemas/* string */.YjP()).nullish(),
+					sources: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("url"),
+						url: schemas/* string */.YjP()
+					}), schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("api"),
+						name: schemas/* string */.YjP()
 					})])).nullish()
 				}),
-				classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("open_page"),
-					url: classic_schemas/* string */.YjP().nullish()
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("open_page"),
+					url: schemas/* string */.YjP().nullish()
 				}),
-				classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("find_in_page"),
-					url: classic_schemas/* string */.YjP().nullish(),
-					pattern: classic_schemas/* string */.YjP().nullish()
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("find_in_page"),
+					url: schemas/* string */.YjP().nullish(),
+					pattern: schemas/* string */.YjP().nullish()
 				})
 			]).nullish()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("file_search_call"),
-			id: classic_schemas/* string */.YjP(),
-			queries: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-			results: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				attributes: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* union */.KCZ([
-					classic_schemas/* string */.YjP(),
-					classic_schemas/* number */.aig(),
-					classic_schemas/* boolean */.zMY()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("file_search_call"),
+			id: schemas/* string */.YjP(),
+			queries: schemas/* array */.YOg(schemas/* string */.YjP()),
+			results: schemas/* array */.YOg(schemas/* object */.Ikc({
+				attributes: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* union */.KCZ([
+					schemas/* string */.YjP(),
+					schemas/* number */.aig(),
+					schemas/* boolean */.zMY()
 				])),
-				file_id: classic_schemas/* string */.YjP(),
-				filename: classic_schemas/* string */.YjP(),
-				score: classic_schemas/* number */.aig(),
-				text: classic_schemas/* string */.YjP()
+				file_id: schemas/* string */.YjP(),
+				filename: schemas/* string */.YjP(),
+				score: schemas/* number */.aig(),
+				text: schemas/* string */.YjP()
 			})).nullish()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("code_interpreter_call"),
-			id: classic_schemas/* string */.YjP(),
-			code: classic_schemas/* string */.YjP().nullable(),
-			container_id: classic_schemas/* string */.YjP(),
-			outputs: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("logs"),
-				logs: classic_schemas/* string */.YjP()
-			}), classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("image"),
-				url: classic_schemas/* string */.YjP()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("code_interpreter_call"),
+			id: schemas/* string */.YjP(),
+			code: schemas/* string */.YjP().nullable(),
+			container_id: schemas/* string */.YjP(),
+			outputs: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("logs"),
+				logs: schemas/* string */.YjP()
+			}), schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("image"),
+				url: schemas/* string */.YjP()
 			})])).nullable()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("image_generation_call"),
-			id: classic_schemas/* string */.YjP(),
-			result: classic_schemas/* string */.YjP()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("image_generation_call"),
+			id: schemas/* string */.YjP(),
+			result: schemas/* string */.YjP()
 		}),
 		openaiResponsesLocalShellCallSchema(),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("function_call"),
-			call_id: classic_schemas/* string */.YjP(),
-			name: classic_schemas/* string */.YjP(),
-			arguments: classic_schemas/* string */.YjP(),
-			id: classic_schemas/* string */.YjP(),
-			async: classic_schemas/* boolean */.zMY().nullish(),
-			namespace: classic_schemas/* string */.YjP().nullish(),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("function_call"),
+			call_id: schemas/* string */.YjP(),
+			name: schemas/* string */.YjP(),
+			arguments: schemas/* string */.YjP(),
+			id: schemas/* string */.YjP(),
+			async: schemas/* boolean */.zMY().nullish(),
+			namespace: schemas/* string */.YjP().nullish(),
 			caller: openaiResponsesToolCallerSchema().nullish()
 		}),
 		openaiResponsesProgramSchema(),
 		openaiResponsesProgramOutputSchema(),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("custom_tool_call"),
-			call_id: classic_schemas/* string */.YjP(),
-			name: classic_schemas/* string */.YjP(),
-			input: classic_schemas/* string */.YjP(),
-			id: classic_schemas/* string */.YjP(),
-			async: classic_schemas/* boolean */.zMY().nullish()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("custom_tool_call"),
+			call_id: schemas/* string */.YjP(),
+			name: schemas/* string */.YjP(),
+			input: schemas/* string */.YjP(),
+			id: schemas/* string */.YjP(),
+			async: schemas/* boolean */.zMY().nullish()
 		}),
 		openaiResponsesComputerCallSchema(),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("reasoning"),
-			id: classic_schemas/* string */.YjP(),
-			encrypted_content: classic_schemas/* string */.YjP().nullish(),
-			summary: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				type: classic_schemas/* literal */.euz("summary_text"),
-				text: classic_schemas/* string */.YjP()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("reasoning"),
+			id: schemas/* string */.YjP(),
+			encrypted_content: schemas/* string */.YjP().nullish(),
+			summary: schemas/* array */.YOg(schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("summary_text"),
+				text: schemas/* string */.YjP()
 			}))
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("mcp_call"),
-			id: classic_schemas/* string */.YjP(),
-			status: classic_schemas/* string */.YjP(),
-			arguments: classic_schemas/* string */.YjP(),
-			name: classic_schemas/* string */.YjP(),
-			server_label: classic_schemas/* string */.YjP(),
-			output: classic_schemas/* string */.YjP().nullish(),
-			error: classic_schemas/* union */.KCZ([classic_schemas/* string */.YjP(), classic_schemas/* object */.Ikc({
-				type: classic_schemas/* string */.YjP().optional(),
-				code: classic_schemas/* union */.KCZ([classic_schemas/* number */.aig(), classic_schemas/* string */.YjP()]).optional(),
-				message: classic_schemas/* string */.YjP().optional()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("mcp_call"),
+			id: schemas/* string */.YjP(),
+			status: schemas/* string */.YjP(),
+			arguments: schemas/* string */.YjP(),
+			name: schemas/* string */.YjP(),
+			server_label: schemas/* string */.YjP(),
+			output: schemas/* string */.YjP().nullish(),
+			error: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
+				type: schemas/* string */.YjP().optional(),
+				code: schemas/* union */.KCZ([schemas/* number */.aig(), schemas/* string */.YjP()]).optional(),
+				message: schemas/* string */.YjP().optional()
 			}).loose()]).nullish(),
-			approval_request_id: classic_schemas/* string */.YjP().nullish()
+			approval_request_id: schemas/* string */.YjP().nullish()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("mcp_list_tools"),
-			id: classic_schemas/* string */.YjP(),
-			server_label: classic_schemas/* string */.YjP(),
-			tools: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				name: classic_schemas/* string */.YjP(),
-				description: classic_schemas/* string */.YjP().optional(),
-				input_schema: classic_schemas/* any */.bzn(),
-				annotations: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* unknown */.L5J()).optional()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("mcp_list_tools"),
+			id: schemas/* string */.YjP(),
+			server_label: schemas/* string */.YjP(),
+			tools: schemas/* array */.YOg(schemas/* object */.Ikc({
+				name: schemas/* string */.YjP(),
+				description: schemas/* string */.YjP().optional(),
+				input_schema: schemas/* any */.bzn(),
+				annotations: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* unknown */.L5J()).optional()
 			})),
-			error: classic_schemas/* union */.KCZ([classic_schemas/* string */.YjP(), classic_schemas/* object */.Ikc({
-				type: classic_schemas/* string */.YjP().optional(),
-				code: classic_schemas/* union */.KCZ([classic_schemas/* number */.aig(), classic_schemas/* string */.YjP()]).optional(),
-				message: classic_schemas/* string */.YjP().optional()
+			error: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
+				type: schemas/* string */.YjP().optional(),
+				code: schemas/* union */.KCZ([schemas/* number */.aig(), schemas/* string */.YjP()]).optional(),
+				message: schemas/* string */.YjP().optional()
 			}).loose()]).optional()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("mcp_approval_request"),
-			id: classic_schemas/* string */.YjP(),
-			server_label: classic_schemas/* string */.YjP(),
-			name: classic_schemas/* string */.YjP(),
-			arguments: classic_schemas/* string */.YjP(),
-			approval_request_id: classic_schemas/* string */.YjP().optional()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("mcp_approval_request"),
+			id: schemas/* string */.YjP(),
+			server_label: schemas/* string */.YjP(),
+			name: schemas/* string */.YjP(),
+			arguments: schemas/* string */.YjP(),
+			approval_request_id: schemas/* string */.YjP().optional()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("apply_patch_call"),
-			id: classic_schemas/* string */.YjP(),
-			call_id: classic_schemas/* string */.YjP(),
-			status: classic_schemas/* enum */.k5n(["in_progress", "completed"]),
-			operation: classic_schemas/* discriminatedUnion */.gMt("type", [
-				classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("create_file"),
-					path: classic_schemas/* string */.YjP(),
-					diff: classic_schemas/* string */.YjP()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("apply_patch_call"),
+			id: schemas/* string */.YjP(),
+			call_id: schemas/* string */.YjP(),
+			status: schemas/* enum */.k5n(["in_progress", "completed"]),
+			operation: schemas/* discriminatedUnion */.gMt("type", [
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("create_file"),
+					path: schemas/* string */.YjP(),
+					diff: schemas/* string */.YjP()
 				}),
-				classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("delete_file"),
-					path: classic_schemas/* string */.YjP()
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("delete_file"),
+					path: schemas/* string */.YjP()
 				}),
-				classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("update_file"),
-					path: classic_schemas/* string */.YjP(),
-					diff: classic_schemas/* string */.YjP()
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("update_file"),
+					path: schemas/* string */.YjP(),
+					diff: schemas/* string */.YjP()
 				})
 			])
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("shell_call"),
-			id: classic_schemas/* string */.YjP(),
-			call_id: classic_schemas/* string */.YjP(),
-			status: classic_schemas/* enum */.k5n([
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("shell_call"),
+			id: schemas/* string */.YjP(),
+			call_id: schemas/* string */.YjP(),
+			status: schemas/* enum */.k5n([
 				"in_progress",
 				"completed",
 				"incomplete"
 			]),
-			action: classic_schemas/* object */.Ikc({
-				commands: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()),
-				timeout_ms: classic_schemas/* number */.aig().nullish(),
-				max_output_length: classic_schemas/* number */.aig().nullish()
+			action: schemas/* object */.Ikc({
+				commands: schemas/* array */.YOg(schemas/* string */.YjP()),
+				timeout_ms: schemas/* number */.aig().nullish(),
+				max_output_length: schemas/* number */.aig().nullish()
 			})
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("compaction"),
-			id: classic_schemas/* string */.YjP(),
-			encrypted_content: classic_schemas/* string */.YjP()
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("compaction"),
+			id: schemas/* string */.YjP(),
+			encrypted_content: schemas/* string */.YjP()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("shell_call_output"),
-			id: classic_schemas/* string */.YjP(),
-			call_id: classic_schemas/* string */.YjP(),
-			status: classic_schemas/* enum */.k5n([
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("shell_call_output"),
+			id: schemas/* string */.YjP(),
+			call_id: schemas/* string */.YjP(),
+			status: schemas/* enum */.k5n([
 				"in_progress",
 				"completed",
 				"incomplete"
 			]),
-			max_output_length: classic_schemas/* number */.aig().nullish(),
-			output: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-				stdout: classic_schemas/* string */.YjP(),
-				stderr: classic_schemas/* string */.YjP(),
-				outcome: classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("timeout") }), classic_schemas/* object */.Ikc({
-					type: classic_schemas/* literal */.euz("exit"),
-					exit_code: classic_schemas/* number */.aig()
+			max_output_length: schemas/* number */.aig().nullish(),
+			output: schemas/* array */.YOg(schemas/* object */.Ikc({
+				stdout: schemas/* string */.YjP(),
+				stderr: schemas/* string */.YjP(),
+				outcome: schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* literal */.euz("timeout") }), schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("exit"),
+					exit_code: schemas/* number */.aig()
 				})])
 			}))
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("tool_search_call"),
-			id: classic_schemas/* string */.YjP(),
-			execution: classic_schemas/* enum */.k5n(["server", "client"]),
-			call_id: classic_schemas/* string */.YjP().nullable(),
-			status: classic_schemas/* enum */.k5n([
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("tool_search_call"),
+			id: schemas/* string */.YjP(),
+			execution: schemas/* enum */.k5n(["server", "client"]),
+			call_id: schemas/* string */.YjP().nullable(),
+			status: schemas/* enum */.k5n([
 				"in_progress",
 				"completed",
 				"incomplete"
 			]),
-			arguments: classic_schemas/* unknown */.L5J()
+			arguments: schemas/* unknown */.L5J()
 		}),
-		classic_schemas/* object */.Ikc({
-			type: classic_schemas/* literal */.euz("tool_search_output"),
-			id: classic_schemas/* string */.YjP(),
-			execution: classic_schemas/* enum */.k5n(["server", "client"]),
-			call_id: classic_schemas/* string */.YjP().nullable(),
-			status: classic_schemas/* enum */.k5n([
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("tool_search_output"),
+			id: schemas/* string */.YjP(),
+			execution: schemas/* enum */.k5n(["server", "client"]),
+			call_id: schemas/* string */.YjP().nullable(),
+			status: schemas/* enum */.k5n([
 				"in_progress",
 				"completed",
 				"incomplete"
 			]),
-			tools: classic_schemas/* array */.YOg(classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), jsonValueSchema().optional()))
-		})
+			tools: schemas/* array */.YOg(schemas/* record */.g1P(schemas/* string */.YjP(), jsonValueSchema().optional()))
+		}),
+		openaiResponsesVideoMetadataCallSchema(),
+		openaiResponsesVideoMetadataCallOutputSchema(),
+		openaiResponsesVideoReadCallSchema(),
+		openaiResponsesVideoReadCallOutputSchema()
 	])).optional(),
-	service_tier: classic_schemas/* string */.YjP().nullish(),
+	service_tier: schemas/* string */.YjP().nullish(),
 	prompt_cache_diagnostics: openaiResponsesPromptCacheDiagnosticsSchema().nullish(),
-	input_transformations: classic_schemas/* array */.YOg(openaiResponsesInputTransformationSchema()).nullish(),
-	reasoning: classic_schemas/* object */.Ikc({ context: classic_schemas/* string */.YjP().nullish() }).nullish(),
-	incomplete_details: classic_schemas/* object */.Ikc({ reason: classic_schemas/* string */.YjP() }).nullish(),
+	input_transformations: schemas/* array */.YOg(openaiResponsesInputTransformationSchema()).nullish(),
+	reasoning: schemas/* object */.Ikc({ context: schemas/* string */.YjP().nullish() }).nullish(),
+	incomplete_details: schemas/* object */.Ikc({ reason: schemas/* string */.YjP() }).nullish(),
 	usage: openaiResponsesUsageSchema().nullish()
 })));
 //#endregion
 //#region src/responses/openai-responses-text-format.ts
-const openaiResponsesTextFormatSchema = () => classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("text") }), classic_schemas/* object */.Ikc({
-	type: classic_schemas/* literal */.euz("json_schema"),
-	name: classic_schemas/* string */.YjP().min(1).max(64).regex(/^[a-zA-Z0-9_-]+$/),
-	schema: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* json */.Pq9()),
-	description: classic_schemas/* string */.YjP().optional(),
-	strict: classic_schemas/* boolean */.zMY().optional()
+const openaiResponsesTextFormatSchema = () => schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* literal */.euz("text") }), schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("json_schema"),
+	name: schemas/* string */.YjP().min(1).max(64).regex(/^[a-zA-Z0-9_-]+$/),
+	schema: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* json */.Pq9()),
+	description: schemas/* string */.YjP().optional(),
+	strict: schemas/* boolean */.zMY().optional()
 })]);
 function normalizeOpenAIResponsesTextFormat(format, warnings) {
 	if (format.type === "text") return format;
@@ -6950,7 +7925,7 @@ function normalizeOpenAIResponsesTextFormat(format, warnings) {
 		schema: normalized.schema
 	};
 }
-const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
+const openaiLanguageModelResponsesOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* The ID of the OpenAI Conversation to continue.
 	* You must create a conversation first via the OpenAI API.
@@ -6958,12 +7933,12 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	* Defaults to `undefined`.
 	* @see https://platform.openai.com/docs/api-reference/conversations/create
 	*/
-	conversation: classic_schemas/* string */.YjP().nullish(),
+	conversation: schemas/* string */.YjP().nullish(),
 	/**
 	* The set of extra fields to include in the response (advanced, usually not needed).
 	* Example values: 'reasoning.encrypted_content', 'file_search_call.results', 'web_search_call.results', 'message.output_text.logprobs'.
 	*/
-	include: classic_schemas/* array */.YOg(classic_schemas/* enum */.k5n([
+	include: schemas/* array */.YOg(schemas/* enum */.k5n([
 		"reasoning.encrypted_content",
 		"file_search_call.results",
 		"web_search_call.results",
@@ -6976,13 +7951,13 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	*
 	* Defaults to `true`.
 	*/
-	includeWebSearchSources: classic_schemas/* boolean */.zMY().optional(),
+	includeWebSearchSources: schemas/* boolean */.zMY().optional(),
 	/**
 	* Instructions for the model.
 	* They can be used to change the system or developer message when continuing a conversation using the `previousResponseId` option.
 	* Defaults to `undefined`.
 	*/
-	instructions: classic_schemas/* string */.YjP().nullish(),
+	instructions: schemas/* string */.YjP().nullish(),
 	/**
 	* Return the log probabilities of the tokens. Including logprobs will increase
 	* the response size and can slow down response times. However, it can
@@ -6997,60 +7972,60 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	* @see https://platform.openai.com/docs/api-reference/responses/create
 	* @see https://cookbook.openai.com/examples/using_logprobs
 	*/
-	logprobs: classic_schemas/* union */.KCZ([classic_schemas/* boolean */.zMY(), classic_schemas/* number */.aig().min(1).max(20)]).optional(),
+	logprobs: schemas/* union */.KCZ([schemas/* boolean */.zMY(), schemas/* number */.aig().min(1).max(20)]).optional(),
 	/**
 	* The maximum number of total calls to built-in tools that can be processed in a response.
 	* This maximum number applies across all built-in tool calls, not per individual tool.
 	* Any further attempts to call a tool by the model will be ignored.
 	*/
-	maxToolCalls: classic_schemas/* number */.aig().nullish(),
+	maxToolCalls: schemas/* number */.aig().nullish(),
 	/**
 	* Additional metadata to store with the generation.
 	*/
-	metadata: classic_schemas/* any */.bzn().nullish(),
+	metadata: schemas/* any */.bzn().nullish(),
 	/**
 	* Whether to use parallel tool calls. Defaults to `true`.
 	*/
-	parallelToolCalls: classic_schemas/* boolean */.zMY().nullish(),
+	parallelToolCalls: schemas/* boolean */.zMY().nullish(),
 	/**
 	* The ID of the previous response. You can use it to continue a conversation.
 	* Defaults to `undefined`.
 	*/
-	previousResponseId: classic_schemas/* string */.YjP().nullish(),
+	previousResponseId: schemas/* string */.YjP().nullish(),
 	/**
 	* Sets a cache key to tie this prompt to cached prefixes for better caching performance.
 	*/
-	promptCacheKey: classic_schemas/* string */.YjP().nullish(),
+	promptCacheKey: schemas/* string */.YjP().nullish(),
 	/**
 	* Prompt cache behavior for GPT-5.6 and later models.
 	* `mode` controls whether OpenAI also places an implicit breakpoint.
 	* `ttl` sets the minimum cache lifetime: `'30m'` (default) or `'12h'`.
 	* `prewarm` writes the prompt to the cache without generating output.
 	*/
-	promptCacheOptions: classic_schemas/* object */.Ikc({
-		mode: classic_schemas/* enum */.k5n(["implicit", "explicit"]).optional(),
-		ttl: classic_schemas/* enum */.k5n(["30m", "12h"]).optional(),
-		prewarm: classic_schemas/* boolean */.zMY().optional(),
-		comparisonResponseId: classic_schemas/* string */.YjP().optional()
+	promptCacheOptions: schemas/* object */.Ikc({
+		mode: schemas/* enum */.k5n(["implicit", "explicit"]).optional(),
+		ttl: schemas/* enum */.k5n(["30m", "12h"]).optional(),
+		prewarm: schemas/* boolean */.zMY().optional(),
+		comparisonResponseId: schemas/* string */.YjP().optional()
 	}).optional(),
 	/**
 	* The retention policy for the prompt cache.
 	* - 'in_memory': Default. Standard prompt caching behavior.
 	* - '24h': Extended prompt caching that keeps cached prefixes active for up to 24 hours.
-	*          Available for models before GPT-5.6 that support extended caching.
+	*          GPT-5.5 and GPT-5.6 models accept only this value.
 	*
-	* @deprecated For GPT-5.6 and later models, use `promptCacheOptions.ttl`.
+	* @deprecated Prefer `promptCacheOptions.ttl` for GPT-5.6 and later models.
 	*
 	* @default 'in_memory'
 	*/
-	promptCacheRetention: classic_schemas/* enum */.k5n(["in_memory", "24h"]).nullish(),
+	promptCacheRetention: schemas/* enum */.k5n(["in_memory", "24h"]).nullish(),
 	/**
 	* Reasoning effort for reasoning models. Defaults to `medium`. If you use
 	* `providerOptions` to set the `reasoningEffort` option, this model setting will be ignored.
 	* GPT-5.6 supports 'none' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'.
 	* Supported values vary by model.
 	*/
-	reasoningEffort: classic_schemas/* string */.YjP().nullish(),
+	reasoningEffort: schemas/* string */.YjP().nullish(),
 	/**
 	* Updates the reasoning effort for GPT-6 and later models starting with this response
 	* without changing the request-level reasoning effort. This preserves the
@@ -7060,7 +8035,7 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	* combined with automatic compaction or automatic truncation.
 	* Supported efforts vary by model; 'none' is supported by GPT-6 Sol and Luna.
 	*/
-	reasoningEffortUpdate: classic_schemas/* enum */.k5n([
+	reasoningEffortUpdate: schemas/* enum */.k5n([
 		"none",
 		"low",
 		"medium",
@@ -7072,13 +8047,13 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	* Controls how much model work GPT-5.6 performs before returning a final answer.
 	* `standard` is the default. `pro` increases quality, latency, and token usage.
 	*/
-	reasoningMode: classic_schemas/* enum */.k5n(["standard", "pro"]).optional(),
+	reasoningMode: schemas/* enum */.k5n(["standard", "pro"]).optional(),
 	/**
 	* Controls which available reasoning items GPT-5.6 can use.
 	* `auto` uses the model default, `current_turn` excludes reasoning from earlier
 	* turns, and `all_turns` makes compatible earlier reasoning available.
 	*/
-	reasoningContext: classic_schemas/* enum */.k5n([
+	reasoningContext: schemas/* enum */.k5n([
 		"auto",
 		"current_turn",
 		"all_turns"
@@ -7088,21 +8063,22 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	* Set to "auto" to automatically receive the richest level available,
 	* or "detailed" for comprehensive summaries.
 	*/
-	reasoningSummary: classic_schemas/* string */.YjP().nullish(),
+	reasoningSummary: schemas/* string */.YjP().nullish(),
 	/**
 	* The identifier for safety monitoring and tracking.
 	*/
-	safetyIdentifier: classic_schemas/* string */.YjP().nullish(),
+	safetyIdentifier: schemas/* string */.YjP().nullish(),
 	/**
 	* Service tier for the request.
 	* Set to 'flex' for 50% cheaper processing at the cost of increased latency (available for o3, o4-mini, and gpt-5 models).
 	* Set to 'priority' for faster processing with Enterprise access (available for gpt-4, gpt-5, gpt-5-mini, o3, o4-mini; gpt-5-nano is not supported).
 	* Set to 'fast' for the same tier as 'priority' (OpenAI's newer name for it).
-	* Set to 'ultrafast' for access-controlled Ultrafast processing (available only for gpt-5.6-sol).
+	* Set to 'ultrafast' for access-controlled Ultrafast processing on gpt-6-astra, gpt-6.1-sol, gpt-6.2-astra, and gpt-6.2-sol.
+	* GPT-6.3 Astra supports fast processing and does not support ultrafast.
 	*
 	* Defaults to 'auto'.
 	*/
-	serviceTier: classic_schemas/* enum */.k5n([
+	serviceTier: schemas/* enum */.k5n([
 		"auto",
 		"flex",
 		"priority",
@@ -7113,7 +8089,7 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	/**
 	* Whether to store the generation. Defaults to `true`.
 	*/
-	store: classic_schemas/* boolean */.zMY().nullish(),
+	store: schemas/* boolean */.zMY().nullish(),
 	/**
 	* Whether to pass through non-image file types as generic input files.
 	*
@@ -7121,18 +8097,18 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	* Enable this when the target OpenAI Responses model supports additional
 	* file media types, such as text/csv.
 	*/
-	passThroughUnsupportedFiles: classic_schemas/* boolean */.zMY().optional(),
+	passThroughUnsupportedFiles: schemas/* boolean */.zMY().optional(),
 	/**
 	* Whether to use strict JSON schema validation.
 	* Defaults to `true`.
 	*/
-	strictJsonSchema: classic_schemas/* boolean */.zMY().nullish(),
+	strictJsonSchema: schemas/* boolean */.zMY().nullish(),
 	/**
 	* Controls the verbosity of the model's responses. Lower values ('low') will result
 	* in more concise responses, while higher values ('high') will result in more verbose responses.
 	* Valid values: 'low', 'medium', 'high'.
 	*/
-	textVerbosity: classic_schemas/* enum */.k5n([
+	textVerbosity: schemas/* enum */.k5n([
 		"low",
 		"medium",
 		"high"
@@ -7146,14 +8122,14 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	* Controls output truncation. 'auto' (default) performs truncation automatically;
 	* 'disabled' turns truncation off.
 	*/
-	truncation: classic_schemas/* enum */.k5n(["auto", "disabled"]).nullish(),
+	truncation: schemas/* enum */.k5n(["auto", "disabled"]).nullish(),
 	/**
 	* A unique identifier representing your end-user, which can help OpenAI to
 	* monitor and detect abuse.
 	* Defaults to `undefined`.
 	* @see https://platform.openai.com/docs/guides/safety-best-practices/end-user-ids
 	*/
-	user: classic_schemas/* string */.YjP().nullish(),
+	user: schemas/* string */.YjP().nullish(),
 	/**
 	* Override the system message mode for this model.
 	* - 'system': Use the 'system' role for system messages (default for most models)
@@ -7162,7 +8138,7 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	*
 	* If not specified, the mode is automatically determined based on the model.
 	*/
-	systemMessageMode: classic_schemas/* enum */.k5n([
+	systemMessageMode: schemas/* enum */.k5n([
 		"system",
 		"developer",
 		"remove"
@@ -7176,19 +8152,19 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	* When enabled, the SDK applies reasoning-model parameter compatibility rules
 	* and defaults `systemMessageMode` to `developer` unless overridden.
 	*/
-	forceReasoning: classic_schemas/* boolean */.zMY().optional(),
+	forceReasoning: schemas/* boolean */.zMY().optional(),
 	/**
 	* Enable server-side context management (compaction).
 	*/
-	contextManagement: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("compaction"),
-		compactThreshold: classic_schemas/* number */.aig()
+	contextManagement: schemas/* array */.YOg(schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("compaction"),
+		compactThreshold: schemas/* number */.aig()
 	})).nullish(),
 	/**
 	* Request explicit server-side compaction by appending a
 	* `compaction_trigger` item to the Responses input.
 	*/
-	compactionTrigger: classic_schemas/* boolean */.zMY().optional(),
+	compactionTrigger: schemas/* boolean */.zMY().optional(),
 	/**
 	* Restrict the callable tools to a subset while keeping the full tools
 	* list intact, so prompt caching is preserved across requests with
@@ -7199,12 +8175,12 @@ const openaiLanguageModelResponsesOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	*
 	* @see https://developers.openai.com/api/reference/resources/responses/methods/create#(resource)%20responses%20%3E%20(model)%20tool_choice_allowed%20%3E%20(schema)
 	*/
-	allowedTools: classic_schemas/* object */.Ikc({
-		toolNames: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).min(1),
-		mode: classic_schemas/* enum */.k5n(["auto", "required"]).optional()
+	allowedTools: schemas/* object */.Ikc({
+		toolNames: schemas/* array */.YOg(schemas/* string */.YjP()).min(1),
+		mode: schemas/* enum */.k5n(["auto", "required"]).optional()
 	}).optional()
 })));
-const openaiResponsesSystemMessageOptionsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
+const openaiResponsesSystemMessageOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* Emit a configuration update at this position in Responses history.
 	* Requires empty system message content and the same supported
@@ -7213,7 +8189,7 @@ const openaiResponsesSystemMessageOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	*
 	* @see https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation
 	*/
-	reasoningEffortUpdate: classic_schemas/* enum */.k5n([
+	reasoningEffortUpdate: schemas/* enum */.k5n([
 		"none",
 		"low",
 		"medium",
@@ -7227,39 +8203,73 @@ const openaiResponsesSystemMessageOptionsSchema = (0,dist/* lazySchema */.ID)(()
 	*/
 	textFormatUpdate: openaiResponsesTextFormatSchema().optional(),
 	/** Tool definitions to load at this position in history. Requires empty system message content. */
-	additionalTools: classic_schemas/* array */.YOg(openaiResponsesAdditionalToolSchema()).optional()
+	additionalTools: schemas/* array */.YOg(openaiResponsesAdditionalToolSchema()).optional()
 })));
-const openaiResponsesToolResultOptionsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ 
+const openaiResponsesFilePartOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	/**
+	* Video read execution mode for `video/*` file references in the Responses API.
+	* Must match the `execution` mode configured on `openai.tools.videoRead`.
+	* Defaults to the `video_read` tool's `execution` mode, or `'server'`.
+	*/
+	execution: schemas/* enum */.k5n(["server", "client"]).optional(),
+	/**
+	* Audio format metadata for `audio/*` inputs in the Responses API.
+	* Optional for container formats (`audio/wav`, `audio/mpeg`, `audio/mp4`,
+	* `audio/webm`, `audio/ogg`); required for raw mono signed 16-bit
+	* little-endian PCM (`audio/pcm`) with an integer `sampleRate` from
+	* 8,000 to 48,000 Hz.
+	*/
+	audioFormat: schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* enum */.k5n([
+		"audio/wav",
+		"audio/mpeg",
+		"audio/mp4",
+		"audio/webm",
+		"audio/ogg"
+	]) }), schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("audio/pcm"),
+		sampleRate: schemas/* number */.aig().int().min(8e3).max(48e3)
+	})]).optional(),
+	/**
+	* Marks the exact end of a reusable prompt prefix on supported file parts.
+	* When `ttl` is omitted, the breakpoint inherits the request's
+	* `promptCacheOptions.ttl`.
+	*/
+	promptCacheBreakpoint: schemas/* object */.Ikc({
+		mode: schemas/* literal */.euz("explicit"),
+		ttl: schemas/* enum */.k5n(["30m", "12h"]).optional()
+	}).optional()
+})));
+const openaiResponsesToolResultOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ 
 /** Tool definitions to load immediately after this ordinary tool result. */
-additionalTools: classic_schemas/* array */.YOg(openaiResponsesAdditionalToolSchema()).optional() })));
+additionalTools: schemas/* array */.YOg(openaiResponsesAdditionalToolSchema()).optional() })));
 function openaiResponsesFunctionToolDefinitionSchema() {
-	return classic_schemas/* strictObject */.rej({
-		type: classic_schemas/* literal */.euz("function"),
-		name: classic_schemas/* string */.YjP().min(1),
-		description: classic_schemas/* string */.YjP().optional(),
-		parameters: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* json */.Pq9()),
-		strict: classic_schemas/* boolean */.zMY().optional(),
-		defer_loading: classic_schemas/* boolean */.zMY().optional()
+	return schemas/* strictObject */.rej({
+		type: schemas/* literal */.euz("function"),
+		name: schemas/* string */.YjP().min(1),
+		description: schemas/* string */.YjP().optional(),
+		parameters: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* json */.Pq9()),
+		strict: schemas/* boolean */.zMY().optional(),
+		defer_loading: schemas/* boolean */.zMY().optional()
 	});
 }
 function openaiResponsesAdditionalToolSchema() {
-	return classic_schemas/* discriminatedUnion */.gMt("type", [
+	return schemas/* discriminatedUnion */.gMt("type", [
 		openaiResponsesFunctionToolDefinitionSchema(),
-		classic_schemas/* strictObject */.rej({
-			type: classic_schemas/* literal */.euz("custom"),
-			name: classic_schemas/* string */.YjP().min(1),
-			description: classic_schemas/* string */.YjP().optional(),
-			format: classic_schemas/* discriminatedUnion */.gMt("type", [classic_schemas/* strictObject */.rej({ type: classic_schemas/* literal */.euz("text") }), classic_schemas/* strictObject */.rej({
-				type: classic_schemas/* literal */.euz("grammar"),
-				syntax: classic_schemas/* enum */.k5n(["regex", "lark"]),
-				definition: classic_schemas/* string */.YjP()
+		schemas/* strictObject */.rej({
+			type: schemas/* literal */.euz("custom"),
+			name: schemas/* string */.YjP().min(1),
+			description: schemas/* string */.YjP().optional(),
+			format: schemas/* discriminatedUnion */.gMt("type", [schemas/* strictObject */.rej({ type: schemas/* literal */.euz("text") }), schemas/* strictObject */.rej({
+				type: schemas/* literal */.euz("grammar"),
+				syntax: schemas/* enum */.k5n(["regex", "lark"]),
+				definition: schemas/* string */.YjP()
 			})]).optional()
 		}),
-		classic_schemas/* strictObject */.rej({
-			type: classic_schemas/* literal */.euz("namespace"),
-			name: classic_schemas/* string */.YjP().min(1),
-			description: classic_schemas/* string */.YjP(),
-			tools: classic_schemas/* array */.YOg(openaiResponsesFunctionToolDefinitionSchema()).min(1)
+		schemas/* strictObject */.rej({
+			type: schemas/* literal */.euz("namespace"),
+			name: schemas/* string */.YjP().min(1),
+			description: schemas/* string */.YjP(),
+			tools: schemas/* array */.YOg(openaiResponsesFunctionToolDefinitionSchema()).min(1)
 		})
 	]);
 }
@@ -7269,7 +8279,7 @@ const parallelToolName = "parallel";
 const recipientNamePrefix = "functions.";
 function getParallelToolCallMetadata({ providerOptions, providerOptionsName }) {
 	const metadata = providerOptions?.[providerOptionsName]?.parallelToolCall;
-	if (!(0,provider_dist/* isJSONObject */.k9)(metadata) || typeof metadata.itemId !== "string" || typeof metadata.toolCallId !== "string" || typeof metadata.toolName !== "string" || metadata.input !== void 0 && typeof metadata.input !== "string" || typeof metadata.index !== "number" || !Number.isInteger(metadata.index) || typeof metadata.count !== "number" || !Number.isInteger(metadata.count) || metadata.index < 0 || metadata.count <= metadata.index) return;
+	if (!(0,dist/* isJSONObject */.k9)(metadata) || typeof metadata.itemId !== "string" || typeof metadata.toolCallId !== "string" || typeof metadata.toolName !== "string" || metadata.input !== void 0 && typeof metadata.input !== "string" || typeof metadata.index !== "number" || !Number.isInteger(metadata.index) || typeof metadata.count !== "number" || !Number.isInteger(metadata.count) || metadata.index < 0 || metadata.count <= metadata.index) return;
 	return metadata;
 }
 function isUndeclaredParallelToolCall({ toolName, tools }) {
@@ -7285,17 +8295,17 @@ async function expandParallelToolCall({ toolCall, tools, providerOptionsName, it
 		toolName: toolCall.toolName,
 		tools
 	})) return;
-	const parsedInput = await (0,dist/* safeParseJSON */.N8)({ text: toolCall.input });
-	if (!parsedInput.success || !(0,provider_dist/* isJSONObject */.k9)(parsedInput.value)) return;
+	const parsedInput = await (0,validate_v5KA7GSt.o)({ text: toolCall.input });
+	if (!parsedInput.success || !(0,dist/* isJSONObject */.k9)(parsedInput.value)) return;
 	const toolUses = parsedInput.value.tool_uses;
 	if (!Array.isArray(toolUses) || toolUses.length === 0) return;
 	const availableToolNames = new Set(tools.map((tool) => tool.name));
 	const expandedToolCalls = [];
 	for (const [index, toolUse] of toolUses.entries()) {
-		if (!(0,provider_dist/* isJSONObject */.k9)(toolUse)) return;
+		if (!(0,dist/* isJSONObject */.k9)(toolUse)) return;
 		const recipientName = toolUse.recipient_name;
 		const parameters = toolUse.parameters;
-		if (typeof recipientName !== "string" || !recipientName.startsWith(recipientNamePrefix) || !(0,provider_dist/* isJSONObject */.k9)(parameters)) return;
+		if (typeof recipientName !== "string" || !recipientName.startsWith(recipientNamePrefix) || !(0,dist/* isJSONObject */.k9)(parameters)) return;
 		const toolName = recipientName.slice(10);
 		if (toolName.length === 0 || !availableToolNames.has(toolName)) return;
 		expandedToolCalls.push({
@@ -7319,12 +8329,12 @@ async function expandParallelToolCall({ toolCall, tools, providerOptionsName, it
 //#region src/responses/convert-to-openai-responses-input.ts
 function serializeToolCallArguments(input) {
 	if (typeof input === "string") try {
-		(0,dist/* secureJsonParse */.ZA)(input);
+		(0,utils_iWInHWVk.H)(input);
 		return input;
 	} catch {
-		return (0,dist/* stringifyWithBigIntAndCycles */.f3)(input);
+		return (0,utils_iWInHWVk.t)(input);
 	}
-	return (0,dist/* stringifyWithBigIntAndCycles */.f3)(input === void 0 ? {} : input);
+	return (0,utils_iWInHWVk.t)(input === void 0 ? {} : input);
 }
 function mapToolCaller(caller) {
 	return caller == null ? void 0 : caller.type === "program" ? {
@@ -7334,7 +8344,7 @@ function mapToolCaller(caller) {
 }
 async function convertWebSearchToolResultOutput({ output, id }) {
 	if (output.type !== "json") return;
-	const validation = await (0,dist/* safeValidateTypes */.ZZ)({
+	const validation = await (0,validate_v5KA7GSt.s)({
 		value: output.value,
 		schema: webSearchOutputSchema
 	});
@@ -7381,14 +8391,14 @@ async function convertFunctionToolResultOutput({ output, toolName, outputSchemaT
 		prompt_cache_breakpoint: promptCacheBreakpoint
 	}];
 	switch (output.type) {
-		case "text": return convertScalarOutput(hasOutputSchema ? (0,dist/* stringifyWithBigIntAndCycles */.f3)(output.value) : output.value);
+		case "text": return convertScalarOutput(hasOutputSchema ? (0,utils_iWInHWVk.t)(output.value) : output.value);
 		case "error-text":
-		case "error-json": return convertScalarOutput((0,dist/* stringifyWithBigIntAndCycles */.f3)({ error: output.value }));
+		case "error-json": return convertScalarOutput((0,utils_iWInHWVk.t)({ error: output.value }));
 		case "execution-denied": {
 			const reason = output.reason ?? "Tool call execution denied.";
-			return convertScalarOutput(hasOutputSchema ? (0,dist/* stringifyWithBigIntAndCycles */.f3)(reason) : reason);
+			return convertScalarOutput(hasOutputSchema ? (0,utils_iWInHWVk.t)(reason) : reason);
 		}
-		case "json": return convertScalarOutput((0,dist/* stringifyWithBigIntAndCycles */.f3)(output.value));
+		case "json": return convertScalarOutput((0,utils_iWInHWVk.t)(output.value));
 		case "content": return output.value.map((item) => {
 			const promptCacheBreakpoint = getPromptCacheBreakpoint(item.providerOptions, providerOptionsName);
 			switch (item.type) {
@@ -7398,10 +8408,10 @@ async function convertFunctionToolResultOutput({ output, toolName, outputSchemaT
 					...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 				};
 				case "file": {
-					const topLevel = (0,dist/* getTopLevelMediaType */.yu)(item.mediaType);
-					const imageDetail = item.providerOptions?.[providerOptionsName]?.imageDetail;
+					const topLevel = (0,utils_iWInHWVk.Et)(item.mediaType);
+					const imageDetail = getImageDetail(item.providerOptions, providerOptionsName);
 					if (item.data.type === "reference") {
-						const fileId = (0,dist/* resolveProviderReference */.p5)({
+						const fileId = (0,utils_iWInHWVk.D)({
 							reference: item.data.reference,
 							provider: providerOptionsName
 						});
@@ -7418,17 +8428,17 @@ async function convertFunctionToolResultOutput({ output, toolName, outputSchemaT
 						};
 					}
 					if (item.data.type === "data") {
-						const fullMediaType = (0,dist/* resolveFullMediaType */.SL)({ part: item });
+						const fullMediaType = (0,utils_iWInHWVk.O)({ part: item });
 						if (topLevel === "image") return {
 							type: "input_image",
-							image_url: `data:${fullMediaType};base64,${(0,dist/* convertToBase64 */.ej)(item.data.data)}`,
+							image_url: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(item.data.data)}`,
 							detail: imageDetail,
 							...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 						};
 						return {
 							type: "input_file",
 							filename: item.filename ?? "data",
-							file_data: `data:${fullMediaType};base64,${(0,dist/* convertToBase64 */.ej)(item.data.data)}`,
+							file_data: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(item.data.data)}`,
 							...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 						};
 					}
@@ -7451,14 +8461,12 @@ async function convertFunctionToolResultOutput({ output, toolName, outputSchemaT
 					});
 					return;
 				}
-				default:
-					warnings.push({
-						type: "other",
-						message: `unsupported tool content part type: ${item.type}`
-					});
-					return;
+				default: warnings.push({
+					type: "other",
+					message: `unsupported tool content part type: ${item.type}`
+				});
 			}
-		}).filter(dist/* isNonNullable */.R);
+		}).filter(utils_iWInHWVk.tt);
 	}
 }
 function hasSameParallelToolCall(first, second) {
@@ -7496,7 +8504,7 @@ function collectCompleteParallelToolResultGroups({ prompt, providerOptionsName }
 	for (const [toolCallId, group] of pendingGroups) {
 		if (group.invalid || group.results.size !== group.metadata.count || group.metadata.input === void 0) continue;
 		const results = Array.from({ length: group.metadata.count }, (_, index) => group.results.get(index));
-		if (results.every(dist/* isNonNullable */.R)) completeGroups.set(toolCallId, {
+		if (results.every(utils_iWInHWVk.tt)) completeGroups.set(toolCallId, {
 			metadata: {
 				...group.metadata,
 				input: group.metadata.input
@@ -7506,8 +8514,102 @@ function collectCompleteParallelToolResultGroups({ prompt, providerOptionsName }
 	}
 	return completeGroups;
 }
+async function toOpenAIResponsesVideoCallOutput({ value, callKind, callId, itemId, execution }) {
+	const parsedOutput = await (0,validate_v5KA7GSt.c)({
+		value: (0,utils_iWInHWVk.$)(value) ? {
+			...value,
+			execution
+		} : value,
+		schema: videoReadOutputSchema
+	});
+	if (callKind != null && parsedOutput.type !== callKind) throw new dist/* UnsupportedFunctionalityError */.b8({
+		functionality: "mismatched video tool result",
+		message: `Expected a ${callKind} result for the client video call.`
+	});
+	if (parsedOutput.type === "metadata") {
+		const output = typeof parsedOutput.output === "string" ? parsedOutput.output : {
+			duration_seconds: parsedOutput.output.durationSeconds,
+			width: parsedOutput.output.width,
+			height: parsedOutput.output.height,
+			has_audio: parsedOutput.output.hasAudio,
+			...parsedOutput.output.sourceFps != null && { source_fps: parsedOutput.output.sourceFps }
+		};
+		return {
+			type: "video_metadata_call_output",
+			...itemId != null && { id: itemId },
+			call_id: callId,
+			execution,
+			output
+		};
+	}
+	const output = parsedOutput.output == null ? {} : typeof parsedOutput.output === "string" ? parsedOutput.output : {
+		...parsedOutput.output.frames != null && { frames: parsedOutput.output.frames.filter((frame) => frame.imageUrl != null).map((frame) => ({
+			timestamp_seconds: frame.timestampSeconds,
+			image_url: frame.imageUrl
+		})) },
+		...parsedOutput.output.audio?.audioUrl != null && { audio: {
+			start_seconds: parsedOutput.output.audio.startSeconds,
+			audio_url: parsedOutput.output.audio.audioUrl
+		} }
+	};
+	return {
+		type: "video_read_call_output",
+		...itemId != null && { id: itemId },
+		call_id: callId,
+		execution,
+		status: "completed",
+		output
+	};
+}
+function normalizeOpenAIResponsesAudioMediaType(mediaType) {
+	switch (mediaType.split(";")[0].trim().toLowerCase()) {
+		case "audio/wav":
+		case "audio/wave":
+		case "audio/x-wav": return "audio/wav";
+		case "audio/mpeg":
+		case "audio/mp3": return "audio/mpeg";
+		case "audio/mp4":
+		case "audio/m4a":
+		case "audio/x-m4a": return "audio/mp4";
+		case "audio/webm": return "audio/webm";
+		case "audio/ogg": return "audio/ogg";
+		case "audio/pcm": return "audio/pcm";
+		default: return;
+	}
+}
+function resolveOpenAIResponsesAudioFormat({ mediaType, audioFormat }) {
+	const mappedFormat = audioFormat == null ? void 0 : audioFormat.type === "audio/pcm" ? {
+		type: "audio/pcm",
+		sample_rate: audioFormat.sampleRate
+	} : { type: audioFormat.type };
+	if (mediaType != null && mappedFormat != null && mediaType !== mappedFormat.type) throw new dist/* UnsupportedFunctionalityError */.b8({
+		functionality: "conflicting audio media type and audioFormat",
+		message: `Audio media type "${mediaType}" conflicts with audioFormat type "${mappedFormat.type}".`
+	});
+	if (mediaType === "audio/pcm" && mappedFormat?.type !== "audio/pcm") throw new dist/* UnsupportedFunctionalityError */.b8({
+		functionality: "audio/pcm without sampleRate",
+		message: "Raw PCM audio requires providerOptions.openai.audioFormat with type \"audio/pcm\" and an integer sampleRate between 8000 and 48000 Hz."
+	});
+	return mappedFormat;
+}
+async function parseFilePartOptions({ providerOptions, providerOptionsName }) {
+	let options = await (0,validate_v5KA7GSt.n)({
+		provider: providerOptionsName,
+		providerOptions,
+		schema: openaiResponsesFilePartOptionsSchema
+	});
+	if (options == null && providerOptionsName !== "openai") options = await (0,validate_v5KA7GSt.n)({
+		provider: "openai",
+		providerOptions,
+		schema: openaiResponsesFilePartOptionsSchema
+	});
+	return options;
+}
+function getImageDetail(providerOptions, providerOptionsName) {
+	return providerOptions?.[providerOptionsName]?.imageDetail ?? (providerOptionsName === "azure" ? providerOptions?.openai?.imageDetail : void 0);
+}
 function getPromptCacheBreakpoint(providerOptions, providerOptionsName) {
-	return providerOptions?.[providerOptionsName]?.promptCacheBreakpoint;
+	return providerOptions?.[providerOptionsName]?.promptCacheBreakpoint ?? (providerOptionsName === "azure" ? providerOptions?.openai?.promptCacheBreakpoint : void 0);
 }
 function getScalarToolResultPromptCacheBreakpoint({ output, toolResultProviderOptions, providerOptionsName }) {
 	return output.type === "content" ? void 0 : getPromptCacheBreakpoint(output.providerOptions, providerOptionsName) ?? getPromptCacheBreakpoint(toolResultProviderOptions, providerOptionsName);
@@ -7522,13 +8624,14 @@ function isFileId(data, prefixes) {
 	if (!prefixes) return false;
 	return prefixes.some((prefix) => data.startsWith(prefix));
 }
-async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMessageMode, providerOptionsName, explicitMessageItemType = false, fileIdPrefixes, passThroughUnsupportedFiles = false, store, isReasoningModel = false, hasConversation = false, hasPreviousResponseId = false, hasLocalShellTool = false, hasShellTool = false, hasApplyPatchTool = false, hasComputerTool = false, toolSearchToolName, customProviderToolNames, outputSchemaToolNames, findAdditionalToolDefinition, configurationUpdateUnsupportedReason }) {
+async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMessageMode, providerOptionsName, explicitMessageItemType = false, fileIdPrefixes, passThroughUnsupportedFiles = false, store, isReasoningModel = false, hasConversation = false, hasPreviousResponseId = false, hasLocalShellTool = false, hasShellTool = false, hasApplyPatchTool = false, hasComputerTool = false, toolSearchToolName, videoReadToolName, videoReadExecution, supportsVideoUnderstanding = false, supportsAudioUnderstanding = false, customProviderToolNames, outputSchemaToolNames, findAdditionalToolDefinition, configurationUpdateUnsupportedReason }) {
 	let input = [];
 	const warnings = [];
 	const seenAdditionalToolWarnings = /* @__PURE__ */ new Set();
 	const droppedAdditionalToolNames = /* @__PURE__ */ new Set();
 	const processedApprovalIds = /* @__PURE__ */ new Set();
 	const programmaticToolCallIds = /* @__PURE__ */ new Set();
+	const videoReadCallKinds = /* @__PURE__ */ new Map();
 	const parallelToolResultGroups = hasConversation || hasPreviousResponseId ? collectCompleteParallelToolResultGroups({
 		prompt,
 		providerOptionsName
@@ -7537,12 +8640,12 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 	const emittedParallelToolResults = /* @__PURE__ */ new Set();
 	for (const { role, content, providerOptions } of prompt) switch (role) {
 		case "system": {
-			let options = await (0,dist/* parseProviderOptions */.xI)({
+			let options = await (0,validate_v5KA7GSt.n)({
 				provider: providerOptionsName,
 				providerOptions,
 				schema: openaiResponsesSystemMessageOptionsSchema
 			});
-			if (options == null && providerOptionsName !== "openai") options = await (0,dist/* parseProviderOptions */.xI)({
+			if (options == null && providerOptionsName !== "openai") options = await (0,validate_v5KA7GSt.n)({
 				provider: "openai",
 				providerOptions,
 				schema: openaiResponsesSystemMessageOptionsSchema
@@ -7554,7 +8657,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 				const hasConfigurationUpdate = effort != null || textFormat != null;
 				const feature = effort != null ? "reasoningEffortUpdate" : textFormat != null ? "textFormatUpdate" : "additionalTools";
 				const unsupportedReason = content !== "" ? `Message-level ${feature} requires empty system message content.` : hasConfigurationUpdate ? configurationUpdateUnsupportedReason : void 0;
-				if (unsupportedReason != null) throw new provider_dist/* UnsupportedFunctionalityError */.b8({
+				if (unsupportedReason != null) throw new dist/* UnsupportedFunctionalityError */.b8({
 					functionality: `Message-level ${feature}`,
 					message: unsupportedReason
 				});
@@ -7618,7 +8721,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 			input.push({
 				...explicitMessageItemType && { type: "message" },
 				role: "user",
-				content: content.map((part, index) => {
+				content: await Promise.all(content.map(async (part, index) => {
 					switch (part.type) {
 						case "text": {
 							const promptCacheBreakpoint = getPromptCacheBreakpoint(part.providerOptions, providerOptionsName);
@@ -7630,16 +8733,148 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						}
 						case "file": {
 							const promptCacheBreakpoint = getPromptCacheBreakpoint(part.providerOptions, providerOptionsName);
+							const topLevel = (0,utils_iWInHWVk.Et)(part.mediaType);
+							if (topLevel === "video") {
+								if (!supportsVideoUnderstanding) throw new dist/* UnsupportedFunctionalityError */.b8({
+									functionality: "video understanding",
+									message: "Video understanding is only supported by gpt-6.3-astra in the Responses API."
+								});
+								const requestedExecution = (await parseFilePartOptions({
+									providerOptions: part.providerOptions,
+									providerOptionsName
+								}))?.execution;
+								if (requestedExecution != null && videoReadExecution != null && requestedExecution !== videoReadExecution) throw new dist/* UnsupportedFunctionalityError */.b8({
+									functionality: "video reference execution mismatch",
+									message: `Video reference execution "${requestedExecution}" does not match video_read tool execution "${videoReadExecution}".`
+								});
+								const execution = requestedExecution ?? videoReadExecution ?? "server";
+								if (promptCacheBreakpoint != null) warnings.push({
+									type: "unsupported",
+									feature: "promptCacheBreakpoint on video inputs",
+									details: "OpenAI input_video_reference items do not support prompt_cache_breakpoint."
+								});
+								switch (part.data.type) {
+									case "reference": {
+										const referenceId = (0,utils_iWInHWVk.D)({
+											reference: part.data.reference,
+											provider: providerOptionsName
+										});
+										return execution === "client" ? {
+											type: "input_video_reference",
+											execution: "client",
+											video_id: referenceId
+										} : {
+											type: "input_video_reference",
+											execution: "server",
+											file_id: referenceId
+										};
+									}
+									case "data":
+										if (typeof part.data.data === "string" && isFileId(part.data.data, fileIdPrefixes)) {
+											if (execution === "client") throw new dist/* UnsupportedFunctionalityError */.b8({
+												functionality: "client video reference with file ID string",
+												message: "Use a provider reference for client video execution."
+											});
+											return {
+												type: "input_video_reference",
+												execution: "server",
+												file_id: part.data.data
+											};
+										}
+										throw new dist/* UnsupportedFunctionalityError */.b8({
+											functionality: "inline video file data",
+											message: "OpenAI video understanding requires an uploaded Files API reference (server execution) or a client video ID reference (client execution), not inline video data."
+										});
+									case "url": throw new dist/* UnsupportedFunctionalityError */.b8({
+										functionality: "video file parts with URLs",
+										message: "OpenAI video understanding does not accept remote video URLs. Upload the video with the Files API for server execution or pass a client video ID reference for client execution."
+									});
+									case "text": throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "text file parts" });
+								}
+							}
+							if (topLevel === "audio" && (supportsAudioUnderstanding || !passThroughUnsupportedFiles)) {
+								if (!supportsAudioUnderstanding) throw new dist/* UnsupportedFunctionalityError */.b8({
+									functionality: "audio understanding",
+									message: "Audio understanding is only supported by gpt-6.3-astra in the Responses API."
+								});
+								const filePartOptions = await parseFilePartOptions({
+									providerOptions: part.providerOptions,
+									providerOptionsName
+								});
+								switch (part.data.type) {
+									case "reference": {
+										const fileId = (0,utils_iWInHWVk.D)({
+											reference: part.data.reference,
+											provider: providerOptionsName
+										});
+										const normalizedMediaType = (0,utils_iWInHWVk.Dt)(part.mediaType) ? normalizeOpenAIResponsesAudioMediaType(part.mediaType) : void 0;
+										if ((0,utils_iWInHWVk.Dt)(part.mediaType) && normalizedMediaType == null) throw new dist/* UnsupportedFunctionalityError */.b8({
+											functionality: `audio file part media type ${part.mediaType}`,
+											message: "OpenAI Responses API audio understanding supports audio/wav, audio/mpeg, audio/mp4, audio/webm, audio/ogg, and audio/pcm."
+										});
+										const format = resolveOpenAIResponsesAudioFormat({
+											mediaType: normalizedMediaType,
+											audioFormat: filePartOptions?.audioFormat
+										});
+										return {
+											type: "input_audio",
+											file_id: fileId,
+											...format != null && { format },
+											...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
+										};
+									}
+									case "data": {
+										if (typeof part.data.data === "string" && isFileId(part.data.data, fileIdPrefixes)) {
+											const normalizedMediaType = (0,utils_iWInHWVk.Dt)(part.mediaType) ? normalizeOpenAIResponsesAudioMediaType(part.mediaType) : void 0;
+											if ((0,utils_iWInHWVk.Dt)(part.mediaType) && normalizedMediaType == null) throw new dist/* UnsupportedFunctionalityError */.b8({
+												functionality: `audio file part media type ${part.mediaType}`,
+												message: "OpenAI Responses API audio understanding supports audio/wav, audio/mpeg, audio/mp4, audio/webm, audio/ogg, and audio/pcm."
+											});
+											const format = resolveOpenAIResponsesAudioFormat({
+												mediaType: normalizedMediaType,
+												audioFormat: filePartOptions?.audioFormat
+											});
+											return {
+												type: "input_audio",
+												file_id: part.data.data,
+												...format != null && { format },
+												...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
+											};
+										}
+										const fullMediaType = !(0,utils_iWInHWVk.Dt)(part.mediaType) && filePartOptions?.audioFormat != null ? filePartOptions.audioFormat.type : (0,utils_iWInHWVk.O)({ part });
+										const normalizedMediaType = normalizeOpenAIResponsesAudioMediaType(fullMediaType);
+										if (normalizedMediaType == null) throw new dist/* UnsupportedFunctionalityError */.b8({
+											functionality: `audio file part media type ${fullMediaType}`,
+											message: "OpenAI Responses API audio understanding supports audio/wav, audio/mpeg, audio/mp4, audio/webm, audio/ogg, and audio/pcm."
+										});
+										const format = resolveOpenAIResponsesAudioFormat({
+											mediaType: normalizedMediaType,
+											audioFormat: filePartOptions?.audioFormat
+										});
+										return {
+											type: "input_audio",
+											audio_url: `data:${normalizedMediaType};base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}`,
+											...format != null && { format },
+											...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
+										};
+									}
+									case "url": throw new dist/* UnsupportedFunctionalityError */.b8({
+										functionality: "audio file parts with remote URLs",
+										message: "OpenAI Responses API audio understanding does not accept remote audio URLs. Pass inline audio data or an uploaded Files API reference instead."
+									});
+									case "text": throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "text file parts" });
+								}
+							}
 							switch (part.data.type) {
 								case "reference": {
-									const fileId = (0,dist/* resolveProviderReference */.p5)({
+									const fileId = (0,utils_iWInHWVk.D)({
 										reference: part.data.reference,
 										provider: providerOptionsName
 									});
-									if ((0,dist/* getTopLevelMediaType */.yu)(part.mediaType) === "image") return {
+									if (topLevel === "image") return {
 										type: "input_image",
 										file_id: fileId,
-										detail: part.providerOptions?.[providerOptionsName]?.imageDetail,
+										detail: getImageDetail(part.providerOptions, providerOptionsName),
 										...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 									};
 									return {
@@ -7648,12 +8883,12 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 										...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 									};
 								}
-								case "text": throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "text file parts" });
+								case "text": throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "text file parts" });
 								case "url":
-								case "data": if ((0,dist/* getTopLevelMediaType */.yu)(part.mediaType) === "image") return {
+								case "data": if (topLevel === "image") return {
 									type: "input_image",
-									...part.data.type === "url" ? { image_url: part.data.url.toString() } : typeof part.data.data === "string" && isFileId(part.data.data, fileIdPrefixes) ? { file_id: part.data.data } : { image_url: `data:${(0,dist/* resolveFullMediaType */.SL)({ part })};base64,${(0,dist/* convertToBase64 */.ej)(part.data.data)}` },
-									detail: part.providerOptions?.[providerOptionsName]?.imageDetail,
+									...part.data.type === "url" ? { image_url: part.data.url.toString() } : typeof part.data.data === "string" && isFileId(part.data.data, fileIdPrefixes) ? { file_id: part.data.data } : { image_url: `data:${(0,utils_iWInHWVk.O)({ part })};base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}` },
+									detail: getImageDetail(part.providerOptions, providerOptionsName),
 									...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 								};
 								else {
@@ -7662,13 +8897,13 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 										file_url: part.data.url.toString(),
 										...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 									};
-									const fullMediaType = (0,dist/* resolveFullMediaType */.SL)({ part });
-									if (fullMediaType !== "application/pdf" && !passThroughUnsupportedFiles) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `file part media type ${fullMediaType}` });
+									const fullMediaType = (0,utils_iWInHWVk.O)({ part });
+									if (fullMediaType !== "application/pdf" && !passThroughUnsupportedFiles) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `file part media type ${fullMediaType}` });
 									return {
 										type: "input_file",
 										...typeof part.data.data === "string" && isFileId(part.data.data, fileIdPrefixes) ? { file_id: part.data.data } : {
 											filename: part.filename ?? (fullMediaType === "application/pdf" ? `part-${index}.pdf` : `part-${index}`),
-											file_data: `data:${fullMediaType};base64,${(0,dist/* convertToBase64 */.ej)(part.data.data)}`
+											file_data: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}`
 										},
 										...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 									};
@@ -7676,7 +8911,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							}
 						}
 					}
-				})
+				}))
 			});
 			break;
 		case "assistant": {
@@ -7740,10 +8975,10 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							});
 							break;
 						}
-						const parsedInput = typeof part.input === "string" ? await (0,dist/* parseJSON */.y6)({
+						const parsedInput = typeof part.input === "string" ? await (0,validate_v5KA7GSt.a)({
 							text: part.input,
 							schema: toolSearchInputSchema
-						}) : await (0,dist/* validateTypes */.k5)({
+						}) : await (0,validate_v5KA7GSt.c)({
 							value: part.input,
 							schema: toolSearchInputSchema
 						});
@@ -7758,6 +8993,51 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						});
 						break;
 					}
+					if (videoReadToolName != null && part.toolName === videoReadToolName) {
+						const parsedInput = typeof part.input === "string" ? await (0,validate_v5KA7GSt.a)({
+							text: part.input,
+							schema: videoReadInputSchema
+						}) : await (0,validate_v5KA7GSt.c)({
+							value: part.input,
+							schema: videoReadInputSchema
+						});
+						videoReadCallKinds.set(part.toolCallId, parsedInput.type);
+						if (hasPreviousResponseId && store && id != null) break;
+						if (store && id != null) {
+							input.push({
+								type: "item_reference",
+								id
+							});
+							break;
+						}
+						if (parsedInput.type === "metadata") input.push({
+							type: "video_metadata_call",
+							id: id ?? part.toolCallId,
+							call_id: part.toolCallId,
+							execution: parsedInput.execution,
+							...parsedInput.fileId != null && { file_id: parsedInput.fileId },
+							...parsedInput.videoId != null && { video_id: parsedInput.videoId }
+						});
+						else input.push({
+							type: "video_read_call",
+							id: id ?? part.toolCallId,
+							call_id: part.toolCallId,
+							execution: parsedInput.execution,
+							status: "completed",
+							start_seconds: parsedInput.startSeconds,
+							end_seconds: parsedInput.endSeconds,
+							modalities: parsedInput.modalities,
+							...parsedInput.fileId != null && { file_id: parsedInput.fileId },
+							...parsedInput.videoId != null && { video_id: parsedInput.videoId },
+							...parsedInput.frames != null && { frames: {
+								fps: parsedInput.frames.fps,
+								...parsedInput.frames.crop != null && { crop: parsedInput.frames.crop },
+								...parsedInput.frames.size != null && { size: parsedInput.frames.size }
+							} },
+							...parsedInput.compression != null && { compression: parsedInput.compression }
+						});
+						break;
+					}
 					if (resolvedToolName === "programmatic_tool_calling") {
 						if (store && id != null) {
 							input.push({
@@ -7766,7 +9046,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							});
 							break;
 						}
-						const parsedInput = await (0,dist/* validateTypes */.k5)({
+						const parsedInput = await (0,validate_v5KA7GSt.c)({
 							value: part.input,
 							schema: programmaticToolCallingInputSchema
 						});
@@ -7796,7 +9076,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (hasLocalShellTool && resolvedToolName === "local_shell") {
-						const parsedInput = await (0,dist/* validateTypes */.k5)({
+						const parsedInput = await (0,validate_v5KA7GSt.c)({
 							value: part.input,
 							schema: localShellInputSchema
 						});
@@ -7816,7 +9096,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (hasShellTool && resolvedToolName === "shell") {
-						const parsedInput = await (0,dist/* validateTypes */.k5)({
+						const parsedInput = await (0,validate_v5KA7GSt.c)({
 							value: part.input,
 							schema: shellInputSchema
 						});
@@ -7834,7 +9114,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (hasApplyPatchTool && resolvedToolName === "apply_patch") {
-						const parsedInput = await (0,dist/* validateTypes */.k5)({
+						const parsedInput = await (0,validate_v5KA7GSt.c)({
 							value: part.input,
 							schema: applyPatchInputSchema
 						});
@@ -7848,7 +9128,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (hasComputerTool && resolvedToolName === "computer") {
-						const parsedInput = await (0,dist/* validateTypes */.k5)({
+						const parsedInput = await (0,validate_v5KA7GSt.c)({
 							value: part.input,
 							schema: computerInputSchema
 						});
@@ -7893,7 +9173,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							type: "custom_tool_call",
 							call_id: part.toolCallId,
 							name: resolvedToolName,
-							input: typeof part.input === "string" ? part.input : (0,dist/* stringifyWithBigIntAndCycles */.f3)(part.input),
+							input: typeof part.input === "string" ? part.input : (0,utils_iWInHWVk.t)(part.input),
 							...isAsync != null && { async: isAsync },
 							id
 						});
@@ -7939,7 +9219,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							id: itemId
 						});
 						else if (part.output.type === "json") {
-							const parsedOutput = await (0,dist/* validateTypes */.k5)({
+							const parsedOutput = await (0,validate_v5KA7GSt.c)({
 								value: part.output.value,
 								schema: toolSearchOutputSchema
 							});
@@ -7954,6 +9234,21 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						}
 						break;
 					}
+					if (videoReadToolName != null && part.toolName === videoReadToolName) {
+						const itemId = part.providerOptions?.[providerOptionsName]?.itemId ?? part.providerMetadata?.[providerOptionsName]?.itemId ?? part.toolCallId;
+						if (hasPreviousResponseId && store) break;
+						if (store) input.push({
+							type: "item_reference",
+							id: itemId
+						});
+						else if (part.output.type === "json") input.push(await toOpenAIResponsesVideoCallOutput({
+							value: part.output.value,
+							callId: part.toolCallId,
+							itemId,
+							execution: "server"
+						}));
+						break;
+					}
 					if (resolvedResultToolName === "programmatic_tool_calling") {
 						const itemId = part.providerOptions?.[providerOptionsName]?.itemId ?? part.providerMetadata?.[providerOptionsName]?.itemId ?? part.toolCallId;
 						if (store) input.push({
@@ -7961,7 +9256,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							id: itemId
 						});
 						else if (part.output.type === "json") {
-							const parsedOutput = await (0,dist/* validateTypes */.k5)({
+							const parsedOutput = await (0,validate_v5KA7GSt.c)({
 								value: part.output.value,
 								schema: programmaticToolCallingOutputSchema
 							});
@@ -7977,7 +9272,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					}
 					if (hasShellTool && resolvedResultToolName === "shell") {
 						if (part.output.type === "json") {
-							const parsedOutput = await (0,dist/* validateTypes */.k5)({
+							const parsedOutput = await (0,validate_v5KA7GSt.c)({
 								value: part.output.value,
 								schema: shellOutputSchema
 							});
@@ -8011,7 +9306,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 				}
 				case "reasoning": {
 					hasPrecedingReasoning = true;
-					const providerOptions = await (0,dist/* parseProviderOptions */.xI)({
+					const providerOptions = await (0,validate_v5KA7GSt.n)({
 						provider: providerOptionsName,
 						providerOptions: part.providerOptions,
 						schema: openaiResponsesReasoningProviderOptionsSchema
@@ -8040,7 +9335,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							});
 							else if (reasoningMessage !== void 0) warnings.push({
 								type: "other",
-								message: `Cannot append empty reasoning part to existing reasoning sequence. Skipping reasoning part: ${(0,dist/* stringifyWithBigIntAndCycles */.f3)(part)}.`
+								message: `Cannot append empty reasoning part to existing reasoning sequence. Skipping reasoning part: ${(0,utils_iWInHWVk.t)(part)}.`
 							});
 							if (reasoningMessage === void 0) {
 								reasoningMessages[reasoningId] = {
@@ -8070,7 +9365,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							});
 						} else warnings.push({
 							type: "other",
-							message: `Non-OpenAI reasoning parts are not supported. Skipping reasoning part: ${(0,dist/* stringifyWithBigIntAndCycles */.f3)(part)}.`
+							message: `Non-OpenAI reasoning parts are not supported. Skipping reasoning part: ${(0,utils_iWInHWVk.t)(part)}.`
 						});
 					}
 					break;
@@ -8138,7 +9433,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 								promptCacheBreakpoint
 							};
 						}));
-						const serializedToolOutputs = toolOutputs.map(({ output }) => typeof output === "string" ? output : (0,dist/* stringifyWithBigIntAndCycles */.f3)(output));
+						const serializedToolOutputs = toolOutputs.map(({ output }) => typeof output === "string" ? output : (0,utils_iWInHWVk.t)(output));
 						const hasPromptCacheBreakpoint = toolOutputs.some(({ promptCacheBreakpoint }) => promptCacheBreakpoint != null);
 						input.push({
 							type: "function_call_output",
@@ -8173,7 +9468,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 				}
 				const resolvedToolName = toolNameMapping.toProviderToolName(part.toolName);
 				if (part.toolName === toolSearchToolName && output.type === "json") {
-					const parsedOutput = await (0,dist/* validateTypes */.k5)({
+					const parsedOutput = await (0,validate_v5KA7GSt.c)({
 						value: output.value,
 						schema: toolSearchOutputSchema
 					});
@@ -8186,8 +9481,22 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					});
 					continue;
 				}
+				if (videoReadToolName != null && part.toolName === videoReadToolName) {
+					const callKind = videoReadCallKinds.get(part.toolCallId);
+					const value = output.type === "json" ? output.value : {
+						type: callKind ?? "read",
+						output: output.type === "text" ? output.value : "The requested video segment is unavailable."
+					};
+					input.push(await toOpenAIResponsesVideoCallOutput({
+						value,
+						execution: "client",
+						callKind,
+						callId: part.toolCallId
+					}));
+					continue;
+				}
 				if (hasLocalShellTool && resolvedToolName === "local_shell" && output.type === "json") {
-					const parsedOutput = await (0,dist/* validateTypes */.k5)({
+					const parsedOutput = await (0,validate_v5KA7GSt.c)({
 						value: output.value,
 						schema: localShellOutputSchema
 					});
@@ -8199,7 +9508,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					continue;
 				}
 				if (hasShellTool && resolvedToolName === "shell" && output.type === "json") {
-					const parsedOutput = await (0,dist/* validateTypes */.k5)({
+					const parsedOutput = await (0,validate_v5KA7GSt.c)({
 						value: output.value,
 						schema: shellOutputSchema
 					});
@@ -8219,7 +9528,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					continue;
 				}
 				if (hasApplyPatchTool && part.toolName === "apply_patch" && output.type === "json") {
-					const parsedOutput = await (0,dist/* validateTypes */.k5)({
+					const parsedOutput = await (0,validate_v5KA7GSt.c)({
 						value: output.value,
 						schema: applyPatchOutputSchema
 					});
@@ -8232,7 +9541,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					continue;
 				}
 				if (hasComputerTool && resolvedToolName === "computer" && output.type === "json") {
-					const parsedOutput = await (0,dist/* validateTypes */.k5)({
+					const parsedOutput = await (0,validate_v5KA7GSt.c)({
 						value: output.value,
 						schema: computerOutputSchema
 					});
@@ -8271,13 +9580,13 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							break;
 						case "error-text":
 						case "error-json":
-							outputValue = convertScalarOutput((0,dist/* stringifyWithBigIntAndCycles */.f3)({ error: output.value }));
+							outputValue = convertScalarOutput((0,utils_iWInHWVk.t)({ error: output.value }));
 							break;
 						case "execution-denied":
 							outputValue = convertScalarOutput(output.reason ?? "Tool call execution denied.");
 							break;
 						case "json":
-							outputValue = convertScalarOutput((0,dist/* stringifyWithBigIntAndCycles */.f3)(output.value));
+							outputValue = convertScalarOutput((0,utils_iWInHWVk.t)(output.value));
 							break;
 						case "content":
 							outputValue = output.value.map((item) => {
@@ -8289,20 +9598,20 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 										...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 									};
 									case "file": {
-										const topLevel = (0,dist/* getTopLevelMediaType */.yu)(item.mediaType);
+										const topLevel = (0,utils_iWInHWVk.Et)(item.mediaType);
 										const imageDetail = item.providerOptions?.[providerOptionsName]?.imageDetail;
 										if (item.data.type === "data") {
-											const fullMediaType = (0,dist/* resolveFullMediaType */.SL)({ part: item });
+											const fullMediaType = (0,utils_iWInHWVk.O)({ part: item });
 											if (topLevel === "image") return {
 												type: "input_image",
-												image_url: `data:${fullMediaType};base64,${(0,dist/* convertToBase64 */.ej)(item.data.data)}`,
+												image_url: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(item.data.data)}`,
 												detail: imageDetail,
 												...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 											};
 											return {
 												type: "input_file",
 												filename: item.filename ?? "data",
-												file_data: `data:${fullMediaType};base64,${(0,dist/* convertToBase64 */.ej)(item.data.data)}`,
+												file_data: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(item.data.data)}`,
 												...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 											};
 										}
@@ -8325,14 +9634,12 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 										});
 										return;
 									}
-									default:
-										warnings.push({
-											type: "other",
-											message: `unsupported custom tool content part type: ${item.type}`
-										});
-										return;
+									default: warnings.push({
+										type: "other",
+										message: `unsupported custom tool content part type: ${item.type}`
+									});
 								}
-							}).filter(dist/* isNonNullable */.R);
+							}).filter(utils_iWInHWVk.tt);
 							break;
 						default: outputValue = "";
 					}
@@ -8344,7 +9651,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					continue;
 				}
 				const resultCaller = part.providerOptions?.[providerOptionsName]?.caller;
-				if (output.type === "execution-denied" && (resultCaller?.type === "program" || programmaticToolCallIds.has(part.toolCallId))) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "execution-denied results for programmatic tool calls" });
+				if (output.type === "execution-denied" && (resultCaller?.type === "program" || programmaticToolCallIds.has(part.toolCallId))) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "execution-denied results for programmatic tool calls" });
 				const contentValue = await convertFunctionToolResultOutput({
 					output,
 					toolName: part.toolName,
@@ -8398,18 +9705,18 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 		warnings
 	};
 }
-const openaiResponsesReasoningProviderOptionsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	itemId: classic_schemas/* string */.YjP().nullish(),
-	reasoningEncryptedContent: classic_schemas/* string */.YjP().nullish()
+const openaiResponsesReasoningProviderOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	itemId: schemas/* string */.YjP().nullish(),
+	reasoningEncryptedContent: schemas/* string */.YjP().nullish()
 })));
 async function parseToolResultAdditionalTools({ providerOptions, providerOptionsName }) {
-	const options = await (0,dist/* parseProviderOptions */.xI)({
+	const options = await (0,validate_v5KA7GSt.n)({
 		provider: providerOptionsName,
 		providerOptions,
 		schema: openaiResponsesToolResultOptionsSchema
 	});
 	if (options?.additionalTools != null || providerOptionsName === "openai") return options?.additionalTools;
-	return (await (0,dist/* parseProviderOptions */.xI)({
+	return (await (0,validate_v5KA7GSt.n)({
 		provider: "openai",
 		providerOptions,
 		schema: openaiResponsesToolResultOptionsSchema
@@ -8560,7 +9867,7 @@ function mapOpenAIResponsesCitations(annotations, providerOptionsName) {
 }
 //#endregion
 //#region src/responses/openai-responses-prepare-tools.ts
-async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolNameMapping, customProviderToolNames, outputSchemaToolNames, supportsAsyncToolCalling = true, providerOptionsName = "openai" }) {
+async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolNameMapping, customProviderToolNames, outputSchemaToolNames, supportsAsyncToolCalling = true, supportsVideoUnderstanding = false, providerOptionsName = "openai" }) {
 	tools = tools?.length ? tools : void 0;
 	const toolWarnings = [];
 	if (tools == null) return {
@@ -8569,6 +9876,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 		toolWarnings
 	};
 	const openaiTools = [];
+	let hasVideoReadTool = false;
 	const namespaceTools = /* @__PURE__ */ new Map();
 	const resolvedCustomProviderToolNames = customProviderToolNames ?? /* @__PURE__ */ new Set();
 	const allowedToolResolutions = /* @__PURE__ */ new Map();
@@ -8589,7 +9897,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					supported: false,
 					reason: "tools omitted from the request tools array cannot be allow-listed"
 				}, void 0);
-				if (allowedTools == null && toolChoice?.type === "tool" && toolChoice.toolName === tool.name) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `forcing tool "${tool.name}" omitted from the request tools array; use automatic tool choice for history-loaded tools` });
+				if (allowedTools == null && toolChoice?.type === "tool" && toolChoice.toolName === tool.name) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `forcing tool "${tool.name}" omitted from the request tools array; use automatic tool choice for history-loaded tools` });
 				break;
 			}
 			const openaiFunctionTool = prepareFunctionTool({
@@ -8616,7 +9924,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					};
 					namespaceTools.set(namespace.name, namespaceTool);
 					openaiTools.push(namespaceTool);
-				} else if (namespaceTool.description !== namespace.description) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `conflicting descriptions for OpenAI tool namespace "${namespace.name}"` });
+				} else if (namespaceTool.description !== namespace.description) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `conflicting descriptions for OpenAI tool namespace "${namespace.name}"` });
 				namespaceTool.tools.push(openaiFunctionTool);
 			}
 			recordAllowedTool(tool.name, namespace != null ? {
@@ -8638,7 +9946,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 			const openaiToolCountBefore = openaiTools.length;
 			switch (tool.id) {
 				case "openai.file_search": {
-					const args = await (0,dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: fileSearchArgsSchema
 					});
@@ -8658,7 +9966,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					openaiTools.push({ type: "local_shell" });
 					break;
 				case "openai.shell": {
-					const args = await (0,dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: shellArgsSchema
 					});
@@ -8675,7 +9983,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					openaiTools.push({ type: "computer" });
 					break;
 				case "openai.web_search_preview": {
-					const args = await (0,dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: webSearchPreviewArgsSchema
 					});
@@ -8687,7 +9995,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					break;
 				}
 				case "openai.web_search": {
-					const args = await (0,dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: webSearchArgsSchema
 					});
@@ -8704,7 +10012,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					break;
 				}
 				case "openai.code_interpreter": {
-					const args = await (0,dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: codeInterpreterArgsSchema
 					});
@@ -8727,7 +10035,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					break;
 				}
 				case "openai.image_generation": {
-					const args = await (0,dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: imageGenerationArgsSchema
 					});
@@ -8751,7 +10059,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					break;
 				}
 				case "openai.mcp": {
-					const args = await (0,dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: mcpArgsSchema
 					});
@@ -8776,7 +10084,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					break;
 				}
 				case "openai.custom": {
-					const args = await (0,dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: customArgsSchema
 					});
@@ -8799,7 +10107,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					openaiTools.push({ type: "programmatic_tool_calling" });
 					break;
 				case "openai.tool_search": {
-					const args = await (0,dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: toolSearchArgsSchema
 					});
@@ -8808,6 +10116,26 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 						...args.execution != null ? { execution: args.execution } : {},
 						...args.description != null ? { description: args.description } : {},
 						...args.parameters != null ? { parameters: args.parameters } : {}
+					});
+					break;
+				}
+				case "openai.video_read": {
+					if (!supportsVideoUnderstanding) throw new dist/* UnsupportedFunctionalityError */.b8({
+						functionality: "openai.video_read tool",
+						message: "Video understanding is only supported by gpt-6.3-astra in the Responses API."
+					});
+					if (hasVideoReadTool) throw new dist/* UnsupportedFunctionalityError */.b8({
+						functionality: "multiple openai.video_read tools",
+						message: "Supply the openai.video_read tool at most once per request."
+					});
+					const args = await (0,validate_v5KA7GSt.c)({
+						value: tool.args,
+						schema: videoReadArgsSchema
+					});
+					hasVideoReadTool = true;
+					openaiTools.push({
+						type: "video_read",
+						execution: args.execution ?? "server"
 					});
 					break;
 				}
@@ -8866,7 +10194,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 			}
 			allowedToolEntries.push(resolution.entry);
 		}
-		if (allowedToolEntries.length === 0) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `allowedTools with only tools that cannot be allow-listed (${droppedToolNames.join(", ")})` });
+		if (allowedToolEntries.length === 0) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `allowedTools with only tools that cannot be allow-listed (${droppedToolNames.join(", ")})` });
 		return {
 			tools: openaiTools,
 			toolChoice: {
@@ -8905,7 +10233,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 				toolWarnings
 			};
 		}
-		default: throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `tool choice type: ${type}` });
+		default: throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `tool choice type: ${type}` });
 	}
 }
 /**
@@ -9013,7 +10341,7 @@ async function findAdditionalToolDefinition({ tools, additionalTool, providerOpt
 					details: "the tool is not part of allowedTools for this request; the entry is not loaded"
 				}]
 			};
-			const args = await (0,dist/* validateTypes */.k5)({
+			const args = await (0,validate_v5KA7GSt.c)({
 				value: tool.args,
 				schema: customArgsSchema
 			});
@@ -9142,7 +10470,7 @@ function mapShellEnvironment(environment) {
 function mapShellSkills(skills) {
 	return skills?.map((skill) => skill.type === "skillReference" ? {
 		type: "skill_reference",
-		skill_id: (0,dist/* resolveProviderReference */.p5)({
+		skill_id: (0,utils_iWInHWVk.D)({
 			reference: skill.providerReference ?? {},
 			provider: "openai"
 		}),
@@ -9160,6 +10488,12 @@ function mapShellSkills(skills) {
 }
 //#endregion
 //#region src/responses/openai-responses-language-model.ts
+/**
+* `response.completed` repeats every output item, including base64 image
+* generation results, so it can be much larger than the default maximum event
+* size. The limit is about the maximum length of a string in V8.
+*/
+const MAX_RESPONSES_EVENT_SIZE = 536870912;
 /**
 * Extracts a mapping from MCP approval request IDs to their corresponding tool call IDs
 * from the prompt. When an MCP tool requires approval, we generate a tool call ID to track
@@ -9230,6 +10564,70 @@ function mapComputerCallInput({ action, actions, pending_safety_checks, status }
 		status
 	};
 }
+function mapVideoMetadataCallInput(part) {
+	return {
+		type: "metadata",
+		execution: part.execution,
+		...part.file_id != null && { fileId: part.file_id },
+		...part.video_id != null && { videoId: part.video_id }
+	};
+}
+function mapVideoMetadataCallOutput(part) {
+	return {
+		type: "metadata",
+		execution: part.execution,
+		output: part.output == null ? "" : typeof part.output === "string" ? part.output : {
+			durationSeconds: part.output.duration_seconds,
+			width: part.output.width,
+			height: part.output.height,
+			hasAudio: part.output.has_audio,
+			...part.output.source_fps != null && { sourceFps: part.output.source_fps }
+		}
+	};
+}
+function mapVideoReadCallInput(part) {
+	if (part.status !== "completed" || part.start_seconds == null || part.end_seconds == null || part.modalities == null) throw new dist/* InvalidResponseDataError */.xn({
+		data: part,
+		message: "OpenAI returned an incomplete video read call."
+	});
+	return {
+		type: "read",
+		execution: part.execution ?? (part.video_id != null ? "client" : "server"),
+		status: part.status,
+		...part.file_id != null && { fileId: part.file_id },
+		...part.video_id != null && { videoId: part.video_id },
+		startSeconds: part.start_seconds,
+		endSeconds: part.end_seconds,
+		modalities: part.modalities,
+		...part.frames != null && { frames: {
+			fps: part.frames.fps,
+			...part.frames.crop != null && { crop: part.frames.crop },
+			...part.frames.size != null && { size: part.frames.size }
+		} },
+		...part.compression != null && { compression: part.compression }
+	};
+}
+function mapVideoReadCallOutput(part) {
+	if (part.status !== "completed") throw new dist/* InvalidResponseDataError */.xn({
+		data: part,
+		message: "OpenAI returned an incomplete video read output."
+	});
+	return {
+		type: "read",
+		execution: part.execution,
+		status: part.status,
+		...part.output != null && { output: typeof part.output === "string" ? part.output : {
+			...part.output.frames != null && { frames: part.output.frames.map((frame) => ({
+				timestampSeconds: frame.timestamp_seconds,
+				...frame.image_url != null && { imageUrl: frame.image_url }
+			})) },
+			...part.output.audio != null && { audio: {
+				startSeconds: part.output.audio.start_seconds,
+				...part.output.audio.audio_url != null && { audioUrl: part.output.audio.audio_url }
+			} }
+		} }
+	};
+}
 const openaiResponsesSupportedUrls = {
 	"image/*": [/^https?:\/\/.*$/],
 	"application/pdf": [/^https?:\/\/.*$/]
@@ -9246,7 +10644,7 @@ function getConfigurationUpdateUnsupportedReason({ modelCapabilities, options })
 }
 var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,dist/* serializeModelOptions */.Qf)({
+		return (0,utils_iWInHWVk.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -9286,8 +10684,8 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			type: "unsupported",
 			feature: "stopSequences"
 		});
-		const providerOptionsName = config.provider.includes("azure") ? "azure" : "openai";
-		const { options: openaiOptions } = await (0,dist/* resolveProviderOptions */.Wo)({
+		const providerOptionsName = config.providerOptionsName ?? (config.provider.includes("azure") ? "azure" : "openai");
+		const { options: openaiOptions } = await (0,validate_v5KA7GSt.t)({
 			providerOptions,
 			namespaces: [providerOptionsName, "openai"],
 			resolution: "first",
@@ -9306,7 +10704,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			feature: "conversation",
 			details: "conversation and previousResponseId cannot be used together"
 		});
-		const toolNameMapping = (0,dist/* createToolNameMapping */.CR)({
+		const toolNameMapping = (0,utils_iWInHWVk.zt)({
 			tools,
 			providerToolNames: {
 				"openai.code_interpreter": "code_interpreter",
@@ -9320,11 +10718,14 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 				"openai.mcp": "mcp",
 				"openai.apply_patch": "apply_patch",
 				"openai.tool_search": "tool_search",
-				"openai.programmatic_tool_calling": "programmatic_tool_calling"
+				"openai.programmatic_tool_calling": "programmatic_tool_calling",
+				"openai.video_read": "video_read"
 			}
 		});
 		const customProviderToolNames = /* @__PURE__ */ new Set();
 		const outputSchemaToolNames = /* @__PURE__ */ new Set();
+		const supportsVideoUnderstanding = modelCapabilities.endpoints.responses.videoUnderstanding;
+		const supportsAudioUnderstanding = modelCapabilities.endpoints.responses.audioUnderstanding;
 		const { tools: openaiTools, toolChoice: openaiToolChoice, toolWarnings } = await prepareResponsesTools({
 			tools,
 			toolChoice,
@@ -9333,8 +10734,15 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			customProviderToolNames,
 			outputSchemaToolNames,
 			supportsAsyncToolCalling: modelCapabilities.tools.async,
+			supportsVideoUnderstanding,
 			providerOptionsName
 		});
+		const videoReadExecution = openaiTools?.find((tool) => tool.type === "video_read")?.execution;
+		if (videoReadExecution === "client" && openaiOptions?.previousResponseId != null) throw new dist/* UnsupportedFunctionalityError */.b8({
+			functionality: "client video reads with previousResponseId",
+			message: "Omit previousResponseId to use the default stateless client video loop."
+		});
+		const store = openaiOptions?.store ?? (videoReadExecution === "client" && openaiOptions?.conversation == null ? false : void 0);
 		const additionalToolResolutions = /* @__PURE__ */ new Map();
 		const allowedToolNames = openaiOptions?.allowedTools != null ? new Set(openaiOptions.allowedTools.toolNames.map((name) => toolNameMapping.toProviderToolName(name))) : void 0;
 		const findAdditionalToolForRequest = ({ type, name }) => {
@@ -9359,7 +10767,12 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			options: openaiOptions
 		});
 		const { input, warnings: inputWarnings } = await convertToOpenAIResponsesInput({
-			prompt,
+			prompt: removeUnsupportedPromptCacheBreakpoints({
+				prompt,
+				providerOptionsNames: [providerOptionsName, "openai"],
+				support: modelCapabilities.promptCache.breakpoints,
+				warnings
+			}),
 			toolNameMapping,
 			systemMessageMode: openaiOptions?.systemMessageMode ?? (isReasoningModel ? "developer" : modelRequestConfig.systemMessageMode),
 			providerOptionsName,
@@ -9367,7 +10780,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			explicitMessageItemType: config.explicitMessageItemType,
 			fileIdPrefixes: config.fileIdPrefixes,
 			passThroughUnsupportedFiles: openaiOptions?.passThroughUnsupportedFiles ?? false,
-			store: openaiOptions?.store ?? true,
+			store: store ?? true,
 			isReasoningModel,
 			hasConversation: openaiOptions?.conversation != null,
 			hasPreviousResponseId: openaiOptions?.previousResponseId != null,
@@ -9376,6 +10789,10 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			hasApplyPatchTool: hasOpenAITool("openai.apply_patch"),
 			hasComputerTool: hasOpenAITool("openai.computer"),
 			toolSearchToolName: getOpenAIToolName("openai.tool_search"),
+			videoReadToolName: getOpenAIToolName("openai.video_read"),
+			videoReadExecution,
+			supportsVideoUnderstanding,
+			supportsAudioUnderstanding,
 			customProviderToolNames: customProviderToolNames.size > 0 ? customProviderToolNames : void 0,
 			outputSchemaToolNames: outputSchemaToolNames.size > 0 ? outputSchemaToolNames : void 0,
 			findAdditionalToolDefinition: findAdditionalToolForRequest
@@ -9385,7 +10802,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 		const getUpdateEffortUnsupportedReason = (effort) => effort != null && supportedReasoningEfforts?.includes(effort) === false ? `${modelId} only supports the following reasoning efforts: ${supportedReasoningEfforts.join(", ")}` : void 0;
 		for (const item of input) if (item.type === "configuration_update") {
 			const unsupportedReason = getUpdateEffortUnsupportedReason(item.reasoning?.effort);
-			if (unsupportedReason != null) throw new provider_dist/* UnsupportedFunctionalityError */.b8({
+			if (unsupportedReason != null) throw new dist/* UnsupportedFunctionalityError */.b8({
 				functionality: "Message-level reasoningEffortUpdate",
 				message: unsupportedReason
 			});
@@ -9404,7 +10821,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 				reasoning: { effort: reasoningEffortUpdate }
 			});
 		}
-		for (let i = 1; i < input.length; i++) if (input[i - 1].type === "configuration_update" && input[i].type === "configuration_update") throw new provider_dist/* UnsupportedFunctionalityError */.b8({
+		for (let i = 1; i < input.length; i++) if (input[i - 1].type === "configuration_update" && input[i].type === "configuration_update") throw new dist/* UnsupportedFunctionalityError */.b8({
 			functionality: "Adjacent configuration updates",
 			message: "Configuration updates cannot be consecutive. Set reasoningEffortUpdate and textFormatUpdate in the same empty system message, and omit request-level reasoningEffortUpdate when using message-level updates."
 		});
@@ -9429,8 +10846,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 		const webSearchToolName = (tools?.find((tool) => tool.type === "provider" && (tool.id === "openai.web_search" || tool.id === "openai.web_search_preview")))?.name;
 		if (webSearchToolName && config.supportsWebSearchSourcesInclude !== false && openaiOptions?.includeWebSearchSources !== false) addInclude("web_search_call.action.sources");
 		if (hasOpenAITool("openai.code_interpreter")) addInclude("code_interpreter_call.outputs");
-		const store = openaiOptions?.store;
-		if (store === false && isReasoningModel) addInclude("reasoning.encrypted_content");
+		if (store === false && isReasoningModel && (config.supportsEncryptedReasoningWithPreviousResponseId !== false || openaiOptions?.previousResponseId == null)) addInclude("reasoning.encrypted_content");
 		const baseArgs = {
 			model: config.requestModelId ?? modelId,
 			input,
@@ -9586,16 +11002,16 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			modelId: this.config.requestModelId ?? this.modelId
 		});
 		const approvalRequestIdToDummyToolCallIdFromPrompt = extractApprovalRequestIdToToolCallIdMapping(options.prompt);
-		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,dist/* postJsonToApi */.GU)({
+		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
 			url,
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
 			body,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiResponsesResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiResponsesResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
-		if (response.error) throw new provider_dist/* APICallError */.hL({
+		if (response.error) throw new dist/* APICallError */.hL({
 			message: response.error.message,
 			url,
 			requestBodyValues: body,
@@ -9606,7 +11022,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 		});
 		if (response.output == null) {
 			const detail = response.incomplete_details?.reason;
-			throw new provider_dist/* APICallError */.hL({
+			throw new dist/* APICallError */.hL({
 				message: detail ? `Responses API returned no output (${detail})` : "Responses API returned no output",
 				url,
 				requestBodyValues: body,
@@ -9684,6 +11100,51 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 				});
 				break;
 			}
+			case "video_metadata_call": {
+				const isHosted = part.execution === "server";
+				if (!isHosted) hasFunctionCall = true;
+				content.push({
+					type: "tool-call",
+					toolCallId: part.call_id,
+					toolName: toolNameMapping.toCustomToolName("video_read"),
+					input: JSON.stringify(mapVideoMetadataCallInput(part)),
+					...isHosted ? { providerExecuted: true } : {},
+					providerMetadata: { [providerOptionsName]: { itemId: part.id } }
+				});
+				break;
+			}
+			case "video_metadata_call_output":
+				content.push({
+					type: "tool-result",
+					toolCallId: part.call_id,
+					toolName: toolNameMapping.toCustomToolName("video_read"),
+					result: mapVideoMetadataCallOutput(part),
+					providerMetadata: { [providerOptionsName]: { itemId: part.id } }
+				});
+				break;
+			case "video_read_call": {
+				const mappedInput = mapVideoReadCallInput(part);
+				const isHosted = mappedInput.execution === "server";
+				if (!isHosted) hasFunctionCall = true;
+				content.push({
+					type: "tool-call",
+					toolCallId: part.call_id,
+					toolName: toolNameMapping.toCustomToolName("video_read"),
+					input: JSON.stringify(mappedInput),
+					...isHosted ? { providerExecuted: true } : {},
+					providerMetadata: { [providerOptionsName]: { itemId: part.id } }
+				});
+				break;
+			}
+			case "video_read_call_output":
+				content.push({
+					type: "tool-result",
+					toolCallId: part.call_id,
+					toolName: toolNameMapping.toCustomToolName("video_read"),
+					result: mapVideoReadCallOutput(part),
+					providerMetadata: { [providerOptionsName]: { itemId: part.id } }
+				});
+				break;
 			case "local_shell_call":
 				content.push({
 					type: "tool-call",
@@ -9754,7 +11215,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 					});
 					for (const annotation of contentPart.annotations) {
 						if (annotation.type === "url_citation" && hasWebSearchActionSources || annotation.type === "file_citation" && hasFileSearchResults) continue;
-						content.push(mapOpenAIResponsesAnnotationSource(annotation, providerOptionsName, this.config.generateId?.() ?? (0,dist/* generateId */.$C)()));
+						content.push(mapOpenAIResponsesAnnotationSource(annotation, providerOptionsName, this.config.generateId?.() ?? (0,utils_iWInHWVk.ct)()));
 					}
 				}
 				break;
@@ -9849,7 +11310,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 					for (const source of part.action.sources ?? []) if (source.type === "url") content.push({
 						type: "source",
 						sourceType: "url",
-						id: this.config.generateId?.() ?? (0,dist/* generateId */.$C)(),
+						id: this.config.generateId?.() ?? (0,utils_iWInHWVk.ct)(),
 						url: source.url
 					});
 				}
@@ -9884,7 +11345,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			case "mcp_list_tools": break;
 			case "mcp_approval_request": {
 				const approvalRequestId = part.approval_request_id ?? part.id;
-				const dummyToolCallId = this.config.generateId?.() ?? (0,dist/* generateId */.$C)();
+				const dummyToolCallId = this.config.generateId?.() ?? (0,utils_iWInHWVk.ct)();
 				const toolName = `mcp.${part.name}`;
 				content.push({
 					type: "tool-call",
@@ -9961,7 +11422,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 					content.push({
 						type: "source",
 						sourceType: "document",
-						id: this.config.generateId?.() ?? (0,dist/* generateId */.$C)(),
+						id: this.config.generateId?.() ?? (0,utils_iWInHWVk.ct)(),
 						mediaType: "text/plain",
 						title: result.filename,
 						filename: result.filename,
@@ -10052,15 +11513,15 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			path: "/responses",
 			modelId: this.config.requestModelId ?? this.modelId
 		});
-		const { responseHeaders, value: response } = await (0,dist/* postJsonToApi */.GU)({
+		const { responseHeaders, value: response } = await (0,utils_iWInHWVk.z)({
 			url,
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
 			body: withOpenAIResponseRedaction({
 				...body,
 				stream: true
 			}),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createEventSourceResponseHandler */.Ds)(openaiResponsesChunkSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.r)(openaiResponsesChunkSchema, { maxEventSize: MAX_RESPONSES_EVENT_SIZE }),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -10245,7 +11706,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 								toolName,
 								providerExecuted: true
 							});
-						} else if (value.item.type === "tool_search_output") {} else if (value.item.type === "mcp_call" || value.item.type === "mcp_list_tools" || value.item.type === "mcp_approval_request") {} else if (value.item.type === "apply_patch_call") {
+						} else if (value.item.type === "tool_search_output") {} else if (value.item.type === "video_metadata_call" || value.item.type === "video_metadata_call_output" || value.item.type === "video_read_call" || value.item.type === "video_read_call_output") {} else if (value.item.type === "mcp_call" || value.item.type === "mcp_list_tools" || value.item.type === "mcp_approval_request") {} else if (value.item.type === "apply_patch_call") {
 							const { call_id: callId, operation } = value.item;
 							ongoingToolCalls[value.output_index] = {
 								toolName: toolNameMapping.toCustomToolName("apply_patch"),
@@ -10468,7 +11929,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 									controller.enqueue({
 										type: "source",
 										sourceType: "url",
-										id: self.config.generateId?.() ?? (0,dist/* generateId */.$C)(),
+										id: self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)(),
 										url: source.url
 									});
 								}
@@ -10541,7 +12002,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 								controller.enqueue({
 									type: "source",
 									sourceType: "document",
-									id: self.config.generateId?.() ?? (0,dist/* generateId */.$C)(),
+									id: self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)(),
 									mediaType: "text/plain",
 									title: result.filename,
 									filename: result.filename,
@@ -10602,7 +12063,79 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 								result: { tools: value.item.tools },
 								providerMetadata: { [providerOptionsName]: { itemId: value.item.id } }
 							});
-						} else if (value.item.type === "mcp_call") {
+						} else if (value.item.type === "video_metadata_call") {
+							const toolName = toolNameMapping.toCustomToolName("video_read");
+							const mappedInput = mapVideoMetadataCallInput(value.item);
+							const input = JSON.stringify(mappedInput);
+							const isHosted = mappedInput.execution === "server";
+							if (!isHosted) hasFunctionCall = true;
+							controller.enqueue({
+								type: "tool-input-start",
+								id: value.item.call_id,
+								toolName,
+								...isHosted ? { providerExecuted: true } : {}
+							});
+							controller.enqueue({
+								type: "tool-input-delta",
+								id: value.item.call_id,
+								delta: input
+							});
+							controller.enqueue({
+								type: "tool-input-end",
+								id: value.item.call_id
+							});
+							controller.enqueue({
+								type: "tool-call",
+								toolCallId: value.item.call_id,
+								toolName,
+								input,
+								...isHosted ? { providerExecuted: true } : {},
+								providerMetadata: { [providerOptionsName]: { itemId: value.item.id } }
+							});
+						} else if (value.item.type === "video_metadata_call_output") controller.enqueue({
+							type: "tool-result",
+							toolCallId: value.item.call_id,
+							toolName: toolNameMapping.toCustomToolName("video_read"),
+							result: mapVideoMetadataCallOutput(value.item),
+							providerMetadata: { [providerOptionsName]: { itemId: value.item.id } }
+						});
+						else if (value.item.type === "video_read_call") {
+							const toolName = toolNameMapping.toCustomToolName("video_read");
+							const mappedInput = mapVideoReadCallInput(value.item);
+							const input = JSON.stringify(mappedInput);
+							const isHosted = mappedInput.execution === "server";
+							if (!isHosted) hasFunctionCall = true;
+							controller.enqueue({
+								type: "tool-input-start",
+								id: value.item.call_id,
+								toolName,
+								...isHosted ? { providerExecuted: true } : {}
+							});
+							controller.enqueue({
+								type: "tool-input-delta",
+								id: value.item.call_id,
+								delta: input
+							});
+							controller.enqueue({
+								type: "tool-input-end",
+								id: value.item.call_id
+							});
+							controller.enqueue({
+								type: "tool-call",
+								toolCallId: value.item.call_id,
+								toolName,
+								input,
+								...isHosted ? { providerExecuted: true } : {},
+								providerMetadata: { [providerOptionsName]: { itemId: value.item.id } }
+							});
+						} else if (value.item.type === "video_read_call_output") controller.enqueue({
+							type: "tool-result",
+							toolCallId: value.item.call_id,
+							toolName: toolNameMapping.toCustomToolName("video_read"),
+							result: mapVideoReadCallOutput(value.item),
+							providerMetadata: { [providerOptionsName]: { itemId: value.item.id } }
+						});
+						else if (value.item.type === "mcp_call") {
 							ongoingToolCalls[value.output_index] = void 0;
 							const approvalRequestId = value.item.approval_request_id ?? void 0;
 							const aliasedToolCallId = approvalRequestId != null ? approvalRequestIdToDummyToolCallIdFromStream.get(approvalRequestId) ?? approvalRequestIdToDummyToolCallIdFromPrompt[approvalRequestId] ?? value.item.id : value.item.id;
@@ -10665,7 +12198,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 							ongoingToolCalls[value.output_index] = void 0;
 						} else if (value.item.type === "mcp_approval_request") {
 							ongoingToolCalls[value.output_index] = void 0;
-							const dummyToolCallId = self.config.generateId?.() ?? (0,dist/* generateId */.$C)();
+							const dummyToolCallId = self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)();
 							const approvalRequestId = value.item.approval_request_id ?? value.item.id;
 							approvalRequestIdToDummyToolCallIdFromStream.set(approvalRequestId, dummyToolCallId);
 							const toolName = `mcp.${value.item.name}`;
@@ -10973,7 +12506,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 					} else if (isResponseAnnotationAddedChunk(value)) {
 						ongoingAnnotations.push(value.annotation);
 						if (value.annotation.type === "url_citation" || value.annotation.type === "file_citation") fallbackAnnotations.push(value.annotation);
-						else controller.enqueue(mapOpenAIResponsesAnnotationSource(value.annotation, providerOptionsName, self.config.generateId?.() ?? (0,dist/* generateId */.$C)()));
+						else controller.enqueue(mapOpenAIResponsesAnnotationSource(value.annotation, providerOptionsName, self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)()));
 					} else if (isErrorChunk(value)) {
 						encounteredStreamError = true;
 						finishReason = {
@@ -10989,7 +12522,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 				flush(controller) {
 					for (const annotation of fallbackAnnotations) {
 						if (annotation.type === "url_citation" && hasWebSearchActionSources || annotation.type === "file_citation" && hasFileSearchResults) continue;
-						controller.enqueue(mapOpenAIResponsesAnnotationSource(annotation, providerOptionsName, self.config.generateId?.() ?? (0,dist/* generateId */.$C)()));
+						controller.enqueue(mapOpenAIResponsesAnnotationSource(annotation, providerOptionsName, self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)()));
 					}
 					for (const toolCall of Object.values(ongoingToolCalls)) {
 						if (!toolCall?.suppressInputStreaming) continue;
@@ -11035,11 +12568,10 @@ function isRefusalDoneChunk(chunk) {
 	return chunk.type === "response.refusal.done";
 }
 function isOpenAIChatCompletionChunk(value) {
-	const chunk = asRecord(value);
-	return chunk != null && Array.isArray(chunk.choices) && typeof chunk.type !== "string";
+	return (0,utils_iWInHWVk.$)(value) && Array.isArray(value.choices) && typeof value.type !== "string";
 }
 function createOpenAIResponsesChatCompletionsMismatchError({ value, cause, url, requestBodyValues, responseHeaders }) {
-	return new provider_dist/* APICallError */.hL({
+	return new dist/* APICallError */.hL({
 		message: "Received a Chat Completions stream while using the OpenAI Responses API. The default OpenAI provider model uses the Responses API. If your custom baseURL targets a Chat Completions-compatible endpoint, use openai.chat('model-id') or createOpenAI(...).chat('model-id') instead. You can also use @ai-sdk/openai-compatible for OpenAI-compatible providers.",
 		url,
 		requestBodyValues,
@@ -11049,9 +12581,6 @@ function createOpenAIResponsesChatCompletionsMismatchError({ value, cause, url, 
 		data: value,
 		isRetryable: false
 	});
-}
-function asRecord(value) {
-	return typeof value === "object" && value != null ? value : void 0;
 }
 function isResponseOutputItemDoneChunk(chunk) {
 	return chunk.type === "response.output_item.done";
@@ -11136,56 +12665,64 @@ function escapeJSONDelta(delta) {
 //#region src/openai-batch.ts
 const openaiBatchEndpoint = "/v1/responses";
 const openaiBatchInputFileDefaultExpiresAfterSeconds = 172800;
-const openaiBatchProviderOptionsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({ 
-/**
-* TTL in seconds for the uploaded batch input file, measured from
-* upload time. OpenAI accepts integers between 3600 (1 hour) and
-* 2592000 (30 days) inclusive. Defaults to 48 hours.
-*/
-inputFileExpiresAfter: classic_schemas/* number */.aig().int().min(3600).max(2592e3).optional() })));
+const openaiBatchProviderOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	/**
+	* TTL in seconds for the uploaded batch input file, measured from
+	* upload time. OpenAI accepts integers between 3600 (1 hour) and
+	* 2592000 (30 days) inclusive. Defaults to 48 hours.
+	*/
+	inputFileExpiresAfter: schemas/* number */.aig().int().min(3600).max(2592e3).optional(),
+	/**
+	* TTL in seconds for the batch output and error files, measured from
+	* when each file is created. OpenAI accepts integers between 3600
+	* (1 hour) and 2592000 (30 days) inclusive. Defaults to OpenAI's file
+	* retention.
+	*/
+	outputFileExpiresAfter: schemas/* number */.aig().int().min(3600).max(2592e3).optional()
+})));
 function assertTextBatchRequests(requests) {
 	for (const request of requests) {
 		const requestType = request.type;
-		if (requestType !== "text") throw new provider_dist/* UnsupportedFunctionalityError */.b8({
+		if (requestType !== "text") throw new dist/* UnsupportedFunctionalityError */.b8({
 			functionality: `batch request type: ${requestType}`,
 			message: `The OpenAI Batch API does not support batch requests with type "${requestType}".`
 		});
 	}
 }
-const openaiBatchResponseZodSchema = () => classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP(),
-	status: classic_schemas/* string */.YjP(),
-	output_file_id: classic_schemas/* string */.YjP().nullish(),
-	error_file_id: classic_schemas/* string */.YjP().nullish(),
-	created_at: classic_schemas/* number */.aig().nullish(),
-	expires_at: classic_schemas/* number */.aig().nullish(),
-	request_counts: classic_schemas/* object */.Ikc({
-		total: classic_schemas/* number */.aig().nullish(),
-		completed: classic_schemas/* number */.aig().nullish(),
-		failed: classic_schemas/* number */.aig().nullish()
+const openaiBatchResponseZodSchema = () => schemas/* object */.Ikc({
+	id: schemas/* string */.YjP(),
+	status: schemas/* string */.YjP(),
+	output_file_id: schemas/* string */.YjP().nullish(),
+	error_file_id: schemas/* string */.YjP().nullish(),
+	created_at: schemas/* number */.aig().nullish(),
+	expires_at: schemas/* number */.aig().nullish(),
+	request_counts: schemas/* object */.Ikc({
+		total: schemas/* number */.aig().nullish(),
+		completed: schemas/* number */.aig().nullish(),
+		failed: schemas/* number */.aig().nullish()
 	}).nullish(),
-	errors: classic_schemas/* object */.Ikc({ data: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		code: classic_schemas/* string */.YjP().nullish(),
-		message: classic_schemas/* string */.YjP().nullish()
+	errors: schemas/* object */.Ikc({ data: schemas/* array */.YOg(schemas/* object */.Ikc({
+		code: schemas/* string */.YjP().nullish(),
+		message: schemas/* string */.YjP().nullish()
 	})).nullish() }).nullish()
 });
-const openaiBatchResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(openaiBatchResponseZodSchema()));
-const openaiBatchResultLineSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	custom_id: classic_schemas/* string */.YjP(),
-	response: classic_schemas/* object */.Ikc({
-		status_code: classic_schemas/* number */.aig(),
-		request_id: classic_schemas/* string */.YjP().nullish(),
-		body: classic_schemas/* unknown */.L5J()
+const openaiBatchResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(openaiBatchResponseZodSchema()));
+const openaiBatchResultLineSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	custom_id: schemas/* string */.YjP(),
+	response: schemas/* object */.Ikc({
+		status_code: schemas/* number */.aig(),
+		request_id: schemas/* string */.YjP().nullish(),
+		body: schemas/* unknown */.L5J()
 	}).nullish(),
-	error: classic_schemas/* object */.Ikc({
-		code: classic_schemas/* string */.YjP(),
-		message: classic_schemas/* string */.YjP()
+	error: schemas/* object */.Ikc({
+		code: schemas/* string */.YjP(),
+		message: schemas/* string */.YjP()
 	}).nullish()
 })));
-const openaiBatchListResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	data: classic_schemas/* array */.YOg(openaiBatchResponseZodSchema()),
-	has_more: classic_schemas/* boolean */.zMY(),
-	last_id: classic_schemas/* string */.YjP().nullish()
+const openaiBatchListResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	data: schemas/* array */.YOg(openaiBatchResponseZodSchema()),
+	has_more: schemas/* boolean */.zMY(),
+	last_id: schemas/* string */.YjP().nullish()
 })));
 var OpenAIBatch = class {
 	constructor(options) {
@@ -11203,7 +12740,8 @@ var OpenAIBatch = class {
 			feature: "webhookUrl",
 			details: "The OpenAI Batch API does not support per-batch webhook URLs."
 		} }];
-		const inputFileExpiresAfterSeconds = (await this.parseBatchProviderOptions(options.providerOptions))?.inputFileExpiresAfter ?? openaiBatchInputFileDefaultExpiresAfterSeconds;
+		const batchOptions = await this.parseBatchProviderOptions(options.providerOptions);
+		const inputFileExpiresAfterSeconds = batchOptions?.inputFileExpiresAfter ?? openaiBatchInputFileDefaultExpiresAfterSeconds;
 		for (const request of options.requests) {
 			const preparedRequest = await this.prepareRequest(request);
 			fileParts.push(JSON.stringify({
@@ -11233,9 +12771,9 @@ var OpenAIBatch = class {
 		formData.append("purpose", "batch");
 		formData.append("expires_after[anchor]", "created_at");
 		formData.append("expires_after[seconds]", String(inputFileExpiresAfterSeconds));
-		const { value: uploadedFile } = await (0,dist/* postToApi */.SP)({
+		const { value: uploadedFile } = await (0,utils_iWInHWVk.B)({
 			url: this.getUrl("/files"),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.options.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
 			body: {
 				content: formData,
 				values: {
@@ -11250,20 +12788,24 @@ var OpenAIBatch = class {
 				}
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiFilesResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFilesResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
-		const { value: batch } = await (0,dist/* postJsonToApi */.GU)({
+		const { value: batch } = await (0,utils_iWInHWVk.z)({
 			url: this.getUrl("/batches"),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.options.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
 			body: {
 				input_file_id: uploadedFile.id,
 				endpoint: openaiBatchEndpoint,
-				completion_window: "24h"
+				completion_window: "24h",
+				...batchOptions?.outputFileExpiresAfter != null ? { output_expires_after: {
+					anchor: "created_at",
+					seconds: batchOptions.outputFileExpiresAfter
+				} } : {}
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiBatchResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiBatchResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
@@ -11280,12 +12822,12 @@ var OpenAIBatch = class {
 	}
 	async parseBatchProviderOptions(providerOptions) {
 		const providerOptionsName = this.options.config.provider.includes("azure") ? "azure" : "openai";
-		let batchOptions = await (0,dist/* parseProviderOptions */.xI)({
+		let batchOptions = await (0,validate_v5KA7GSt.n)({
 			provider: providerOptionsName,
 			providerOptions,
 			schema: openaiBatchProviderOptionsSchema
 		});
-		if (batchOptions == null && providerOptionsName !== "openai") batchOptions = await (0,dist/* parseProviderOptions */.xI)({
+		if (batchOptions == null && providerOptionsName !== "openai") batchOptions = await (0,validate_v5KA7GSt.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiBatchProviderOptionsSchema
@@ -11293,15 +12835,15 @@ var OpenAIBatch = class {
 		return batchOptions;
 	}
 	async doGetBatchStatus(options) {
-		return convertOpenAIBatchStatus(await this.retrieveBatch(options));
+		return convertOpenAIBatchStatusWithFileMetadata(await this.retrieveBatch(options));
 	}
 	async doCancelBatch(options) {
-		await (0,dist/* postJsonToApi */.GU)({
+		await (0,utils_iWInHWVk.z)({
 			url: this.getUrl(`/batches/${encodeURIComponent(options.batchId)}/cancel`),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.options.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
 			body: {},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiBatchResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiBatchResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
@@ -11311,11 +12853,11 @@ var OpenAIBatch = class {
 		const url = new URL(this.getUrl("/batches"));
 		if (options.limit != null) url.searchParams.set("limit", String(options.limit));
 		if (options.cursor != null) url.searchParams.set("after", options.cursor);
-		const { value: page } = await (0,dist/* getFromApi */.$b)({
+		const { value: page } = await (0,utils_iWInHWVk.at)({
 			url: url.toString(),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.options.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiBatchListResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiBatchListResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch,
 			validateUrl: false
@@ -11323,7 +12865,7 @@ var OpenAIBatch = class {
 		return {
 			batches: page.data.map((batch) => ({
 				batchId: batch.id,
-				...convertOpenAIBatchStatus(batch)
+				...convertOpenAIBatchStatusWithFileMetadata(batch)
 			})),
 			...page.has_more && page.last_id != null ? { nextCursor: page.last_id } : {}
 		};
@@ -11331,12 +12873,12 @@ var OpenAIBatch = class {
 	async doGetBatchResults(options) {
 		const batch = await this.retrieveBatch(options);
 		const batchStatus = convertOpenAIBatchStatus(batch);
-		if (batchStatus.status === "pending") throw new provider_dist/* InvalidArgumentError */.Di({
+		if (batchStatus.status === "pending") throw new dist/* InvalidArgumentError */.Di({
 			argument: "batchId",
 			message: `OpenAI batch "${options.batchId}" is not complete.`
 		});
 		const fileIds = [batch.output_file_id, batch.error_file_id].filter((fileId) => fileId != null);
-		if (batchStatus.status === "completed" && fileIds.length === 0) throw new provider_dist/* InvalidResponseDataError */.xn({
+		if (batchStatus.status === "completed" && fileIds.length === 0) throw new dist/* InvalidResponseDataError */.xn({
 			data: batch,
 			message: `OpenAI batch "${options.batchId}" completed without batch output.`
 		});
@@ -11344,14 +12886,14 @@ var OpenAIBatch = class {
 			fileIds,
 			options
 		});
-		return (0,dist/* convertAsyncIteratorToReadableStream */.NR)(iterator);
+		return (0,utils_iWInHWVk.Qt)(iterator);
 	}
 	async retrieveBatch(options) {
-		const { value: batch } = await (0,dist/* getFromApi */.$b)({
+		const { value: batch } = await (0,utils_iWInHWVk.at)({
 			url: this.getUrl(`/batches/${encodeURIComponent(options.batchId)}`),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.options.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiBatchResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiBatchResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch,
 			validateUrl: false
@@ -11360,11 +12902,11 @@ var OpenAIBatch = class {
 	}
 	async *iterateBatchResults({ fileIds, options }) {
 		for (const fileId of fileIds) {
-			const { value: lines } = await (0,dist/* getFromApi */.$b)({
+			const { value: lines } = await (0,utils_iWInHWVk.at)({
 				url: this.getUrl(`/files/${encodeURIComponent(fileId)}/content`),
-				headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.options.config.headers), options.headers),
+				headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
 				failedResponseHandler: openaiFailedResponseHandler,
-				successfulResponseHandler: (0,dist/* createJsonLinesResponseHandler */.ny)(openaiBatchResultLineSchema, { maxLineBytes: this.options.maxLineBytes }),
+				successfulResponseHandler: (0,schema_CX_Kn4S0.a)(openaiBatchResultLineSchema, { maxLineBytes: this.options.maxLineBytes }),
 				abortSignal: options.abortSignal,
 				fetch: this.options.config.fetch,
 				validateUrl: false
@@ -11449,7 +12991,7 @@ var OpenAIBatch = class {
 };
 function validateSingleModel(requests) {
 	const modelId = requests[0]?.modelId;
-	for (const request of requests) if (request.modelId !== modelId) throw new provider_dist/* InvalidArgumentError */.Di({
+	for (const request of requests) if (request.modelId !== modelId) throw new dist/* InvalidArgumentError */.Di({
 		argument: "requests",
 		message: `The OpenAI Batch API requires all requests in a batch to use the same model. Found "${modelId}" and "${request.modelId}".`
 	});
@@ -11479,6 +13021,22 @@ function convertOpenAIBatchStatus(batch) {
 		...expiresAt != null ? { expiresAt } : {}
 	};
 }
+function convertOpenAIBatchStatusWithFileMetadata(batch) {
+	const fileMetadata = convertOpenAIBatchFileMetadata(batch);
+	return {
+		...convertOpenAIBatchStatus(batch),
+		...fileMetadata != null ? { providerMetadata: { openai: fileMetadata } } : {}
+	};
+}
+function convertOpenAIBatchFileMetadata(batch) {
+	const outputFileId = batch.output_file_id || void 0;
+	const errorFileId = batch.error_file_id || void 0;
+	if (outputFileId == null && errorFileId == null) return;
+	return {
+		...outputFileId != null ? { outputFileId } : {},
+		...errorFileId != null ? { errorFileId } : {}
+	};
+}
 function mapOpenAIBatchStatus(rawStatus) {
 	switch (rawStatus) {
 		case "completed": return "completed";
@@ -11492,7 +13050,7 @@ function convertOpenAIRequestCounts(counts) {
 	const total = counts?.total;
 	const completed = counts?.completed;
 	const failed = counts?.failed;
-	return (0,dist/* normalizeBatchRequestCounts */.F8)({
+	return (0,utils_iWInHWVk.U)({
 		total,
 		pending: total != null && completed != null && failed != null ? total - completed - failed : void 0,
 		completed,
@@ -11505,7 +13063,7 @@ function convertUnixTimestamp(value) {
 	return Number.isNaN(date.getTime()) ? void 0 : date.toISOString();
 }
 async function convertOpenAIErrorResponse({ body, statusCode }) {
-	const result = await (0,dist/* safeValidateTypes */.ZZ)({
+	const result = await (0,validate_v5KA7GSt.s)({
 		value: body,
 		schema: openaiErrorDataSchemaValidator
 	});
@@ -11521,7 +13079,7 @@ async function convertOpenAIErrorResponse({ body, statusCode }) {
 	};
 }
 async function convertOpenAIBatchResult(body) {
-	const validation = await (0,dist/* safeValidateTypes */.ZZ)({
+	const validation = await (0,validate_v5KA7GSt.s)({
 		value: body,
 		schema: openaiResponsesResponseSchema
 	});
@@ -11719,42 +13277,42 @@ async function convertOpenAIBatchResult(body) {
 }
 //#endregion
 //#region src/live/openai-realtime-model-live-options.ts
-const serverEventSelectorSchema = classic_schemas/* strictObject */.rej({
-	type: classic_schemas/* string */.YjP(),
-	responseEvent: classic_schemas/* string */.YjP().optional()
+const serverEventSelectorSchema = schemas/* strictObject */.rej({
+	type: schemas/* string */.YjP(),
+	responseEvent: schemas/* string */.YjP().optional()
 }).refine((selector) => selector.type === "response.event" === (selector.responseEvent !== void 0), "responseEvent is required for response.event and forbidden for other event types.");
-const openaiRealtimeModelLiveOptionsSchema = classic_schemas/* strictObject */.rej({
-	client: classic_schemas/* strictObject */.rej({ dataChannel: classic_schemas/* strictObject */.rej({
-		allowedClientEvents: classic_schemas/* union */.KCZ([classic_schemas/* literal */.euz("all"), classic_schemas/* array */.YOg(classic_schemas/* string */.YjP())]).optional(),
-		allowedServerEvents: classic_schemas/* union */.KCZ([classic_schemas/* literal */.euz("all"), classic_schemas/* array */.YOg(serverEventSelectorSchema)]).optional()
+const openaiRealtimeModelLiveOptionsSchema = schemas/* strictObject */.rej({
+	client: schemas/* strictObject */.rej({ dataChannel: schemas/* strictObject */.rej({
+		allowedClientEvents: schemas/* union */.KCZ([schemas/* literal */.euz("all"), schemas/* array */.YOg(schemas/* string */.YjP())]).optional(),
+		allowedServerEvents: schemas/* union */.KCZ([schemas/* literal */.euz("all"), schemas/* array */.YOg(serverEventSelectorSchema)]).optional()
 	}) }).optional(),
-	delegation: classic_schemas/* strictObject */.rej({ type: classic_schemas/* literal */.euz("client") }).nullable().optional(),
-	input: classic_schemas/* array */.YOg(classic_schemas/* discriminatedUnion */.gMt("role", [classic_schemas/* strictObject */.rej({
-		type: classic_schemas/* literal */.euz("message"),
-		role: classic_schemas/* enum */.k5n(["developer", "user"]),
-		content: classic_schemas/* tuple */.PVZ([classic_schemas/* strictObject */.rej({
-			type: classic_schemas/* literal */.euz("input_text"),
-			text: classic_schemas/* string */.YjP()
+	delegation: schemas/* strictObject */.rej({ type: schemas/* literal */.euz("client") }).nullable().optional(),
+	input: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("role", [schemas/* strictObject */.rej({
+		type: schemas/* literal */.euz("message"),
+		role: schemas/* enum */.k5n(["developer", "user"]),
+		content: schemas/* tuple */.PVZ([schemas/* strictObject */.rej({
+			type: schemas/* literal */.euz("input_text"),
+			text: schemas/* string */.YjP()
 		})])
-	}), classic_schemas/* strictObject */.rej({
-		type: classic_schemas/* literal */.euz("message"),
-		role: classic_schemas/* literal */.euz("assistant"),
-		content: classic_schemas/* tuple */.PVZ([classic_schemas/* strictObject */.rej({
-			type: classic_schemas/* enum */.k5n(["text", "output_text"]),
-			text: classic_schemas/* string */.YjP()
+	}), schemas/* strictObject */.rej({
+		type: schemas/* literal */.euz("message"),
+		role: schemas/* literal */.euz("assistant"),
+		content: schemas/* tuple */.PVZ([schemas/* strictObject */.rej({
+			type: schemas/* enum */.k5n(["text", "output_text"]),
+			text: schemas/* string */.YjP()
 		})])
 	})])).max(128).optional(),
-	store: classic_schemas/* boolean */.zMY().optional(),
-	voice: classic_schemas/* strictObject */.rej({ id: classic_schemas/* string */.YjP().min(1) }).optional()
+	store: schemas/* boolean */.zMY().optional(),
+	voice: schemas/* strictObject */.rej({ id: schemas/* string */.YjP().min(1) }).optional()
 });
 //#endregion
 //#region src/live/openai-live-session-config.ts
-const audioFormatSchema = classic_schemas/* union */.KCZ([classic_schemas/* strictObject */.rej({
-	type: classic_schemas/* literal */.euz("audio/pcm"),
-	rate: classic_schemas/* union */.KCZ([classic_schemas/* literal */.euz(16e3), classic_schemas/* literal */.euz(24e3)])
-}), classic_schemas/* strictObject */.rej({
-	type: classic_schemas/* enum */.k5n(["audio/pcma", "audio/pcmu"]),
-	rate: classic_schemas/* literal */.euz(8e3)
+const audioFormatSchema = schemas/* union */.KCZ([schemas/* strictObject */.rej({
+	type: schemas/* literal */.euz("audio/pcm"),
+	rate: schemas/* union */.KCZ([schemas/* literal */.euz(16e3), schemas/* literal */.euz(24e3)])
+}), schemas/* strictObject */.rej({
+	type: schemas/* enum */.k5n(["audio/pcma", "audio/pcmu"]),
+	rate: schemas/* literal */.euz(8e3)
 })]);
 function buildOpenAILiveSessionConfig(config, modelId, transport = "websocket") {
 	for (const key of Object.keys(config)) if (![
@@ -11763,18 +13321,18 @@ function buildOpenAILiveSessionConfig(config, modelId, transport = "websocket") 
 		"inputAudioFormat",
 		"outputAudioFormat",
 		"providerOptions"
-	].includes(key)) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI Live session setting: ${key}` });
-	if (classic_schemas/* object */.Ikc({ delegation: classic_schemas/* object */.Ikc({ type: classic_schemas/* literal */.euz("responses") }) }).safeParse(config.providerOptions?.openai).success) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "OpenAI Live Responses delegation; only client delegation is supported" });
+	].includes(key)) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI Live session setting: ${key}` });
+	if (schemas/* object */.Ikc({ delegation: schemas/* object */.Ikc({ type: schemas/* literal */.euz("responses") }) }).safeParse(config.providerOptions?.openai).success) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "OpenAI Live Responses delegation; only client delegation is supported" });
 	const options = openaiRealtimeModelLiveOptionsSchema.parse(config.providerOptions?.openai ?? {});
-	if (options.client !== void 0 && transport !== "webrtc") throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "OpenAI Live client permissions outside WebRTC startup" });
-	if (options.voice != null && config.voice != null) throw new provider_dist/* InvalidArgumentError */.Di({
+	if (options.client !== void 0 && transport !== "webrtc") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "OpenAI Live client permissions outside WebRTC startup" });
+	if (options.voice != null && config.voice != null) throw new dist/* InvalidArgumentError */.Di({
 		argument: "voice",
 		message: "Choose either voice or providerOptions.openai.voice."
 	});
-	if (transport === "webrtc" && (config.inputAudioFormat !== void 0 || config.outputAudioFormat !== void 0)) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "Fixed audio formats for OpenAI Live WebRTC; audio is negotiated through SDP" });
+	if (transport === "webrtc" && (config.inputAudioFormat !== void 0 || config.outputAudioFormat !== void 0)) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "Fixed audio formats for OpenAI Live WebRTC; audio is negotiated through SDP" });
 	const inputFormat = config.inputAudioFormat == null ? void 0 : audioFormatSchema.parse(config.inputAudioFormat);
 	const outputFormat = config.outputAudioFormat == null ? void 0 : audioFormatSchema.parse(config.outputAudioFormat);
-	if (inputFormat != null && outputFormat != null && (inputFormat.type !== outputFormat.type || inputFormat.rate !== outputFormat.rate)) throw new provider_dist/* InvalidArgumentError */.Di({
+	if (inputFormat != null && outputFormat != null && (inputFormat.type !== outputFormat.type || inputFormat.rate !== outputFormat.rate)) throw new dist/* InvalidArgumentError */.Di({
 		argument: "outputAudioFormat",
 		message: "OpenAI Live requires the same input and output audio format."
 	});
@@ -11802,93 +13360,93 @@ function buildOpenAILiveSessionConfig(config, modelId, transport = "websocket") 
 }
 //#endregion
 //#region src/live/openai-live-event-mapper.ts
-const sessionSchema = classic_schemas/* object */.Ikc({ id: classic_schemas/* string */.YjP().min(1) });
-const startedSessionSchema = sessionSchema.extend({ delegation: classic_schemas/* object */.Ikc({ type: classic_schemas/* enum */.k5n(["client", "responses"]) }).nullish() });
-const usageSchema = classic_schemas/* object */.Ikc({ seconds: classic_schemas/* number */.aig().nonnegative() });
+const sessionSchema = schemas/* object */.Ikc({ id: schemas/* string */.YjP().min(1) });
+const startedSessionSchema = sessionSchema.extend({ delegation: schemas/* object */.Ikc({ type: schemas/* enum */.k5n(["client", "responses"]) }).nullish() });
+const usageSchema = schemas/* object */.Ikc({ seconds: schemas/* number */.aig().nonnegative() });
 const transcriptFields = {
-	delta: classic_schemas/* string */.YjP(),
-	start_ms: classic_schemas/* number */.aig().nonnegative(),
-	end_ms: classic_schemas/* number */.aig().nonnegative()
+	delta: schemas/* string */.YjP(),
+	start_ms: schemas/* number */.aig().nonnegative(),
+	end_ms: schemas/* number */.aig().nonnegative()
 };
-const acknowledgmentFields = { client_event_id: classic_schemas/* string */.YjP().nullish() };
+const acknowledgmentFields = { client_event_id: schemas/* string */.YjP().nullish() };
 const appendAcknowledgmentFields = {
 	...acknowledgmentFields,
-	start_ms: classic_schemas/* number */.aig().nonnegative(),
-	end_ms: classic_schemas/* number */.aig().nonnegative()
+	start_ms: schemas/* number */.aig().nonnegative(),
+	end_ms: schemas/* number */.aig().nonnegative()
 };
-const serverEventSchema = classic_schemas/* discriminatedUnion */.gMt("type", [
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.started"),
+const serverEventSchema = schemas/* discriminatedUnion */.gMt("type", [
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.started"),
 		session: startedSessionSchema
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.closed"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.closed"),
 		session: sessionSchema.nullish(),
 		usage: usageSchema,
-		reason: classic_schemas/* string */.YjP()
+		reason: schemas/* string */.YjP()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.usage.updated"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.usage.updated"),
 		usage: usageSchema,
-		context_window: classic_schemas/* object */.Ikc({ usage_ratio: classic_schemas/* number */.aig().min(0).max(1) }).nullish()
+		context_window: schemas/* object */.Ikc({ usage_ratio: schemas/* number */.aig().min(0).max(1) }).nullish()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.output_audio.delta"),
-		delta: classic_schemas/* string */.YjP()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.output_audio.delta"),
+		delta: schemas/* string */.YjP()
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.input_transcript.delta"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.input_transcript.delta"),
 		...transcriptFields
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.output_transcript.delta"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.output_transcript.delta"),
 		...transcriptFields
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.delegation.created"),
-		offset_ms: classic_schemas/* number */.aig().nonnegative().nullish(),
-		delegation: classic_schemas/* object */.Ikc({
-			id: classic_schemas/* string */.YjP().min(1),
-			target: classic_schemas/* enum */.k5n(["client", "responses"]).nullish(),
-			response_id: classic_schemas/* string */.YjP().min(1).nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.delegation.created"),
+		offset_ms: schemas/* number */.aig().nonnegative().nullish(),
+		delegation: schemas/* object */.Ikc({
+			id: schemas/* string */.YjP().min(1),
+			target: schemas/* enum */.k5n(["client", "responses"]).nullish(),
+			response_id: schemas/* string */.YjP().min(1).nullish()
 		})
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.updated"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.updated"),
 		session: sessionSchema,
 		...acknowledgmentFields
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.input_audio.muted"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.input_audio.muted"),
 		...acknowledgmentFields
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.input_audio.unmuted"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.input_audio.unmuted"),
 		...acknowledgmentFields
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.instructions.appended"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.instructions.appended"),
 		...appendAcknowledgmentFields
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.thinking.appended"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.thinking.appended"),
 		...appendAcknowledgmentFields
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("session.commentary.appended"),
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("session.commentary.appended"),
 		...appendAcknowledgmentFields
 	}),
-	classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("error"),
-		error: classic_schemas/* object */.Ikc({
-			message: classic_schemas/* string */.YjP(),
-			code: classic_schemas/* string */.YjP().nullish(),
-			client_event_id: classic_schemas/* string */.YjP().nullish()
+	schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("error"),
+		error: schemas/* object */.Ikc({
+			message: schemas/* string */.YjP(),
+			code: schemas/* string */.YjP().nullish(),
+			client_event_id: schemas/* string */.YjP().nullish()
 		})
 	})
 ]);
 const knownTypes = new Set(serverEventSchema.options.map((schema) => schema.shape.type.value));
-const envelopeSchema = classic_schemas/* object */.Ikc({ type: classic_schemas/* string */.YjP() });
+const envelopeSchema = schemas/* object */.Ikc({ type: schemas/* string */.YjP() });
 function createOpenAILiveServerEventParser() {
 	return (raw) => parseOpenAILiveServerEvent(raw);
 }
@@ -11996,7 +13554,7 @@ function serializeOpenAILiveClientEvent(event, modelId) {
 			session: buildOpenAILiveSessionConfig(event.config, modelId),
 			...eventId
 		};
-		case "session-update": throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "OpenAI Live session-update; startup settings are immutable; use context-append or input-audio-mute/input-audio-unmute" });
+		case "session-update": throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "OpenAI Live session-update; startup settings are immutable; use context-append or input-audio-mute/input-audio-unmute" });
 		case "session-close": return {
 			type: "session.close",
 			...eventId
@@ -12015,12 +13573,12 @@ function serializeOpenAILiveClientEvent(event, modelId) {
 			...eventId
 		};
 		case "context-append": {
-			const context = classic_schemas/* object */.Ikc({
-				content: classic_schemas/* string */.YjP(),
-				delegationId: classic_schemas/* string */.YjP().min(1).nullable()
+			const context = schemas/* object */.Ikc({
+				content: schemas/* string */.YjP(),
+				delegationId: schemas/* string */.YjP().min(1).nullable()
 			}).parse(event);
 			return {
-				type: `session.${classic_schemas/* strictObject */.rej({ channel: classic_schemas/* enum */.k5n([
+				type: `session.${schemas/* strictObject */.rej({ channel: schemas/* enum */.k5n([
 					"instructions",
 					"thinking",
 					"commentary"
@@ -12030,16 +13588,16 @@ function serializeOpenAILiveClientEvent(event, modelId) {
 				...eventId
 			};
 		}
-		default: throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI Live command: ${event.type}; use continuous audio and context-append instead of voice-turn commands` });
+		default: throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI Live command: ${event.type}; use continuous audio and context-append instead of voice-turn commands` });
 	}
 }
 //#endregion
 //#region src/live/openai-realtime-model-live.ts
-const webRTCSessionSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	session: classic_schemas/* object */.Ikc({ id: classic_schemas/* string */.YjP().min(1) }),
-	transport: classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("webrtc"),
-		sdp: classic_schemas/* string */.YjP().min(1)
+const webRTCSessionSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	session: schemas/* object */.Ikc({ id: schemas/* string */.YjP().min(1) }),
+	transport: schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("webrtc"),
+		sdp: schemas/* string */.YjP().min(1)
 	})
 })));
 var OpenAIRealtimeModelLive = class {
@@ -12057,7 +13615,7 @@ var OpenAIRealtimeModelLive = class {
 	}
 	getServerWebSocketConfig(options) {
 		this.assertConversationIntent(options);
-		return (0,dist/* resolveWith */.H)(this.config.headers, (configHeaders) => {
+		return (0,utils_iWInHWVk.A)(this.config.headers, (configHeaders) => {
 			const url = new URL(`${this.config.baseURL}/live/sessions`);
 			url.protocol = url.protocol === "http:" ? "ws:" : "wss:";
 			const headers = {};
@@ -12070,18 +13628,18 @@ var OpenAIRealtimeModelLive = class {
 	}
 	async doCreateWebRTCSession({ sdp, sessionConfig = {}, abortSignal }) {
 		const session = buildOpenAILiveSessionConfig(sessionConfig, this.modelId, "webrtc");
-		const { value } = await (0,dist/* postJsonToApi */.GU)({
+		const { value } = await (0,utils_iWInHWVk.z)({
 			url: `${this.config.baseURL}/live/sessions`,
-			headers: await (0,dist/* resolve */.hd)(this.config.headers),
+			headers: await (0,utils_iWInHWVk.k)(this.config.headers),
 			body: {
 				session,
 				transport: {
 					type: "webrtc",
-					sdp: classic_schemas/* string */.YjP().min(1).parse(sdp)
+					sdp: schemas/* string */.YjP().min(1).parse(sdp)
 				}
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(webRTCSessionSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(webRTCSessionSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
@@ -12333,6 +13891,7 @@ function serializeOpenAIRealtimeClientEvent(event, modelId, options) {
 		};
 		case "input-audio-commit": return { type: "input_audio_buffer.commit" };
 		case "input-audio-clear": return { type: "input_audio_buffer.clear" };
+		case "input-video-append": return null;
 		case "conversation-item-create": {
 			const item = event.item;
 			switch (item.type) {
@@ -12486,7 +14045,7 @@ var OpenAIRealtimeModel = class {
 		const response = await fetchFn(url, {
 			method: "POST",
 			headers: {
-				...await (0,dist/* resolve */.hd)(this.config.headers),
+				...await (0,utils_iWInHWVk.k)(this.config.headers),
 				"Content-Type": "application/json"
 			},
 			body: JSON.stringify({
@@ -12515,9 +14074,9 @@ var OpenAIRealtimeModel = class {
 		};
 	}
 	getServerWebSocketConfig(options) {
-		return (0,dist/* resolveWith */.H)(this.config.headers, (headers) => ({
+		return (0,utils_iWInHWVk.A)(this.config.headers, (headers) => ({
 			url: buildServerUrl(this.config.baseURL, this.modelId, options?.intent ?? "conversation"),
-			headers: (0,dist/* removeUndefinedEntries */.RG)(headers)
+			headers: (0,utils_iWInHWVk.an)(headers)
 		}));
 	}
 	parseServerEvent(raw) {
@@ -12548,7 +14107,7 @@ function buildServerUrl(baseURL, modelId, intent) {
 //#region src/realtime/openai-realtime-factory.ts
 function resolveRealtimeApi(modelId, { api } = {}) {
 	if (api !== void 0) {
-		if (api !== "live" && api !== "realtime") throw new provider_dist/* InvalidArgumentError */.Di({
+		if (api !== "live" && api !== "realtime") throw new dist/* InvalidArgumentError */.Di({
 			argument: "api",
 			message: "OpenAI realtime api must be \"live\" or \"realtime\"."
 		});
@@ -12567,7 +14126,7 @@ function createOpenAIRealtimeFactory(config) {
 	};
 	return Object.assign(createModel, { getToken: async (options) => {
 		const model = createModel(options.model, options);
-		if (model instanceof OpenAIRealtimeModelLive) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: "Short-lived OpenAI credentials for the Live API. Use server WebSocket setup via getServerWebSocketConfig() with a server-side API key instead." });
+		if (model instanceof OpenAIRealtimeModelLive) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "Short-lived OpenAI credentials for the Live API. Use server WebSocket setup via getServerWebSocketConfig() with a server-side API key instead." });
 		const secret = await model.doCreateClientSecret({
 			sessionConfig: options.sessionConfig,
 			expiresAfterSeconds: options.expiresAfterSeconds
@@ -12587,15 +14146,15 @@ function createOpenAIRealtimeFactory(config) {
 * their own providerOptions key.
 */
 const openaiSpeechModelOptionsShape = () => ({
-	instructions: classic_schemas/* string */.YjP().nullish(),
-	speed: classic_schemas/* number */.aig().min(.25).max(4).nullish()
+	instructions: schemas/* string */.YjP().nullish(),
+	speed: schemas/* number */.aig().min(.25).max(4).nullish()
 });
-const openaiSpeechModelOptionsSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc(openaiSpeechModelOptionsShape())));
+const openaiSpeechModelOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc(openaiSpeechModelOptionsShape())));
 //#endregion
 //#region src/speech/openai-speech-model.ts
 var OpenAISpeechModel = class OpenAISpeechModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,dist/* serializeModelOptions */.Qf)({
+		return (0,utils_iWInHWVk.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -12613,7 +14172,7 @@ var OpenAISpeechModel = class OpenAISpeechModel {
 	}
 	async getArgs({ text, voice = "alloy", outputFormat = "mp3", speed, instructions, language, providerOptions }) {
 		const warnings = [];
-		const openAIOptions = await (0,dist/* parseProviderOptions */.xI)({
+		const openAIOptions = await (0,validate_v5KA7GSt.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiSpeechModelOptionsSchema
@@ -12664,15 +14223,15 @@ var OpenAISpeechModel = class OpenAISpeechModel {
 	async doGenerate(options) {
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		const { requestBody, warnings } = await this.getArgs(options);
-		const { value: audio, responseHeaders, rawValue: rawResponse } = await (0,dist/* postJsonToApi */.GU)({
+		const { value: audio, responseHeaders, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
 			url: this.config.url({
 				path: "/audio/speech",
 				modelId: this.modelId
 			}),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
 			body: requestBody,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createBinaryResponseHandler */.HD)(),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.t)(),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -12691,36 +14250,36 @@ var OpenAISpeechModel = class OpenAISpeechModel {
 };
 //#endregion
 //#region src/transcription/openai-transcription-api.ts
-const openaiTranscriptionResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	text: classic_schemas/* string */.YjP(),
-	language: classic_schemas/* string */.YjP().nullish(),
-	languages: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({ code: classic_schemas/* string */.YjP() })).nullish(),
-	duration: classic_schemas/* number */.aig().nullish(),
-	words: classic_schemas/* array */.YOg(classic_schemas/* object */.Ikc({
-		word: classic_schemas/* string */.YjP(),
-		start: classic_schemas/* number */.aig(),
-		end: classic_schemas/* number */.aig()
+const openaiTranscriptionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	text: schemas/* string */.YjP(),
+	language: schemas/* string */.YjP().nullish(),
+	languages: schemas/* array */.YOg(schemas/* object */.Ikc({ code: schemas/* string */.YjP() })).nullish(),
+	duration: schemas/* number */.aig().nullish(),
+	words: schemas/* array */.YOg(schemas/* object */.Ikc({
+		word: schemas/* string */.YjP(),
+		start: schemas/* number */.aig(),
+		end: schemas/* number */.aig()
 	})).nullish(),
-	segments: classic_schemas/* array */.YOg(classic_schemas/* union */.KCZ([classic_schemas/* object */.Ikc({
-		id: classic_schemas/* number */.aig(),
-		seek: classic_schemas/* number */.aig(),
-		start: classic_schemas/* number */.aig(),
-		end: classic_schemas/* number */.aig(),
-		text: classic_schemas/* string */.YjP(),
-		tokens: classic_schemas/* array */.YOg(classic_schemas/* number */.aig()),
-		temperature: classic_schemas/* number */.aig(),
-		avg_logprob: classic_schemas/* number */.aig(),
-		compression_ratio: classic_schemas/* number */.aig(),
-		no_speech_prob: classic_schemas/* number */.aig()
-	}), classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("transcript.text.segment"),
-		id: classic_schemas/* string */.YjP(),
-		start: classic_schemas/* number */.aig(),
-		end: classic_schemas/* number */.aig(),
-		text: classic_schemas/* string */.YjP(),
-		speaker: classic_schemas/* string */.YjP()
+	segments: schemas/* array */.YOg(schemas/* union */.KCZ([schemas/* object */.Ikc({
+		id: schemas/* number */.aig(),
+		seek: schemas/* number */.aig(),
+		start: schemas/* number */.aig(),
+		end: schemas/* number */.aig(),
+		text: schemas/* string */.YjP(),
+		tokens: schemas/* array */.YOg(schemas/* number */.aig()),
+		temperature: schemas/* number */.aig(),
+		avg_logprob: schemas/* number */.aig(),
+		compression_ratio: schemas/* number */.aig(),
+		no_speech_prob: schemas/* number */.aig()
+	}), schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("transcript.text.segment"),
+		id: schemas/* string */.YjP(),
+		start: schemas/* number */.aig(),
+		end: schemas/* number */.aig(),
+		text: schemas/* string */.YjP(),
+		speaker: schemas/* string */.YjP()
 	})])).nullish(),
-	usage: classic_schemas/* record */.g1P(classic_schemas/* string */.YjP(), classic_schemas/* json */.Pq9()).nullish()
+	usage: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* json */.Pq9()).nullish()
 })));
 //#endregion
 //#region src/transcription/openai-transcription-model-options.ts
@@ -12733,39 +14292,39 @@ const openAITranscriptionModelOptionsShape = () => ({
 	/**
 	* Additional information to include in the transcription response.
 	*/
-	include: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional(),
+	include: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	/**
 	* The language of the input audio in ISO-639-1 format.
 	*/
-	language: classic_schemas/* string */.YjP().optional(),
+	language: schemas/* string */.YjP().optional(),
 	/**
 	* Expected languages for REST transcription, e.g. with gpt-transcribe.
 	* Use this instead of language. The API validates model support.
 	*/
-	languages: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional(),
+	languages: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	/**
 	* Vocabulary hints for REST transcription, e.g. names or technical terms.
 	* The API validates model support.
 	*/
-	keywords: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional(),
+	keywords: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	/**
 	* An optional text to guide the model's style or continue a previous audio segment.
 	*/
-	prompt: classic_schemas/* string */.YjP().optional(),
+	prompt: schemas/* string */.YjP().optional(),
 	/**
 	* The sampling temperature, between 0 and 1.
 	* @default 0
 	*/
-	temperature: classic_schemas/* number */.aig().min(0).max(1).default(0).optional(),
+	temperature: schemas/* number */.aig().min(0).max(1).default(0).optional(),
 	/**
 	* The timestamp granularities to populate for this transcription.
 	* Defaults to ['segment'] when the response format is verbose_json.
 	*/
-	timestampGranularities: classic_schemas/* array */.YOg(classic_schemas/* enum */.k5n(["word", "segment"])).optional(),
+	timestampGranularities: schemas/* array */.YOg(schemas/* enum */.k5n(["word", "segment"])).optional(),
 	/**
 	* The format of the transcription response.
 	*/
-	responseFormat: classic_schemas/* enum */.k5n([
+	responseFormat: schemas/* enum */.k5n([
 		"json",
 		"verbose_json",
 		"diarized_json"
@@ -12773,20 +14332,20 @@ const openAITranscriptionModelOptionsShape = () => ({
 	/**
 	* Controls how the audio is split into chunks before transcription.
 	*/
-	chunkingStrategy: classic_schemas/* union */.KCZ([classic_schemas/* literal */.euz("auto"), classic_schemas/* object */.Ikc({
-		type: classic_schemas/* literal */.euz("server_vad"),
-		threshold: classic_schemas/* number */.aig().min(0).max(1).optional(),
-		prefixPaddingMs: classic_schemas/* number */.aig().int().min(0).optional(),
-		silenceDurationMs: classic_schemas/* number */.aig().int().min(0).optional()
+	chunkingStrategy: schemas/* union */.KCZ([schemas/* literal */.euz("auto"), schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("server_vad"),
+		threshold: schemas/* number */.aig().min(0).max(1).optional(),
+		prefixPaddingMs: schemas/* number */.aig().int().min(0).optional(),
+		silenceDurationMs: schemas/* number */.aig().int().min(0).optional()
 	})]).optional(),
 	/**
 	* Options for streaming transcription models such as `gpt-live-transcribe`.
 	*/
-	streaming: classic_schemas/* object */.Ikc({
+	streaming: schemas/* object */.Ikc({
 		/**
 		* Latency/accuracy tradeoff for realtime transcription.
 		*/
-		delay: classic_schemas/* enum */.k5n([
+		delay: schemas/* enum */.k5n([
 			"minimal",
 			"low",
 			"medium",
@@ -12796,10 +14355,10 @@ const openAITranscriptionModelOptionsShape = () => ({
 		/**
 		* Additional fields to include in realtime transcription events.
 		*/
-		include: classic_schemas/* array */.YOg(classic_schemas/* string */.YjP()).optional()
+		include: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	}).optional()
 });
-const openAITranscriptionModelOptions = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc(openAITranscriptionModelOptionsShape())));
+const openAITranscriptionModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc(openAITranscriptionModelOptionsShape())));
 //#endregion
 //#region src/transcription/openai-transcription-model.ts
 const languageMap = {
@@ -12866,7 +14425,7 @@ function isLanguageCode(language) {
 }
 var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,dist/* serializeModelOptions */.Qf)({
+		return (0,utils_iWInHWVk.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -12884,15 +14443,15 @@ var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 	}
 	async getArgs({ audio, mediaType, providerOptions, timestampGranularities: requestedTimestampGranularities }) {
 		const warnings = [];
-		const openAIOptions = await (0,dist/* parseProviderOptions */.xI)({
+		const openAIOptions = await (0,validate_v5KA7GSt.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openAITranscriptionModelOptions
 		});
 		const formData = new FormData();
-		const blob = audio instanceof Uint8Array ? new Blob([audio]) : new Blob([(0,dist/* convertBase64ToUint8Array */.Z9)(audio)]);
+		const blob = audio instanceof Uint8Array ? new Blob([audio]) : new Blob([(0,utils_iWInHWVk.qt)(audio)]);
 		formData.append("model", this.modelId);
-		const fileExtension = (0,dist/* mediaTypeToExtension */.HQ)(mediaType);
+		const fileExtension = (0,utils_iWInHWVk.W)(mediaType);
 		formData.append("file", new File([blob], "audio", { type: mediaType }), `audio.${fileExtension}`);
 		const { transcription: requestConfig } = getOpenAITranscriptionModelEntry(this.modelId).requestConfig;
 		const responseFormat = openAIOptions?.responseFormat ?? requestConfig.responseFormat;
@@ -12934,18 +14493,18 @@ var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 		};
 	}
 	async doGenerate(options) {
-		if (getOpenAITranscriptionModelEntry(this.modelId).capabilities.transcription.transcription === false) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `non-streaming transcription with ${this.modelId}` });
+		if (getOpenAITranscriptionModelEntry(this.modelId).capabilities.transcription.transcription === false) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `non-streaming transcription with ${this.modelId}` });
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		const { formData, warnings } = await this.getArgs(options);
-		const { value: response, responseHeaders, rawValue: rawResponse } = await (0,dist/* postFormDataToApi */.S)({
+		const { value: response, responseHeaders, rawValue: rawResponse } = await (0,utils_iWInHWVk.R)({
 			url: this.config.url({
 				path: "/audio/transcriptions",
 				modelId: this.modelId
 			}),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
 			formData,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiTranscriptionResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiTranscriptionResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -12987,9 +14546,9 @@ var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 	}
 	async doStream(options) {
 		const entry = getOpenAITranscriptionModelEntry(this.modelId);
-		if (entry.capabilities.transcription.streaming !== true) throw new provider_dist/* UnsupportedFunctionalityError */.b8({ functionality: `streaming transcription with ${this.modelId}` });
+		if (entry.capabilities.transcription.streaming !== true) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `streaming transcription with ${this.modelId}` });
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
-		const openAIOptions = await (0,dist/* parseProviderOptions */.xI)({
+		const openAIOptions = await (0,validate_v5KA7GSt.n)({
 			provider: "openai",
 			providerOptions: options.providerOptions,
 			schema: openAITranscriptionModelOptions
@@ -13014,7 +14573,7 @@ var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 			feature: "providerOptions.openai.streaming.delay",
 			details: `OpenAI streaming transcription with ${this.modelId} does not support delay.`
 		});
-		const headers = (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers);
+		const headers = (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers);
 		const sessionUpdate = buildOpenAIRealtimeTranscriptionSession({
 			modelId: this.modelId,
 			inputAudioFormat: options.inputAudioFormat,
@@ -13029,7 +14588,7 @@ var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 			},
 			stream: createOpenAIRealtimeTranscriptionStream({
 				webSocket: this.config.webSocket,
-				url: (0,dist/* toWebSocketUrl */.S8)(this.config.url({
+				url: (0,utils_iWInHWVk.nn)(this.config.url({
 					path: "/realtime?intent=transcription",
 					modelId: this.modelId
 				})),
@@ -13049,7 +14608,7 @@ function createOpenAIRealtimeTranscriptionStream({ webSocket, url, headers, sess
 	let cleanup = () => {};
 	return new ReadableStream({
 		start: (controller) => {
-			const realtimeConnection = getOpenAIRealtimeConnection$1(headers);
+			const realtimeConnection = getOpenAIRealtimeConnection(headers);
 			let audioReader;
 			let connection;
 			cleanup = (closeCode) => {
@@ -13088,9 +14647,9 @@ function createOpenAIRealtimeTranscriptionStream({ webSocket, url, headers, sess
 						if (done || finished) break;
 						socket.send(JSON.stringify({
 							type: "input_audio_buffer.append",
-							audio: (0,dist/* convertToBase64 */.ej)(value)
+							audio: (0,utils_iWInHWVk.Jt)(value)
 						}));
-						await (0,dist/* waitForWebSocketBufferDrain */.E8)(socket);
+						await (0,utils_iWInHWVk.rn)(socket);
 					}
 				} finally {
 					audioReader.releaseLock();
@@ -13098,7 +14657,7 @@ function createOpenAIRealtimeTranscriptionStream({ webSocket, url, headers, sess
 				}
 				if (!finished) socket.send(JSON.stringify({ type: "input_audio_buffer.commit" }));
 			};
-			connection = (0,dist/* connectToWebSocket */.L8)({
+			connection = (0,utils_iWInHWVk.$t)({
 				url,
 				protocols: realtimeConnection.protocols,
 				headers: realtimeConnection.headers,
@@ -13115,7 +14674,7 @@ function createOpenAIRealtimeTranscriptionStream({ webSocket, url, headers, sess
 					sendAudio(socket).catch(finishWithError);
 				},
 				onMessageText: async (text) => {
-					const parsed = await (0,dist/* safeParseJSON */.N8)({ text });
+					const parsed = await (0,validate_v5KA7GSt.o)({ text });
 					if (!parsed.success) return;
 					const raw = parsed.value;
 					if (includeRawChunks) controller.enqueue({
@@ -13175,237 +14734,6 @@ function buildOpenAIRealtimeTranscriptionSession({ modelId, inputAudioFormat, pr
 		}
 	};
 }
-function getOpenAIRealtimeConnection$1(headers) {
-	let authorization;
-	for (const [key, value] of Object.entries(headers)) if (key.toLowerCase() === "authorization" && value != null) authorization = value;
-	const token = authorization?.match(/^bearer\s+(.+)$/i)?.[1];
-	if (token == null) return {
-		protocols: ["realtime"],
-		headers
-	};
-	return {
-		protocols: ["realtime", `openai-insecure-api-key.${token}`],
-		headers: Object.fromEntries(Object.entries(headers).filter(([key]) => key.toLowerCase() !== "authorization"))
-	};
-}
-//#endregion
-//#region src/speech-translation/openai-speech-translation-model-options.ts
-const openAISpeechTranslationModelOptions = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({})));
-//#endregion
-//#region src/speech-translation/openai-speech-translation-model.ts
-var OpenAISpeechTranslationModel = class OpenAISpeechTranslationModel {
-	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,dist/* serializeModelOptions */.Qf)({
-			modelId: model.modelId,
-			config: model.config
-		});
-	}
-	static [serde_dist/* WORKFLOW_DESERIALIZE */.C](options) {
-		return new OpenAISpeechTranslationModel(options.modelId, options.config);
-	}
-	get provider() {
-		return this.config.provider;
-	}
-	constructor(modelId, config) {
-		this.modelId = modelId;
-		this.config = config;
-		this.specificationVersion = "v4";
-	}
-	async doStream(options) {
-		if (options.targetLanguage == null) throw new provider_dist/* InvalidArgumentError */.Di({
-			argument: "targetLanguage",
-			message: `targetLanguage is required for translation model '${this.modelId}'.`
-		});
-		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
-		await (0,dist/* parseProviderOptions */.xI)({
-			provider: "openai",
-			providerOptions: options.providerOptions,
-			schema: openAISpeechTranslationModelOptions
-		});
-		const warnings = [];
-		validateOpenAISpeechTranslationInputAudioFormat(options.inputAudioFormat);
-		if (options.sourceLanguage != null) warnings.push({
-			type: "unsupported",
-			feature: "sourceLanguage",
-			details: "The OpenAI Realtime translation API auto-detects the source language and does not accept a source language."
-		});
-		if (options.outputAudioFormat != null) warnings.push({
-			type: "unsupported",
-			feature: "outputAudioFormat",
-			details: "The OpenAI Realtime translation API always outputs 24kHz 16-bit PCM audio and does not accept an output audio format."
-		});
-		const headers = (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers), options.headers);
-		const sessionUpdate = buildOpenAIRealtimeSpeechTranslationSession({ targetLanguage: options.targetLanguage });
-		return {
-			request: { body: sessionUpdate },
-			response: {
-				timestamp: currentDate,
-				modelId: this.modelId
-			},
-			stream: createOpenAIRealtimeSpeechTranslationStream({
-				webSocket: this.config.webSocket,
-				url: (0,dist/* toWebSocketUrl */.S8)(this.config.url({
-					path: `/realtime/translations?model=${encodeURIComponent(this.modelId)}`,
-					modelId: this.modelId
-				})),
-				headers,
-				sessionUpdate,
-				warnings,
-				audio: options.audio,
-				abortSignal: options.abortSignal,
-				includeRawChunks: options.includeRawChunks
-			})
-		};
-	}
-};
-function createOpenAIRealtimeSpeechTranslationStream({ webSocket, url, headers, sessionUpdate, warnings, audio, abortSignal, includeRawChunks }) {
-	let finished = false;
-	let cleanup = () => {};
-	return new ReadableStream({
-		start: (controller) => {
-			const realtimeConnection = getOpenAIRealtimeConnection(headers);
-			let audioReader;
-			let connection;
-			let sourceText = "";
-			let translationText = "";
-			cleanup = (closeCode) => {
-				if (audioReader != null) audioReader.cancel().catch(() => {});
-				else audio.cancel().catch(() => {});
-				connection?.close(closeCode);
-			};
-			const finishWithError = (error) => {
-				if (finished) return;
-				finished = true;
-				cleanup();
-				controller.error(error);
-			};
-			const finish = () => {
-				if (finished) return;
-				finished = true;
-				if (sourceText !== "") controller.enqueue({
-					type: "source-transcript-final",
-					text: sourceText
-				});
-				if (translationText !== "") controller.enqueue({
-					type: "output-text-final",
-					text: translationText
-				});
-				controller.enqueue({
-					type: "finish",
-					sourceText,
-					outputText: translationText,
-					usage: void 0
-				});
-				controller.close();
-				cleanup(1e3);
-			};
-			const sendAudio = async (socket) => {
-				audioReader = audio.getReader();
-				try {
-					while (true) {
-						const { done, value } = await audioReader.read();
-						if (done || finished) break;
-						socket.send(JSON.stringify({
-							type: "session.input_audio_buffer.append",
-							audio: (0,dist/* convertToBase64 */.ej)(value)
-						}));
-						await (0,dist/* waitForWebSocketBufferDrain */.E8)(socket);
-					}
-				} finally {
-					audioReader.releaseLock();
-					audioReader = void 0;
-				}
-				if (!finished) socket.send(JSON.stringify({ type: "session.close" }));
-			};
-			connection = (0,dist/* connectToWebSocket */.L8)({
-				url,
-				protocols: realtimeConnection.protocols,
-				headers: realtimeConnection.headers,
-				webSocket,
-				abortSignal,
-				onAbort: finishWithError,
-				onProcessingError: finishWithError,
-				onOpen: (socket) => {
-					controller.enqueue({
-						type: "stream-start",
-						warnings
-					});
-					socket.send(JSON.stringify(sessionUpdate));
-					sendAudio(socket).catch(finishWithError);
-				},
-				onMessageText: async (text) => {
-					if (finished) return;
-					const parsed = await (0,dist/* safeParseJSON */.N8)({ text });
-					if (!parsed.success) return;
-					const raw = parsed.value;
-					if (includeRawChunks) controller.enqueue({
-						type: "raw",
-						rawValue: raw
-					});
-					switch (raw.type) {
-						case "session.output_audio.delta":
-							if (raw.delta) controller.enqueue({
-								type: "audio",
-								audio: raw.delta
-							});
-							break;
-						case "session.output_transcript.delta":
-							translationText += raw.delta ?? "";
-							controller.enqueue({
-								type: "output-text-delta",
-								delta: raw.delta ?? ""
-							});
-							break;
-						case "session.input_transcript.delta":
-							sourceText += raw.delta ?? "";
-							controller.enqueue({
-								type: "source-transcript-delta",
-								delta: raw.delta ?? ""
-							});
-							break;
-						case "session.closed":
-							finish();
-							break;
-						case "error": controller.enqueue({
-							type: "error",
-							error: new Error(raw.error?.message ?? "OpenAI realtime error")
-						});
-					}
-				},
-				onSocketError: () => {
-					finishWithError(/* @__PURE__ */ new Error("OpenAI realtime translation error"));
-				},
-				onClose: ({ code, reason }) => {
-					if (finished) return;
-					finishWithError(/* @__PURE__ */ new Error(`OpenAI realtime translation WebSocket closed unexpectedly before finishing (code ${code ?? "unknown"}${reason ? `, reason: ${reason}` : ""}).`));
-				}
-			});
-		},
-		cancel: () => {
-			if (finished) return;
-			finished = true;
-			cleanup();
-		}
-	});
-}
-function buildOpenAIRealtimeSpeechTranslationSession({ targetLanguage }) {
-	return {
-		type: "session.update",
-		session: { audio: {
-			input: {
-				transcription: { model: "gpt-realtime-whisper" },
-				noise_reduction: null
-			},
-			output: { language: targetLanguage }
-		} }
-	};
-}
-function validateOpenAISpeechTranslationInputAudioFormat(inputAudioFormat) {
-	if (inputAudioFormat.type !== "audio/pcm" || inputAudioFormat.rate != null && inputAudioFormat.rate !== 24e3) throw new provider_dist/* InvalidArgumentError */.Di({
-		argument: "inputAudioFormat",
-		message: "The OpenAI Realtime translation API only supports 24kHz 16-bit PCM input audio."
-	});
-}
 function getOpenAIRealtimeConnection(headers) {
 	let authorization;
 	for (const [key, value] of Object.entries(headers)) if (key.toLowerCase() === "authorization" && value != null) authorization = value;
@@ -13421,20 +14749,20 @@ function getOpenAIRealtimeConnection(headers) {
 }
 //#endregion
 //#region src/skills/openai-skills-api.ts
-const openaiSkillResponseSchema = (0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP(),
-	name: classic_schemas/* string */.YjP().nullish(),
-	description: classic_schemas/* string */.YjP().nullish(),
-	default_version: classic_schemas/* string */.YjP().nullish(),
-	latest_version: classic_schemas/* string */.YjP().nullish(),
-	created_at: classic_schemas/* number */.aig(),
-	updated_at: classic_schemas/* number */.aig().nullish()
+const openaiSkillResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	id: schemas/* string */.YjP(),
+	name: schemas/* string */.YjP().nullish(),
+	description: schemas/* string */.YjP().nullish(),
+	default_version: schemas/* string */.YjP().nullish(),
+	latest_version: schemas/* string */.YjP().nullish(),
+	created_at: schemas/* number */.aig(),
+	updated_at: schemas/* number */.aig().nullish()
 })));
-(0,dist/* lazySchema */.ID)(() => (0,dist/* zodSchema */.C_)(classic_schemas/* object */.Ikc({
-	id: classic_schemas/* string */.YjP(),
-	version: classic_schemas/* string */.YjP().nullish(),
-	name: classic_schemas/* string */.YjP().nullish(),
-	description: classic_schemas/* string */.YjP().nullish()
+(0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+	id: schemas/* string */.YjP(),
+	version: schemas/* string */.YjP().nullish(),
+	name: schemas/* string */.YjP().nullish(),
+	description: schemas/* string */.YjP().nullish()
 })));
 //#endregion
 //#region src/skills/openai-skills.ts
@@ -13454,15 +14782,15 @@ var OpenAISkills = class {
 		});
 		const formData = new FormData();
 		for (const file of params.files) {
-			const content = (0,dist/* convertInlineFileDataToUint8Array */.XQ)(file.data);
+			const content = (0,utils_iWInHWVk.Kt)(file.data);
 			formData.append("files[]", new Blob([content]), file.path);
 		}
-		const { value: response } = await (0,dist/* postFormDataToApi */.S)({
+		const { value: response } = await (0,utils_iWInHWVk.R)({
 			url: this.config.url({ path: "/skills" }),
-			headers: (0,dist/* combineHeaders */.m2)(await (0,dist/* resolve */.hd)(this.config.headers)),
+			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers)),
 			formData,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,dist/* createJsonResponseHandler */.cV)(openaiSkillResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiSkillResponseSchema),
 			fetch: this.config.fetch
 		});
 		return {
@@ -13481,20 +14809,20 @@ var OpenAISkills = class {
 };
 //#endregion
 //#region src/version.ts
-const VERSION = "4.0.123";
+const VERSION = "4.0.141";
 //#endregion
 //#region src/openai-provider.ts
 /**
 * Create an OpenAI provider instance.
 */
 function createOpenAI(options = {}) {
-	const baseURL = (0,dist/* withoutTrailingSlash */.ae)((0,dist/* validateBaseURL */.Nv)((0,dist/* loadOptionalSetting */.x3)({
+	const baseURL = (0,utils_iWInHWVk.o)((0,utils_iWInHWVk.s)((0,utils_iWInHWVk.Y)({
 		settingValue: options.baseURL,
 		environmentVariableName: "OPENAI_BASE_URL"
 	}))) ?? "https://api.openai.com/v1";
 	const providerName = options.name ?? "openai";
-	const getHeaders = () => (0,dist/* resolveWith */.H)(options.apiKey, (apiKey) => (0,dist/* withUserAgentSuffix */.WZ)({
-		Authorization: `Bearer ${(0,dist/* loadApiKey */.WL)({
+	const getHeaders = () => (0,utils_iWInHWVk.A)(options.apiKey, (apiKey) => (0,utils_iWInHWVk.kt)({
+		Authorization: `Bearer ${(0,utils_iWInHWVk.X)({
 			apiKey,
 			environmentVariableName: "OPENAI_API_KEY",
 			description: "OpenAI"
@@ -13613,6 +14941,7 @@ function createOpenAI(options = {}) {
 	provider.imageModel = createImageModel;
 	provider.transcription = createTranscriptionModel;
 	provider.transcriptionModel = createTranscriptionModel;
+	provider.speechTranslation = createSpeechTranslationModel;
 	provider.translation = createSpeechTranslationModel;
 	provider.speechTranslationModel = createSpeechTranslationModel;
 	provider.speech = createSpeechModel;
@@ -13634,10 +14963,20 @@ function createOpenAI(options = {}) {
 */
 const openai = createOpenAI();
 //#endregion
+//#region src/index.ts
+/**
+* @deprecated Use `OpenAISpeechTranslationModel` instead.
+*/
+const Experimental_OpenAISpeechTranslationModel = (/* unused pure expression or super */ null && (OpenAISpeechTranslationModel));
+/**
+* @deprecated Use `OpenAISpeechTranslationModel` instead.
+*/
+const Experimental_OpenAITranslationModel = (/* unused pure expression or super */ null && (OpenAISpeechTranslationModel));
+//#endregion
 
 
 //# sourceMappingURL=index.js.map
 
-/***/ })
+/***/ }
 
 };

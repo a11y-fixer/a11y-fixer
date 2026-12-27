@@ -1,9 +1,9 @@
-export const id = 756;
-export const ids = [756];
-export const modules = {
+export const __webpack_esm_id__ = 126;
+export const __webpack_esm_ids__ = [126];
+export const __webpack_esm_modules__ = {
 
-/***/ 1756:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 23126
+(module, __unused_webpack_exports, __webpack_require__) {
 
 
 var __defProp = Object.defineProperty;
@@ -28,8 +28,10 @@ __export(token_exports, {
   refreshToken: () => refreshToken
 });
 module.exports = __toCommonJS(token_exports);
-var import_token_error = __webpack_require__(92087);
-var import_token_util = __webpack_require__(69693);
+var import_cli_files = __webpack_require__(58671);
+var import_cli_exec = __webpack_require__(9673);
+var import_token_error = __webpack_require__(96209);
+var import_token_util = __webpack_require__(39635);
 async function refreshToken(options) {
   let projectId = options?.project;
   let teamId = options?.team;
@@ -49,10 +51,17 @@ async function refreshToken(options) {
   }
   let maybeToken = (0, import_token_util.loadToken)(projectId);
   if (!maybeToken || (0, import_token_util.isExpired)((0, import_token_util.getTokenPayload)(maybeToken.token), options?.expirationBufferMs)) {
-    const authToken = await (0, import_token_util.getVercelToken)({
-      expirationBufferMs: options?.expirationBufferMs
-    });
-    maybeToken = await (0, import_token_util.getVercelOidcToken)(authToken, projectId, teamId);
+    try {
+      maybeToken = await (0, import_token_util.getVercelOidcTokenFromCli)(projectId, teamId);
+    } catch (error) {
+      if (!isCliCompatibilityFailure(error) || requiresCliLogin()) {
+        throw error;
+      }
+      const authToken = await (0, import_token_util.getVercelToken)({
+        expirationBufferMs: options?.expirationBufferMs
+      });
+      maybeToken = await (0, import_token_util.getVercelOidcToken)(authToken, projectId, teamId);
+    }
     if (!maybeToken) {
       throw new import_token_error.VercelOidcTokenError("Failed to refresh OIDC token");
     }
@@ -61,10 +70,30 @@ async function refreshToken(options) {
   process.env.VERCEL_OIDC_TOKEN = maybeToken.token;
   return;
 }
+function isCliCompatibilityFailure(error) {
+  return error instanceof import_token_error.VercelOidcTokenError && error.cause instanceof import_cli_exec.VercelCliError && (error.cause.code === "VERCEL_CLI_NOT_FOUND" || error.cause.code === "VERCEL_CLI_ERRORED");
+}
+function requiresCliLogin() {
+  const configDir = (0, import_cli_files.getGlobalPathConfig)();
+  if (process.env.__VERCEL_FF_DPOP === "1" || (0, import_cli_files.getLikelyEffectiveCredStorage)(configDir) === "keyring") {
+    return true;
+  }
+  if (process.env.__VERCEL_FF_DPOP === "0") {
+    return false;
+  }
+  try {
+    return (0, import_cli_files.readGlobalConfigFile)((0, import_cli_files.getConfigFilePath)(configDir)).dpopLogin === true;
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      return false;
+    }
+    throw error;
+  }
+}
 // Annotate the CommonJS export names for ESM import in node:
 0 && (0);
 
 
-/***/ })
+/***/ }
 
 };

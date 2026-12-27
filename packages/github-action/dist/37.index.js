@@ -1,343 +1,1719 @@
-export const id = 381;
-export const ids = [381];
-export const modules = {
+export const __webpack_esm_id__ = 37;
+export const __webpack_esm_ids__ = [37];
+export const __webpack_esm_modules__ = {
 
-/***/ 28472:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 33467
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   a: () => (/* binding */ createJsonLinesResponseHandler),
+/* harmony export */   c: () => (/* binding */ asSchema),
+/* harmony export */   i: () => (/* binding */ createJsonErrorResponseHandler),
+/* harmony export */   l: () => (/* binding */ zodSchema),
+/* harmony export */   n: () => (/* binding */ createBinaryStreamResponseHandler),
+/* harmony export */   o: () => (/* binding */ createJsonResponseHandler),
+/* harmony export */   r: () => (/* binding */ createEventSourceResponseHandler),
+/* harmony export */   t: () => (/* binding */ createBinaryResponseHandler)
+/* harmony export */ });
+/* unused harmony export s */
+/* unused harmony import specifier */ var extractResponseHeaders;
+/* unused harmony import specifier */ var APICallError;
+/* harmony import */ var _utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1916);
+/* harmony import */ var _validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(66311);
+/* harmony import */ var _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(67571);
+/* harmony import */ var zod_v4_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(55207);
 
 
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  W: () => (/* binding */ DEFAULT_MAX_DOWNLOAD_SIZE),
-  nV: () => (/* binding */ DownloadError),
-  cI: () => (/* binding */ EMBEDDING_MODEL_MAX_INPUT_BYTES_PER_CALL),
-  ao: () => (/* binding */ EMBEDDING_MODEL_PROVIDER_OPTIONS_TRANSFORMER),
-  be: () => (/* binding */ SPEECH_STREAM_START_FRAME_TYPE),
-  Vw: () => (/* binding */ SPEECH_STREAM_TEXT_DELTA_FRAME_TYPE),
-  BR: () => (/* binding */ SPEECH_STREAM_TEXT_DONE_FRAME_TYPE),
-  Et: () => (/* binding */ TRANSCRIPTION_STREAM_AUDIO_DONE_FRAME_TYPE),
-  dG: () => (/* binding */ TRANSCRIPTION_STREAM_START_FRAME_TYPE),
-  HE: () => (/* binding */ StreamingToolCallTracker),
-  _j: () => (/* binding */ asArray),
-  mD: () => (/* binding */ asSchema),
-  aI: () => (/* binding */ cancelResponseBody),
-  m2: () => (/* binding */ combineHeaders),
-  L8: () => (/* binding */ connectToWebSocket),
-  NR: () => (/* binding */ convertAsyncIteratorToReadableStream),
-  Z9: () => (/* binding */ convertBase64ToUint8Array),
-  XQ: () => (/* binding */ convertInlineFileDataToUint8Array),
-  hr: () => (/* binding */ convertJsonResponseToolStream),
-  ej: () => (/* binding */ convertToBase64),
-  jW: () => (/* binding */ convertToFormData),
-  n_: () => (/* binding */ convertUint8ArrayToBase64),
-  HD: () => (/* binding */ createBinaryResponseHandler),
-  JM: () => (/* binding */ createBinaryStreamResponseHandler),
-  Ds: () => (/* binding */ createEventSourceResponseHandler),
-  hK: () => (/* binding */ createIdGenerator),
-  sl: () => (/* binding */ createJsonErrorResponseHandler),
-  ny: () => (/* binding */ createJsonLinesResponseHandler),
-  cV: () => (/* binding */ createJsonResponseHandler),
-  qX: () => (/* binding */ createLanguageModelResponseMetadata),
-  EK: () => (/* binding */ createNullLanguageModelUsage),
-  hL: () => (/* binding */ createProviderDefinedToolFactory),
-  J2: () => (/* binding */ createProviderDefinedToolFactoryWithOutputSchema),
-  z: () => (/* binding */ createProviderExecutedToolFactory),
-  iH: () => (/* binding */ createProviderStreamError),
-  CR: () => (/* binding */ createToolNameMapping),
-  cb: () => (/* binding */ delay),
-  _$: () => (/* binding */ deleteFromApi),
-  sM: () => (/* binding */ detectMediaType),
-  WN: () => (/* binding */ downloadBlob),
-  $9: () => (/* binding */ encodePathSegment),
-  o8: () => (/* binding */ executeTool),
-  ls: () => (/* binding */ getToolCaller),
-  mY: () => (/* binding */ parseSpeechStreamPart),
-  CY: () => (/* binding */ parseTranscriptionStreamPart),
-  rV: () => (/* binding */ toolCaller),
-  CI: () => (/* binding */ fetchUntrustedUrl),
-  ur: () => (/* binding */ filterNullable),
-  $C: () => (/* binding */ generateId),
-  $b: () => (/* binding */ getFromApi),
-  G1: () => (/* binding */ getRuntimeEnvironmentUserAgent),
-  yu: () => (/* binding */ getTopLevelMediaType),
-  zf: () => (/* binding */ isAbortError),
-  mw: () => (/* binding */ isArrayBuffer),
-  Pe: () => (/* binding */ isBuffer),
-  g6: () => (/* binding */ isCustomReasoning),
-  v0: () => (/* binding */ isExecutableTool),
-  Cs: () => (/* binding */ isFullMediaType),
-  R: () => (/* binding */ isNonNullable),
-  bt: () => (/* binding */ isProviderReference),
-  ks: () => (/* binding */ isProviderStreamError),
-  u4: () => (/* binding */ isRecord),
-  J6: () => (/* binding */ isSameOrigin),
-  mg: () => (/* binding */ isUint8Array),
-  qs: () => (/* binding */ isUrlSupported),
-  Og: () => (/* binding */ jsonSchema),
-  ID: () => (/* binding */ lazySchema),
-  WL: () => (/* binding */ loadApiKey),
-  x3: () => (/* binding */ loadOptionalSetting),
-  sq: () => (/* binding */ mapReasoningToProviderBudget),
-  jv: () => (/* binding */ mapReasoningToProviderEffort),
-  HQ: () => (/* binding */ mediaTypeToExtension),
-  F8: () => (/* binding */ normalizeBatchRequestCounts),
-  qx: () => (/* binding */ normalizeHeaders),
-  y6: () => (/* binding */ parseJSON),
-  _Z: () => (/* binding */ parseJsonEventStream),
-  xI: () => (/* binding */ parseProviderOptions),
-  S: () => (/* binding */ postFormDataToApi),
-  GU: () => (/* binding */ postJsonToApi),
-  st: () => (/* binding */ postMultipartStreamToApi),
-  SP: () => (/* binding */ postToApi),
-  cS: () => (/* binding */ readResponseWithSizeLimit),
-  IR: () => (/* binding */ redactTelemetryValue),
-  RG: () => (/* binding */ removeUndefinedEntries),
-  hd: () => (/* binding */ resolve),
-  SL: () => (/* binding */ resolveFullMediaType),
-  Wo: () => (/* binding */ resolveProviderOptions),
-  p5: () => (/* binding */ resolveProviderReference),
-  H: () => (/* binding */ resolveWith),
-  yW: () => (/* binding */ retryWithExponentialBackoff),
-  N8: () => (/* binding */ safeParseJSON),
-  ZZ: () => (/* binding */ safeValidateTypes),
-  ZA: () => (/* binding */ secureJsonParse),
-  Qf: () => (/* binding */ serializeModelOptions),
-  f3: () => (/* binding */ stringifyWithBigIntAndCycles),
-  S8: () => (/* binding */ toWebSocketUrl),
-  Nv: () => (/* binding */ validateBaseURL),
-  k5: () => (/* binding */ validateTypes),
-  E8: () => (/* binding */ waitForWebSocketBufferDrain),
-  jN: () => (/* binding */ withTelemetryRedaction),
-  WZ: () => (/* binding */ withUserAgentSuffix),
-  ae: () => (/* binding */ withoutTrailingSlash),
-  C_: () => (/* binding */ zodSchema)
-});
 
-// UNUSED EXPORTS: DelayedPromise, EventSourceParserStream, SerializationError, VERSION, WORKFLOW_DESERIALIZE, WORKFLOW_SERIALIZE, convertImageModelFileToDataUri, createStatusCodeErrorResponseHandler, createTextOutputCapture, dynamicTool, experimental_parseSpeechStreamClientFrame, experimental_parseTranscriptionStreamClientFrame, experimental_serializeSpeechStreamPart, experimental_serializeTranscriptionStreamPart, extractLines, extractResponseHeaders, fetchWithValidatedEndpoint, fetchWithValidatedRedirects, getErrorMessage, getWebSocketConstructor, injectJsonInstructionIntoMessages, isBrowserRuntime, isParsableJson, isValidHostnamePart, loadSetting, readWebSocketMessageText, stripFileExtension, tool, validateDownloadUrl
 
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.39/node_modules/@ai-sdk/provider/dist/index.js
-var dist = __webpack_require__(30647);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js + 1 modules
-var parse = __webpack_require__(23353);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
-var core = __webpack_require__(48149);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
-var json_schema_processors = __webpack_require__(72514);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
-var en = __webpack_require__(54611);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/eventsource-parser@3.1.1/node_modules/eventsource-parser/dist/index.js
-class ParseError extends Error {
-  constructor(message, options) {
-    super(message), this.name = "ParseError", this.type = options.type, this.field = options.field, this.value = options.value, this.line = options.line;
-  }
+//#region src/add-additional-properties-to-json-schema.ts
+/**
+* Recursively adds additionalProperties: false to object schemas that do not
+* define a schema for their additional properties. This is necessary because
+* some providers (e.g. OpenAI) do not support additionalProperties: true.
+*/
+function addAdditionalPropertiesToJsonSchema(jsonSchema) {
+	if (jsonSchema.type === "object" || Array.isArray(jsonSchema.type) && jsonSchema.type.includes("object")) {
+		const { additionalProperties } = jsonSchema;
+		jsonSchema.additionalProperties = additionalProperties != null && typeof additionalProperties !== "boolean" ? visit(additionalProperties) : false;
+		const { properties } = jsonSchema;
+		if (properties != null) for (const key of Object.keys(properties)) properties[key] = visit(properties[key]);
+	}
+	if (jsonSchema.items != null) jsonSchema.items = Array.isArray(jsonSchema.items) ? jsonSchema.items.map(visit) : visit(jsonSchema.items);
+	if (jsonSchema.anyOf != null) jsonSchema.anyOf = jsonSchema.anyOf.map(visit);
+	if (jsonSchema.allOf != null) jsonSchema.allOf = jsonSchema.allOf.map(visit);
+	if (jsonSchema.oneOf != null) jsonSchema.oneOf = jsonSchema.oneOf.map(visit);
+	const { definitions } = jsonSchema;
+	if (definitions != null) for (const key of Object.keys(definitions)) definitions[key] = visit(definitions[key]);
+	return jsonSchema;
 }
-const LF = 10, CR = 13, SPACE = 32;
-function noop(_arg) {
+function visit(def) {
+	if (typeof def === "boolean") return def;
+	return addAdditionalPropertiesToJsonSchema(def);
 }
-function createParser(config) {
-  if (typeof config == "function")
-    throw new TypeError(
-      "`config` must be an object, got a function instead. Did you mean `createParser({onEvent: fn})`?"
-    );
-  const { onEvent = noop, onError = noop, onRetry = noop, onComment, maxBufferSize } = config, pendingFragments = [];
-  let pendingFragmentsLength = 0, isFirstChunk = !0, id, data = "", dataLines = 0, eventType, terminated = !1;
-  function feed(chunk) {
-    if (terminated)
-      throw new Error(
-        "Cannot feed parser: it was terminated after exceeding the configured max buffer size. Call `reset()` to resume parsing."
-      );
-    if (isFirstChunk && (isFirstChunk = !1, chunk.charCodeAt(0) === 239 && chunk.charCodeAt(1) === 187 && chunk.charCodeAt(2) === 191 && (chunk = chunk.slice(3))), pendingFragments.length === 0) {
-      const trailing2 = processLines(chunk);
-      trailing2 !== "" && (pendingFragments.push(trailing2), pendingFragmentsLength = trailing2.length), checkBufferSize();
-      return;
-    }
-    if (chunk.indexOf(`
-`) === -1 && chunk.indexOf("\r") === -1) {
-      pendingFragments.push(chunk), pendingFragmentsLength += chunk.length, checkBufferSize();
-      return;
-    }
-    pendingFragments.push(chunk);
-    const input = pendingFragments.join("");
-    pendingFragments.length = 0, pendingFragmentsLength = 0;
-    const trailing = processLines(input);
-    trailing !== "" && (pendingFragments.push(trailing), pendingFragmentsLength = trailing.length), checkBufferSize();
-  }
-  function checkBufferSize() {
-    maxBufferSize !== void 0 && (pendingFragmentsLength + data.length <= maxBufferSize || (terminated = !0, pendingFragments.length = 0, pendingFragmentsLength = 0, id = void 0, data = "", dataLines = 0, eventType = void 0, onError(
-      new ParseError(`Buffered data exceeded max buffer size of ${maxBufferSize} characters`, {
-        type: "max-buffer-size-exceeded"
-      })
-    )));
-  }
-  function processLines(chunk) {
-    let searchIndex = 0;
-    if (chunk.indexOf("\r") === -1) {
-      let lfIndex = chunk.indexOf(`
-`, searchIndex);
-      for (; lfIndex !== -1; ) {
-        if (searchIndex === lfIndex) {
-          dataLines > 0 && onEvent({ id, event: eventType, data }), id = void 0, data = "", dataLines = 0, eventType = void 0, searchIndex = lfIndex + 1, lfIndex = chunk.indexOf(`
-`, searchIndex);
-          continue;
-        }
-        const firstCharCode = chunk.charCodeAt(searchIndex);
-        if (isDataPrefix(chunk, searchIndex, firstCharCode)) {
-          const valueStart = chunk.charCodeAt(searchIndex + 5) === SPACE ? searchIndex + 6 : searchIndex + 5, value = chunk.slice(valueStart, lfIndex);
-          if (dataLines === 0 && chunk.charCodeAt(lfIndex + 1) === LF) {
-            onEvent({ id, event: eventType, data: value }), id = void 0, data = "", eventType = void 0, searchIndex = lfIndex + 2, lfIndex = chunk.indexOf(`
-`, searchIndex);
-            continue;
-          }
-          data = dataLines === 0 ? value : `${data}
-${value}`, dataLines++;
-        } else isEventPrefix(chunk, searchIndex, firstCharCode) ? eventType = chunk.slice(
-          chunk.charCodeAt(searchIndex + 6) === SPACE ? searchIndex + 7 : searchIndex + 6,
-          lfIndex
-        ) || void 0 : parseLine(chunk, searchIndex, lfIndex);
-        searchIndex = lfIndex + 1, lfIndex = chunk.indexOf(`
-`, searchIndex);
-      }
-      return chunk.slice(searchIndex);
-    }
-    for (; searchIndex < chunk.length; ) {
-      const crIndex = chunk.indexOf("\r", searchIndex), lfIndex = chunk.indexOf(`
-`, searchIndex);
-      let lineEnd = -1;
-      if (crIndex !== -1 && lfIndex !== -1 ? lineEnd = crIndex < lfIndex ? crIndex : lfIndex : crIndex !== -1 ? crIndex === chunk.length - 1 ? lineEnd = -1 : lineEnd = crIndex : lfIndex !== -1 && (lineEnd = lfIndex), lineEnd === -1)
-        break;
-      parseLine(chunk, searchIndex, lineEnd), searchIndex = lineEnd + 1, chunk.charCodeAt(searchIndex - 1) === CR && chunk.charCodeAt(searchIndex) === LF && searchIndex++;
-    }
-    return chunk.slice(searchIndex);
-  }
-  function parseLine(chunk, start, end) {
-    if (start === end) {
-      dispatchEvent();
-      return;
-    }
-    const firstCharCode = chunk.charCodeAt(start);
-    if (isDataPrefix(chunk, start, firstCharCode)) {
-      const valueStart = chunk.charCodeAt(start + 5) === SPACE ? start + 6 : start + 5, value2 = chunk.slice(valueStart, end);
-      data = dataLines === 0 ? value2 : `${data}
-${value2}`, dataLines++;
-      return;
-    }
-    if (isEventPrefix(chunk, start, firstCharCode)) {
-      eventType = chunk.slice(chunk.charCodeAt(start + 6) === SPACE ? start + 7 : start + 6, end) || void 0;
-      return;
-    }
-    if (firstCharCode === 105 && chunk.charCodeAt(start + 1) === 100 && chunk.charCodeAt(start + 2) === 58) {
-      const value2 = chunk.slice(chunk.charCodeAt(start + 3) === SPACE ? start + 4 : start + 3, end);
-      value2.includes("\0") || (id = value2);
-      return;
-    }
-    if (firstCharCode === 58) {
-      if (onComment) {
-        const line2 = chunk.slice(start, end);
-        onComment(line2.slice(chunk.charCodeAt(start + 1) === SPACE ? 2 : 1));
-      }
-      return;
-    }
-    const line = chunk.slice(start, end), fieldSeparatorIndex = line.indexOf(":");
-    if (fieldSeparatorIndex === -1) {
-      processField(line, "", line);
-      return;
-    }
-    const field = line.slice(0, fieldSeparatorIndex), offset = line.charCodeAt(fieldSeparatorIndex + 1) === SPACE ? 2 : 1, value = line.slice(fieldSeparatorIndex + offset);
-    processField(field, value, line);
-  }
-  function processField(field, value, line) {
-    switch (field) {
-      case "event":
-        eventType = value || void 0;
-        break;
-      case "data":
-        data = dataLines === 0 ? value : `${data}
-${value}`, dataLines++;
-        break;
-      case "id":
-        value.includes("\0") || (id = value);
-        break;
-      case "retry":
-        /^\d+$/.test(value) ? onRetry(parseInt(value, 10)) : onError(
-          new ParseError(`Invalid \`retry\` value: "${value}"`, {
-            type: "invalid-retry",
-            value,
-            line
-          })
-        );
-        break;
-      default:
-        onError(
-          new ParseError(
-            `Unknown field "${field.length > 20 ? `${field.slice(0, 20)}\u2026` : field}"`,
-            { type: "unknown-field", field, value, line }
-          )
-        );
-        break;
-    }
-  }
-  function dispatchEvent() {
-    dataLines > 0 && onEvent({
-      id,
-      event: eventType,
-      data
-    }), id = void 0, data = "", dataLines = 0, eventType = void 0;
-  }
-  function reset(options = {}) {
-    if (options.consume && pendingFragments.length > 0) {
-      const incompleteLine = pendingFragments.join("");
-      parseLine(incompleteLine, 0, incompleteLine.length);
-    }
-    isFirstChunk = !0, id = void 0, data = "", dataLines = 0, eventType = void 0, pendingFragments.length = 0, pendingFragmentsLength = 0, terminated = !1;
-  }
-  return { feed, reset };
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/options.ts
+const ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
+const defaultOptions = {
+	name: void 0,
+	$refStrategy: "root",
+	basePath: ["#"],
+	effectStrategy: "input",
+	pipeStrategy: "all",
+	dateStrategy: "format:date-time",
+	mapStrategy: "entries",
+	removeAdditionalStrategy: "passthrough",
+	allowedAdditionalProperties: true,
+	rejectedAdditionalProperties: false,
+	definitionPath: "definitions",
+	strictUnions: false,
+	definitions: {},
+	errorMessages: false,
+	patternStrategy: "escape",
+	applyRegexFlags: false,
+	emailStrategy: "format:email",
+	base64Strategy: "contentEncoding:base64",
+	nameStrategy: "ref"
+};
+const getDefaultOptions = (options) => typeof options === "string" ? {
+	...defaultOptions,
+	name: options
+} : {
+	...defaultOptions,
+	...options
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/any.ts
+function parseAnyDef() {
+	return {};
 }
-function isDataPrefix(chunk, i, firstCharCode) {
-  return firstCharCode === 100 && chunk.charCodeAt(i + 1) === 97 && chunk.charCodeAt(i + 2) === 116 && chunk.charCodeAt(i + 3) === 97 && chunk.charCodeAt(i + 4) === 58;
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/array.ts
+function parseArrayDef(def, refs) {
+	const res = { type: "array" };
+	if (def.type?._def && def.type?._def?.typeName !== "ZodAny") res.items = parseDef(def.type._def, {
+		...refs,
+		currentPath: [...refs.currentPath, "items"]
+	});
+	if (def.minLength) res.minItems = def.minLength.value;
+	if (def.maxLength) res.maxItems = def.maxLength.value;
+	if (def.exactLength) {
+		res.minItems = def.exactLength.value;
+		res.maxItems = def.exactLength.value;
+	}
+	return res;
 }
-function isEventPrefix(chunk, i, firstCharCode) {
-  return firstCharCode === 101 && chunk.charCodeAt(i + 1) === 118 && chunk.charCodeAt(i + 2) === 101 && chunk.charCodeAt(i + 3) === 110 && chunk.charCodeAt(i + 4) === 116 && chunk.charCodeAt(i + 5) === 58;
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/bigint.ts
+function parseBigintDef(def) {
+	const res = {
+		type: "integer",
+		format: "int64"
+	};
+	if (!def.checks) return res;
+	for (const check of def.checks) switch (check.kind) {
+		case "min":
+			if (check.inclusive) res.minimum = check.value;
+			else res.exclusiveMinimum = check.value;
+			break;
+		case "max":
+			if (check.inclusive) res.maximum = check.value;
+			else res.exclusiveMaximum = check.value;
+			break;
+		case "multipleOf": res.multipleOf = check.value;
+	}
+	return res;
 }
-
-//# sourceMappingURL=index.js.map
-
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/eventsource-parser@3.1.1/node_modules/eventsource-parser/dist/stream.js
-
-
-class EventSourceParserStream extends TransformStream {
-  constructor({ onError, onRetry, onComment, maxBufferSize } = {}) {
-    let parser;
-    super({
-      start(controller) {
-        parser = createParser({
-          onEvent: (event) => {
-            controller.enqueue(event);
-          },
-          onError(error) {
-            typeof onError == "function" && onError(error), (onError === "terminate" || error.type === "max-buffer-size-exceeded") && controller.error(error);
-          },
-          onRetry,
-          onComment,
-          maxBufferSize
-        });
-      },
-      transform(chunk) {
-        parser.feed(chunk);
-      }
-    });
-  }
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/boolean.ts
+function parseBooleanDef() {
+	return { type: "boolean" };
 }
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/branded.ts
+function parseBrandedDef(_def, refs) {
+	return parseDef(_def.type._def, refs);
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/catch.ts
+const parseCatchDef = (def, refs) => {
+	return parseDef(def.innerType._def, refs);
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/date.ts
+function parseDateDef(def, refs, overrideDateStrategy) {
+	const strategy = overrideDateStrategy ?? refs.dateStrategy;
+	if (Array.isArray(strategy)) return { anyOf: strategy.map((item) => parseDateDef(def, refs, item)) };
+	switch (strategy) {
+		case "string":
+		case "format:date-time": return {
+			type: "string",
+			format: "date-time"
+		};
+		case "format:date": return {
+			type: "string",
+			format: "date"
+		};
+		case "integer": return integerDateParser(def);
+	}
+}
+const integerDateParser = (def) => {
+	const res = {
+		type: "integer",
+		format: "unix-time"
+	};
+	for (const check of def.checks) switch (check.kind) {
+		case "min":
+			res.minimum = check.value;
+			break;
+		case "max": res.maximum = check.value;
+	}
+	return res;
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/default.ts
+function parseDefaultDef(_def, refs) {
+	return {
+		...parseDef(_def.innerType._def, refs),
+		default: _def.defaultValue()
+	};
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/effects.ts
+function parseEffectsDef(_def, refs) {
+	return refs.effectStrategy === "input" ? parseDef(_def.schema._def, refs) : parseAnyDef();
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/enum.ts
+function parseEnumDef(def) {
+	return {
+		type: "string",
+		enum: Array.from(def.values)
+	};
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/intersection.ts
+const isJsonSchema7AllOfType = (type) => {
+	if ("type" in type && type.type === "string") return false;
+	return "allOf" in type;
+};
+function parseIntersectionDef(def, refs) {
+	const allOf = [parseDef(def.left._def, {
+		...refs,
+		currentPath: [
+			...refs.currentPath,
+			"allOf",
+			"0"
+		]
+	}), parseDef(def.right._def, {
+		...refs,
+		currentPath: [
+			...refs.currentPath,
+			"allOf",
+			"1"
+		]
+	})].filter((x) => !!x);
+	const mergedAllOf = [];
+	allOf.forEach((schema) => {
+		if (isJsonSchema7AllOfType(schema)) mergedAllOf.push(...schema.allOf);
+		else {
+			let nestedSchema = schema;
+			if ("additionalProperties" in schema && schema.additionalProperties === false) {
+				const { additionalProperties: _additionalProperties, ...rest } = schema;
+				nestedSchema = rest;
+			}
+			mergedAllOf.push(nestedSchema);
+		}
+	});
+	return mergedAllOf.length ? { allOf: mergedAllOf } : void 0;
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/literal.ts
+function parseLiteralDef(def) {
+	const parsedType = typeof def.value;
+	if (parsedType !== "bigint" && parsedType !== "number" && parsedType !== "boolean" && parsedType !== "string") return { type: Array.isArray(def.value) ? "array" : "object" };
+	return {
+		type: parsedType === "bigint" ? "integer" : parsedType,
+		const: def.value
+	};
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/string.ts
+let emojiRegex;
+/**
+* Generated from the regular expressions found here as of 2024-05-22:
+* https://github.com/colinhacks/zod/blob/master/src/types.ts.
+*
+* Expressions with /i flag have been changed accordingly.
+*/
+const zodPatterns = {
+	/**
+	* `c` was changed to `[cC]` to replicate /i flag
+	*/
+	cuid: /^[cC][^\s-]{8,}$/,
+	cuid2: /^[0-9a-z]+$/,
+	ulid: /^[0-9A-HJKMNP-TV-Z]{26}$/,
+	/**
+	* `a-z` was added to replicate /i flag
+	*/
+	email: /^(?!\.)(?!.*\.\.)([a-zA-Z0-9_'+\-.]*)[a-zA-Z0-9_+-]@([a-zA-Z0-9][a-zA-Z0-9-]*\.)+[a-zA-Z]{2,}$/,
+	/**
+	* Constructed a valid Unicode RegExp
+	*
+	* Lazily instantiate since this type of regex isn't supported
+	* in all envs (e.g. React Native).
+	*
+	* See:
+	* https://github.com/colinhacks/zod/issues/2433
+	* Fix in Zod:
+	* https://github.com/colinhacks/zod/commit/9340fd51e48576a75adc919bff65dbc4a5d4c99b
+	*/
+	emoji: () => {
+		if (emojiRegex === void 0) emojiRegex = RegExp("^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$", "u");
+		return emojiRegex;
+	},
+	/**
+	* Unused
+	*/
+	uuid: /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/,
+	/**
+	* Unused
+	*/
+	ipv4: /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/,
+	ipv4Cidr: /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/,
+	/**
+	* Unused
+	*/
+	ipv6: /^(([a-f0-9]{1,4}:){7}|::([a-f0-9]{1,4}:){0,6}|([a-f0-9]{1,4}:){1}:([a-f0-9]{1,4}:){0,5}|([a-f0-9]{1,4}:){2}:([a-f0-9]{1,4}:){0,4}|([a-f0-9]{1,4}:){3}:([a-f0-9]{1,4}:){0,3}|([a-f0-9]{1,4}:){4}:([a-f0-9]{1,4}:){0,2}|([a-f0-9]{1,4}:){5}:([a-f0-9]{1,4}:){0,1})([a-f0-9]{1,4}|(((25[0-5])|(2[0-4][0-9])|(1[0-9]{2})|([0-9]{1,2}))\.){3}((25[0-5])|(2[0-4][0-9])|(1[0-9]{2})|([0-9]{1,2})))$/,
+	ipv6Cidr: /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/,
+	base64: /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/,
+	base64url: /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/,
+	nanoid: /^[a-zA-Z0-9_-]{21}$/,
+	jwt: /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/
+};
+function parseStringDef(def, refs) {
+	const res = { type: "string" };
+	if (def.checks) for (const check of def.checks) switch (check.kind) {
+		case "min":
+			res.minLength = typeof res.minLength === "number" ? Math.max(res.minLength, check.value) : check.value;
+			break;
+		case "max":
+			res.maxLength = typeof res.maxLength === "number" ? Math.min(res.maxLength, check.value) : check.value;
+			break;
+		case "email":
+			switch (refs.emailStrategy) {
+				case "format:email":
+					addFormat(res, "email", check.message, refs);
+					break;
+				case "format:idn-email":
+					addFormat(res, "idn-email", check.message, refs);
+					break;
+				case "pattern:zod": addPattern(res, zodPatterns.email, check.message, refs);
+			}
+			break;
+		case "url":
+			addFormat(res, "uri", check.message, refs);
+			break;
+		case "uuid":
+			addFormat(res, "uuid", check.message, refs);
+			break;
+		case "regex":
+			addPattern(res, check.regex, check.message, refs);
+			break;
+		case "cuid":
+			addPattern(res, zodPatterns.cuid, check.message, refs);
+			break;
+		case "cuid2":
+			addPattern(res, zodPatterns.cuid2, check.message, refs);
+			break;
+		case "startsWith":
+			addPattern(res, RegExp(`^${escapeLiteralCheckValue(check.value, refs)}`), check.message, refs);
+			break;
+		case "endsWith":
+			addPattern(res, RegExp(`${escapeLiteralCheckValue(check.value, refs)}$`), check.message, refs);
+			break;
+		case "datetime":
+			addFormat(res, "date-time", check.message, refs);
+			break;
+		case "date":
+			addFormat(res, "date", check.message, refs);
+			break;
+		case "time":
+			addFormat(res, "time", check.message, refs);
+			break;
+		case "duration":
+			addFormat(res, "duration", check.message, refs);
+			break;
+		case "length":
+			res.minLength = typeof res.minLength === "number" ? Math.max(res.minLength, check.value) : check.value;
+			res.maxLength = typeof res.maxLength === "number" ? Math.min(res.maxLength, check.value) : check.value;
+			break;
+		case "includes":
+			addPattern(res, RegExp(escapeLiteralCheckValue(check.value, refs)), check.message, refs);
+			break;
+		case "ip":
+			if (check.version !== "v6") addFormat(res, "ipv4", check.message, refs);
+			if (check.version !== "v4") addFormat(res, "ipv6", check.message, refs);
+			break;
+		case "base64url":
+			addPattern(res, zodPatterns.base64url, check.message, refs);
+			break;
+		case "jwt":
+			addPattern(res, zodPatterns.jwt, check.message, refs);
+			break;
+		case "cidr":
+			if (check.version !== "v6") addPattern(res, zodPatterns.ipv4Cidr, check.message, refs);
+			if (check.version !== "v4") addPattern(res, zodPatterns.ipv6Cidr, check.message, refs);
+			break;
+		case "emoji":
+			addPattern(res, zodPatterns.emoji(), check.message, refs);
+			break;
+		case "ulid":
+			addPattern(res, zodPatterns.ulid, check.message, refs);
+			break;
+		case "base64":
+			switch (refs.base64Strategy) {
+				case "format:binary":
+					addFormat(res, "binary", check.message, refs);
+					break;
+				case "contentEncoding:base64":
+					res.contentEncoding = "base64";
+					break;
+				case "pattern:zod": addPattern(res, zodPatterns.base64, check.message, refs);
+			}
+			break;
+		case "nanoid": addPattern(res, zodPatterns.nanoid, check.message, refs);
+	}
+	return res;
+}
+function escapeLiteralCheckValue(literal, refs) {
+	return refs.patternStrategy === "escape" ? escapeNonAlphaNumeric(literal) : literal;
+}
+const ALPHA_NUMERIC = /* @__PURE__ */ new Set("ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvxyz0123456789");
+function escapeNonAlphaNumeric(source) {
+	let result = "";
+	for (let i = 0; i < source.length; i++) {
+		if (!ALPHA_NUMERIC.has(source[i])) result += "\\";
+		result += source[i];
+	}
+	return result;
+}
+function addFormat(schema, value, message, refs) {
+	if (schema.format || schema.anyOf?.some((x) => x.format)) {
+		if (!schema.anyOf) schema.anyOf = [];
+		if (schema.format) {
+			schema.anyOf.push({ format: schema.format });
+			delete schema.format;
+		}
+		schema.anyOf.push({
+			format: value,
+			...message && refs.errorMessages && { errorMessage: { format: message } }
+		});
+	} else schema.format = value;
+}
+function addPattern(schema, regex, message, refs) {
+	if (schema.pattern || schema.allOf?.some((x) => x.pattern)) {
+		if (!schema.allOf) schema.allOf = [];
+		if (schema.pattern) {
+			schema.allOf.push({ pattern: schema.pattern });
+			delete schema.pattern;
+		}
+		schema.allOf.push({
+			pattern: stringifyRegExpWithFlags(regex, refs),
+			...message && refs.errorMessages && { errorMessage: { pattern: message } }
+		});
+	} else schema.pattern = stringifyRegExpWithFlags(regex, refs);
+}
+function stringifyRegExpWithFlags(regex, refs) {
+	if (!refs.applyRegexFlags || !regex.flags) return regex.source;
+	const flags = {
+		i: regex.flags.includes("i"),
+		m: regex.flags.includes("m"),
+		s: regex.flags.includes("s")
+	};
+	const source = flags.i ? regex.source.toLowerCase() : regex.source;
+	let pattern = "";
+	let isEscaped = false;
+	let inCharGroup = false;
+	let inCharRange = false;
+	for (let i = 0; i < source.length; i++) {
+		if (isEscaped) {
+			pattern += source[i];
+			isEscaped = false;
+			continue;
+		}
+		if (flags.i) {
+			if (inCharGroup) {
+				if (source[i].match(/[a-z]/)) {
+					if (inCharRange) {
+						pattern += source[i];
+						pattern += `${source[i - 2]}-${source[i]}`.toUpperCase();
+						inCharRange = false;
+					} else if (source[i + 1] === "-" && source[i + 2]?.match(/[a-z]/)) {
+						pattern += source[i];
+						inCharRange = true;
+					} else pattern += `${source[i]}${source[i].toUpperCase()}`;
+					continue;
+				}
+			} else if (source[i].match(/[a-z]/)) {
+				pattern += `[${source[i]}${source[i].toUpperCase()}]`;
+				continue;
+			}
+		}
+		if (flags.m) {
+			if (source[i] === "^") {
+				pattern += `(^|(?<=[\r\n]))`;
+				continue;
+			} else if (source[i] === "$") {
+				pattern += `($|(?=[\r\n]))`;
+				continue;
+			}
+		}
+		if (flags.s && source[i] === ".") {
+			pattern += inCharGroup ? `${source[i]}\r\n` : `[${source[i]}\r\n]`;
+			continue;
+		}
+		pattern += source[i];
+		if (source[i] === "\\") isEscaped = true;
+		else if (inCharGroup && source[i] === "]") inCharGroup = false;
+		else if (!inCharGroup && source[i] === "[") inCharGroup = true;
+	}
+	try {
+		new RegExp(pattern);
+	} catch {
+		console.warn(`Could not convert regex pattern at ${refs.currentPath.join("/")} to a flag-independent form! Falling back to the flag-ignorant source`);
+		return regex.source;
+	}
+	return pattern;
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/record.ts
+function parseRecordDef(def, refs) {
+	const schema = {
+		type: "object",
+		additionalProperties: parseDef(def.valueType._def, {
+			...refs,
+			currentPath: [...refs.currentPath, "additionalProperties"]
+		}) ?? refs.allowedAdditionalProperties
+	};
+	if (def.keyType?._def.typeName === "ZodString" && def.keyType._def.checks?.length) {
+		const { type: _type, ...keyType } = parseStringDef(def.keyType._def, refs);
+		return {
+			...schema,
+			propertyNames: keyType
+		};
+	} else if (def.keyType?._def.typeName === "ZodEnum") return {
+		...schema,
+		propertyNames: { enum: def.keyType._def.values }
+	};
+	else if (def.keyType?._def.typeName === "ZodBranded" && def.keyType._def.type._def.typeName === "ZodString" && def.keyType._def.type._def.checks?.length) {
+		const { type: _type, ...keyType } = parseBrandedDef(def.keyType._def, refs);
+		return {
+			...schema,
+			propertyNames: keyType
+		};
+	}
+	return schema;
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/map.ts
+function parseMapDef(def, refs) {
+	if (refs.mapStrategy === "record") return parseRecordDef(def, refs);
+	return {
+		type: "array",
+		maxItems: 125,
+		items: {
+			type: "array",
+			items: [parseDef(def.keyType._def, {
+				...refs,
+				currentPath: [
+					...refs.currentPath,
+					"items",
+					"items",
+					"0"
+				]
+			}) || parseAnyDef(), parseDef(def.valueType._def, {
+				...refs,
+				currentPath: [
+					...refs.currentPath,
+					"items",
+					"items",
+					"1"
+				]
+			}) || parseAnyDef()],
+			minItems: 2,
+			maxItems: 2
+		}
+	};
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/native-enum.ts
+function parseNativeEnumDef(def) {
+	const object = def.values;
+	const actualValues = Object.keys(def.values).filter((key) => {
+		return typeof object[object[key]] !== "number";
+	}).map((key) => object[key]);
+	const parsedTypes = Array.from(new Set(actualValues.map((values) => typeof values)));
+	return {
+		type: parsedTypes.length === 1 ? parsedTypes[0] === "string" ? "string" : "number" : ["string", "number"],
+		enum: actualValues
+	};
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/never.ts
+function parseNeverDef() {
+	return { not: parseAnyDef() };
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/null.ts
+function parseNullDef() {
+	return { type: "null" };
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/union.ts
+const primitiveMappings = {
+	ZodString: "string",
+	ZodNumber: "number",
+	ZodBigInt: "integer",
+	ZodBoolean: "boolean",
+	ZodNull: "null"
+};
+function parseUnionDef(def, refs) {
+	const options = def.options instanceof Map ? Array.from(def.options.values()) : def.options;
+	if (options.every((x) => x._def.typeName in primitiveMappings && (!x._def.checks || !x._def.checks.length))) {
+		const types = [];
+		for (const x of options) {
+			const type = primitiveMappings[x._def.typeName];
+			if (type && !types.includes(type)) types.push(type);
+		}
+		return { type: types.length > 1 ? types : types[0] };
+	} else if (options.every((x) => x._def.typeName === "ZodLiteral" && !x.description)) {
+		const types = [];
+		for (const x of options) {
+			const type = typeof x._def.value;
+			switch (type) {
+				case "string":
+				case "number":
+				case "boolean":
+					types.push(type);
+					break;
+				case "bigint":
+					types.push("integer");
+					break;
+				case "object": if (x._def.value === null) types.push("null");
+			}
+		}
+		if (types.length === options.length) {
+			const uniqueTypes = types.filter((x, i, a) => a.indexOf(x) === i);
+			const values = [];
+			for (const x of options) if (!values.includes(x._def.value)) values.push(x._def.value);
+			return {
+				type: uniqueTypes.length > 1 ? uniqueTypes : uniqueTypes[0],
+				enum: values
+			};
+		}
+	} else if (options.every((x) => x._def.typeName === "ZodEnum")) {
+		const values = [];
+		for (const x of options) for (const value of x._def.values) if (!values.includes(value)) values.push(value);
+		return {
+			type: "string",
+			enum: values
+		};
+	}
+	return asAnyOf(def, refs);
+}
+const asAnyOf = (def, refs) => {
+	const anyOf = (def.options instanceof Map ? Array.from(def.options.values()) : def.options).map((x, i) => parseDef(x._def, {
+		...refs,
+		currentPath: [
+			...refs.currentPath,
+			"anyOf",
+			`${i}`
+		]
+	})).filter((x) => !!x && (!refs.strictUnions || typeof x === "object" && Object.keys(x).length > 0));
+	return anyOf.length ? { anyOf } : void 0;
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/nullable.ts
+function parseNullableDef(def, refs) {
+	if ([
+		"ZodString",
+		"ZodNumber",
+		"ZodBigInt",
+		"ZodBoolean",
+		"ZodNull"
+	].includes(def.innerType._def.typeName) && (!def.innerType._def.checks || !def.innerType._def.checks.length)) return { type: [primitiveMappings[def.innerType._def.typeName], "null"] };
+	const base = parseDef(def.innerType._def, {
+		...refs,
+		currentPath: [
+			...refs.currentPath,
+			"anyOf",
+			"0"
+		]
+	});
+	return base && { anyOf: [base, { type: "null" }] };
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/number.ts
+function parseNumberDef(def) {
+	const res = { type: "number" };
+	if (!def.checks) return res;
+	for (const check of def.checks) switch (check.kind) {
+		case "int":
+			res.type = "integer";
+			break;
+		case "min":
+			if (check.inclusive) res.minimum = check.value;
+			else res.exclusiveMinimum = check.value;
+			break;
+		case "max":
+			if (check.inclusive) res.maximum = check.value;
+			else res.exclusiveMaximum = check.value;
+			break;
+		case "multipleOf": res.multipleOf = check.value;
+	}
+	return res;
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/object.ts
+function parseObjectDef(def, refs) {
+	const result = {
+		type: "object",
+		properties: {}
+	};
+	const required = [];
+	const shape = def.shape();
+	for (const propName in shape) {
+		let propDef = shape[propName];
+		if (propDef === void 0 || propDef._def === void 0) continue;
+		const propOptional = safeIsOptional(propDef);
+		const parsedDef = parseDef(propDef._def, {
+			...refs,
+			currentPath: [
+				...refs.currentPath,
+				"properties",
+				propName
+			],
+			propertyPath: [
+				...refs.currentPath,
+				"properties",
+				propName
+			]
+		});
+		if (parsedDef === void 0) continue;
+		result.properties[propName] = parsedDef;
+		if (!propOptional) required.push(propName);
+	}
+	if (required.length) result.required = required;
+	const additionalProperties = decideAdditionalProperties(def, refs);
+	if (additionalProperties !== void 0) result.additionalProperties = additionalProperties;
+	return result;
+}
+function decideAdditionalProperties(def, refs) {
+	if (def.catchall._def.typeName !== "ZodNever") return parseDef(def.catchall._def, {
+		...refs,
+		currentPath: [...refs.currentPath, "additionalProperties"]
+	});
+	switch (def.unknownKeys) {
+		case "passthrough": return refs.allowedAdditionalProperties;
+		case "strict": return refs.rejectedAdditionalProperties;
+		case "strip": return refs.removeAdditionalStrategy === "strict" ? refs.allowedAdditionalProperties : refs.rejectedAdditionalProperties;
+	}
+}
+function safeIsOptional(schema) {
+	try {
+		return schema.isOptional();
+	} catch {
+		return true;
+	}
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/optional.ts
+const parseOptionalDef = (def, refs) => {
+	if (refs.currentPath.toString() === refs.propertyPath?.toString()) return parseDef(def.innerType._def, refs);
+	const innerSchema = parseDef(def.innerType._def, {
+		...refs,
+		currentPath: [
+			...refs.currentPath,
+			"anyOf",
+			"1"
+		]
+	});
+	return innerSchema ? { anyOf: [{ not: parseAnyDef() }, innerSchema] } : parseAnyDef();
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/pipeline.ts
+const parsePipelineDef = (def, refs) => {
+	if (refs.pipeStrategy === "input") return parseDef(def.in._def, refs);
+	else if (refs.pipeStrategy === "output") return parseDef(def.out._def, refs);
+	const inputSchema = parseDef(def.in._def, {
+		...refs,
+		currentPath: [
+			...refs.currentPath,
+			"allOf",
+			"0"
+		]
+	});
+	return { allOf: [inputSchema, parseDef(def.out._def, {
+		...refs,
+		currentPath: [
+			...refs.currentPath,
+			"allOf",
+			inputSchema ? "1" : "0"
+		]
+	})].filter((schema) => schema !== void 0) };
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/promise.ts
+function parsePromiseDef(def, refs) {
+	return parseDef(def.type._def, refs);
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/set.ts
+function parseSetDef(def, refs) {
+	const schema = {
+		type: "array",
+		uniqueItems: true,
+		items: parseDef(def.valueType._def, {
+			...refs,
+			currentPath: [...refs.currentPath, "items"]
+		})
+	};
+	if (def.minSize) schema.minItems = def.minSize.value;
+	if (def.maxSize) schema.maxItems = def.maxSize.value;
+	return schema;
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/tuple.ts
+function parseTupleDef(def, refs) {
+	if (def.rest) return {
+		type: "array",
+		minItems: def.items.length,
+		items: def.items.map((x, i) => parseDef(x._def, {
+			...refs,
+			currentPath: [
+				...refs.currentPath,
+				"items",
+				`${i}`
+			]
+		})).filter((x) => x !== void 0),
+		additionalItems: parseDef(def.rest._def, {
+			...refs,
+			currentPath: [...refs.currentPath, "additionalItems"]
+		})
+	};
+	else return {
+		type: "array",
+		minItems: def.items.length,
+		maxItems: def.items.length,
+		items: def.items.map((x, i) => parseDef(x._def, {
+			...refs,
+			currentPath: [
+				...refs.currentPath,
+				"items",
+				`${i}`
+			]
+		})).filter((x) => x !== void 0)
+	};
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/undefined.ts
+function parseUndefinedDef() {
+	return { not: parseAnyDef() };
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/unknown.ts
+function parseUnknownDef() {
+	return parseAnyDef();
+}
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parsers/readonly.ts
+const parseReadonlyDef = (def, refs) => {
+	return parseDef(def.innerType._def, refs);
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/select-parser.ts
+const selectParser = (def, typeName, refs) => {
+	switch (typeName) {
+		case "ZodString": return parseStringDef(def, refs);
+		case "ZodNumber": return parseNumberDef(def);
+		case "ZodObject": return parseObjectDef(def, refs);
+		case "ZodBigInt": return parseBigintDef(def);
+		case "ZodBoolean": return parseBooleanDef();
+		case "ZodDate": return parseDateDef(def, refs);
+		case "ZodUndefined": return parseUndefinedDef();
+		case "ZodNull": return parseNullDef();
+		case "ZodArray": return parseArrayDef(def, refs);
+		case "ZodUnion":
+		case "ZodDiscriminatedUnion": return parseUnionDef(def, refs);
+		case "ZodIntersection": return parseIntersectionDef(def, refs);
+		case "ZodTuple": return parseTupleDef(def, refs);
+		case "ZodRecord": return parseRecordDef(def, refs);
+		case "ZodLiteral": return parseLiteralDef(def);
+		case "ZodEnum": return parseEnumDef(def);
+		case "ZodNativeEnum": return parseNativeEnumDef(def);
+		case "ZodNullable": return parseNullableDef(def, refs);
+		case "ZodOptional": return parseOptionalDef(def, refs);
+		case "ZodMap": return parseMapDef(def, refs);
+		case "ZodSet": return parseSetDef(def, refs);
+		case "ZodLazy": return () => def.getter()._def;
+		case "ZodPromise": return parsePromiseDef(def, refs);
+		case "ZodNaN":
+		case "ZodNever": return parseNeverDef();
+		case "ZodEffects": return parseEffectsDef(def, refs);
+		case "ZodAny": return parseAnyDef();
+		case "ZodUnknown": return parseUnknownDef();
+		case "ZodDefault": return parseDefaultDef(def, refs);
+		case "ZodBranded": return parseBrandedDef(def, refs);
+		case "ZodReadonly": return parseReadonlyDef(def, refs);
+		case "ZodCatch": return parseCatchDef(def, refs);
+		case "ZodPipeline": return parsePipelineDef(def, refs);
+		case "ZodFunction":
+		case "ZodVoid":
+		case "ZodSymbol": return;
+		default:
+ /* c8 ignore next */
+		return ((_) => void 0)(typeName);
+	}
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/get-relative-path.ts
+const getRelativePath = (pathA, pathB) => {
+	let i = 0;
+	for (; i < pathA.length && i < pathB.length; i++) if (pathA[i] !== pathB[i]) break;
+	return [(pathA.length - i).toString(), ...pathB.slice(i)].join("/");
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/parse-def.ts
+function parseDef(def, refs, forceResolution = false) {
+	const seenItem = refs.seen.get(def);
+	if (refs.override) {
+		const overrideResult = refs.override?.(def, refs, seenItem, forceResolution);
+		if (overrideResult !== ignoreOverride) return overrideResult;
+	}
+	if (seenItem && !forceResolution) {
+		const seenSchema = get$ref(seenItem, refs);
+		if (seenSchema !== void 0) return seenSchema;
+	}
+	const newItem = {
+		def,
+		path: refs.currentPath,
+		jsonSchema: void 0
+	};
+	refs.seen.set(def, newItem);
+	const jsonSchemaOrGetter = selectParser(def, def.typeName, refs);
+	const jsonSchema = typeof jsonSchemaOrGetter === "function" ? parseDef(jsonSchemaOrGetter(), refs) : jsonSchemaOrGetter;
+	if (jsonSchema) addMeta(def, refs, jsonSchema);
+	if (refs.postProcess) {
+		const postProcessResult = refs.postProcess(jsonSchema, def, refs);
+		newItem.jsonSchema = jsonSchema;
+		return postProcessResult;
+	}
+	newItem.jsonSchema = jsonSchema;
+	return jsonSchema;
+}
+const get$ref = (item, refs) => {
+	switch (refs.$refStrategy) {
+		case "root": return { $ref: item.path.join("/") };
+		case "relative": return { $ref: getRelativePath(refs.currentPath, item.path) };
+		case "none":
+		case "seen":
+			if (item.path.length < refs.currentPath.length && item.path.every((value, index) => refs.currentPath[index] === value)) {
+				console.warn(`Recursive reference detected at ${refs.currentPath.join("/")}! Defaulting to any`);
+				return parseAnyDef();
+			}
+			return refs.$refStrategy === "seen" ? parseAnyDef() : void 0;
+	}
+};
+const addMeta = (def, refs, jsonSchema) => {
+	if (def.description) jsonSchema.description = def.description;
+	return jsonSchema;
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/refs.ts
+const getRefs = (options) => {
+	const _options = getDefaultOptions(options);
+	const currentPath = _options.name !== void 0 ? [
+		..._options.basePath,
+		_options.definitionPath,
+		_options.name
+	] : _options.basePath;
+	return {
+		..._options,
+		currentPath,
+		propertyPath: void 0,
+		seen: new Map(Object.entries(_options.definitions).map(([name, def]) => [def._def, {
+			def: def._def,
+			path: [
+				..._options.basePath,
+				_options.definitionPath,
+				name
+			],
+			jsonSchema: void 0
+		}]))
+	};
+};
+//#endregion
+//#region src/to-json-schema/zod3-to-json-schema/zod3-to-json-schema.ts
+const zod3ToJsonSchema = (schema, options) => {
+	const refs = getRefs(options);
+	let definitions;
+	if (typeof options === "object" && options.definitions) {
+		definitions = {};
+		for (const [name, schema] of Object.entries(options.definitions)) definitions[name] = parseDef(schema._def, {
+			...refs,
+			currentPath: [
+				...refs.basePath,
+				refs.definitionPath,
+				name
+			]
+		}, true) ?? parseAnyDef();
+	}
+	const name = typeof options === "string" ? options : options?.nameStrategy === "title" ? void 0 : options?.name;
+	const main = parseDef(schema._def, name === void 0 ? refs : {
+		...refs,
+		currentPath: [
+			...refs.basePath,
+			refs.definitionPath,
+			name
+		]
+	}, false) ?? parseAnyDef();
+	const title = typeof options === "object" && options.name !== void 0 && options.nameStrategy === "title" ? options.name : void 0;
+	if (title !== void 0) main.title = title;
+	const combined = name === void 0 ? definitions ? {
+		...main,
+		[refs.definitionPath]: definitions
+	} : main : {
+		$ref: [
+			...refs.$refStrategy === "relative" ? [] : refs.basePath,
+			refs.definitionPath,
+			name
+		].join("/"),
+		[refs.definitionPath]: {
+			...definitions,
+			[name]: main
+		}
+	};
+	combined.$schema = "http://json-schema.org/draft-07/schema#";
+	return combined;
+};
+//#endregion
+//#region src/schema.ts
+function asSchema(schema) {
+	return schema == null ? (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)({
+		type: "object",
+		properties: {},
+		additionalProperties: false
+	}) : (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.u)(schema) ? schema : "~standard" in schema ? schema["~standard"].vendor === "zod" ? zodSchema(schema) : standardSchema(schema) : schema();
+}
+function standardSchema(standardSchema) {
+	return (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)(() => {
+		if (!hasStandardJsonSchema(standardSchema)) throw new Error(`Standard schema vendor '${standardSchema["~standard"].vendor}' does not support JSON Schema conversion.`);
+		return addAdditionalPropertiesToJsonSchema(standardSchema["~standard"].jsonSchema.input({ target: "draft-07" }));
+	}, { validate: (value) => (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.m)(standardSchema, value) });
+}
+function hasStandardJsonSchema(schema) {
+	return schema["~standard"].jsonSchema != null;
+}
+function zod3Schema(zodSchema, options) {
+	const useReferences = options?.useReferences ?? false;
+	return (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)(() => zod3ToJsonSchema(zodSchema, { $refStrategy: useReferences ? "root" : "none" }), { validate: (value) => (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.h)(zodSchema, value) });
+}
+function zod4Schema(zodSchema, options) {
+	(0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.l)();
+	const useReferences = options?.useReferences ?? false;
+	return (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)(() => addAdditionalPropertiesToJsonSchema((0,zod_v4_core__WEBPACK_IMPORTED_MODULE_3__/* .toJSONSchema */ .bl)(zodSchema, {
+		target: "draft-7",
+		io: "input",
+		reused: useReferences ? "ref" : "inline"
+	})), { validate: (value) => (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.g)(zodSchema, value) });
+}
+function zodSchema(zodSchema, options) {
+	if ((0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.d)(zodSchema)) return zod4Schema(zodSchema, options);
+	else return zod3Schema(zodSchema, options);
+}
+//#endregion
+//#region src/json-binary-field-scanner.ts
+/**
+* Streaming extraction of large base64 strings from a JSON response body.
+*
+* A JSON response that carries an image or a file is mostly one very long
+* base64 string. The regular pipeline (collect chunks, concatenate, decode to
+* text, `JSON.parse`, decode base64) holds about four copies of that string at
+* once. The scanner reads the body chunk by chunk instead: strings at the
+* configured paths are decoded to bytes while they stream in, and the text that
+* is handed to `JSON.parse` (the "skeleton") holds a short placeholder in their
+* place.
+*
+* - The skeleton is the original body except for the extracted strings, so
+*   `secureJsonParse` still sees every key (a base64 string cannot contain a
+*   quote, so it cannot hide one).
+* - A string is extracted only if it is canonical standard-alphabet base64
+*   (length divisible by 4, `=` only as the final padding, zero trailing bits,
+*   no escape sequences or whitespace). The bytes are then exactly what `atob`
+*   gives for it. Everything else stays a string. What was decoded before a
+*   string turned out not to qualify is encoded back, which gives the original
+*   characters.
+*/
+/** Strings that decode to fewer bytes stay strings. */
+const DEFAULT_BINARY_FIELD_MIN_BYTES = 65536;
+const QUOTE = 34;
+const BACKSLASH = 92;
+const EQUALS = 61;
+const COMMA = 44;
+const COLON = 58;
+const LEFT_BRACE = 123;
+const RIGHT_BRACE = 125;
+const LEFT_BRACKET = 91;
+const RIGHT_BRACKET = 93;
+const OUTSIDE = 0;
+const KEY = 1;
+const SKIP = 2;
+const BLOB = 3;
+/**
+* Compiles paths such as `images[*]` or `content[*].data.data`: plain object
+* keys (letters, digits, `_` and `-`) joined by `.`, and `[*]` for every
+* element of an array. Keys are compared with the raw bytes of the key in the
+* body, so a key written with an escape sequence never matches.
+*/
+function compileBinaryFieldPaths(paths) {
+	const root = /* @__PURE__ */ new Map();
+	for (const path of paths) {
+		if (!/^(?:[\w-]+|\[\*])(?:\.[\w-]+|\[\*])*$/.test(path)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .InvalidArgumentError */ .Di({
+			argument: "experimental_binaryFields",
+			message: `Invalid binary field path "${path}"`
+		});
+		let node = root;
+		for (const segment of path.match(/\[\*]|[\w-]+/g)) {
+			const edges = segment === "[*]" ? [null] : new TextEncoder().encode(`${segment}"`);
+			for (const edge of edges) {
+				let next = node.get(edge);
+				if (next === void 0) node.set(edge, next = /* @__PURE__ */ new Map());
+				node = next;
+			}
+		}
+		node.set(true, node);
+	}
+	return root;
+}
+function join(parts, length) {
+	const bytes = new Uint8Array(length);
+	let at = 0;
+	for (const part of parts) {
+		bytes.set(part, at);
+		at += part.length;
+	}
+	return bytes;
+}
+function createJsonBinaryFieldScanner(paths, minBytes = DEFAULT_BINARY_FIELD_MIN_BYTES) {
+	const sextet = (/* @__PURE__ */ new Uint8Array(256)).fill(64);
+	for (let index = 0; index < 64; index++) sextet["ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".charCodeAt(index)] = index;
+	const encoder = new TextEncoder();
+	const pieces = [];
+	let piece = /* @__PURE__ */ new Uint8Array(65536);
+	let pieceLength = 0;
+	let size = 0;
+	const binaries = /* @__PURE__ */ new Map();
+	const frames = [];
+	let skipped = 0;
+	let mode = OUTSIDE;
+	let escaped = false;
+	let last = 0;
+	let key;
+	let segments = [];
+	let segment = /* @__PURE__ */ new Uint8Array(0);
+	let at = 0;
+	let total = 0;
+	let bits = 0;
+	let chars = 0;
+	let padding = 0;
+	const add = (bytes) => {
+		for (let offset = 0; offset < bytes.length;) {
+			const length = Math.min(piece.length - pieceLength, bytes.length - offset);
+			piece.set(bytes.subarray(offset, offset + length), pieceLength);
+			pieceLength += length;
+			offset += length;
+			size += length;
+			if (pieceLength === piece.length) {
+				pieces.push(piece);
+				piece = /* @__PURE__ */ new Uint8Array(65536);
+				pieceLength = 0;
+			}
+		}
+	};
+	const emit = (chunk, start, end) => add(chunk.subarray(start, end));
+	const reset = () => {
+		segments = [];
+		segment = /* @__PURE__ */ new Uint8Array(0);
+		at = 0;
+		total = 0;
+		bits = 0;
+		chars = 0;
+		padding = 0;
+	};
+	const grow = () => {
+		if (at > 0) segments.push(segment.subarray(0, at));
+		segment = new Uint8Array(Math.min(Math.max(total, 4096), 4 << 20));
+		at = 0;
+	};
+	const rest = () => bits << (4 - chars) * 6;
+	const restore = () => {
+		for (const part of [...segments, segment.subarray(0, at)]) add(encoder.encode((0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Yt)(part)));
+		const group = rest();
+		add(encoder.encode((0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Yt)(Uint8Array.of(group >> 16, group >> 8, group)).slice(0, chars) + "=".repeat(padding)));
+		reset();
+	};
+	const closeBlob = () => {
+		mode = OUTSIDE;
+		const tail = chars && chars - 1;
+		if (padding === (4 - chars) % 4 && !(bits & (1 << (4 - chars) * 2) - 1) && total + tail >= minBytes) {
+			const group = rest();
+			const bytes = join([...segments, segment.subarray(0, at)], total + tail);
+			for (let index = 0; index < tail; index++) bytes[total + index] = group >> 16 - 8 * index;
+			const placeholder = `[binary data: ${bytes.length} bytes; ref ${crypto.getRandomValues(/* @__PURE__ */ new Uint32Array(2)).join("-")}]`;
+			binaries.set(placeholder, bytes);
+			add(encoder.encode(placeholder));
+			reset();
+		} else restore();
+	};
+	const push = (chunk) => {
+		let from = 0;
+		const { length } = chunk;
+		for (let index = 0; index < length; index++) {
+			let byte = chunk[index];
+			if (mode === BLOB) {
+				if (padding === 0) {
+					let pending = bits;
+					let count = chars;
+					for (let value; index < length && (value = sextet[chunk[index]]) < 64; index++) {
+						pending = pending << 6 | value;
+						if (++count === 4) {
+							if (at + 3 > segment.length) grow();
+							segment[at++] = pending >> 16;
+							segment[at++] = pending >> 8;
+							segment[at++] = pending;
+							total += 3;
+							pending = 0;
+							count = 0;
+						}
+					}
+					bits = pending;
+					chars = count;
+				}
+				if (index >= length) break;
+				byte = chunk[index];
+				if (byte === QUOTE) {
+					closeBlob();
+					from = index;
+				} else if (byte === EQUALS && chars > 1 && padding < 4 - chars) padding++;
+				else {
+					restore();
+					mode = SKIP;
+					from = index--;
+				}
+			} else if (mode !== OUTSIDE) {
+				if (mode === KEY) key = key?.get(byte);
+				if (escaped) escaped = false;
+				else if (byte === BACKSLASH) escaped = true;
+				else if (byte === QUOTE) {
+					if (mode === KEY) frames.at(-1).next = key;
+					mode = OUTSIDE;
+				}
+			} else if (byte === QUOTE) {
+				const frame = frames.at(-1);
+				if (skipped > 0) mode = SKIP;
+				else if (frame?.keys && (last === LEFT_BRACE || last === COMMA)) {
+					mode = KEY;
+					key = frame.keys;
+				} else if ((frame ? frame.next : paths)?.get(true)) {
+					mode = BLOB;
+					emit(chunk, from, index + 1);
+				} else mode = SKIP;
+			} else if (byte === LEFT_BRACE || byte === LEFT_BRACKET) {
+				last = byte;
+				const frame = frames.at(-1);
+				const node = skipped > 0 ? void 0 : frame ? frame.next : paths;
+				const items = node?.get(null);
+				if (byte === LEFT_BRACE && node) frames.push({ keys: node });
+				else if (byte === LEFT_BRACKET && items) frames.push({
+					keys: null,
+					next: items
+				});
+				else skipped++;
+			} else if (byte === RIGHT_BRACE || byte === RIGHT_BRACKET) {
+				if (skipped > 0) skipped--;
+				else frames.pop();
+			} else if (byte === COMMA || byte === COLON) last = byte;
+		}
+		if (mode !== BLOB) emit(chunk, from, length);
+	};
+	const finish = () => {
+		if (mode === BLOB) restore();
+		return {
+			text: new TextDecoder().decode(join([...pieces, piece.subarray(0, pieceLength)], size)),
+			binaries
+		};
+	};
+	return {
+		push,
+		finish
+	};
+}
+/**
+* Replaces the placeholders in a parsed value with the bytes they stand for.
+* Objects and arrays are copied, the parsed value is not modified. A
+* placeholder holds a random number, so a string that equals one is ours.
+*/
+function replaceBinaryFieldPlaceholders(value, binaries) {
+	if (typeof value === "string") return binaries.get(value) ?? value;
+	if (Array.isArray(value)) return value.map((item) => replaceBinaryFieldPlaceholders(item, binaries));
+	if (value != null && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, replaceBinaryFieldPlaceholders(item, binaries)]));
+	return value;
+}
+/**
+* Makes `JSON.stringify` give the placeholder for each of the arrays, instead
+* of `{"0":…,"1":…}` with an entry for every byte: 24 MiB of bytes would
+* become a string of more than 300 MB. That is what a validator, or the code
+* that reports its issues, does with a value it puts into an error message.
+* The property is not enumerable, so the arrays look the same otherwise.
+* Returns the function that removes it again.
+*/
+function maskBinariesInJson(binaries) {
+	for (const [placeholder, bytes] of binaries) Object.defineProperty(bytes, "toJSON", {
+		value: () => placeholder,
+		configurable: true
+	});
+	return () => {
+		for (const bytes of binaries.values()) Reflect.deleteProperty(bytes, "toJSON");
+	};
+}
+/**
+* Wraps a schema so that it validates the extracted bytes in place of their
+* placeholders. The value parsed from the skeleton, and the value of the
+* validation error of the response, keep the placeholders: reporting an error
+* never prints the bytes.
+*
+* The errors of the schema itself may hold the bytes: a Standard Schema
+* validator wraps the value it was given into an error, and the issues it
+* reports may carry the offending input. So that their messages do not grow
+* with the image, the arrays stringify as their placeholders, and keep doing
+* so as long as an error can refer to them. When the validation succeeds the
+* arrays are plain again, for whoever receives them.
+*/
+function withBinaryFields(schema, binaries) {
+	if (binaries.size === 0) return schema;
+	const actualSchema = asSchema(schema);
+	return (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)({}, { validate: async (value) => {
+		const replaced = replaceBinaryFieldPlaceholders(value, binaries);
+		const unmask = maskBinariesInJson(binaries);
+		const result = actualSchema.validate ? await actualSchema.validate(replaced) : {
+			success: true,
+			value: replaced
+		};
+		if (result.success) unmask();
+		return result;
+	} });
+}
+//#endregion
+//#region src/response-handler.ts
+const textDecoder = new TextDecoder();
+const DEFAULT_MAX_JSON_LINE_BYTES = 67108864;
+function wrapResponseBodyStream({ stream, url, requestBodyValues, statusCode, responseHeaders }) {
+	const reader = stream.getReader();
+	let readerReleased = false;
+	const releaseReader = () => {
+		if (!readerReleased) {
+			reader.releaseLock();
+			readerReleased = true;
+		}
+	};
+	return new ReadableStream({
+		async pull(controller) {
+			try {
+				const { done, value } = await reader.read();
+				if (done) {
+					releaseReader();
+					controller.close();
+				} else controller.enqueue(value);
+			} catch (error) {
+				releaseReader();
+				if ((0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Nt)(error)) {
+					controller.error(error);
+					return;
+				}
+				controller.error((0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Mt)({
+					error: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+						message: "Failed to process successful response",
+						cause: error,
+						statusCode,
+						url,
+						responseHeaders,
+						requestBodyValues
+					}),
+					url,
+					requestBodyValues
+				}));
+			}
+		},
+		async cancel(reason) {
+			try {
+				await reader.cancel(reason);
+			} finally {
+				releaseReader();
+			}
+		}
+	});
+}
+async function readResponseBodyAsText({ response, url }) {
+	return textDecoder.decode(await (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.gt)({
+		response,
+		url
+	}));
+}
+const createJsonErrorResponseHandler = ({ errorSchema, errorToMessage, isRetryable }) => async ({ response, url, requestBodyValues }) => {
+	const responseBody = await readResponseBodyAsText({
+		response,
+		url
+	});
+	const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
+	if (responseBody.trim() === "") return {
+		responseHeaders,
+		value: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+			message: response.statusText,
+			url,
+			requestBodyValues,
+			statusCode: response.status,
+			responseHeaders,
+			responseBody,
+			isRetryable: isRetryable?.(response)
+		})
+	};
+	try {
+		const parsedError = await (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.a)({
+			text: responseBody,
+			schema: errorSchema
+		});
+		return {
+			responseHeaders,
+			value: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+				message: errorToMessage(parsedError),
+				url,
+				requestBodyValues,
+				statusCode: response.status,
+				responseHeaders,
+				responseBody,
+				data: parsedError,
+				isRetryable: isRetryable?.(response, parsedError)
+			})
+		};
+	} catch {
+		return {
+			responseHeaders,
+			value: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+				message: response.statusText,
+				url,
+				requestBodyValues,
+				statusCode: response.status,
+				responseHeaders,
+				responseBody,
+				isRetryable: isRetryable?.(response)
+			})
+		};
+	}
+};
+const createEventSourceResponseHandler = (chunkSchema, { maxEventSize } = {}) => async ({ response, url, requestBodyValues }) => {
+	const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
+	if (response.body == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .EmptyResponseBodyError */ .Tt({});
+	return {
+		responseHeaders,
+		value: (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.r)({
+			stream: wrapResponseBodyStream({
+				stream: response.body,
+				url,
+				requestBodyValues,
+				statusCode: response.status,
+				responseHeaders
+			}),
+			schema: chunkSchema,
+			maxEventSize
+		})
+	};
+};
+const createJsonResponseHandler = (responseSchema, { experimental_binaryFields } = {}) => {
+	const binaryFieldPaths = experimental_binaryFields?.length ? compileBinaryFieldPaths(experimental_binaryFields) : void 0;
+	return async ({ response, url, requestBodyValues }) => {
+		let responseBody;
+		let schema = responseSchema;
+		if (binaryFieldPaths == null) responseBody = await readResponseBodyAsText({
+			response,
+			url
+		});
+		else {
+			const scanner = createJsonBinaryFieldScanner(binaryFieldPaths);
+			await (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.gt)({
+				response,
+				url,
+				onChunk: scanner.push
+			});
+			const scanned = scanner.finish();
+			responseBody = scanned.text;
+			schema = withBinaryFields(responseSchema, scanned.binaries);
+		}
+		const parsedResult = await (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.o)({
+			text: responseBody,
+			schema
+		});
+		const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
+		if (!parsedResult.success) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+			message: "Invalid JSON response",
+			cause: parsedResult.error,
+			statusCode: response.status,
+			responseHeaders,
+			responseBody,
+			url,
+			requestBodyValues
+		});
+		return {
+			responseHeaders,
+			value: parsedResult.value,
+			rawValue: parsedResult.rawValue
+		};
+	};
+};
+const createJsonLinesResponseHandler = (responseSchema, { maxLineBytes = DEFAULT_MAX_JSON_LINE_BYTES } = {}) => {
+	if (!Number.isSafeInteger(maxLineBytes) || maxLineBytes <= 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .InvalidArgumentError */ .Di({
+		argument: "maxLineBytes",
+		message: "maxLineBytes must be a positive safe integer."
+	});
+	return async ({ response, url }) => {
+		const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
+		if (response.body == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .EmptyResponseBodyError */ .Tt({});
+		return {
+			responseHeaders,
+			value: parseJsonLines({
+				stream: response.body,
+				schema: responseSchema,
+				url,
+				maxLineBytes
+			})
+		};
+	};
+};
+async function* parseJsonLines({ stream, schema, url, maxLineBytes }) {
+	const reader = stream.getReader();
+	const decoder = new TextDecoder();
+	let buffer = "";
+	let lineBytes = 0;
+	let finished = false;
+	try {
+		while (true) {
+			const { done, value } = await reader.read();
+			if (done) {
+				finished = true;
+				buffer += decoder.decode();
+				break;
+			}
+			let offset = 0;
+			while (offset < value.length) {
+				const lineEnd = value.indexOf(10, offset);
+				const segmentEnd = lineEnd === -1 ? value.length : lineEnd;
+				lineBytes += segmentEnd - offset;
+				if (lineBytes > maxLineBytes) throw new _utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ct({
+					message: `JSON Lines response exceeded maximum line size of ${maxLineBytes} bytes.`,
+					url
+				});
+				const decodeEnd = lineEnd === -1 ? segmentEnd : lineEnd + 1;
+				buffer += decoder.decode(value.subarray(offset, decodeEnd), { stream: true });
+				if (lineEnd === -1) break;
+				const line = buffer.slice(0, -1).replace(/\r$/, "");
+				buffer = "";
+				lineBytes = 0;
+				offset = decodeEnd;
+				if (line.trim().length > 0) yield await (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.a)({
+					text: line,
+					schema
+				});
+			}
+		}
+		const finalLine = buffer.replace(/\r$/, "");
+		if (finalLine.trim().length > 0) yield await (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.a)({
+			text: finalLine,
+			schema
+		});
+	} finally {
+		if (!finished) await reader.cancel().catch(() => {});
+		reader.releaseLock();
+	}
+}
+const createBinaryResponseHandler = () => async ({ response, url, requestBodyValues }) => {
+	const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
+	if (!response.body) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+		message: "Response body is empty",
+		url,
+		requestBodyValues,
+		statusCode: response.status,
+		responseHeaders,
+		responseBody: void 0
+	});
+	try {
+		const buffer = await response.arrayBuffer();
+		return {
+			responseHeaders,
+			value: new Uint8Array(buffer)
+		};
+	} catch (error) {
+		throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+			message: "Failed to read response as array buffer",
+			url,
+			requestBodyValues,
+			statusCode: response.status,
+			responseHeaders,
+			responseBody: void 0,
+			cause: error
+		});
+	}
+};
+/**
+* Passes the response body through as a `ReadableStream<Uint8Array>` without
+* buffering it (unlike `createBinaryResponseHandler`). The consumer is
+* responsible for draining or cancelling the stream.
+*/
+const createBinaryStreamResponseHandler = () => async ({ response, url, requestBodyValues }) => {
+	const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
+	if (response.body == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .EmptyResponseBodyError */ .Tt({});
+	return {
+		responseHeaders,
+		value: wrapResponseBodyStream({
+			stream: response.body,
+			url,
+			requestBodyValues,
+			statusCode: response.status,
+			responseHeaders
+		})
+	};
+};
+const createStatusCodeErrorResponseHandler = () => async ({ response, url, requestBodyValues }) => {
+	const responseHeaders = extractResponseHeaders(response);
+	const responseBody = await readResponseBodyAsText({
+		response,
+		url
+	});
+	return {
+		responseHeaders,
+		value: new APICallError({
+			message: response.statusText,
+			url,
+			requestBodyValues,
+			statusCode: response.status,
+			responseHeaders,
+			responseBody
+		})
+	};
+};
+//#endregion
 
-//# sourceMappingURL=stream.js.map
 
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@workflow+serde@4.1.0/node_modules/@workflow/serde/dist/index.js
-var serde_dist = __webpack_require__(23428);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/index.js
+//# sourceMappingURL=schema-CX_Kn4S0.js.map
 
+/***/ },
 
+/***/ 1916
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
-
-
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   $: () => (/* binding */ isRecord),
+/* harmony export */   $t: () => (/* binding */ connectToWebSocket),
+/* harmony export */   A: () => (/* binding */ resolveWith),
+/* harmony export */   At: () => (/* binding */ normalizeHeaders),
+/* harmony export */   B: () => (/* binding */ postToApi),
+/* harmony export */   Ct: () => (/* binding */ DownloadError),
+/* harmony export */   D: () => (/* binding */ resolveProviderReference),
+/* harmony export */   Dt: () => (/* binding */ isFullMediaType),
+/* harmony export */   E: () => (/* binding */ retryWithExponentialBackoff),
+/* harmony export */   Et: () => (/* binding */ getTopLevelMediaType),
+/* harmony export */   F: () => (/* binding */ withTelemetryRedaction),
+/* harmony export */   Ft: () => (/* binding */ extractResponseHeaders),
+/* harmony export */   G: () => (/* binding */ isCustomReasoning),
+/* harmony export */   H: () => (/* binding */ secureJsonParse),
+/* harmony export */   Ht: () => (/* binding */ createLanguageModelResponseMetadata),
+/* harmony export */   Jt: () => (/* binding */ convertToBase64),
+/* harmony export */   K: () => (/* binding */ mapReasoningToProviderBudget),
+/* harmony export */   Kt: () => (/* binding */ convertInlineFileDataToUint8Array),
+/* harmony export */   Lt: () => (/* binding */ createProviderStreamError),
+/* harmony export */   M: () => (/* binding */ createProviderDefinedToolFactory),
+/* harmony export */   Mt: () => (/* binding */ handleFetchError),
+/* harmony export */   N: () => (/* binding */ createProviderDefinedToolFactoryWithOutputSchema),
+/* harmony export */   Nt: () => (/* binding */ isAbortError),
+/* harmony export */   O: () => (/* binding */ resolveFullMediaType),
+/* harmony export */   Ot: () => (/* binding */ deleteFromApi),
+/* harmony export */   P: () => (/* binding */ redactTelemetryValue),
+/* harmony export */   Pt: () => (/* binding */ getRuntimeEnvironmentUserAgent),
+/* harmony export */   Q: () => (/* binding */ isUrlSupported),
+/* harmony export */   Qt: () => (/* binding */ convertAsyncIteratorToReadableStream),
+/* harmony export */   R: () => (/* binding */ postFormDataToApi),
+/* harmony export */   Rt: () => (/* binding */ isProviderStreamError),
+/* harmony export */   Tt: () => (/* binding */ detectMediaType),
+/* harmony export */   U: () => (/* binding */ normalizeBatchRequestCounts),
+/* harmony export */   Ut: () => (/* binding */ convertToFormData),
+/* harmony export */   V: () => (/* binding */ postMultipartStreamToApi),
+/* harmony export */   Vt: () => (/* binding */ createNullLanguageModelUsage),
+/* harmony export */   W: () => (/* binding */ mediaTypeToExtension),
+/* harmony export */   Wt: () => (/* binding */ convertJsonResponseToolStream),
+/* harmony export */   X: () => (/* binding */ loadApiKey),
+/* harmony export */   Xt: () => (/* binding */ isArrayBuffer),
+/* harmony export */   Y: () => (/* binding */ loadOptionalSetting),
+/* harmony export */   Yt: () => (/* binding */ convertUint8ArrayToBase64),
+/* harmony export */   Zt: () => (/* binding */ isUint8Array),
+/* harmony export */   _: () => (/* binding */ SPEECH_STREAM_TEXT_DONE_FRAME_TYPE),
+/* harmony export */   _t: () => (/* binding */ fetchUntrustedUrl),
+/* harmony export */   a: () => (/* binding */ isExecutableTool),
+/* harmony export */   an: () => (/* binding */ removeUndefinedEntries),
+/* harmony export */   at: () => (/* binding */ getFromApi),
+/* harmony export */   c: () => (/* binding */ TRANSCRIPTION_STREAM_AUDIO_DONE_FRAME_TYPE),
+/* harmony export */   ct: () => (/* binding */ generateId),
+/* harmony export */   d: () => (/* binding */ parseTranscriptionStreamPart),
+/* harmony export */   dt: () => (/* binding */ encodePathSegment),
+/* harmony export */   et: () => (/* binding */ isProviderReference),
+/* harmony export */   ft: () => (/* binding */ EMBEDDING_MODEL_MAX_INPUT_BYTES_PER_CALL),
+/* harmony export */   g: () => (/* binding */ SPEECH_STREAM_TEXT_DELTA_FRAME_TYPE),
+/* harmony export */   gt: () => (/* binding */ readResponseWithSizeLimit),
+/* harmony export */   h: () => (/* binding */ SPEECH_STREAM_START_FRAME_TYPE),
+/* harmony export */   ht: () => (/* binding */ DEFAULT_MAX_DOWNLOAD_SIZE),
+/* harmony export */   i: () => (/* binding */ executeTool),
+/* harmony export */   "in": () => (/* binding */ delay),
+/* harmony export */   j: () => (/* binding */ createProviderExecutedToolFactory),
+/* harmony export */   k: () => (/* binding */ resolve),
+/* harmony export */   kt: () => (/* binding */ withUserAgentSuffix),
+/* harmony export */   l: () => (/* binding */ TRANSCRIPTION_STREAM_START_FRAME_TYPE),
+/* harmony export */   lt: () => (/* binding */ filterNullable),
+/* harmony export */   m: () => (/* binding */ StreamingToolCallTracker),
+/* harmony export */   mt: () => (/* binding */ downloadBlob),
+/* harmony export */   n: () => (/* binding */ getToolCaller),
+/* harmony export */   nn: () => (/* binding */ toWebSocketUrl),
+/* harmony export */   nt: () => (/* binding */ isBuffer),
+/* harmony export */   o: () => (/* binding */ withoutTrailingSlash),
+/* harmony export */   on: () => (/* binding */ combineHeaders),
+/* harmony export */   pt: () => (/* binding */ EMBEDDING_MODEL_PROVIDER_OPTIONS_TRANSFORMER),
+/* harmony export */   q: () => (/* binding */ mapReasoningToProviderEffort),
+/* harmony export */   qt: () => (/* binding */ convertBase64ToUint8Array),
+/* harmony export */   r: () => (/* binding */ toolCaller),
+/* harmony export */   rn: () => (/* binding */ waitForWebSocketBufferDrain),
+/* harmony export */   s: () => (/* binding */ validateBaseURL),
+/* harmony export */   sn: () => (/* binding */ asArray),
+/* harmony export */   st: () => (/* binding */ createIdGenerator),
+/* harmony export */   t: () => (/* binding */ stringifyWithBigIntAndCycles),
+/* harmony export */   tt: () => (/* binding */ isNonNullable),
+/* harmony export */   w: () => (/* binding */ serializeModelOptions),
+/* harmony export */   wt: () => (/* binding */ cancelResponseBody),
+/* harmony export */   xt: () => (/* binding */ isSameOrigin),
+/* harmony export */   y: () => (/* binding */ parseSpeechStreamPart),
+/* harmony export */   z: () => (/* binding */ postJsonToApi),
+/* harmony export */   zt: () => (/* binding */ createToolNameMapping)
+/* harmony export */ });
+/* unused harmony exports Bt, C, Gt, I, It, J, L, S, St, T, Z, b, bt, en, f, it, jt, p, rt, tn, u, ut, v, vt, x, yt */
+/* unused harmony import specifier */ var InvalidArgumentError;
+/* unused harmony import specifier */ var LoadSettingError;
+/* harmony import */ var _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(67571);
 
 //#region src/as-array.ts
 /**
@@ -349,10 +1725,9 @@ function asArray(value) {
 //#endregion
 //#region src/combine-headers.ts
 function combineHeaders(...headers) {
-	return headers.reduce((combinedHeaders, currentHeaders) => ({
-		...combinedHeaders,
-		...currentHeaders
-	}), {});
+	const combinedHeaders = {};
+	for (const currentHeaders of headers) if (currentHeaders != null) Object.assign(combinedHeaders, currentHeaders);
+	return combinedHeaders;
 }
 //#endregion
 //#region src/remove-undefined-entries.ts
@@ -415,17 +1790,27 @@ function toWebSocketUrl(url) {
 	else if (wsUrl.protocol === "https:") wsUrl.protocol = "wss:";
 	return wsUrl;
 }
-const textDecoder$1 = new TextDecoder();
+const textDecoder = new TextDecoder();
 /**
 * Reads WebSocket message data as text, handling string, binary,
 * and Blob payloads.
 */
 async function readWebSocketMessageText(data) {
 	if (typeof data === "string") return data;
-	if (data instanceof ArrayBuffer) return textDecoder$1.decode(data);
-	if (ArrayBuffer.isView(data)) return textDecoder$1.decode(data);
+	if (data instanceof ArrayBuffer) return textDecoder.decode(data);
+	if (ArrayBuffer.isView(data)) return textDecoder.decode(data);
 	if (typeof Blob !== "undefined" && data instanceof Blob) return data.text();
 	return String(data);
+}
+/**
+* Reads binary WebSocket message data as bytes, handling `ArrayBuffer`,
+* typed-array (including Node.js `Buffer`), and Blob payloads.
+*/
+async function readWebSocketMessageBytes(data) {
+	if (data instanceof ArrayBuffer) return new Uint8Array(data);
+	if (ArrayBuffer.isView(data)) return new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+	if (typeof Blob !== "undefined" && data instanceof Blob) return new Uint8Array(await data.arrayBuffer());
+	throw new TypeError("Unsupported binary WebSocket message data.");
 }
 const WEBSOCKET_OPEN_STATE = 1;
 /**
@@ -449,7 +1834,7 @@ async function waitForWebSocketBufferDrain(socket, { highWaterMark = 1048576, po
 * abort wiring, and message decoding. Callers own the URL, the auth channel
 * (subprotocols vs headers), and the wire protocol.
 */
-function connectToWebSocket({ url, protocols, headers, webSocket, abortSignal, onOpen, onMessageText, onProcessingError, onSocketError, onClose, onAbort }) {
+function connectToWebSocket({ url, protocols, headers, webSocket, abortSignal, onOpen, onMessageText, onMessageBinary, onProcessingError, onSocketError, onClose, onAbort }) {
 	let socket;
 	let abortListener;
 	const close = (code) => {
@@ -481,6 +1866,7 @@ function connectToWebSocket({ url, protocols, headers, webSocket, abortSignal, o
 		abortListener = () => onAbort(abortSignal.reason ?? /* @__PURE__ */ new Error("Aborted"));
 		abortSignal.addEventListener("abort", abortListener, { once: true });
 	}
+	if (onMessageBinary != null) socket.binaryType = "arraybuffer";
 	const openedSocket = socket;
 	socket.onopen = () => {
 		try {
@@ -491,7 +1877,8 @@ function connectToWebSocket({ url, protocols, headers, webSocket, abortSignal, o
 	};
 	let tail = Promise.resolve();
 	socket.onmessage = (event) => {
-		tail = tail.then(() => readWebSocketMessageText(event.data)).then((text) => onMessageText(text)).catch(onProcessingError);
+		const data = event.data;
+		tail = (onMessageBinary != null && typeof data !== "string" ? tail.then(() => readWebSocketMessageBytes(data)).then((bytes) => onMessageBinary(bytes)) : tail.then(() => readWebSocketMessageText(data)).then((text) => onMessageText(text))).catch(onProcessingError);
 	};
 	socket.onerror = () => {
 		tail = tail.then(() => onSocketError?.()).catch(onProcessingError);
@@ -598,7 +1985,7 @@ function convertToBase64(value) {
 */
 function convertInlineFileDataToUint8Array(data) {
 	if (data.type === "stream") {
-		const error = new dist/* UnsupportedFunctionalityError */.b8({ functionality: "streaming file upload" });
+		const error = new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: "streaming file upload" });
 		data.stream.cancel(error).catch(() => {});
 		throw error;
 	}
@@ -954,7 +2341,7 @@ function handleFetchError({ error, url, requestBodyValues }) {
 	if (isAbortError(error)) return error;
 	if (error instanceof TypeError && FETCH_FAILED_ERROR_MESSAGES.includes(error.message.toLowerCase())) {
 		const cause = error.cause;
-		if (cause != null) return new dist/* APICallError */.hL({
+		if (cause != null) return new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 			message: `Cannot connect to API: ${cause.message}`,
 			cause,
 			url,
@@ -964,7 +2351,7 @@ function handleFetchError({ error, url, requestBodyValues }) {
 	}
 	const networkError = findNetworkError(error);
 	if (networkError != null) {
-		if (dist/* APICallError */.hL.isInstance(error)) return new dist/* APICallError */.hL({
+		if (_ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL.isInstance(error)) return new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 			message: error.message,
 			cause: error.cause,
 			url: error.url,
@@ -975,7 +2362,7 @@ function handleFetchError({ error, url, requestBodyValues }) {
 			data: error.data,
 			isRetryable: true
 		});
-		return new dist/* APICallError */.hL({
+		return new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 			message: `Cannot connect to API: ${error instanceof Error ? error.message : networkError.message}`,
 			cause: error,
 			url,
@@ -987,7 +2374,7 @@ function handleFetchError({ error, url, requestBodyValues }) {
 }
 //#endregion
 //#region src/version.ts
-const VERSION = "5.0.83";
+const VERSION = "5.0.96";
 //#endregion
 //#region src/normalize-headers.ts
 /**
@@ -1052,8 +2439,8 @@ const deleteFromApi = async ({ url, headers = {}, failedResponseHandler, success
 					requestBodyValues: {}
 				});
 			} catch (error) {
-				if (isAbortError(error) || dist/* APICallError */.hL.isInstance(error)) throw error;
-				throw new dist/* APICallError */.hL({
+				if (isAbortError(error) || _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL.isInstance(error)) throw error;
+				throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 					message: "Failed to process error response",
 					cause: error,
 					statusCode: response.status,
@@ -1072,9 +2459,9 @@ const deleteFromApi = async ({ url, headers = {}, failedResponseHandler, success
 			});
 		} catch (error) {
 			if (error instanceof Error) {
-				if (isAbortError(error) || dist/* APICallError */.hL.isInstance(error)) throw error;
+				if (isAbortError(error) || _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL.isInstance(error)) throw error;
 			}
-			throw new dist/* APICallError */.hL({
+			throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 				message: "Failed to process successful response",
 				cause: error,
 				statusCode: response.status,
@@ -1488,7 +2875,7 @@ async function cancelResponseBody(response) {
 const name$1 = "AI_DownloadError";
 const marker$1 = `vercel.ai.error.${name$1}`;
 const symbol$1 = Symbol.for(marker$1);
-var DownloadError = class extends dist/* AISDKError */.bD {
+var DownloadError = class extends _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD {
 	constructor({ url, statusCode, statusText, cause, message = cause == null ? `Failed to download ${url}: ${statusCode} ${statusText}` : `Failed to download ${url}: ${cause}` }) {
 		super({
 			name: name$1,
@@ -1501,7 +2888,7 @@ var DownloadError = class extends dist/* AISDKError */.bD {
 		this.statusText = statusText;
 	}
 	static isInstance(error) {
-		return dist/* AISDKError */.bD.hasMarker(error, marker$1);
+		return _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD.hasMarker(error, marker$1);
 	}
 };
 //#endregion
@@ -2094,17 +3481,21 @@ const createIdGenerator = ({ prefix, size = 16, alphabet = "0123456789ABCDEFGHIJ
 		return chars.join("");
 	};
 	if (prefix == null) return generator;
-	if (alphabet.includes(separator)) throw new dist/* InvalidArgumentError */.Di({
+	if (alphabet.includes(separator)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 		argument: "separator",
 		message: `The separator "${separator}" must not be part of the alphabet "${alphabet}".`
 	});
 	return () => `${prefix}${separator}${generator()}`;
 };
+let defaultIdGenerator;
 /**
 * Generates a 16-character random string to use for IDs.
 * Not cryptographically secure.
 */
-const generateId = createIdGenerator();
+const generateId = () => {
+	defaultIdGenerator ??= createIdGenerator();
+	return defaultIdGenerator();
+};
 //#endregion
 //#region src/get-from-api.ts
 const getOriginalFetch$2 = () => globalThis.fetch;
@@ -2133,8 +3524,8 @@ const getFromApi = async ({ url, headers = {}, successfulResponseHandler, failed
 					requestBodyValues: {}
 				});
 			} catch (error) {
-				if (isAbortError(error) || dist/* APICallError */.hL.isInstance(error)) throw error;
-				throw new dist/* APICallError */.hL({
+				if (isAbortError(error) || _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL.isInstance(error)) throw error;
+				throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 					message: "Failed to process error response",
 					cause: error,
 					statusCode: response.status,
@@ -2153,9 +3544,9 @@ const getFromApi = async ({ url, headers = {}, successfulResponseHandler, failed
 			});
 		} catch (error) {
 			if (error instanceof Error) {
-				if (isAbortError(error) || dist/* APICallError */.hL.isInstance(error)) throw error;
+				if (isAbortError(error) || _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL.isInstance(error)) throw error;
 			}
-			throw new dist/* APICallError */.hL({
+			throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 				message: "Failed to process successful response",
 				cause: error,
 				statusCode: response.status,
@@ -2172,6 +3563,38 @@ const getFromApi = async ({ url, headers = {}, successfulResponseHandler, failed
 		});
 	}
 };
+//#endregion
+//#region src/get-model-capabilities.ts
+/** Projects a provider's catalog into public metadata without request defaults. */
+function getModelCapabilities({ provider, modelId, catalog, providerOptions, endpoints: names }) {
+	const entry = Object.prototype.hasOwnProperty.call(catalog, modelId) ? catalog[modelId] : Object.prototype.hasOwnProperty.call(catalog, "*") ? catalog["*"] : void 0;
+	if (entry == null) return void 0;
+	const definitions = providerOptions ?? {};
+	const endpointNames = names ?? {};
+	const endpoints = {};
+	const capabilitiesByOperation = entry.capabilities;
+	const operations = /* @__PURE__ */ new Set([...Object.keys(entry.capabilities), ...Object.keys(entry.providerOptions ?? {})]);
+	for (const operation of operations) {
+		const capabilities = capabilitiesByOperation[operation] ?? {};
+		const section = operation;
+		const options = definitions[section];
+		const metadata = {
+			operation,
+			capabilities,
+			...options == null ? {} : { providerOptions: Object.fromEntries(Object.entries(options).map(([name, definition]) => [name, {
+				...definition,
+				support: entry.providerOptions?.[section]?.[name] ?? "unknown"
+			}])) }
+		};
+		const mapped = endpointNames[section] ?? operation;
+		for (const endpoint of typeof mapped === "string" ? [mapped] : mapped) endpoints[endpoint] = metadata;
+	}
+	return {
+		provider,
+		modelId,
+		endpoints
+	};
+}
 //#endregion
 //#region src/inject-json-instruction.ts
 const DEFAULT_SCHEMA_PREFIX = "JSON schema:";
@@ -2300,11 +3723,11 @@ function isValidHostnamePart(value) {
 //#region src/load-api-key.ts
 function loadApiKey({ apiKey, environmentVariableName, apiKeyParameterName = "apiKey", description }) {
 	if (typeof apiKey === "string") return apiKey;
-	if (apiKey != null) throw new dist/* LoadAPIKeyError */.Kq({ message: `${description} API key must be a string.` });
-	if (typeof process === "undefined") throw new dist/* LoadAPIKeyError */.Kq({ message: `${description} API key is missing. Pass it using the '${apiKeyParameterName}' parameter. Environment variables are not supported in this environment.` });
+	if (apiKey != null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .LoadAPIKeyError */ .Kq({ message: `${description} API key must be a string.` });
+	if (typeof process === "undefined") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .LoadAPIKeyError */ .Kq({ message: `${description} API key is missing. Pass it using the '${apiKeyParameterName}' parameter. Environment variables are not supported in this environment.` });
 	apiKey = process.env[environmentVariableName];
-	if (apiKey == null) throw new dist/* LoadAPIKeyError */.Kq({ message: `${description} API key is missing. Pass it using the '${apiKeyParameterName}' parameter or the ${environmentVariableName} environment variable.` });
-	if (typeof apiKey !== "string") throw new dist/* LoadAPIKeyError */.Kq({ message: `${description} API key must be a string. The value of the ${environmentVariableName} environment variable is not a string.` });
+	if (apiKey == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .LoadAPIKeyError */ .Kq({ message: `${description} API key is missing. Pass it using the '${apiKeyParameterName}' parameter or the ${environmentVariableName} environment variable.` });
+	if (typeof apiKey !== "string") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .LoadAPIKeyError */ .Kq({ message: `${description} API key must be a string. The value of the ${environmentVariableName} environment variable is not a string.` });
 	return apiKey;
 }
 //#endregion
@@ -2514,1258 +3937,6 @@ function secureJsonParse(text) {
 	}
 }
 //#endregion
-//#region src/add-additional-properties-to-json-schema.ts
-/**
-* Recursively adds additionalProperties: false to object schemas that do not
-* define a schema for their additional properties. This is necessary because
-* some providers (e.g. OpenAI) do not support additionalProperties: true.
-*/
-function addAdditionalPropertiesToJsonSchema(jsonSchema) {
-	if (jsonSchema.type === "object" || Array.isArray(jsonSchema.type) && jsonSchema.type.includes("object")) {
-		const { additionalProperties } = jsonSchema;
-		jsonSchema.additionalProperties = additionalProperties != null && typeof additionalProperties !== "boolean" ? visit(additionalProperties) : false;
-		const { properties } = jsonSchema;
-		if (properties != null) for (const key of Object.keys(properties)) properties[key] = visit(properties[key]);
-	}
-	if (jsonSchema.items != null) jsonSchema.items = Array.isArray(jsonSchema.items) ? jsonSchema.items.map(visit) : visit(jsonSchema.items);
-	if (jsonSchema.anyOf != null) jsonSchema.anyOf = jsonSchema.anyOf.map(visit);
-	if (jsonSchema.allOf != null) jsonSchema.allOf = jsonSchema.allOf.map(visit);
-	if (jsonSchema.oneOf != null) jsonSchema.oneOf = jsonSchema.oneOf.map(visit);
-	const { definitions } = jsonSchema;
-	if (definitions != null) for (const key of Object.keys(definitions)) definitions[key] = visit(definitions[key]);
-	return jsonSchema;
-}
-function visit(def) {
-	if (typeof def === "boolean") return def;
-	return addAdditionalPropertiesToJsonSchema(def);
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/options.ts
-const ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
-const defaultOptions = {
-	name: void 0,
-	$refStrategy: "root",
-	basePath: ["#"],
-	effectStrategy: "input",
-	pipeStrategy: "all",
-	dateStrategy: "format:date-time",
-	mapStrategy: "entries",
-	removeAdditionalStrategy: "passthrough",
-	allowedAdditionalProperties: true,
-	rejectedAdditionalProperties: false,
-	definitionPath: "definitions",
-	strictUnions: false,
-	definitions: {},
-	errorMessages: false,
-	patternStrategy: "escape",
-	applyRegexFlags: false,
-	emailStrategy: "format:email",
-	base64Strategy: "contentEncoding:base64",
-	nameStrategy: "ref"
-};
-const getDefaultOptions = (options) => typeof options === "string" ? {
-	...defaultOptions,
-	name: options
-} : {
-	...defaultOptions,
-	...options
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/any.ts
-function parseAnyDef() {
-	return {};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/array.ts
-function parseArrayDef(def, refs) {
-	const res = { type: "array" };
-	if (def.type?._def && def.type?._def?.typeName !== "ZodAny") res.items = parseDef(def.type._def, {
-		...refs,
-		currentPath: [...refs.currentPath, "items"]
-	});
-	if (def.minLength) res.minItems = def.minLength.value;
-	if (def.maxLength) res.maxItems = def.maxLength.value;
-	if (def.exactLength) {
-		res.minItems = def.exactLength.value;
-		res.maxItems = def.exactLength.value;
-	}
-	return res;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/bigint.ts
-function parseBigintDef(def) {
-	const res = {
-		type: "integer",
-		format: "int64"
-	};
-	if (!def.checks) return res;
-	for (const check of def.checks) switch (check.kind) {
-		case "min":
-			if (check.inclusive) res.minimum = check.value;
-			else res.exclusiveMinimum = check.value;
-			break;
-		case "max":
-			if (check.inclusive) res.maximum = check.value;
-			else res.exclusiveMaximum = check.value;
-			break;
-		case "multipleOf": res.multipleOf = check.value;
-	}
-	return res;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/boolean.ts
-function parseBooleanDef() {
-	return { type: "boolean" };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/branded.ts
-function parseBrandedDef(_def, refs) {
-	return parseDef(_def.type._def, refs);
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/catch.ts
-const parseCatchDef = (def, refs) => {
-	return parseDef(def.innerType._def, refs);
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/date.ts
-function parseDateDef(def, refs, overrideDateStrategy) {
-	const strategy = overrideDateStrategy ?? refs.dateStrategy;
-	if (Array.isArray(strategy)) return { anyOf: strategy.map((item) => parseDateDef(def, refs, item)) };
-	switch (strategy) {
-		case "string":
-		case "format:date-time": return {
-			type: "string",
-			format: "date-time"
-		};
-		case "format:date": return {
-			type: "string",
-			format: "date"
-		};
-		case "integer": return integerDateParser(def);
-	}
-}
-const integerDateParser = (def) => {
-	const res = {
-		type: "integer",
-		format: "unix-time"
-	};
-	for (const check of def.checks) switch (check.kind) {
-		case "min":
-			res.minimum = check.value;
-			break;
-		case "max": res.maximum = check.value;
-	}
-	return res;
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/default.ts
-function parseDefaultDef(_def, refs) {
-	return {
-		...parseDef(_def.innerType._def, refs),
-		default: _def.defaultValue()
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/effects.ts
-function parseEffectsDef(_def, refs) {
-	return refs.effectStrategy === "input" ? parseDef(_def.schema._def, refs) : parseAnyDef();
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/enum.ts
-function parseEnumDef(def) {
-	return {
-		type: "string",
-		enum: Array.from(def.values)
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/intersection.ts
-const isJsonSchema7AllOfType = (type) => {
-	if ("type" in type && type.type === "string") return false;
-	return "allOf" in type;
-};
-function parseIntersectionDef(def, refs) {
-	const allOf = [parseDef(def.left._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"allOf",
-			"0"
-		]
-	}), parseDef(def.right._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"allOf",
-			"1"
-		]
-	})].filter((x) => !!x);
-	const mergedAllOf = [];
-	allOf.forEach((schema) => {
-		if (isJsonSchema7AllOfType(schema)) mergedAllOf.push(...schema.allOf);
-		else {
-			let nestedSchema = schema;
-			if ("additionalProperties" in schema && schema.additionalProperties === false) {
-				const { additionalProperties: _additionalProperties, ...rest } = schema;
-				nestedSchema = rest;
-			}
-			mergedAllOf.push(nestedSchema);
-		}
-	});
-	return mergedAllOf.length ? { allOf: mergedAllOf } : void 0;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/literal.ts
-function parseLiteralDef(def) {
-	const parsedType = typeof def.value;
-	if (parsedType !== "bigint" && parsedType !== "number" && parsedType !== "boolean" && parsedType !== "string") return { type: Array.isArray(def.value) ? "array" : "object" };
-	return {
-		type: parsedType === "bigint" ? "integer" : parsedType,
-		const: def.value
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/string.ts
-let emojiRegex = void 0;
-/**
-* Generated from the regular expressions found here as of 2024-05-22:
-* https://github.com/colinhacks/zod/blob/master/src/types.ts.
-*
-* Expressions with /i flag have been changed accordingly.
-*/
-const zodPatterns = {
-	/**
-	* `c` was changed to `[cC]` to replicate /i flag
-	*/
-	cuid: /^[cC][^\s-]{8,}$/,
-	cuid2: /^[0-9a-z]+$/,
-	ulid: /^[0-9A-HJKMNP-TV-Z]{26}$/,
-	/**
-	* `a-z` was added to replicate /i flag
-	*/
-	email: /^(?!\.)(?!.*\.\.)([a-zA-Z0-9_'+\-.]*)[a-zA-Z0-9_+-]@([a-zA-Z0-9][a-zA-Z0-9-]*\.)+[a-zA-Z]{2,}$/,
-	/**
-	* Constructed a valid Unicode RegExp
-	*
-	* Lazily instantiate since this type of regex isn't supported
-	* in all envs (e.g. React Native).
-	*
-	* See:
-	* https://github.com/colinhacks/zod/issues/2433
-	* Fix in Zod:
-	* https://github.com/colinhacks/zod/commit/9340fd51e48576a75adc919bff65dbc4a5d4c99b
-	*/
-	emoji: () => {
-		if (emojiRegex === void 0) emojiRegex = RegExp("^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$", "u");
-		return emojiRegex;
-	},
-	/**
-	* Unused
-	*/
-	uuid: /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/,
-	/**
-	* Unused
-	*/
-	ipv4: /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/,
-	ipv4Cidr: /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/,
-	/**
-	* Unused
-	*/
-	ipv6: /^(([a-f0-9]{1,4}:){7}|::([a-f0-9]{1,4}:){0,6}|([a-f0-9]{1,4}:){1}:([a-f0-9]{1,4}:){0,5}|([a-f0-9]{1,4}:){2}:([a-f0-9]{1,4}:){0,4}|([a-f0-9]{1,4}:){3}:([a-f0-9]{1,4}:){0,3}|([a-f0-9]{1,4}:){4}:([a-f0-9]{1,4}:){0,2}|([a-f0-9]{1,4}:){5}:([a-f0-9]{1,4}:){0,1})([a-f0-9]{1,4}|(((25[0-5])|(2[0-4][0-9])|(1[0-9]{2})|([0-9]{1,2}))\.){3}((25[0-5])|(2[0-4][0-9])|(1[0-9]{2})|([0-9]{1,2})))$/,
-	ipv6Cidr: /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/,
-	base64: /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/,
-	base64url: /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/,
-	nanoid: /^[a-zA-Z0-9_-]{21}$/,
-	jwt: /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/
-};
-function parseStringDef(def, refs) {
-	const res = { type: "string" };
-	if (def.checks) for (const check of def.checks) switch (check.kind) {
-		case "min":
-			res.minLength = typeof res.minLength === "number" ? Math.max(res.minLength, check.value) : check.value;
-			break;
-		case "max":
-			res.maxLength = typeof res.maxLength === "number" ? Math.min(res.maxLength, check.value) : check.value;
-			break;
-		case "email":
-			switch (refs.emailStrategy) {
-				case "format:email":
-					addFormat(res, "email", check.message, refs);
-					break;
-				case "format:idn-email":
-					addFormat(res, "idn-email", check.message, refs);
-					break;
-				case "pattern:zod": addPattern(res, zodPatterns.email, check.message, refs);
-			}
-			break;
-		case "url":
-			addFormat(res, "uri", check.message, refs);
-			break;
-		case "uuid":
-			addFormat(res, "uuid", check.message, refs);
-			break;
-		case "regex":
-			addPattern(res, check.regex, check.message, refs);
-			break;
-		case "cuid":
-			addPattern(res, zodPatterns.cuid, check.message, refs);
-			break;
-		case "cuid2":
-			addPattern(res, zodPatterns.cuid2, check.message, refs);
-			break;
-		case "startsWith":
-			addPattern(res, RegExp(`^${escapeLiteralCheckValue(check.value, refs)}`), check.message, refs);
-			break;
-		case "endsWith":
-			addPattern(res, RegExp(`${escapeLiteralCheckValue(check.value, refs)}$`), check.message, refs);
-			break;
-		case "datetime":
-			addFormat(res, "date-time", check.message, refs);
-			break;
-		case "date":
-			addFormat(res, "date", check.message, refs);
-			break;
-		case "time":
-			addFormat(res, "time", check.message, refs);
-			break;
-		case "duration":
-			addFormat(res, "duration", check.message, refs);
-			break;
-		case "length":
-			res.minLength = typeof res.minLength === "number" ? Math.max(res.minLength, check.value) : check.value;
-			res.maxLength = typeof res.maxLength === "number" ? Math.min(res.maxLength, check.value) : check.value;
-			break;
-		case "includes":
-			addPattern(res, RegExp(escapeLiteralCheckValue(check.value, refs)), check.message, refs);
-			break;
-		case "ip":
-			if (check.version !== "v6") addFormat(res, "ipv4", check.message, refs);
-			if (check.version !== "v4") addFormat(res, "ipv6", check.message, refs);
-			break;
-		case "base64url":
-			addPattern(res, zodPatterns.base64url, check.message, refs);
-			break;
-		case "jwt":
-			addPattern(res, zodPatterns.jwt, check.message, refs);
-			break;
-		case "cidr":
-			if (check.version !== "v6") addPattern(res, zodPatterns.ipv4Cidr, check.message, refs);
-			if (check.version !== "v4") addPattern(res, zodPatterns.ipv6Cidr, check.message, refs);
-			break;
-		case "emoji":
-			addPattern(res, zodPatterns.emoji(), check.message, refs);
-			break;
-		case "ulid":
-			addPattern(res, zodPatterns.ulid, check.message, refs);
-			break;
-		case "base64":
-			switch (refs.base64Strategy) {
-				case "format:binary":
-					addFormat(res, "binary", check.message, refs);
-					break;
-				case "contentEncoding:base64":
-					res.contentEncoding = "base64";
-					break;
-				case "pattern:zod": addPattern(res, zodPatterns.base64, check.message, refs);
-			}
-			break;
-		case "nanoid": addPattern(res, zodPatterns.nanoid, check.message, refs);
-	}
-	return res;
-}
-function escapeLiteralCheckValue(literal, refs) {
-	return refs.patternStrategy === "escape" ? escapeNonAlphaNumeric(literal) : literal;
-}
-const ALPHA_NUMERIC = /* @__PURE__ */ new Set("ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvxyz0123456789");
-function escapeNonAlphaNumeric(source) {
-	let result = "";
-	for (let i = 0; i < source.length; i++) {
-		if (!ALPHA_NUMERIC.has(source[i])) result += "\\";
-		result += source[i];
-	}
-	return result;
-}
-function addFormat(schema, value, message, refs) {
-	if (schema.format || schema.anyOf?.some((x) => x.format)) {
-		if (!schema.anyOf) schema.anyOf = [];
-		if (schema.format) {
-			schema.anyOf.push({ format: schema.format });
-			delete schema.format;
-		}
-		schema.anyOf.push({
-			format: value,
-			...message && refs.errorMessages && { errorMessage: { format: message } }
-		});
-	} else schema.format = value;
-}
-function addPattern(schema, regex, message, refs) {
-	if (schema.pattern || schema.allOf?.some((x) => x.pattern)) {
-		if (!schema.allOf) schema.allOf = [];
-		if (schema.pattern) {
-			schema.allOf.push({ pattern: schema.pattern });
-			delete schema.pattern;
-		}
-		schema.allOf.push({
-			pattern: stringifyRegExpWithFlags(regex, refs),
-			...message && refs.errorMessages && { errorMessage: { pattern: message } }
-		});
-	} else schema.pattern = stringifyRegExpWithFlags(regex, refs);
-}
-function stringifyRegExpWithFlags(regex, refs) {
-	if (!refs.applyRegexFlags || !regex.flags) return regex.source;
-	const flags = {
-		i: regex.flags.includes("i"),
-		m: regex.flags.includes("m"),
-		s: regex.flags.includes("s")
-	};
-	const source = flags.i ? regex.source.toLowerCase() : regex.source;
-	let pattern = "";
-	let isEscaped = false;
-	let inCharGroup = false;
-	let inCharRange = false;
-	for (let i = 0; i < source.length; i++) {
-		if (isEscaped) {
-			pattern += source[i];
-			isEscaped = false;
-			continue;
-		}
-		if (flags.i) {
-			if (inCharGroup) {
-				if (source[i].match(/[a-z]/)) {
-					if (inCharRange) {
-						pattern += source[i];
-						pattern += `${source[i - 2]}-${source[i]}`.toUpperCase();
-						inCharRange = false;
-					} else if (source[i + 1] === "-" && source[i + 2]?.match(/[a-z]/)) {
-						pattern += source[i];
-						inCharRange = true;
-					} else pattern += `${source[i]}${source[i].toUpperCase()}`;
-					continue;
-				}
-			} else if (source[i].match(/[a-z]/)) {
-				pattern += `[${source[i]}${source[i].toUpperCase()}]`;
-				continue;
-			}
-		}
-		if (flags.m) {
-			if (source[i] === "^") {
-				pattern += `(^|(?<=[\r\n]))`;
-				continue;
-			} else if (source[i] === "$") {
-				pattern += `($|(?=[\r\n]))`;
-				continue;
-			}
-		}
-		if (flags.s && source[i] === ".") {
-			pattern += inCharGroup ? `${source[i]}\r\n` : `[${source[i]}\r\n]`;
-			continue;
-		}
-		pattern += source[i];
-		if (source[i] === "\\") isEscaped = true;
-		else if (inCharGroup && source[i] === "]") inCharGroup = false;
-		else if (!inCharGroup && source[i] === "[") inCharGroup = true;
-	}
-	try {
-		new RegExp(pattern);
-	} catch {
-		console.warn(`Could not convert regex pattern at ${refs.currentPath.join("/")} to a flag-independent form! Falling back to the flag-ignorant source`);
-		return regex.source;
-	}
-	return pattern;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/record.ts
-function parseRecordDef(def, refs) {
-	const schema = {
-		type: "object",
-		additionalProperties: parseDef(def.valueType._def, {
-			...refs,
-			currentPath: [...refs.currentPath, "additionalProperties"]
-		}) ?? refs.allowedAdditionalProperties
-	};
-	if (def.keyType?._def.typeName === "ZodString" && def.keyType._def.checks?.length) {
-		const { type: _type, ...keyType } = parseStringDef(def.keyType._def, refs);
-		return {
-			...schema,
-			propertyNames: keyType
-		};
-	} else if (def.keyType?._def.typeName === "ZodEnum") return {
-		...schema,
-		propertyNames: { enum: def.keyType._def.values }
-	};
-	else if (def.keyType?._def.typeName === "ZodBranded" && def.keyType._def.type._def.typeName === "ZodString" && def.keyType._def.type._def.checks?.length) {
-		const { type: _type, ...keyType } = parseBrandedDef(def.keyType._def, refs);
-		return {
-			...schema,
-			propertyNames: keyType
-		};
-	}
-	return schema;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/map.ts
-function parseMapDef(def, refs) {
-	if (refs.mapStrategy === "record") return parseRecordDef(def, refs);
-	return {
-		type: "array",
-		maxItems: 125,
-		items: {
-			type: "array",
-			items: [parseDef(def.keyType._def, {
-				...refs,
-				currentPath: [
-					...refs.currentPath,
-					"items",
-					"items",
-					"0"
-				]
-			}) || parseAnyDef(), parseDef(def.valueType._def, {
-				...refs,
-				currentPath: [
-					...refs.currentPath,
-					"items",
-					"items",
-					"1"
-				]
-			}) || parseAnyDef()],
-			minItems: 2,
-			maxItems: 2
-		}
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/native-enum.ts
-function parseNativeEnumDef(def) {
-	const object = def.values;
-	const actualValues = Object.keys(def.values).filter((key) => {
-		return typeof object[object[key]] !== "number";
-	}).map((key) => object[key]);
-	const parsedTypes = Array.from(new Set(actualValues.map((values) => typeof values)));
-	return {
-		type: parsedTypes.length === 1 ? parsedTypes[0] === "string" ? "string" : "number" : ["string", "number"],
-		enum: actualValues
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/never.ts
-function parseNeverDef() {
-	return { not: parseAnyDef() };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/null.ts
-function parseNullDef() {
-	return { type: "null" };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/union.ts
-const primitiveMappings = {
-	ZodString: "string",
-	ZodNumber: "number",
-	ZodBigInt: "integer",
-	ZodBoolean: "boolean",
-	ZodNull: "null"
-};
-function parseUnionDef(def, refs) {
-	const options = def.options instanceof Map ? Array.from(def.options.values()) : def.options;
-	if (options.every((x) => x._def.typeName in primitiveMappings && (!x._def.checks || !x._def.checks.length))) {
-		const types = options.reduce((types, x) => {
-			const type = primitiveMappings[x._def.typeName];
-			return type && !types.includes(type) ? [...types, type] : types;
-		}, []);
-		return { type: types.length > 1 ? types : types[0] };
-	} else if (options.every((x) => x._def.typeName === "ZodLiteral" && !x.description)) {
-		const types = options.reduce((acc, x) => {
-			const type = typeof x._def.value;
-			switch (type) {
-				case "string":
-				case "number":
-				case "boolean": return [...acc, type];
-				case "bigint": return [...acc, "integer"];
-				case "object": if (x._def.value === null) return [...acc, "null"];
-				default: return acc;
-			}
-		}, []);
-		if (types.length === options.length) {
-			const uniqueTypes = types.filter((x, i, a) => a.indexOf(x) === i);
-			return {
-				type: uniqueTypes.length > 1 ? uniqueTypes : uniqueTypes[0],
-				enum: options.reduce((acc, x) => {
-					return acc.includes(x._def.value) ? acc : [...acc, x._def.value];
-				}, [])
-			};
-		}
-	} else if (options.every((x) => x._def.typeName === "ZodEnum")) return {
-		type: "string",
-		enum: options.reduce((acc, x) => [...acc, ...x._def.values.filter((x) => !acc.includes(x))], [])
-	};
-	return asAnyOf(def, refs);
-}
-const asAnyOf = (def, refs) => {
-	const anyOf = (def.options instanceof Map ? Array.from(def.options.values()) : def.options).map((x, i) => parseDef(x._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"anyOf",
-			`${i}`
-		]
-	})).filter((x) => !!x && (!refs.strictUnions || typeof x === "object" && Object.keys(x).length > 0));
-	return anyOf.length ? { anyOf } : void 0;
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/nullable.ts
-function parseNullableDef(def, refs) {
-	if ([
-		"ZodString",
-		"ZodNumber",
-		"ZodBigInt",
-		"ZodBoolean",
-		"ZodNull"
-	].includes(def.innerType._def.typeName) && (!def.innerType._def.checks || !def.innerType._def.checks.length)) return { type: [primitiveMappings[def.innerType._def.typeName], "null"] };
-	const base = parseDef(def.innerType._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"anyOf",
-			"0"
-		]
-	});
-	return base && { anyOf: [base, { type: "null" }] };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/number.ts
-function parseNumberDef(def) {
-	const res = { type: "number" };
-	if (!def.checks) return res;
-	for (const check of def.checks) switch (check.kind) {
-		case "int":
-			res.type = "integer";
-			break;
-		case "min":
-			if (check.inclusive) res.minimum = check.value;
-			else res.exclusiveMinimum = check.value;
-			break;
-		case "max":
-			if (check.inclusive) res.maximum = check.value;
-			else res.exclusiveMaximum = check.value;
-			break;
-		case "multipleOf": res.multipleOf = check.value;
-	}
-	return res;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/object.ts
-function parseObjectDef(def, refs) {
-	const result = {
-		type: "object",
-		properties: {}
-	};
-	const required = [];
-	const shape = def.shape();
-	for (const propName in shape) {
-		let propDef = shape[propName];
-		if (propDef === void 0 || propDef._def === void 0) continue;
-		const propOptional = safeIsOptional(propDef);
-		const parsedDef = parseDef(propDef._def, {
-			...refs,
-			currentPath: [
-				...refs.currentPath,
-				"properties",
-				propName
-			],
-			propertyPath: [
-				...refs.currentPath,
-				"properties",
-				propName
-			]
-		});
-		if (parsedDef === void 0) continue;
-		result.properties[propName] = parsedDef;
-		if (!propOptional) required.push(propName);
-	}
-	if (required.length) result.required = required;
-	const additionalProperties = decideAdditionalProperties(def, refs);
-	if (additionalProperties !== void 0) result.additionalProperties = additionalProperties;
-	return result;
-}
-function decideAdditionalProperties(def, refs) {
-	if (def.catchall._def.typeName !== "ZodNever") return parseDef(def.catchall._def, {
-		...refs,
-		currentPath: [...refs.currentPath, "additionalProperties"]
-	});
-	switch (def.unknownKeys) {
-		case "passthrough": return refs.allowedAdditionalProperties;
-		case "strict": return refs.rejectedAdditionalProperties;
-		case "strip": return refs.removeAdditionalStrategy === "strict" ? refs.allowedAdditionalProperties : refs.rejectedAdditionalProperties;
-	}
-}
-function safeIsOptional(schema) {
-	try {
-		return schema.isOptional();
-	} catch {
-		return true;
-	}
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/optional.ts
-const parseOptionalDef = (def, refs) => {
-	if (refs.currentPath.toString() === refs.propertyPath?.toString()) return parseDef(def.innerType._def, refs);
-	const innerSchema = parseDef(def.innerType._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"anyOf",
-			"1"
-		]
-	});
-	return innerSchema ? { anyOf: [{ not: parseAnyDef() }, innerSchema] } : parseAnyDef();
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/pipeline.ts
-const parsePipelineDef = (def, refs) => {
-	if (refs.pipeStrategy === "input") return parseDef(def.in._def, refs);
-	else if (refs.pipeStrategy === "output") return parseDef(def.out._def, refs);
-	const inputSchema = parseDef(def.in._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"allOf",
-			"0"
-		]
-	});
-	return { allOf: [inputSchema, parseDef(def.out._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"allOf",
-			inputSchema ? "1" : "0"
-		]
-	})].filter((schema) => schema !== void 0) };
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/promise.ts
-function parsePromiseDef(def, refs) {
-	return parseDef(def.type._def, refs);
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/set.ts
-function parseSetDef(def, refs) {
-	const schema = {
-		type: "array",
-		uniqueItems: true,
-		items: parseDef(def.valueType._def, {
-			...refs,
-			currentPath: [...refs.currentPath, "items"]
-		})
-	};
-	if (def.minSize) schema.minItems = def.minSize.value;
-	if (def.maxSize) schema.maxItems = def.maxSize.value;
-	return schema;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/tuple.ts
-function parseTupleDef(def, refs) {
-	if (def.rest) return {
-		type: "array",
-		minItems: def.items.length,
-		items: def.items.map((x, i) => parseDef(x._def, {
-			...refs,
-			currentPath: [
-				...refs.currentPath,
-				"items",
-				`${i}`
-			]
-		})).reduce((acc, x) => x === void 0 ? acc : [...acc, x], []),
-		additionalItems: parseDef(def.rest._def, {
-			...refs,
-			currentPath: [...refs.currentPath, "additionalItems"]
-		})
-	};
-	else return {
-		type: "array",
-		minItems: def.items.length,
-		maxItems: def.items.length,
-		items: def.items.map((x, i) => parseDef(x._def, {
-			...refs,
-			currentPath: [
-				...refs.currentPath,
-				"items",
-				`${i}`
-			]
-		})).reduce((acc, x) => x === void 0 ? acc : [...acc, x], [])
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/undefined.ts
-function parseUndefinedDef() {
-	return { not: parseAnyDef() };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/unknown.ts
-function parseUnknownDef() {
-	return parseAnyDef();
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/readonly.ts
-const parseReadonlyDef = (def, refs) => {
-	return parseDef(def.innerType._def, refs);
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/select-parser.ts
-const selectParser = (def, typeName, refs) => {
-	switch (typeName) {
-		case "ZodString": return parseStringDef(def, refs);
-		case "ZodNumber": return parseNumberDef(def);
-		case "ZodObject": return parseObjectDef(def, refs);
-		case "ZodBigInt": return parseBigintDef(def);
-		case "ZodBoolean": return parseBooleanDef();
-		case "ZodDate": return parseDateDef(def, refs);
-		case "ZodUndefined": return parseUndefinedDef();
-		case "ZodNull": return parseNullDef();
-		case "ZodArray": return parseArrayDef(def, refs);
-		case "ZodUnion":
-		case "ZodDiscriminatedUnion": return parseUnionDef(def, refs);
-		case "ZodIntersection": return parseIntersectionDef(def, refs);
-		case "ZodTuple": return parseTupleDef(def, refs);
-		case "ZodRecord": return parseRecordDef(def, refs);
-		case "ZodLiteral": return parseLiteralDef(def);
-		case "ZodEnum": return parseEnumDef(def);
-		case "ZodNativeEnum": return parseNativeEnumDef(def);
-		case "ZodNullable": return parseNullableDef(def, refs);
-		case "ZodOptional": return parseOptionalDef(def, refs);
-		case "ZodMap": return parseMapDef(def, refs);
-		case "ZodSet": return parseSetDef(def, refs);
-		case "ZodLazy": return () => def.getter()._def;
-		case "ZodPromise": return parsePromiseDef(def, refs);
-		case "ZodNaN":
-		case "ZodNever": return parseNeverDef();
-		case "ZodEffects": return parseEffectsDef(def, refs);
-		case "ZodAny": return parseAnyDef();
-		case "ZodUnknown": return parseUnknownDef();
-		case "ZodDefault": return parseDefaultDef(def, refs);
-		case "ZodBranded": return parseBrandedDef(def, refs);
-		case "ZodReadonly": return parseReadonlyDef(def, refs);
-		case "ZodCatch": return parseCatchDef(def, refs);
-		case "ZodPipeline": return parsePipelineDef(def, refs);
-		case "ZodFunction":
-		case "ZodVoid":
-		case "ZodSymbol": return;
-		default:
- /* c8 ignore next */
-		return ((_) => void 0)(typeName);
-	}
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/get-relative-path.ts
-const getRelativePath = (pathA, pathB) => {
-	let i = 0;
-	for (; i < pathA.length && i < pathB.length; i++) if (pathA[i] !== pathB[i]) break;
-	return [(pathA.length - i).toString(), ...pathB.slice(i)].join("/");
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parse-def.ts
-function parseDef(def, refs, forceResolution = false) {
-	const seenItem = refs.seen.get(def);
-	if (refs.override) {
-		const overrideResult = refs.override?.(def, refs, seenItem, forceResolution);
-		if (overrideResult !== ignoreOverride) return overrideResult;
-	}
-	if (seenItem && !forceResolution) {
-		const seenSchema = get$ref(seenItem, refs);
-		if (seenSchema !== void 0) return seenSchema;
-	}
-	const newItem = {
-		def,
-		path: refs.currentPath,
-		jsonSchema: void 0
-	};
-	refs.seen.set(def, newItem);
-	const jsonSchemaOrGetter = selectParser(def, def.typeName, refs);
-	const jsonSchema = typeof jsonSchemaOrGetter === "function" ? parseDef(jsonSchemaOrGetter(), refs) : jsonSchemaOrGetter;
-	if (jsonSchema) addMeta(def, refs, jsonSchema);
-	if (refs.postProcess) {
-		const postProcessResult = refs.postProcess(jsonSchema, def, refs);
-		newItem.jsonSchema = jsonSchema;
-		return postProcessResult;
-	}
-	newItem.jsonSchema = jsonSchema;
-	return jsonSchema;
-}
-const get$ref = (item, refs) => {
-	switch (refs.$refStrategy) {
-		case "root": return { $ref: item.path.join("/") };
-		case "relative": return { $ref: getRelativePath(refs.currentPath, item.path) };
-		case "none":
-		case "seen":
-			if (item.path.length < refs.currentPath.length && item.path.every((value, index) => refs.currentPath[index] === value)) {
-				console.warn(`Recursive reference detected at ${refs.currentPath.join("/")}! Defaulting to any`);
-				return parseAnyDef();
-			}
-			return refs.$refStrategy === "seen" ? parseAnyDef() : void 0;
-	}
-};
-const addMeta = (def, refs, jsonSchema) => {
-	if (def.description) jsonSchema.description = def.description;
-	return jsonSchema;
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/refs.ts
-const getRefs = (options) => {
-	const _options = getDefaultOptions(options);
-	const currentPath = _options.name !== void 0 ? [
-		..._options.basePath,
-		_options.definitionPath,
-		_options.name
-	] : _options.basePath;
-	return {
-		..._options,
-		currentPath,
-		propertyPath: void 0,
-		seen: new Map(Object.entries(_options.definitions).map(([name, def]) => [def._def, {
-			def: def._def,
-			path: [
-				..._options.basePath,
-				_options.definitionPath,
-				name
-			],
-			jsonSchema: void 0
-		}]))
-	};
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/zod3-to-json-schema.ts
-const zod3ToJsonSchema = (schema, options) => {
-	const refs = getRefs(options);
-	let definitions = typeof options === "object" && options.definitions ? Object.entries(options.definitions).reduce((acc, [name, schema]) => ({
-		...acc,
-		[name]: parseDef(schema._def, {
-			...refs,
-			currentPath: [
-				...refs.basePath,
-				refs.definitionPath,
-				name
-			]
-		}, true) ?? parseAnyDef()
-	}), {}) : void 0;
-	const name = typeof options === "string" ? options : options?.nameStrategy === "title" ? void 0 : options?.name;
-	const main = parseDef(schema._def, name === void 0 ? refs : {
-		...refs,
-		currentPath: [
-			...refs.basePath,
-			refs.definitionPath,
-			name
-		]
-	}, false) ?? parseAnyDef();
-	const title = typeof options === "object" && options.name !== void 0 && options.nameStrategy === "title" ? options.name : void 0;
-	if (title !== void 0) main.title = title;
-	const combined = name === void 0 ? definitions ? {
-		...main,
-		[refs.definitionPath]: definitions
-	} : main : {
-		$ref: [
-			...refs.$refStrategy === "relative" ? [] : refs.basePath,
-			refs.definitionPath,
-			name
-		].join("/"),
-		[refs.definitionPath]: {
-			...definitions,
-			[name]: main
-		}
-	};
-	combined.$schema = "http://json-schema.org/draft-07/schema#";
-	return combined;
-};
-//#endregion
-//#region src/schema.ts
-/**
-* Used to mark schemas so we can support both Zod and custom schemas.
-*/
-const schemaSymbol = Symbol.for("vercel.ai.schema");
-/**
-* Creates a schema with deferred creation.
-* This is important to reduce the startup time of the library
-* and to avoid initializing unused validators.
-*
-* @param createValidator A function that creates a schema.
-* @returns A function that returns a schema.
-*/
-function lazySchema(createSchema) {
-	let schema;
-	return () => {
-		if (schema == null) schema = createSchema();
-		return schema;
-	};
-}
-/**
-* Create a schema using a JSON Schema.
-*
-* @param jsonSchema The JSON Schema for the schema.
-* @param options.validate Optional. A validation function for the schema.
-*/
-function jsonSchema(jsonSchema, { validate } = {}) {
-	return {
-		[schemaSymbol]: true,
-		_type: void 0,
-		get jsonSchema() {
-			if (typeof jsonSchema === "function") jsonSchema = jsonSchema();
-			return jsonSchema;
-		},
-		validate
-	};
-}
-function isSchema(value) {
-	return typeof value === "object" && value !== null && schemaSymbol in value && value[schemaSymbol] === true && "jsonSchema" in value && "validate" in value;
-}
-function asSchema(schema) {
-	return schema == null ? jsonSchema({
-		type: "object",
-		properties: {},
-		additionalProperties: false
-	}) : isSchema(schema) ? schema : "~standard" in schema ? schema["~standard"].vendor === "zod" ? zodSchema(schema) : standardSchema(schema) : schema();
-}
-function standardSchema(standardSchema) {
-	return jsonSchema(() => {
-		if (!hasStandardJsonSchema(standardSchema)) throw new Error(`Standard schema vendor '${standardSchema["~standard"].vendor}' does not support JSON Schema conversion.`);
-		return addAdditionalPropertiesToJsonSchema(standardSchema["~standard"].jsonSchema.input({ target: "draft-07" }));
-	}, { validate: async (value) => {
-		const result = await standardSchema["~standard"].validate(value);
-		return result.issues === void 0 && "value" in result ? {
-			success: true,
-			value: result.value
-		} : {
-			success: false,
-			error: new dist/* TypeValidationError */.iM({
-				value,
-				cause: result.issues
-			})
-		};
-	} });
-}
-function hasStandardJsonSchema(schema) {
-	return schema["~standard"].jsonSchema != null;
-}
-function zod3Schema(zodSchema, options) {
-	const useReferences = options?.useReferences ?? false;
-	return jsonSchema(() => zod3ToJsonSchema(zodSchema, { $refStrategy: useReferences ? "root" : "none" }), { validate: async (value) => {
-		const result = await zodSchema.safeParseAsync(value);
-		return result.success ? {
-			success: true,
-			value: result.data
-		} : {
-			success: false,
-			error: result.error
-		};
-	} });
-}
-function zod4Schema(zodSchema, options) {
-	if (!(0,core/* config */.$W)().localeError) (0,core/* config */.$W)((0,en/* default */.A)());
-	const useReferences = options?.useReferences ?? false;
-	return jsonSchema(() => addAdditionalPropertiesToJsonSchema((0,json_schema_processors/* toJSONSchema */.bl)(zodSchema, {
-		target: "draft-7",
-		io: "input",
-		reused: useReferences ? "ref" : "inline"
-	})), { validate: async (value) => {
-		const result = await (0,parse/* safeParseAsync */.bp)(zodSchema, value);
-		return result.success ? {
-			success: true,
-			value: result.data
-		} : {
-			success: false,
-			error: result.error
-		};
-	} });
-}
-function isZod4Schema(zodSchema) {
-	return "_zod" in zodSchema;
-}
-function zodSchema(zodSchema, options) {
-	if (isZod4Schema(zodSchema)) return zod4Schema(zodSchema, options);
-	else return zod3Schema(zodSchema, options);
-}
-//#endregion
-//#region src/validate-types.ts
-/**
-* Validates the types of an unknown object using a schema and
-* return a strongly-typed object.
-*
-* @template T - The type of the object to validate.
-* @param {string} options.value - The object to validate.
-* @param {Validator<T>} options.schema - The schema to use for validating the JSON.
-* @param {TypeValidationContext} options.context - Optional context about what is being validated.
-* @returns {Promise<T>} - The typed object.
-*/
-async function validateTypes({ value, schema, context }) {
-	const result = await safeValidateTypes({
-		value,
-		schema,
-		context
-	});
-	if (!result.success) throw dist/* TypeValidationError */.iM.wrap({
-		value,
-		cause: result.error,
-		context
-	});
-	return result.value;
-}
-/**
-* Safely validates the types of an unknown object using a schema and
-* return a strongly-typed object.
-*
-* @template T - The type of the object to validate.
-* @param {string} options.value - The JSON object to validate.
-* @param {Validator<T>} options.schema - The schema to use for validating the JSON.
-* @param {TypeValidationContext} options.context - Optional context about what is being validated.
-* @returns An object with either a `success` flag and the parsed and typed data, or a `success` flag and an error object.
-*/
-async function safeValidateTypes({ value, schema, context }) {
-	const actualSchema = asSchema(schema);
-	try {
-		if (actualSchema.validate == null) return {
-			success: true,
-			value,
-			rawValue: value
-		};
-		const result = await actualSchema.validate(value);
-		if (result.success) return {
-			success: true,
-			value: result.value,
-			rawValue: value
-		};
-		return {
-			success: false,
-			error: dist/* TypeValidationError */.iM.wrap({
-				value,
-				cause: result.error,
-				context
-			}),
-			rawValue: value
-		};
-	} catch (error) {
-		return {
-			success: false,
-			error: dist/* TypeValidationError */.iM.wrap({
-				value,
-				cause: error,
-				context
-			}),
-			rawValue: value
-		};
-	}
-}
-//#endregion
-//#region src/parse-json.ts
-async function parseJSON({ text, schema }) {
-	try {
-		const value = secureJsonParse(text);
-		if (schema == null) return value;
-		return await validateTypes({
-			value,
-			schema
-		});
-	} catch (error) {
-		if (dist/* JSONParseError */.u6.isInstance(error) || dist/* TypeValidationError */.iM.isInstance(error)) throw error;
-		throw new dist/* JSONParseError */.u6({
-			text,
-			cause: error
-		});
-	}
-}
-async function safeParseJSON({ text, schema }) {
-	try {
-		const value = secureJsonParse(text);
-		if (schema == null) return {
-			success: true,
-			value,
-			rawValue: value
-		};
-		return await safeValidateTypes({
-			value,
-			schema
-		});
-	} catch (error) {
-		return {
-			success: false,
-			error: dist/* JSONParseError */.u6.isInstance(error) ? error : new dist/* JSONParseError */.u6({
-				text,
-				cause: error
-			}),
-			rawValue: void 0
-		};
-	}
-}
-function isParsableJson(input) {
-	try {
-		secureJsonParse(input);
-		return true;
-	} catch {
-		return false;
-	}
-}
-//#endregion
-//#region src/parse-json-event-stream.ts
-/**
-* Parses a JSON event stream into a stream of parsed JSON objects.
-*/
-function parseJsonEventStream({ stream, schema }) {
-	return stream.pipeThrough(new TextDecoderStream()).pipeThrough(new EventSourceParserStream()).pipeThrough(new TransformStream({ async transform({ data }, controller) {
-		if (data === "[DONE]") return;
-		controller.enqueue(await safeParseJSON({
-			text: data,
-			schema
-		}));
-	} }));
-}
-//#endregion
-//#region src/parse-provider-options.ts
-async function parseProviderOptions({ provider, providerOptions, schema }) {
-	if (providerOptions?.[provider] == null) return;
-	const parsedProviderOptions = await safeValidateTypes({
-		value: providerOptions[provider],
-		schema
-	});
-	if (!parsedProviderOptions.success) throw new dist/* InvalidArgumentError */.Di({
-		argument: "providerOptions",
-		message: `invalid ${provider} provider options`,
-		cause: parsedProviderOptions.error
-	});
-	return parsedProviderOptions.value;
-}
-//#endregion
-//#region src/resolve-provider-options.ts
-/**
-* Parses provider options that a model accepts under more than one
-* `providerOptions` namespace, e.g. a canonical key plus a provider-specific
-* or legacy alias.
-*
-* Each present namespace is validated against `schema` exactly like
-* `parseProviderOptions` does, so an invalid namespace throws.
-*
-* @returns the resolved options (`undefined` when no namespace is present)
-* and the namespaces that contributed to them, in resolution order.
-*/
-async function resolveProviderOptions({ providerOptions, namespaces, resolution, schema }) {
-	const parsed = [];
-	const matched = [];
-	for (const namespace of new Set(namespaces)) {
-		const options = await parseProviderOptions({
-			provider: namespace,
-			providerOptions,
-			schema
-		});
-		if (options == null) continue;
-		if (resolution === "first") return {
-			options,
-			namespaces: [namespace]
-		};
-		parsed.push(options);
-		matched.push(namespace);
-	}
-	return {
-		options: parsed.length === 0 ? void 0 : Object.assign({}, ...parsed),
-		namespaces: matched
-	};
-}
-//#endregion
 //#region src/post-multipart-stream-to-api.ts
 const getOriginalFetch$1 = () => globalThis.fetch;
 function escapeMultipartHeaderValue(value) {
@@ -3857,8 +4028,8 @@ const postMultipartStreamToApi = async ({ url, headers = {}, parts, failedRespon
 					requestBodyValues
 				});
 			} catch (error) {
-				if (isAbortError(error) || dist/* APICallError */.hL.isInstance(error)) throw error;
-				throw new dist/* APICallError */.hL({
+				if (isAbortError(error) || _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL.isInstance(error)) throw error;
+				throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 					message: "Failed to process error response",
 					cause: error,
 					statusCode: response.status,
@@ -3877,9 +4048,9 @@ const postMultipartStreamToApi = async ({ url, headers = {}, parts, failedRespon
 			});
 		} catch (error) {
 			if (error instanceof Error) {
-				if (isAbortError(error) || dist/* APICallError */.hL.isInstance(error)) throw error;
+				if (isAbortError(error) || _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL.isInstance(error)) throw error;
 			}
-			throw new dist/* APICallError */.hL({
+			throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 				message: "Failed to process successful response",
 				cause: error,
 				statusCode: response.status,
@@ -3945,8 +4116,8 @@ const postToApi = async ({ url, headers = {}, body, successfulResponseHandler, f
 					requestBodyValues: body.values
 				});
 			} catch (error) {
-				if (isAbortError(error) || dist/* APICallError */.hL.isInstance(error)) throw error;
-				throw new dist/* APICallError */.hL({
+				if (isAbortError(error) || _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL.isInstance(error)) throw error;
+				throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 					message: "Failed to process error response",
 					cause: error,
 					statusCode: response.status,
@@ -3965,9 +4136,9 @@ const postToApi = async ({ url, headers = {}, body, successfulResponseHandler, f
 			});
 		} catch (error) {
 			if (error instanceof Error) {
-				if (isAbortError(error) || dist/* APICallError */.hL.isInstance(error)) throw error;
+				if (isAbortError(error) || _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL.isInstance(error)) throw error;
 			}
-			throw new dist/* APICallError */.hL({
+			throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 				message: "Failed to process successful response",
 				cause: error,
 				statusCode: response.status,
@@ -4118,9 +4289,9 @@ function resolveFullMediaType({ part }) {
 			topLevelType: getTopLevelMediaType(part.mediaType)
 		});
 		if (detected) return detected;
-		throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `file of media type "${part.mediaType}" must specify subtype since it could not be auto-detected` });
+		throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: `file of media type "${part.mediaType}" must specify subtype since it could not be auto-detected` });
 	}
-	throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `file of media type "${part.mediaType}" must specify subtype since it is not passed as inline bytes` });
+	throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: `file of media type "${part.mediaType}" must specify subtype since it is not passed as inline bytes` });
 }
 //#endregion
 //#region src/resolve-provider-reference.ts
@@ -4132,7 +4303,7 @@ function resolveFullMediaType({ part }) {
 function resolveProviderReference({ reference, provider }) {
 	const id = reference[provider];
 	if (id != null) return id;
-	throw new dist/* NoSuchProviderReferenceError */.vb({
+	throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .NoSuchProviderReferenceError */ .vb({
 		provider,
 		reference
 	});
@@ -4157,7 +4328,7 @@ async function retryWithExponentialBackoffInternal(f, { maxRetries, delayInMs, b
 	} catch (error) {
 		if (isAbortError(error)) throw error;
 		if (maxRetries === 0) throw error;
-		const errorMessage = (0,dist/* getErrorMessage */.u1)(error);
+		const errorMessage = (0,_ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .getErrorMessage */ .u1)(error);
 		const newErrors = [...errors, error];
 		const tryNumber = newErrors.length;
 		if (tryNumber > maxRetries) throw createRetryError({
@@ -4189,583 +4360,6 @@ async function retryWithExponentialBackoffInternal(f, { maxRetries, delayInMs, b
 	}
 }
 //#endregion
-//#region src/json-binary-field-scanner.ts
-/**
-* Streaming extraction of large base64 strings from a JSON response body.
-*
-* A JSON response that carries an image or a file is mostly one very long
-* base64 string. The regular pipeline (collect chunks, concatenate, decode to
-* text, `JSON.parse`, decode base64) holds about four copies of that string at
-* once. The scanner reads the body chunk by chunk instead: strings at the
-* configured paths are decoded to bytes while they stream in, and the text that
-* is handed to `JSON.parse` (the "skeleton") holds a short placeholder in their
-* place.
-*
-* - The skeleton is the original body except for the extracted strings, so
-*   `secureJsonParse` still sees every key (a base64 string cannot contain a
-*   quote, so it cannot hide one).
-* - A string is extracted only if it is canonical standard-alphabet base64
-*   (length divisible by 4, `=` only as the final padding, zero trailing bits,
-*   no escape sequences or whitespace). The bytes are then exactly what `atob`
-*   gives for it. Everything else stays a string. What was decoded before a
-*   string turned out not to qualify is encoded back, which gives the original
-*   characters.
-*/
-/** Strings that decode to fewer bytes stay strings. */
-const DEFAULT_BINARY_FIELD_MIN_BYTES = 65536;
-const QUOTE = 34;
-const BACKSLASH = 92;
-const EQUALS = 61;
-const COMMA = 44;
-const COLON = 58;
-const LEFT_BRACE = 123;
-const RIGHT_BRACE = 125;
-const LEFT_BRACKET = 91;
-const RIGHT_BRACKET = 93;
-const OUTSIDE = 0;
-const KEY = 1;
-const SKIP = 2;
-const BLOB = 3;
-/**
-* Compiles paths such as `images[*]` or `content[*].data.data`: plain object
-* keys (letters, digits, `_` and `-`) joined by `.`, and `[*]` for every
-* element of an array. Keys are compared with the raw bytes of the key in the
-* body, so a key written with an escape sequence never matches.
-*/
-function compileBinaryFieldPaths(paths) {
-	const root = /* @__PURE__ */ new Map();
-	for (const path of paths) {
-		if (!/^(?:[\w-]+|\[\*])(?:\.[\w-]+|\[\*])*$/.test(path)) throw new dist/* InvalidArgumentError */.Di({
-			argument: "experimental_binaryFields",
-			message: `Invalid binary field path "${path}"`
-		});
-		let node = root;
-		for (const segment of path.match(/\[\*]|[\w-]+/g)) {
-			const edges = segment === "[*]" ? [null] : new TextEncoder().encode(`${segment}"`);
-			for (const edge of edges) {
-				let next = node.get(edge);
-				if (next === void 0) node.set(edge, next = /* @__PURE__ */ new Map());
-				node = next;
-			}
-		}
-		node.set(true, node);
-	}
-	return root;
-}
-function join(parts, length) {
-	const bytes = new Uint8Array(length);
-	let at = 0;
-	for (const part of parts) {
-		bytes.set(part, at);
-		at += part.length;
-	}
-	return bytes;
-}
-function createJsonBinaryFieldScanner(paths, minBytes = DEFAULT_BINARY_FIELD_MIN_BYTES) {
-	const sextet = (/* @__PURE__ */ new Uint8Array(256)).fill(64);
-	for (let index = 0; index < 64; index++) sextet["ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".charCodeAt(index)] = index;
-	const encoder = new TextEncoder();
-	const pieces = [];
-	let piece = /* @__PURE__ */ new Uint8Array(65536);
-	let pieceLength = 0;
-	let size = 0;
-	const binaries = /* @__PURE__ */ new Map();
-	const frames = [];
-	let skipped = 0;
-	let mode = OUTSIDE;
-	let escaped = false;
-	let last = 0;
-	let key;
-	let segments = [];
-	let segment = /* @__PURE__ */ new Uint8Array(0);
-	let at = 0;
-	let total = 0;
-	let bits = 0;
-	let chars = 0;
-	let padding = 0;
-	const add = (bytes) => {
-		for (let offset = 0; offset < bytes.length;) {
-			const length = Math.min(piece.length - pieceLength, bytes.length - offset);
-			piece.set(bytes.subarray(offset, offset + length), pieceLength);
-			pieceLength += length;
-			offset += length;
-			size += length;
-			if (pieceLength === piece.length) {
-				pieces.push(piece);
-				piece = /* @__PURE__ */ new Uint8Array(65536);
-				pieceLength = 0;
-			}
-		}
-	};
-	const emit = (chunk, start, end) => add(chunk.subarray(start, end));
-	const reset = () => {
-		segments = [];
-		segment = /* @__PURE__ */ new Uint8Array(0);
-		at = 0;
-		total = 0;
-		bits = 0;
-		chars = 0;
-		padding = 0;
-	};
-	const grow = () => {
-		if (at > 0) segments.push(segment.subarray(0, at));
-		segment = new Uint8Array(Math.min(Math.max(total, 4096), 4 << 20));
-		at = 0;
-	};
-	const rest = () => bits << (4 - chars) * 6;
-	const restore = () => {
-		for (const part of [...segments, segment.subarray(0, at)]) add(encoder.encode(convertUint8ArrayToBase64(part)));
-		const group = rest();
-		add(encoder.encode(convertUint8ArrayToBase64(Uint8Array.of(group >> 16, group >> 8, group)).slice(0, chars) + "=".repeat(padding)));
-		reset();
-	};
-	const closeBlob = () => {
-		mode = OUTSIDE;
-		const tail = chars && chars - 1;
-		if (padding === (4 - chars) % 4 && !(bits & (1 << (4 - chars) * 2) - 1) && total + tail >= minBytes) {
-			const group = rest();
-			const bytes = join([...segments, segment.subarray(0, at)], total + tail);
-			for (let index = 0; index < tail; index++) bytes[total + index] = group >> 16 - 8 * index;
-			const placeholder = `[binary data: ${bytes.length} bytes; ref ${crypto.getRandomValues(/* @__PURE__ */ new Uint32Array(2)).join("-")}]`;
-			binaries.set(placeholder, bytes);
-			add(encoder.encode(placeholder));
-			reset();
-		} else restore();
-	};
-	const push = (chunk) => {
-		let from = 0;
-		const { length } = chunk;
-		for (let index = 0; index < length; index++) {
-			let byte = chunk[index];
-			if (mode === BLOB) {
-				if (padding === 0) {
-					let pending = bits;
-					let count = chars;
-					for (let value; index < length && (value = sextet[chunk[index]]) < 64; index++) {
-						pending = pending << 6 | value;
-						if (++count === 4) {
-							if (at + 3 > segment.length) grow();
-							segment[at++] = pending >> 16;
-							segment[at++] = pending >> 8;
-							segment[at++] = pending;
-							total += 3;
-							pending = 0;
-							count = 0;
-						}
-					}
-					bits = pending;
-					chars = count;
-				}
-				if (index >= length) break;
-				byte = chunk[index];
-				if (byte === QUOTE) {
-					closeBlob();
-					from = index;
-				} else if (byte === EQUALS && chars > 1 && padding < 4 - chars) padding++;
-				else {
-					restore();
-					mode = SKIP;
-					from = index--;
-				}
-			} else if (mode !== OUTSIDE) {
-				if (mode === KEY) key = key?.get(byte);
-				if (escaped) escaped = false;
-				else if (byte === BACKSLASH) escaped = true;
-				else if (byte === QUOTE) {
-					if (mode === KEY) frames.at(-1).next = key;
-					mode = OUTSIDE;
-				}
-			} else if (byte === QUOTE) {
-				const frame = frames.at(-1);
-				if (skipped > 0) mode = SKIP;
-				else if (frame?.keys && (last === LEFT_BRACE || last === COMMA)) {
-					mode = KEY;
-					key = frame.keys;
-				} else if ((frame ? frame.next : paths)?.get(true)) {
-					mode = BLOB;
-					emit(chunk, from, index + 1);
-				} else mode = SKIP;
-			} else if (byte === LEFT_BRACE || byte === LEFT_BRACKET) {
-				last = byte;
-				const frame = frames.at(-1);
-				const node = skipped > 0 ? void 0 : frame ? frame.next : paths;
-				const items = node?.get(null);
-				if (byte === LEFT_BRACE && node) frames.push({ keys: node });
-				else if (byte === LEFT_BRACKET && items) frames.push({
-					keys: null,
-					next: items
-				});
-				else skipped++;
-			} else if (byte === RIGHT_BRACE || byte === RIGHT_BRACKET) {
-				if (skipped > 0) skipped--;
-				else frames.pop();
-			} else if (byte === COMMA || byte === COLON) last = byte;
-		}
-		if (mode !== BLOB) emit(chunk, from, length);
-	};
-	const finish = () => {
-		if (mode === BLOB) restore();
-		return {
-			text: new TextDecoder().decode(join([...pieces, piece.subarray(0, pieceLength)], size)),
-			binaries
-		};
-	};
-	return {
-		push,
-		finish
-	};
-}
-/**
-* Replaces the placeholders in a parsed value with the bytes they stand for.
-* Objects and arrays are copied, the parsed value is not modified. A
-* placeholder holds a random number, so a string that equals one is ours.
-*/
-function replaceBinaryFieldPlaceholders(value, binaries) {
-	if (typeof value === "string") return binaries.get(value) ?? value;
-	if (Array.isArray(value)) return value.map((item) => replaceBinaryFieldPlaceholders(item, binaries));
-	if (value != null && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, replaceBinaryFieldPlaceholders(item, binaries)]));
-	return value;
-}
-/**
-* Makes `JSON.stringify` give the placeholder for each of the arrays, instead
-* of `{"0":…,"1":…}` with an entry for every byte: 24 MiB of bytes would
-* become a string of more than 300 MB. That is what a validator, or the code
-* that reports its issues, does with a value it puts into an error message.
-* The property is not enumerable, so the arrays look the same otherwise.
-* Returns the function that removes it again.
-*/
-function maskBinariesInJson(binaries) {
-	for (const [placeholder, bytes] of binaries) Object.defineProperty(bytes, "toJSON", {
-		value: () => placeholder,
-		configurable: true
-	});
-	return () => {
-		for (const bytes of binaries.values()) Reflect.deleteProperty(bytes, "toJSON");
-	};
-}
-/**
-* Wraps a schema so that it validates the extracted bytes in place of their
-* placeholders. The value parsed from the skeleton, and the value of the
-* validation error of the response, keep the placeholders: reporting an error
-* never prints the bytes.
-*
-* The errors of the schema itself may hold the bytes: a Standard Schema
-* validator wraps the value it was given into an error, and the issues it
-* reports may carry the offending input. So that their messages do not grow
-* with the image, the arrays stringify as their placeholders, and keep doing
-* so as long as an error can refer to them. When the validation succeeds the
-* arrays are plain again, for whoever receives them.
-*/
-function withBinaryFields(schema, binaries) {
-	if (binaries.size === 0) return schema;
-	const actualSchema = asSchema(schema);
-	return jsonSchema({}, { validate: async (value) => {
-		const replaced = replaceBinaryFieldPlaceholders(value, binaries);
-		const unmask = maskBinariesInJson(binaries);
-		const result = actualSchema.validate ? await actualSchema.validate(replaced) : {
-			success: true,
-			value: replaced
-		};
-		if (result.success) unmask();
-		return result;
-	} });
-}
-//#endregion
-//#region src/response-handler.ts
-const textDecoder = new TextDecoder();
-const DEFAULT_MAX_JSON_LINE_BYTES = 67108864;
-function wrapResponseBodyStream({ stream, url, requestBodyValues, statusCode, responseHeaders }) {
-	const reader = stream.getReader();
-	let readerReleased = false;
-	const releaseReader = () => {
-		if (!readerReleased) {
-			reader.releaseLock();
-			readerReleased = true;
-		}
-	};
-	return new ReadableStream({
-		async pull(controller) {
-			try {
-				const { done, value } = await reader.read();
-				if (done) {
-					releaseReader();
-					controller.close();
-				} else controller.enqueue(value);
-			} catch (error) {
-				releaseReader();
-				if (isAbortError(error)) {
-					controller.error(error);
-					return;
-				}
-				controller.error(handleFetchError({
-					error: new dist/* APICallError */.hL({
-						message: "Failed to process successful response",
-						cause: error,
-						statusCode,
-						url,
-						responseHeaders,
-						requestBodyValues
-					}),
-					url,
-					requestBodyValues
-				}));
-			}
-		},
-		async cancel(reason) {
-			try {
-				await reader.cancel(reason);
-			} finally {
-				releaseReader();
-			}
-		}
-	});
-}
-async function readResponseBodyAsText({ response, url }) {
-	return textDecoder.decode(await readResponseWithSizeLimit({
-		response,
-		url
-	}));
-}
-const createJsonErrorResponseHandler = ({ errorSchema, errorToMessage, isRetryable }) => async ({ response, url, requestBodyValues }) => {
-	const responseBody = await readResponseBodyAsText({
-		response,
-		url
-	});
-	const responseHeaders = extractResponseHeaders(response);
-	if (responseBody.trim() === "") return {
-		responseHeaders,
-		value: new dist/* APICallError */.hL({
-			message: response.statusText,
-			url,
-			requestBodyValues,
-			statusCode: response.status,
-			responseHeaders,
-			responseBody,
-			isRetryable: isRetryable?.(response)
-		})
-	};
-	try {
-		const parsedError = await parseJSON({
-			text: responseBody,
-			schema: errorSchema
-		});
-		return {
-			responseHeaders,
-			value: new dist/* APICallError */.hL({
-				message: errorToMessage(parsedError),
-				url,
-				requestBodyValues,
-				statusCode: response.status,
-				responseHeaders,
-				responseBody,
-				data: parsedError,
-				isRetryable: isRetryable?.(response, parsedError)
-			})
-		};
-	} catch {
-		return {
-			responseHeaders,
-			value: new dist/* APICallError */.hL({
-				message: response.statusText,
-				url,
-				requestBodyValues,
-				statusCode: response.status,
-				responseHeaders,
-				responseBody,
-				isRetryable: isRetryable?.(response)
-			})
-		};
-	}
-};
-const createEventSourceResponseHandler = (chunkSchema) => async ({ response, url, requestBodyValues }) => {
-	const responseHeaders = extractResponseHeaders(response);
-	if (response.body == null) throw new dist/* EmptyResponseBodyError */.Tt({});
-	return {
-		responseHeaders,
-		value: parseJsonEventStream({
-			stream: wrapResponseBodyStream({
-				stream: response.body,
-				url,
-				requestBodyValues,
-				statusCode: response.status,
-				responseHeaders
-			}),
-			schema: chunkSchema
-		})
-	};
-};
-const createJsonResponseHandler = (responseSchema, { experimental_binaryFields } = {}) => {
-	const binaryFieldPaths = experimental_binaryFields?.length ? compileBinaryFieldPaths(experimental_binaryFields) : void 0;
-	return async ({ response, url, requestBodyValues }) => {
-		let responseBody;
-		let schema = responseSchema;
-		if (binaryFieldPaths == null) responseBody = await readResponseBodyAsText({
-			response,
-			url
-		});
-		else {
-			const scanner = createJsonBinaryFieldScanner(binaryFieldPaths);
-			await readResponseWithSizeLimit({
-				response,
-				url,
-				onChunk: scanner.push
-			});
-			const scanned = scanner.finish();
-			responseBody = scanned.text;
-			schema = withBinaryFields(responseSchema, scanned.binaries);
-		}
-		const parsedResult = await safeParseJSON({
-			text: responseBody,
-			schema
-		});
-		const responseHeaders = extractResponseHeaders(response);
-		if (!parsedResult.success) throw new dist/* APICallError */.hL({
-			message: "Invalid JSON response",
-			cause: parsedResult.error,
-			statusCode: response.status,
-			responseHeaders,
-			responseBody,
-			url,
-			requestBodyValues
-		});
-		return {
-			responseHeaders,
-			value: parsedResult.value,
-			rawValue: parsedResult.rawValue
-		};
-	};
-};
-const createJsonLinesResponseHandler = (responseSchema, { maxLineBytes = DEFAULT_MAX_JSON_LINE_BYTES } = {}) => {
-	if (!Number.isSafeInteger(maxLineBytes) || maxLineBytes <= 0) throw new dist/* InvalidArgumentError */.Di({
-		argument: "maxLineBytes",
-		message: "maxLineBytes must be a positive safe integer."
-	});
-	return async ({ response, url }) => {
-		const responseHeaders = extractResponseHeaders(response);
-		if (response.body == null) throw new dist/* EmptyResponseBodyError */.Tt({});
-		return {
-			responseHeaders,
-			value: parseJsonLines({
-				stream: response.body,
-				schema: responseSchema,
-				url,
-				maxLineBytes
-			})
-		};
-	};
-};
-async function* parseJsonLines({ stream, schema, url, maxLineBytes }) {
-	const reader = stream.getReader();
-	const decoder = new TextDecoder();
-	let buffer = "";
-	let lineBytes = 0;
-	let finished = false;
-	try {
-		while (true) {
-			const { done, value } = await reader.read();
-			if (done) {
-				finished = true;
-				buffer += decoder.decode();
-				break;
-			}
-			let offset = 0;
-			while (offset < value.length) {
-				const lineEnd = value.indexOf(10, offset);
-				const segmentEnd = lineEnd === -1 ? value.length : lineEnd;
-				lineBytes += segmentEnd - offset;
-				if (lineBytes > maxLineBytes) throw new DownloadError({
-					message: `JSON Lines response exceeded maximum line size of ${maxLineBytes} bytes.`,
-					url
-				});
-				const decodeEnd = lineEnd === -1 ? segmentEnd : lineEnd + 1;
-				buffer += decoder.decode(value.subarray(offset, decodeEnd), { stream: true });
-				if (lineEnd === -1) break;
-				const line = buffer.slice(0, -1).replace(/\r$/, "");
-				buffer = "";
-				lineBytes = 0;
-				offset = decodeEnd;
-				if (line.trim().length > 0) yield await parseJSON({
-					text: line,
-					schema
-				});
-			}
-		}
-		const finalLine = buffer.replace(/\r$/, "");
-		if (finalLine.trim().length > 0) yield await parseJSON({
-			text: finalLine,
-			schema
-		});
-	} finally {
-		if (!finished) await reader.cancel().catch(() => {});
-		reader.releaseLock();
-	}
-}
-const createBinaryResponseHandler = () => async ({ response, url, requestBodyValues }) => {
-	const responseHeaders = extractResponseHeaders(response);
-	if (!response.body) throw new dist/* APICallError */.hL({
-		message: "Response body is empty",
-		url,
-		requestBodyValues,
-		statusCode: response.status,
-		responseHeaders,
-		responseBody: void 0
-	});
-	try {
-		const buffer = await response.arrayBuffer();
-		return {
-			responseHeaders,
-			value: new Uint8Array(buffer)
-		};
-	} catch (error) {
-		throw new dist/* APICallError */.hL({
-			message: "Failed to read response as array buffer",
-			url,
-			requestBodyValues,
-			statusCode: response.status,
-			responseHeaders,
-			responseBody: void 0,
-			cause: error
-		});
-	}
-};
-/**
-* Passes the response body through as a `ReadableStream<Uint8Array>` without
-* buffering it (unlike `createBinaryResponseHandler`). The consumer is
-* responsible for draining or cancelling the stream.
-*/
-const createBinaryStreamResponseHandler = () => async ({ response, url, requestBodyValues }) => {
-	const responseHeaders = extractResponseHeaders(response);
-	if (response.body == null) throw new dist/* EmptyResponseBodyError */.Tt({});
-	return {
-		responseHeaders,
-		value: wrapResponseBodyStream({
-			stream: response.body,
-			url,
-			requestBodyValues,
-			statusCode: response.status,
-			responseHeaders
-		})
-	};
-};
-const createStatusCodeErrorResponseHandler = () => async ({ response, url, requestBodyValues }) => {
-	const responseHeaders = extractResponseHeaders(response);
-	const responseBody = await readResponseBodyAsText({
-		response,
-		url
-	});
-	return {
-		responseHeaders,
-		value: new APICallError({
-			message: response.statusText,
-			url,
-			requestBodyValues,
-			statusCode: response.status,
-			responseHeaders,
-			responseBody
-		})
-	};
-};
-//#endregion
 //#region src/is-json-serializable.ts
 /**
 * Checks whether a value can cross a workflow serialization boundary.
@@ -4785,20 +4379,20 @@ function isJSONSerializable(value) {
 }
 //#endregion
 //#region src/serialization-error.ts
-const dist_name = "AI_SerializationError";
-const marker = `vercel.ai.error.${dist_name}`;
+const name = "AI_SerializationError";
+const marker = `vercel.ai.error.${name}`;
 const symbol = Symbol.for(marker);
-var SerializationError = class extends dist/* AISDKError */.bD {
+var SerializationError = class extends _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD {
 	constructor({ message = "Failed to serialize value.", cause } = {}) {
 		super({
-			name: dist_name,
+			name,
 			message,
 			cause
 		});
 		this[symbol] = true;
 	}
 	static isInstance(error) {
-		return dist/* AISDKError */.bD.hasMarker(error, marker);
+		return _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD.hasMarker(error, marker);
 	}
 };
 //#endregion
@@ -4839,6 +4433,404 @@ function resolveSync(value) {
 	if (typeof value === "function") next = value();
 	if (next instanceof Promise) throw new SerializationError({ message: "Cannot serialize asynchronous model options." });
 	return next;
+}
+//#endregion
+//#region src/serializable-value.ts
+const tagKey = "__ai_sdk_serializable_value__";
+function jsonEncodeSerializableValue(input) {
+	return encodeValue({
+		value: input.value,
+		ancestors: /* @__PURE__ */ new WeakSet()
+	});
+}
+function jsonDecodeSerializableValue(input) {
+	return decodeValue({
+		value: input.value,
+		ancestors: /* @__PURE__ */ new WeakSet()
+	});
+}
+function cloneSerializableValue(input) {
+	return cloneValue({
+		value: input.value,
+		clones: /* @__PURE__ */ new WeakMap()
+	});
+}
+function encodeValue(input) {
+	const { value, ancestors } = input;
+	if (value === null || typeof value === "string" || typeof value === "boolean") return value;
+	if (typeof value === "number") {
+		if (Number.isFinite(value) && !Object.is(value, -0)) return value;
+		return tag({
+			type: "number",
+			value: Number.isNaN(value) ? "NaN" : value === Infinity ? "Infinity" : value === -Infinity ? "-Infinity" : "-0"
+		});
+	}
+	if (value === void 0) return tag({ type: "undefined" });
+	if (typeof value === "bigint") return tag({
+		type: "bigint",
+		value: value.toString()
+	});
+	if (typeof value !== "object") throw new TypeError("Value cannot be represented as JSON.");
+	if (value instanceof Date) {
+		const time = value.getTime();
+		return tag({
+			type: "date",
+			value: Number.isNaN(time) ? null : time
+		});
+	}
+	if (value instanceof RegExp) return tag({
+		type: "regexp",
+		value: {
+			source: value.source,
+			flags: value.flags,
+			lastIndex: value.lastIndex
+		}
+	});
+	if (value instanceof URL) return tag({
+		type: "url",
+		value: value.href
+	});
+	if (value instanceof URLSearchParams) return tag({
+		type: "url-search-params",
+		value: value.toString()
+	});
+	if (isArrayBuffer(value)) return tag({
+		type: "array-buffer",
+		value: convertUint8ArrayToBase64(new Uint8Array(value))
+	});
+	if (ArrayBuffer.isView(value)) return tag({
+		type: "array-buffer-view",
+		value: {
+			name: getArrayBufferViewName({ value }),
+			data: convertUint8ArrayToBase64(new Uint8Array(value.buffer, value.byteOffset, value.byteLength))
+		}
+	});
+	return encodeContainer({
+		value,
+		ancestors,
+		encode: () => {
+			if (Array.isArray(value)) return Array.from({ length: value.length }, (_, index) => {
+				const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+				if (descriptor && !("value" in descriptor)) throw new TypeError("Accessor properties cannot be represented as JSON.");
+				return encodeValue({
+					value: descriptor?.value,
+					ancestors
+				});
+			});
+			if (value instanceof Map) return tag({
+				type: "map",
+				value: Array.from(value.entries(), ([key, entryValue]) => [encodeValue({
+					value: key,
+					ancestors
+				}), encodeValue({
+					value: entryValue,
+					ancestors
+				})])
+			});
+			if (value instanceof Set) return tag({
+				type: "set",
+				value: Array.from(value.values(), (entryValue) => encodeValue({
+					value: entryValue,
+					ancestors
+				}))
+			});
+			const prototype = Object.getPrototypeOf(value);
+			if (prototype !== Object.prototype && prototype !== null) throw new TypeError("Value cannot be represented as JSON.");
+			const entries = [];
+			for (const key of Reflect.ownKeys(value)) {
+				if (typeof key !== "string") throw new TypeError("Symbol-keyed properties cannot be represented as JSON.");
+				const descriptor = Object.getOwnPropertyDescriptor(value, key);
+				if (!descriptor || !("value" in descriptor)) throw new TypeError("Accessor properties cannot be represented as JSON.");
+				entries.push([key, encodeValue({
+					value: descriptor.value,
+					ancestors
+				})]);
+			}
+			if (prototype === null || entries.some(([key]) => key === tagKey)) return tag({
+				type: "object",
+				value: {
+					nullPrototype: prototype === null,
+					entries
+				}
+			});
+			const object = Object.create(null);
+			for (const [key, entryValue] of entries) object[key] = entryValue;
+			return object;
+		}
+	});
+}
+function decodeValue(input) {
+	const { value, ancestors } = input;
+	if (value === null || value === void 0 || typeof value === "string" || typeof value === "boolean") return value;
+	if (typeof value === "number") return value;
+	return decodeContainer({
+		value,
+		ancestors
+	});
+}
+function decodeContainer(input) {
+	const { value, ancestors } = input;
+	if (value === null || typeof value !== "object") return value;
+	return withAncestor({
+		value,
+		ancestors,
+		callback: () => {
+			if (Array.isArray(value)) return value.map((item) => decodeValue({
+				value: item,
+				ancestors
+			}));
+			if (Object.prototype.hasOwnProperty.call(value, tagKey)) return decodeTag({
+				value,
+				ancestors
+			});
+			const result = {};
+			for (const [key, item] of Object.entries(value)) Object.defineProperty(result, key, {
+				configurable: true,
+				enumerable: true,
+				value: decodeValue({
+					value: item,
+					ancestors
+				}),
+				writable: true
+			});
+			return result;
+		}
+	});
+}
+function decodeTag(input) {
+	const { value, ancestors } = input;
+	const type = value[tagKey];
+	const payload = value.value;
+	switch (type) {
+		case "undefined": return;
+		case "bigint":
+			if (typeof payload !== "string") break;
+			return BigInt(payload);
+		case "number":
+			if (payload === "NaN") return NaN;
+			if (payload === "Infinity") return Infinity;
+			if (payload === "-Infinity") return -Infinity;
+			if (payload === "-0") return -0;
+			break;
+		case "date":
+			if (payload === null) return /* @__PURE__ */ new Date(NaN);
+			if (typeof payload === "number") return new Date(payload);
+			break;
+		case "regexp":
+			if (isRecord(payload) && typeof payload.source === "string" && typeof payload.flags === "string" && typeof payload.lastIndex === "number") {
+				const regexp = new RegExp(payload.source, payload.flags);
+				regexp.lastIndex = payload.lastIndex;
+				return regexp;
+			}
+			break;
+		case "url":
+			if (typeof payload === "string") return new URL(payload);
+			break;
+		case "url-search-params":
+			if (typeof payload === "string") return new URLSearchParams(payload);
+			break;
+		case "array-buffer":
+			if (typeof payload === "string") {
+				const bytes = convertBase64ToUint8Array(payload);
+				return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+			}
+			break;
+		case "array-buffer-view":
+			if (isRecord(payload) && typeof payload.name === "string" && typeof payload.data === "string") return createArrayBufferView({
+				name: payload.name,
+				bytes: convertBase64ToUint8Array(payload.data)
+			});
+			break;
+		case "map":
+			if (Array.isArray(payload)) return new Map(payload.map((entry) => {
+				if (!Array.isArray(entry) || entry.length !== 2) throw new TypeError("Invalid serialized Map entry.");
+				return [decodeValue({
+					value: entry[0],
+					ancestors
+				}), decodeValue({
+					value: entry[1],
+					ancestors
+				})];
+			}));
+			break;
+		case "set":
+			if (Array.isArray(payload)) return new Set(payload.map((item) => decodeValue({
+				value: item,
+				ancestors
+			})));
+			break;
+		case "object": if (isRecord(payload) && typeof payload.nullPrototype === "boolean" && Array.isArray(payload.entries)) {
+			const result = Object.create(payload.nullPrototype ? null : Object.prototype);
+			for (const entry of payload.entries) {
+				if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[0] !== "string") throw new TypeError("Invalid serialized object entry.");
+				Object.defineProperty(result, entry[0], {
+					configurable: true,
+					enumerable: true,
+					value: decodeValue({
+						value: entry[1],
+						ancestors
+					}),
+					writable: true
+				});
+			}
+			return result;
+		}
+	}
+	throw new TypeError("Invalid serialized SerializableValue.");
+}
+function cloneValue(input) {
+	const { value, clones } = input;
+	if (value === null || typeof value !== "object") return value;
+	const existing = clones.get(value);
+	if (existing) return existing;
+	if (value instanceof Date) {
+		const clone = new Date(value);
+		clones.set(value, clone);
+		return clone;
+	}
+	if (value instanceof RegExp) {
+		const clone = new RegExp(value.source, value.flags);
+		clone.lastIndex = value.lastIndex;
+		clones.set(value, clone);
+		return clone;
+	}
+	if (value instanceof URL) {
+		const clone = new URL(value.href);
+		clones.set(value, clone);
+		return clone;
+	}
+	if (value instanceof URLSearchParams) {
+		const clone = new URLSearchParams(value);
+		clones.set(value, clone);
+		return clone;
+	}
+	if (isArrayBuffer(value)) {
+		const clone = value.slice(0);
+		clones.set(value, clone);
+		return clone;
+	}
+	if (ArrayBuffer.isView(value)) {
+		const bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength).slice();
+		const clone = createArrayBufferView({
+			name: getArrayBufferViewName({ value }),
+			bytes
+		});
+		clones.set(value, clone);
+		return clone;
+	}
+	if (Array.isArray(value)) {
+		const clone = new Array(value.length);
+		clones.set(value, clone);
+		for (let index = 0; index < value.length; index++) {
+			const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+			if (!descriptor) continue;
+			if (!("value" in descriptor)) throw new TypeError("Accessor properties cannot be cloned.");
+			Object.defineProperty(clone, String(index), {
+				...descriptor,
+				value: cloneValue({
+					value: descriptor.value,
+					clones
+				})
+			});
+		}
+		return clone;
+	}
+	if (value instanceof Map) {
+		const clone = /* @__PURE__ */ new Map();
+		clones.set(value, clone);
+		for (const [key, item] of value) clone.set(cloneValue({
+			value: key,
+			clones
+		}), cloneValue({
+			value: item,
+			clones
+		}));
+		return clone;
+	}
+	if (value instanceof Set) {
+		const clone = /* @__PURE__ */ new Set();
+		clones.set(value, clone);
+		for (const item of value) clone.add(cloneValue({
+			value: item,
+			clones
+		}));
+		return clone;
+	}
+	const prototype = Object.getPrototypeOf(value);
+	if (prototype !== Object.prototype && prototype !== null) throw new TypeError("Value cannot be cloned as a SerializableValue.");
+	const clone = Object.create(prototype);
+	clones.set(value, clone);
+	for (const key of Reflect.ownKeys(value)) {
+		if (typeof key !== "string") throw new TypeError("Symbol-keyed properties cannot be cloned.");
+		const descriptor = Object.getOwnPropertyDescriptor(value, key);
+		if (!descriptor || !("value" in descriptor)) throw new TypeError("Accessor properties cannot be cloned.");
+		Object.defineProperty(clone, key, {
+			...descriptor,
+			value: cloneValue({
+				value: descriptor.value,
+				clones
+			})
+		});
+	}
+	return clone;
+}
+function encodeContainer(input) {
+	return withAncestor({
+		value: input.value,
+		ancestors: input.ancestors,
+		callback: input.encode
+	});
+}
+function withAncestor(input) {
+	if (input.ancestors.has(input.value)) throw new TypeError("Circular values cannot be represented as JSON.");
+	input.ancestors.add(input.value);
+	try {
+		return input.callback();
+	} finally {
+		input.ancestors.delete(input.value);
+	}
+}
+function tag(input) {
+	const result = Object.create(null);
+	result[tagKey] = input.type;
+	if (input.value !== void 0) result.value = input.value;
+	return result;
+}
+function getArrayBufferViewName(input) {
+	if (isUint8Array(input.value)) return "Uint8Array";
+	const name = Object.getPrototypeOf(input.value)?.constructor?.name;
+	if (typeof name === "string" && [
+		"DataView",
+		"Int8Array",
+		"Uint8ClampedArray",
+		"Int16Array",
+		"Uint16Array",
+		"Int32Array",
+		"Uint32Array",
+		"Float32Array",
+		"Float64Array",
+		"BigInt64Array",
+		"BigUint64Array"
+	].includes(name)) return name;
+	throw new TypeError("Unsupported ArrayBufferView type.");
+}
+function createArrayBufferView(input) {
+	const buffer = input.bytes.buffer.slice(input.bytes.byteOffset, input.bytes.byteOffset + input.bytes.byteLength);
+	switch (input.name) {
+		case "DataView": return new DataView(buffer);
+		case "Int8Array": return new Int8Array(buffer);
+		case "Uint8Array": return new Uint8Array(buffer);
+		case "Uint8ClampedArray": return new Uint8ClampedArray(buffer);
+		case "Int16Array": return new Int16Array(buffer);
+		case "Uint16Array": return new Uint16Array(buffer);
+		case "Int32Array": return new Int32Array(buffer);
+		case "Uint32Array": return new Uint32Array(buffer);
+		case "Float32Array": return new Float32Array(buffer);
+		case "Float64Array": return new Float64Array(buffer);
+		case "BigInt64Array": return new BigInt64Array(buffer);
+		case "BigUint64Array": return new BigUint64Array(buffer);
+		default: throw new TypeError("Unsupported ArrayBufferView type.");
+	}
 }
 //#endregion
 //#region src/speech-stream-envelope.ts
@@ -4888,13 +4880,13 @@ const SPEECH_STREAM_START_FRAME_TYPE = "speech-stream.start";
 const SPEECH_STREAM_TEXT_DELTA_FRAME_TYPE = "speech-stream.text-delta";
 /** Type of the client TEXT frame that signals the end of the input text. */
 const SPEECH_STREAM_TEXT_DONE_FRAME_TYPE = "speech-stream.text-done";
-const optionalStartFrameFields = {
+const optionalStartFrameFields = (/* unused pure expression or super */ null && ({
 	instructions: "string",
 	language: "string",
 	speed: "number",
 	voice: "string",
 	includeRawChunks: "boolean"
-};
+}));
 /**
 * Server-side: parse a client TEXT frame. Validates envelope shape only and
 * rejects prototype-pollution payloads. Never throws.
@@ -5268,17 +5260,17 @@ var StreamingToolCallTracker = class {
 	}
 	processNewToolCall(toolCallDelta, { wireId, index, name }) {
 		if (this.typeValidation === "required") {
-			if (toolCallDelta.type !== "function") throw new dist/* InvalidResponseDataError */.xn({
+			if (toolCallDelta.type !== "function") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidResponseDataError */ .xn({
 				data: toolCallDelta,
 				message: `Expected 'function' type.`
 			});
 		} else if (this.typeValidation === "if-present") {
-			if (toolCallDelta.type != null && toolCallDelta.type !== "function") throw new dist/* InvalidResponseDataError */.xn({
+			if (toolCallDelta.type != null && toolCallDelta.type !== "function") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidResponseDataError */ .xn({
 				data: toolCallDelta,
 				message: `Expected 'function' type.`
 			});
 		}
-		if (name == null) throw new dist/* InvalidResponseDataError */.xn({
+		if (name == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidResponseDataError */ .xn({
 			data: toolCallDelta,
 			message: `Expected 'function.name' to be a string.`
 		});
@@ -5576,7 +5568,7 @@ function isSegment(value) {
 //#endregion
 //#region src/validate-base-url.ts
 function validateBaseURL(baseURL) {
-	if (baseURL?.trim() === "") throw new dist/* InvalidArgumentError */.Di({
+	if (baseURL?.trim() === "") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 		argument: "baseURL",
 		message: "baseURL must be a non-empty string."
 	});
@@ -5665,12 +5657,573 @@ function stringifyWithBigIntAndCycles(value) {
 //#endregion
 
 
+//# sourceMappingURL=utils-iWInHWVk.js.map
+
+/***/ },
+
+/***/ 66311
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  a: () => (/* binding */ parseJSON),
+  c: () => (/* binding */ validateTypes),
+  d: () => (/* binding */ isZod4Schema),
+  f: () => (/* binding */ jsonSchema),
+  g: () => (/* binding */ validateZod4Schema),
+  h: () => (/* binding */ validateZod3Schema),
+  l: () => (/* binding */ ensureZod4DefaultLocale),
+  m: () => (/* binding */ validateStandardSchema),
+  n: () => (/* binding */ parseProviderOptions),
+  o: () => (/* binding */ safeParseJSON),
+  p: () => (/* binding */ lazySchema),
+  r: () => (/* binding */ parseJsonEventStream),
+  s: () => (/* binding */ safeValidateTypes),
+  t: () => (/* binding */ resolveProviderOptions),
+  u: () => (/* binding */ isSchema)
+});
+
+// UNUSED EXPORTS: i
+
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/utils-iWInHWVk.js
+var utils_iWInHWVk = __webpack_require__(1916);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.43/node_modules/@ai-sdk/provider/dist/index.js
+var dist = __webpack_require__(67571);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js + 1 modules
+var parse = __webpack_require__(16643);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
+var core = __webpack_require__(54996);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
+var en = __webpack_require__(35148);
+;// ../../node_modules/.pnpm/eventsource-parser@3.1.1/node_modules/eventsource-parser/dist/index.js
+class ParseError extends Error {
+  constructor(message, options) {
+    super(message), this.name = "ParseError", this.type = options.type, this.field = options.field, this.value = options.value, this.line = options.line;
+  }
+}
+const LF = 10, CR = 13, SPACE = 32;
+function noop(_arg) {
+}
+function createParser(config) {
+  if (typeof config == "function")
+    throw new TypeError(
+      "`config` must be an object, got a function instead. Did you mean `createParser({onEvent: fn})`?"
+    );
+  const { onEvent = noop, onError = noop, onRetry = noop, onComment, maxBufferSize } = config, pendingFragments = [];
+  let pendingFragmentsLength = 0, isFirstChunk = !0, id, data = "", dataLines = 0, eventType, terminated = !1;
+  function feed(chunk) {
+    if (terminated)
+      throw new Error(
+        "Cannot feed parser: it was terminated after exceeding the configured max buffer size. Call `reset()` to resume parsing."
+      );
+    if (isFirstChunk && (isFirstChunk = !1, chunk.charCodeAt(0) === 239 && chunk.charCodeAt(1) === 187 && chunk.charCodeAt(2) === 191 && (chunk = chunk.slice(3))), pendingFragments.length === 0) {
+      const trailing2 = processLines(chunk);
+      trailing2 !== "" && (pendingFragments.push(trailing2), pendingFragmentsLength = trailing2.length), checkBufferSize();
+      return;
+    }
+    if (chunk.indexOf(`
+`) === -1 && chunk.indexOf("\r") === -1) {
+      pendingFragments.push(chunk), pendingFragmentsLength += chunk.length, checkBufferSize();
+      return;
+    }
+    pendingFragments.push(chunk);
+    const input = pendingFragments.join("");
+    pendingFragments.length = 0, pendingFragmentsLength = 0;
+    const trailing = processLines(input);
+    trailing !== "" && (pendingFragments.push(trailing), pendingFragmentsLength = trailing.length), checkBufferSize();
+  }
+  function checkBufferSize() {
+    maxBufferSize !== void 0 && (pendingFragmentsLength + data.length <= maxBufferSize || (terminated = !0, pendingFragments.length = 0, pendingFragmentsLength = 0, id = void 0, data = "", dataLines = 0, eventType = void 0, onError(
+      new ParseError(`Buffered data exceeded max buffer size of ${maxBufferSize} characters`, {
+        type: "max-buffer-size-exceeded"
+      })
+    )));
+  }
+  function processLines(chunk) {
+    let searchIndex = 0;
+    if (chunk.indexOf("\r") === -1) {
+      let lfIndex = chunk.indexOf(`
+`, searchIndex);
+      for (; lfIndex !== -1; ) {
+        if (searchIndex === lfIndex) {
+          dataLines > 0 && onEvent({ id, event: eventType, data }), id = void 0, data = "", dataLines = 0, eventType = void 0, searchIndex = lfIndex + 1, lfIndex = chunk.indexOf(`
+`, searchIndex);
+          continue;
+        }
+        const firstCharCode = chunk.charCodeAt(searchIndex);
+        if (isDataPrefix(chunk, searchIndex, firstCharCode)) {
+          const valueStart = chunk.charCodeAt(searchIndex + 5) === SPACE ? searchIndex + 6 : searchIndex + 5, value = chunk.slice(valueStart, lfIndex);
+          if (dataLines === 0 && chunk.charCodeAt(lfIndex + 1) === LF) {
+            onEvent({ id, event: eventType, data: value }), id = void 0, data = "", eventType = void 0, searchIndex = lfIndex + 2, lfIndex = chunk.indexOf(`
+`, searchIndex);
+            continue;
+          }
+          data = dataLines === 0 ? value : `${data}
+${value}`, dataLines++;
+        } else isEventPrefix(chunk, searchIndex, firstCharCode) ? eventType = chunk.slice(
+          chunk.charCodeAt(searchIndex + 6) === SPACE ? searchIndex + 7 : searchIndex + 6,
+          lfIndex
+        ) || void 0 : parseLine(chunk, searchIndex, lfIndex);
+        searchIndex = lfIndex + 1, lfIndex = chunk.indexOf(`
+`, searchIndex);
+      }
+      return chunk.slice(searchIndex);
+    }
+    for (; searchIndex < chunk.length; ) {
+      const crIndex = chunk.indexOf("\r", searchIndex), lfIndex = chunk.indexOf(`
+`, searchIndex);
+      let lineEnd = -1;
+      if (crIndex !== -1 && lfIndex !== -1 ? lineEnd = crIndex < lfIndex ? crIndex : lfIndex : crIndex !== -1 ? crIndex === chunk.length - 1 ? lineEnd = -1 : lineEnd = crIndex : lfIndex !== -1 && (lineEnd = lfIndex), lineEnd === -1)
+        break;
+      parseLine(chunk, searchIndex, lineEnd), searchIndex = lineEnd + 1, chunk.charCodeAt(searchIndex - 1) === CR && chunk.charCodeAt(searchIndex) === LF && searchIndex++;
+    }
+    return chunk.slice(searchIndex);
+  }
+  function parseLine(chunk, start, end) {
+    if (start === end) {
+      dispatchEvent();
+      return;
+    }
+    const firstCharCode = chunk.charCodeAt(start);
+    if (isDataPrefix(chunk, start, firstCharCode)) {
+      const valueStart = chunk.charCodeAt(start + 5) === SPACE ? start + 6 : start + 5, value2 = chunk.slice(valueStart, end);
+      data = dataLines === 0 ? value2 : `${data}
+${value2}`, dataLines++;
+      return;
+    }
+    if (isEventPrefix(chunk, start, firstCharCode)) {
+      eventType = chunk.slice(chunk.charCodeAt(start + 6) === SPACE ? start + 7 : start + 6, end) || void 0;
+      return;
+    }
+    if (firstCharCode === 105 && chunk.charCodeAt(start + 1) === 100 && chunk.charCodeAt(start + 2) === 58) {
+      const value2 = chunk.slice(chunk.charCodeAt(start + 3) === SPACE ? start + 4 : start + 3, end);
+      value2.includes("\0") || (id = value2);
+      return;
+    }
+    if (firstCharCode === 58) {
+      if (onComment) {
+        const line2 = chunk.slice(start, end);
+        onComment(line2.slice(chunk.charCodeAt(start + 1) === SPACE ? 2 : 1));
+      }
+      return;
+    }
+    const line = chunk.slice(start, end), fieldSeparatorIndex = line.indexOf(":");
+    if (fieldSeparatorIndex === -1) {
+      processField(line, "", line);
+      return;
+    }
+    const field = line.slice(0, fieldSeparatorIndex), offset = line.charCodeAt(fieldSeparatorIndex + 1) === SPACE ? 2 : 1, value = line.slice(fieldSeparatorIndex + offset);
+    processField(field, value, line);
+  }
+  function processField(field, value, line) {
+    switch (field) {
+      case "event":
+        eventType = value || void 0;
+        break;
+      case "data":
+        data = dataLines === 0 ? value : `${data}
+${value}`, dataLines++;
+        break;
+      case "id":
+        value.includes("\0") || (id = value);
+        break;
+      case "retry":
+        /^\d+$/.test(value) ? onRetry(parseInt(value, 10)) : onError(
+          new ParseError(`Invalid \`retry\` value: "${value}"`, {
+            type: "invalid-retry",
+            value,
+            line
+          })
+        );
+        break;
+      default:
+        onError(
+          new ParseError(
+            `Unknown field "${field.length > 20 ? `${field.slice(0, 20)}\u2026` : field}"`,
+            { type: "unknown-field", field, value, line }
+          )
+        );
+        break;
+    }
+  }
+  function dispatchEvent() {
+    dataLines > 0 && onEvent({
+      id,
+      event: eventType,
+      data
+    }), id = void 0, data = "", dataLines = 0, eventType = void 0;
+  }
+  function reset(options = {}) {
+    if (options.consume && pendingFragments.length > 0) {
+      const incompleteLine = pendingFragments.join("");
+      parseLine(incompleteLine, 0, incompleteLine.length);
+    }
+    isFirstChunk = !0, id = void 0, data = "", dataLines = 0, eventType = void 0, pendingFragments.length = 0, pendingFragmentsLength = 0, terminated = !1;
+  }
+  return { feed, reset };
+}
+function isDataPrefix(chunk, i, firstCharCode) {
+  return firstCharCode === 100 && chunk.charCodeAt(i + 1) === 97 && chunk.charCodeAt(i + 2) === 116 && chunk.charCodeAt(i + 3) === 97 && chunk.charCodeAt(i + 4) === 58;
+}
+function isEventPrefix(chunk, i, firstCharCode) {
+  return firstCharCode === 101 && chunk.charCodeAt(i + 1) === 118 && chunk.charCodeAt(i + 2) === 101 && chunk.charCodeAt(i + 3) === 110 && chunk.charCodeAt(i + 4) === 116 && chunk.charCodeAt(i + 5) === 58;
+}
+
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+;// ../../node_modules/.pnpm/eventsource-parser@3.1.1/node_modules/eventsource-parser/dist/stream.js
 
-/***/ 30647:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+class EventSourceParserStream extends TransformStream {
+  constructor({ onError, onRetry, onComment, maxBufferSize } = {}) {
+    let parser;
+    super({
+      start(controller) {
+        parser = createParser({
+          onEvent: (event) => {
+            controller.enqueue(event);
+          },
+          onError(error) {
+            typeof onError == "function" && onError(error), (onError === "terminate" || error.type === "max-buffer-size-exceeded") && controller.error(error);
+          },
+          onRetry,
+          onComment,
+          maxBufferSize
+        });
+      },
+      transform(chunk) {
+        parser.feed(chunk);
+      }
+    });
+  }
+}
+
+//# sourceMappingURL=stream.js.map
+
+;// ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/validate-v5KA7GSt.js
+/* unused harmony import specifier */ var secureJsonParse;
+
+
+
+
+
+
+//#region src/schema-validation.ts
+/**
+* Used to mark schemas so we can support both Zod and custom schemas.
+*/
+const schemaSymbol = Symbol.for("vercel.ai.schema");
+/**
+* Creates a schema with deferred creation.
+* This is important to reduce the startup time of the library
+* and to avoid initializing unused validators.
+*
+* @param createValidator A function that creates a schema.
+* @returns A function that returns a schema.
+*/
+function lazySchema(createSchema) {
+	let schema;
+	return () => {
+		if (schema == null) schema = createSchema();
+		return schema;
+	};
+}
+/**
+* Create a schema using a JSON Schema.
+*
+* @param jsonSchema The JSON Schema for the schema.
+* @param options.validate Optional. A validation function for the schema.
+*/
+function jsonSchema(jsonSchema, { validate } = {}) {
+	return {
+		[schemaSymbol]: true,
+		_type: void 0,
+		get jsonSchema() {
+			if (typeof jsonSchema === "function") jsonSchema = jsonSchema();
+			return jsonSchema;
+		},
+		validate
+	};
+}
+function isSchema(value) {
+	return typeof value === "object" && value !== null && schemaSymbol in value && value[schemaSymbol] === true && "jsonSchema" in value && "validate" in value;
+}
+function isZod4Schema(zodSchema) {
+	return "_zod" in zodSchema;
+}
+function ensureZod4DefaultLocale() {
+	if (!(0,core/* config */.$W)().localeError) (0,core/* config */.$W)((0,en/* default */.A)());
+}
+async function validateZod4Schema(zodSchema, value) {
+	ensureZod4DefaultLocale();
+	const result = await (0,parse/* safeParseAsync */.bp)(zodSchema, value);
+	return result.success ? {
+		success: true,
+		value: result.data
+	} : {
+		success: false,
+		error: result.error
+	};
+}
+async function validateZod3Schema(zodSchema, value) {
+	const result = await zodSchema.safeParseAsync(value);
+	return result.success ? {
+		success: true,
+		value: result.data
+	} : {
+		success: false,
+		error: result.error
+	};
+}
+async function validateStandardSchema(standardSchema, value) {
+	const result = await standardSchema["~standard"].validate(value);
+	return result.issues === void 0 && "value" in result ? {
+		success: true,
+		value: result.value
+	} : {
+		success: false,
+		error: new dist/* TypeValidationError */.iM({
+			value,
+			cause: result.issues
+		})
+	};
+}
+function isStandardSchema(value) {
+	return (typeof value === "object" || typeof value === "function") && value !== null && "~standard" in value && typeof value["~standard"] === "object" && value["~standard"] !== null;
+}
+/**
+* Validates a value against any `FlexibleSchema` without pulling in JSON Schema
+* converters (`zod3ToJsonSchema`, `zod/v4/core` `toJSONSchema`).
+*/
+async function validateFlexibleSchema(schema, value) {
+	if (isSchema(schema)) return schema.validate == null ? {
+		success: true,
+		value
+	} : schema.validate(value);
+	if (isStandardSchema(schema)) {
+		if (schema["~standard"].vendor === "zod") {
+			const zodCandidate = schema;
+			return isZod4Schema(zodCandidate) ? validateZod4Schema(zodCandidate, value) : validateZod3Schema(zodCandidate, value);
+		}
+		return validateStandardSchema(schema, value);
+	}
+	if (typeof schema === "function") {
+		const resolved = schema();
+		if (!isSchema(resolved)) return {
+			success: false,
+			error: new dist/* TypeValidationError */.iM({
+				value,
+				cause: /* @__PURE__ */ new Error("Invalid lazy schema.")
+			})
+		};
+		return resolved.validate == null ? {
+			success: true,
+			value
+		} : resolved.validate(value);
+	}
+	return {
+		success: false,
+		error: new dist/* TypeValidationError */.iM({
+			value,
+			cause: /* @__PURE__ */ new Error("Invalid schema.")
+		})
+	};
+}
+//#endregion
+//#region src/validate-types.ts
+/**
+* Validates the types of an unknown object using a schema and
+* return a strongly-typed object.
+*
+* @template T - The type of the object to validate.
+* @param {string} options.value - The object to validate.
+* @param {Validator<T>} options.schema - The schema to use for validating the JSON.
+* @param {TypeValidationContext} options.context - Optional context about what is being validated.
+* @returns {Promise<T>} - The typed object.
+*/
+async function validateTypes({ value, schema, context }) {
+	const result = await safeValidateTypes({
+		value,
+		schema,
+		context
+	});
+	if (!result.success) throw dist/* TypeValidationError */.iM.wrap({
+		value,
+		cause: result.error,
+		context
+	});
+	return result.value;
+}
+/**
+* Safely validates the types of an unknown object using a schema and
+* return a strongly-typed object.
+*
+* @template T - The type of the object to validate.
+* @param {string} options.value - The JSON object to validate.
+* @param {Validator<T>} options.schema - The schema to use for validating the JSON.
+* @param {TypeValidationContext} options.context - Optional context about what is being validated.
+* @returns An object with either a `success` flag and the parsed and typed data, or a `success` flag and an error object.
+*/
+async function safeValidateTypes({ value, schema, context }) {
+	try {
+		const result = await validateFlexibleSchema(schema, value);
+		if (result.success) return {
+			success: true,
+			value: result.value,
+			rawValue: value
+		};
+		return {
+			success: false,
+			error: dist/* TypeValidationError */.iM.wrap({
+				value,
+				cause: result.error,
+				context
+			}),
+			rawValue: value
+		};
+	} catch (error) {
+		return {
+			success: false,
+			error: dist/* TypeValidationError */.iM.wrap({
+				value,
+				cause: error,
+				context
+			}),
+			rawValue: value
+		};
+	}
+}
+//#endregion
+//#region src/parse-json.ts
+async function parseJSON({ text, schema }) {
+	try {
+		const value = (0,utils_iWInHWVk.H)(text);
+		if (schema == null) return value;
+		return await validateTypes({
+			value,
+			schema
+		});
+	} catch (error) {
+		if (dist/* JSONParseError */.u6.isInstance(error) || dist/* TypeValidationError */.iM.isInstance(error)) throw error;
+		throw new dist/* JSONParseError */.u6({
+			text,
+			cause: error
+		});
+	}
+}
+async function safeParseJSON({ text, schema }) {
+	try {
+		const value = (0,utils_iWInHWVk.H)(text);
+		if (schema == null) return {
+			success: true,
+			value,
+			rawValue: value
+		};
+		return await safeValidateTypes({
+			value,
+			schema
+		});
+	} catch (error) {
+		return {
+			success: false,
+			error: dist/* JSONParseError */.u6.isInstance(error) ? error : new dist/* JSONParseError */.u6({
+				text,
+				cause: error
+			}),
+			rawValue: void 0
+		};
+	}
+}
+function isParsableJson(input) {
+	try {
+		secureJsonParse(input);
+		return true;
+	} catch {
+		return false;
+	}
+}
+//#endregion
+//#region src/parse-json-event-stream.ts
+/**
+* Default maximum size of a single event: 64 * 1024 * 1024 characters.
+*
+* An event is buffered until it is complete, so a stream that never completes
+* an event would grow the buffer until the process runs out of memory. With
+* this limit, such a stream fails with an error that can be handled instead.
+*/
+const DEFAULT_MAX_EVENT_SIZE = 67108864;
+/**
+* Parses a JSON event stream into a stream of parsed JSON objects.
+*/
+function parseJsonEventStream({ stream, schema, maxEventSize = DEFAULT_MAX_EVENT_SIZE }) {
+	return stream.pipeThrough(new TextDecoderStream()).pipeThrough(new EventSourceParserStream({ maxBufferSize: maxEventSize })).pipeThrough(new TransformStream({ async transform({ data }, controller) {
+		if (data === "[DONE]") return;
+		controller.enqueue(await safeParseJSON({
+			text: data,
+			schema
+		}));
+	} }));
+}
+//#endregion
+//#region src/parse-provider-options.ts
+async function parseProviderOptions({ provider, providerOptions, schema }) {
+	if (providerOptions?.[provider] == null) return;
+	const parsedProviderOptions = await safeValidateTypes({
+		value: providerOptions[provider],
+		schema
+	});
+	if (!parsedProviderOptions.success) throw new dist/* InvalidArgumentError */.Di({
+		argument: "providerOptions",
+		message: `invalid ${provider} provider options`,
+		cause: parsedProviderOptions.error
+	});
+	return parsedProviderOptions.value;
+}
+//#endregion
+//#region src/resolve-provider-options.ts
+/**
+* Parses provider options that a model accepts under more than one
+* `providerOptions` namespace, e.g. a canonical key plus a provider-specific
+* or legacy alias.
+*
+* Each present namespace is validated against `schema` exactly like
+* `parseProviderOptions` does, so an invalid namespace throws.
+*
+* @returns the resolved options (`undefined` when no namespace is present)
+* and the namespaces that contributed to them, in resolution order.
+*/
+async function resolveProviderOptions({ providerOptions, namespaces, resolution, schema }) {
+	const parsed = [];
+	const matched = [];
+	for (const namespace of new Set(namespaces)) {
+		const options = await parseProviderOptions({
+			provider: namespace,
+			providerOptions,
+			schema
+		});
+		if (options == null) continue;
+		if (resolution === "first") return {
+			options,
+			namespaces: [namespace]
+		};
+		parsed.push(options);
+		matched.push(namespace);
+	}
+	return {
+		options: parsed.length === 0 ? void 0 : Object.assign({}, ...parsed),
+		namespaces: matched
+	};
+}
+//#endregion
+
+
+//# sourceMappingURL=validate-v5KA7GSt.js.map
+
+/***/ },
+
+/***/ 67571
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Ch: () => (/* binding */ TooManyEmbeddingValuesForCallError),
@@ -5692,7 +6245,7 @@ function stringifyWithBigIntAndCycles(value) {
 /* harmony export */   vb: () => (/* binding */ NoSuchProviderReferenceError),
 /* harmony export */   xn: () => (/* binding */ InvalidResponseDataError)
 /* harmony export */ });
-/* unused harmony exports Experimental_DecisionRefusalError, Experimental_EvaluationUnsupportedQuestionTypeError, Experimental_ExtractionRefusalError, LoadSettingError, NoContentGeneratedError, isJSONValue */
+/* unused harmony exports Experimental_DecisionRefusalError, Experimental_EvaluationUnsupportedQuestionTypeError, Experimental_ExtractionRefusalError, LoadSettingError, NoContentGeneratedError, isJSONValue, isSerializableValue */
 //#region src/errors/ai-sdk-error.ts
 /**
 * Symbol used for identifying AI SDK Error instances.
@@ -6165,14 +6718,69 @@ function isJSONObject(value) {
 	return value != null && typeof value === "object" && Object.entries(value).every(([key, val]) => typeof key === "string" && (val === void 0 || isJSONValue(val)));
 }
 //#endregion
+//#region src/serializable-value/is-serializable-value.ts
+/**
+* Checks recursively whether a value is composed of supported serializable
+* primitives, built-ins, arrays, maps, sets, or plain objects. Plain objects
+* must contain only string-keyed data properties. Cycles and unsupported class
+* instances are rejected; repeated references without cycles are accepted.
+* Custom serialization protocols are not inspected or invoked.
+*/
+function isSerializableValue(value) {
+	return isSerializable({
+		value,
+		ancestors: /* @__PURE__ */ new WeakSet()
+	});
+}
+/**
+* Tracks the current recursion path so shared references are distinguished
+* from cycles. Removing objects on return permits their reuse in other branches.
+*/
+function isSerializable(input) {
+	const { value, ancestors } = input;
+	if (value === null || value === void 0 || typeof value === "string" || typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") return true;
+	if (typeof value !== "object") return false;
+	if (value instanceof Date || value instanceof RegExp || value instanceof URL || value instanceof URLSearchParams || value instanceof ArrayBuffer || ArrayBuffer.isView(value)) return true;
+	if (ancestors.has(value)) return false;
+	ancestors.add(value);
+	try {
+		if (Array.isArray(value)) return value.every((item) => isSerializable({
+			value: item,
+			ancestors
+		}));
+		if (value instanceof Map) return Array.from(value.entries()).every(([key, item]) => isSerializable({
+			value: key,
+			ancestors
+		}) && isSerializable({
+			value: item,
+			ancestors
+		}));
+		if (value instanceof Set) return Array.from(value.values()).every((item) => isSerializable({
+			value: item,
+			ancestors
+		}));
+		const prototype = Object.getPrototypeOf(value);
+		return (prototype === Object.prototype || prototype === null) && Reflect.ownKeys(value).every((key) => {
+			if (typeof key !== "string") return false;
+			const descriptor = Object.getOwnPropertyDescriptor(value, key);
+			return descriptor != null && "value" in descriptor && isSerializable({
+				value: descriptor.value,
+				ancestors
+			});
+		});
+	} finally {
+		ancestors.delete(value);
+	}
+}
+//#endregion
 
 
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 23428:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 97061
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   C: () => (/* binding */ WORKFLOW_DESERIALIZE),
@@ -6209,10 +6817,10 @@ const WORKFLOW_SERIALIZE = Symbol.for('workflow-serialize');
 const WORKFLOW_DESERIALIZE = Symbol.for('workflow-deserialize');
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 23353:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 16643
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
 // EXPORTS
@@ -6234,14 +6842,15 @@ __webpack_require__.d(__webpack_exports__, {
 // UNUSED EXPORTS: validate, validateAsync
 
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js
-var parse = __webpack_require__(96735);
+var parse = __webpack_require__(78244);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js
-var errors = __webpack_require__(89053);
+var errors = __webpack_require__(63508);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
-var core_core = __webpack_require__(48149);
+var core = __webpack_require__(54996);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js
-var util = __webpack_require__(24366);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js
+var util = __webpack_require__(72515);
+;// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js
+/* unused harmony import specifier */ var errors_core;
 
 
 
@@ -6293,14 +6902,14 @@ const initializer = (inst, issues) => {
         },
     });
 };
-const ZodError = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodError", initializer)));
-const ZodRealError = /*@__PURE__*/ core_core/* $constructor */.xI("ZodError", initializer, undefined, {
+const ZodError = /*@__PURE__*/ (/* unused pure expression or super */ null && (errors_core.$constructor("ZodError", initializer)));
+const ZodRealError = /*@__PURE__*/ core/* $constructor */.xI("ZodError", initializer, undefined, {
     Parent: Error,
 });
 // /** @deprecated Use `z.core.$ZodErrorMapCtx` instead. */
 // export type ErrorMapCtx = core.$ZodErrorMapCtx;
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js
+;// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js
 
 
 const parse_parse = /* @__PURE__ */ parse/* _parse */.Tj(ZodRealError);
@@ -6319,1917 +6928,10 @@ const safeEncodeAsync = /* @__PURE__ */ parse/* _safeEncodeAsync */.v_(ZodRealEr
 const safeDecodeAsync = /* @__PURE__ */ parse/* _safeDecodeAsync */.R3(ZodRealError);
 
 
-/***/ }),
+/***/ },
 
-/***/ 3726:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  rSt: () => (/* binding */ ZodNumber),
-  bzn: () => (/* binding */ any),
-  YOg: () => (/* binding */ array),
-  zMY: () => (/* binding */ schemas_boolean),
-  IeY: () => (/* binding */ custom),
-  gMt: () => (/* binding */ discriminatedUnion),
-  k5n: () => (/* binding */ _enum),
-  Nlp: () => (/* binding */ _instanceof),
-  E$q: () => (/* binding */ intersection),
-  Pq9: () => (/* binding */ json),
-  RZV: () => (/* binding */ lazy),
-  euz: () => (/* binding */ literal),
-  _H3: () => (/* binding */ looseObject),
-  ZmZ: () => (/* binding */ never),
-  chJ: () => (/* binding */ _null),
-  aig: () => (/* binding */ number),
-  Ikc: () => (/* binding */ object),
-  jgl: () => (/* binding */ partialRecord),
-  g1P: () => (/* binding */ record),
-  rej: () => (/* binding */ strictObject),
-  YjP: () => (/* binding */ string),
-  PVZ: () => (/* binding */ tuple),
-  KCZ: () => (/* binding */ union),
-  L5J: () => (/* binding */ unknown)
-});
-
-// UNUSED EXPORTS: ZodAny, ZodArray, ZodBase64, ZodBase64URL, ZodBigInt, ZodBigIntFormat, ZodBoolean, ZodCIDRv4, ZodCIDRv6, ZodCUID, ZodCUID2, ZodCatch, ZodCodec, ZodCreditCard, ZodCustom, ZodCustomStringFormat, ZodDate, ZodDefault, ZodDiscriminatedUnion, ZodE164, ZodEmail, ZodEmoji, ZodEnum, ZodExactOptional, ZodFile, ZodFunction, ZodGUID, ZodIBAN, ZodIPv4, ZodIPv6, ZodISODate, ZodISODateTime, ZodISODuration, ZodISOTime, ZodInstanceOf, ZodIntersection, ZodJWT, ZodKSUID, ZodLazy, ZodLiteral, ZodMAC, ZodMap, ZodNaN, ZodNanoID, ZodNever, ZodNonOptional, ZodNull, ZodNullable, ZodNumberFormat, ZodObject, ZodOptional, ZodPipe, ZodPrefault, ZodPreprocess, ZodPromise, ZodReadonly, ZodRecord, ZodSet, ZodString, ZodStringFormat, ZodSuccess, ZodSymbol, ZodTemplateLiteral, ZodTransform, ZodTuple, ZodType, ZodULID, ZodURL, ZodUUID, ZodUndefined, ZodUnion, ZodUnknown, ZodVoid, ZodXID, ZodXor, _ZodString, _default, _function, base64, base64url, bigint, catch, check, cidrv4, cidrv6, codec, creditCard, cuid, cuid2, currencyCode, date, describe, e164, email, emoji, exactOptional, file, float32, float64, function, guid, hash, hex, hostname, httpUrl, iban, int, int32, int64, invertCodec, ipv4, ipv6, jwt, keyof, ksuid, looseRecord, mac, map, meta, nan, nanoid, nativeEnum, nonoptional, nullable, nullish, optional, pipe, prefault, preprocess, promise, readonly, refine, set, stringFormat, stringbool, success, superRefine, symbol, templateLiteral, transform, uint32, uint64, ulid, undefined, url, uuid, uuidv4, uuidv6, uuidv7, void, xid, xor
-
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
-var core_core = __webpack_require__(48149);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js
-var core_util = __webpack_require__(24366);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js
-
-class $ZodCyclicError extends Error {
-    constructor() {
-        super(`Cannot parse a reference cycle that closes through a transform`);
-        this.name = "ZodCyclicError";
-    }
-}
-/** Keyed off the context object every schema in one parse call already shares. */
-const STATE = "~memo";
-const NO_ISSUES = [];
-// a value a cycle can close through
-function isRef(value) {
-    return value !== null && typeof value === "object";
-}
-// Receivers prefix paths in place, so the cache and every hand-out need their own copies.
-function cloneIssues(issues) {
-    return issues.map((iss) => (iss.path ? { ...iss, path: iss.path.slice() } : { ...iss }));
-}
-const recursive = /*@__PURE__*/ new WeakMap();
-/** What the walk established, in order of certainty: ordered so the strongest answer among children wins. */
-const NONE = 0;
-const ASSUMED = 1;
-const PROVEN = 2;
-/** Whether this schema's subtree contains a cycle, so one parse can re-enter it. */
-function isRecursive(inst, stack, resolve) {
-    const cached = recursive.get(inst);
-    if (cached !== undefined)
-        return cached ? PROVEN : NONE;
-    // Relative to the walk in progress, so not cached.
-    if (stack.has(inst))
-        return PROVEN;
-    stack.add(inst);
-    let result = NONE;
-    const check = (child) => {
-        if (result !== PROVEN && child?._zod) {
-            const answer = isRecursive(child, stack, resolve);
-            if (answer > result)
-                result = answer;
-        }
-    };
-    // `Reflect.ownKeys` rather than `Object.keys`, so a cycle through a declared symbol key is still seen
-    const shape = (sh, spread) => {
-        let answer = NONE;
-        for (const key of Reflect.ownKeys(sh)) {
-            const desc = Object.getOwnPropertyDescriptor(sh, key);
-            // an object resolves its shape by spread, so a key it does not enumerate is never parsed; `z.properties` reads every own key and so keeps them all
-            if (spread && !desc.enumerable)
-                continue;
-            // resolving runs user code, and a factory mints a fresh subtree per read, so an edge the walk can't follow counts as a cycle
-            const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve) : NONE;
-            if (child > answer)
-                answer = child;
-        }
-        return answer;
-    };
-    const merge = (answer) => {
-        if (answer > result)
-            result = answer;
-    };
-    const def = inst._zod.def;
-    const kind = def.type;
-    switch (kind) {
-        case "object": {
-            const raw = core_util/* rawShape */.MO(def);
-            // a def with no raw shape answers `shape` from an accessor of its own, and running that can mint a whole fresh subtree
-            merge(raw ? shape(raw, true) : ASSUMED);
-            check(def.catchall);
-            break;
-        }
-        case "array":
-            check(def.element);
-            break;
-        case "tuple":
-            for (const el of def.items)
-                check(el);
-            check(def.rest);
-            break;
-        case "record":
-        case "map":
-            check(def.keyType);
-            check(def.valueType);
-            break;
-        case "set":
-            check(def.valueType);
-            break;
-        case "union":
-            for (const el of def.options)
-                check(el);
-            break;
-        case "intersection":
-            check(def.left);
-            check(def.right);
-            break;
-        case "optional":
-        case "nullable":
-        case "default":
-        case "prefault":
-        case "catch":
-        case "readonly":
-        case "nonoptional":
-        case "promise":
-        case "success":
-            check(def.innerType);
-            break;
-        case "pipe":
-            check(def.in);
-            check(def.out);
-            break;
-        case "function":
-            check(def.input);
-            check(def.output);
-            break;
-        // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
-        case "lazy": {
-            const inner = def._cachedInner ?? (resolve ? inst._zod.innerType : undefined);
-            // walked with resolution off: one hop sees past the deferral, and a lazy that yields only another unresolved lazy is generative, so it stops there
-            merge(inner ? isRecursive(inner, stack, false) : ASSUMED);
-            break;
-        }
-        // a leaf by choice: `parts` are regex fragments, not data positions
-        case "template_literal":
-        // leaves
-        case "string":
-        case "number":
-        case "int":
-        case "boolean":
-        case "bigint":
-        case "symbol":
-        case "undefined":
-        case "null":
-        case "void":
-        case "never":
-        case "any":
-        case "unknown":
-        case "date":
-        case "nan":
-        case "enum":
-        case "literal":
-        case "file":
-        case "transform":
-        case "custom":
-            break;
-        default: {
-            // a new built-in kind becomes a compile error here
-            kind;
-            // a user-defined kind can still hold children, and only its author knows where, so fall back to scanning the def — skipping accessors, since reading one can run user code
-            for (const key in def) {
-                const desc = Object.getOwnPropertyDescriptor(def, key);
-                if (!desc || desc.get)
-                    continue;
-                const value = desc.value;
-                if (!value || typeof value !== "object")
-                    continue;
-                if (value._zod)
-                    check(value);
-                else if (Array.isArray(value))
-                    for (const el of value)
-                        check(el);
-            }
-        }
-    }
-    stack.delete(inst);
-    return settle(inst, result);
-}
-/** An assumed answer must not outlive the resolution that settles it, so only a certain one is cached. */
-function settle(inst, answer) {
-    if (answer !== ASSUMED)
-        recursive.set(inst, answer === PROVEN);
-    return answer;
-}
-/**
- * Whether one parse can re-enter this schema, i.e. its subtree contains a cycle.
- * Exported for `z.compile`, which refuses to compile such a schema: cycle
- * breaking is driven from here off state keyed on the parse context, and a
- * generated fast path has no context to key on.
- */
-function isRecursiveSchema(inst) {
-    // z.compile never parses, so nothing would ever resolve a lazy for it; it runs once and already treats a throw here as recursive
-    return isRecursive(inst, new Set(), true) !== NONE;
-}
-function bucketFor(state, inst) {
-    let bucket = state.buckets.get(inst);
-    if (!bucket) {
-        bucket = new WeakMap();
-        state.buckets.set(inst, bucket);
-    }
-    return bucket;
-}
-// Set immediately before delegating to core and cleared immediately after, so `alloc` registers only for a visit this module is driving.
-let handoff;
-// Allocated but unfinished entries. `alloc` and the matching pop both happen in the synchronous part of a parse, so they nest even when children are async, and one stack serves every schema.
-const memoizer_open = [];
-const memo = {
-    alloc(_inst, payload, empty) {
-        const bucket = handoff;
-        if (!bucket)
-            return empty;
-        handoff = undefined;
-        const entry = { value: empty, issues: null };
-        bucket.set(payload.value, entry);
-        memoizer_open.push(entry);
-        return empty;
-    },
-    guard(inst) {
-        var _a;
-        (_a = inst._zod).deferred ?? (_a.deferred = []);
-        inst._zod.deferred.push(() => {
-            const base = inst._zod.parse;
-            const wrapped = (payload, ctx) => {
-                // The value is a placeholder a back-edge is still waiting on, so the cycle closes through this transform. Its output can't exist in time to bind.
-                if (ctx.direction !== "backward" && isBackEdge(ctx, payload.value))
-                    throw new $ZodCyclicError();
-                return base(payload, ctx);
-            };
-            inst._zod.parse = wrapped;
-            if (inst._zod.run === base)
-                inst._zod.run = wrapped;
-        });
-    },
-    attach(inst) {
-        var _a;
-        let isRecursiveInst;
-        let rechecked = false;
-        // a recursive schema is re-entered many times per parse and its bucket never changes
-        let lastCtx;
-        let lastBucket;
-        // Wraps `parse` in a deferred so it sees the container's final parse. Core's own deferred copies `parse` into `run` when there are no checks, and it ran first, so `run` is patched to match; with checks, `run` reads `parse` dynamically.
-        (_a = inst._zod).deferred ?? (_a.deferred = []);
-        inst._zod.deferred.push(() => {
-            const base = inst._zod.parse;
-            const wrapped = (payload, ctx) => {
-                if (isRecursiveInst === undefined) {
-                    const walked = isRecursive(inst, new Set(), false);
-                    if (walked === NONE) {
-                        // Nothing here can ever fire, so take it back out.
-                        inst._zod.parse = base;
-                        if (inst._zod.run === wrapped)
-                            inst._zod.run = base;
-                        return base(payload, ctx);
-                    }
-                    // this parse resolves the deferred edges on its own path, so ask once more before latching
-                    if (walked === PROVEN || rechecked)
-                        isRecursiveInst = true;
-                    else
-                        rechecked = true;
-                }
-                const input = payload.value;
-                if (!isRef(input))
-                    return base(payload, ctx);
-                let state = ctx[STATE];
-                if (!state) {
-                    state = { buckets: new WeakMap(), backEdges: undefined };
-                    ctx[STATE] = state;
-                }
-                let bucket;
-                if (lastCtx === ctx) {
-                    bucket = lastBucket;
-                }
-                else {
-                    bucket = bucketFor(state, inst);
-                    lastCtx = ctx;
-                    lastBucket = bucket;
-                }
-                const hit = bucket.get(input);
-                if (hit) {
-                    payload.value = hit.value;
-                    if (hit.issues) {
-                        if (hit.issues.length)
-                            payload.issues.push(...cloneIssues(hit.issues));
-                    }
-                    else {
-                        // Still being parsed: its own checks cover it, so skip them here.
-                        payload.memo = true;
-                        state.backEdges ?? (state.backEdges = new WeakSet());
-                        state.backEdges.add(hit.value);
-                    }
-                    return payload;
-                }
-                handoff = bucket;
-                const depth = memoizer_open.length;
-                const result = base(payload, ctx);
-                handoff = undefined;
-                // A container that rejected its input outright allocated nothing.
-                const entry = memoizer_open.length > depth ? memoizer_open.pop() : undefined;
-                // Both paths written out so the sync one allocates no closure. It runs once per node, and capturing here cost more than everything else combined.
-                if (result instanceof Promise) {
-                    return result.then((r) => {
-                        if (entry)
-                            entry.issues = r.issues.length ? cloneIssues(r.issues) : NO_ISSUES;
-                        return r;
-                    });
-                }
-                if (entry)
-                    entry.issues = result.issues.length ? cloneIssues(result.issues) : NO_ISSUES;
-                return result;
-            };
-            inst._zod.parse = wrapped;
-            if (inst._zod.run === base)
-                inst._zod.run = wrapped;
-        });
-    },
-};
-/** The memoizer that gives containers cycle support. `zod` installs it by default; `zod/mini` opts in with `config({ memoizer: memoizer() })`. */
-function memoizer() {
-    return memo;
-}
-/** Whether this value is a node a back-edge resolved to before it finished. */
-function isBackEdge(ctx, value) {
-    const backEdges = ctx[STATE]?.backEdges;
-    return backEdges !== undefined && isRef(value) && backEdges.has(value);
-}
-
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js + 2 modules
-var schemas = __webpack_require__(97385);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js
-var registries = __webpack_require__(56045);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js
-var api = __webpack_require__(48144);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
-var json_schema_processors = __webpack_require__(72514);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js
-var to_json_schema = __webpack_require__(75920);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
-var en = __webpack_require__(54611);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js + 1 modules
-var parse = __webpack_require__(23353);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js
-var core_parse = __webpack_require__(96735);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js
-
-
-
-
-
-
-
-
-// Register English as the default locale on first ZodType construction. Hooked into the `ZodType` `$constructor` (rather than a top-level `config(en())` in `external.ts`) so bundlers honoring `sideEffects: false` can't tree-shake it out — see #5953, #5725. An explicit `z.config(z.locales.xx())` call wins regardless of order, since this only sets the default when none is present.
-function _ensureDefaultLocale() {
-    if (!core_core/* globalConfig */.cr.localeError)
-        core_core/* config */.$W((0,en/* default */.A)());
-}
-// the default memoizer is read by the core container init, which runs before `ZodType.init`, so each container calls this first
-function _ensureDefaultMemoizer() {
-    if (!core_core/* globalConfig */.cr.memoizer)
-        core_core/* config */.$W({ memoizer: memoizer() });
-}
-const ZodType = /*@__PURE__*/ core_core/* $constructor */.xI("ZodType", (inst, def) => {
-    _ensureDefaultLocale();
-    schemas/* $ZodType */.W4.init(inst, def);
-    inst.def = def;
-    inst.type = def.type;
-    return inst;
-}, {
-    check(...chks) {
-        const def = this.def;
-        return this.clone(core_util/* mergeDefs */.zM(def, {
-            checks: [
-                ...(def.checks ?? []),
-                ...chks.map((ch) => typeof ch === "function" ? { _zod: { check: ch, def: { check: "custom" }, onattach: [] } } : ch),
-            ],
-        }), { parent: true });
-    },
-    with(...chks) {
-        return this.check(...chks);
-    },
-    clone(def, params) {
-        return core_util/* clone */.o8(this, def, params);
-    },
-    brand() {
-        return this;
-    },
-    register(reg, meta) {
-        reg.add(this, meta);
-        return this;
-    },
-    refine(check, params) {
-        return this.check(refine(check, params));
-    },
-    superRefine(refinement, params) {
-        return this.check(superRefine(refinement, params));
-    },
-    overwrite(fn) {
-        return this.check(api/* _overwrite */.bS(fn));
-    },
-    optional() {
-        return optional(this);
-    },
-    exactOptional() {
-        return exactOptional(this);
-    },
-    nullable() {
-        return nullable(this);
-    },
-    nullish() {
-        return optional(nullable(this));
-    },
-    nonoptional(params) {
-        return nonoptional(this, params);
-    },
-    array() {
-        return array(this);
-    },
-    or(arg) {
-        return union([this, arg]);
-    },
-    and(arg) {
-        return intersection(this, arg);
-    },
-    transform(tx) {
-        return pipe(this, transform(tx));
-    },
-    default(d) {
-        return _default(this, d);
-    },
-    prefault(d) {
-        return prefault(this, d);
-    },
-    catch(params) {
-        return _catch(this, params);
-    },
-    pipe(target) {
-        return pipe(this, target);
-    },
-    readonly() {
-        return readonly(this);
-    },
-    describe(description) {
-        const cl = this.clone();
-        registries/* globalRegistry */.fd.add(cl, { description });
-        return cl;
-    },
-    meta(...args) {
-        // overloaded: meta() returns the registered metadata, meta(data) returns a clone with `data` registered. The mapped type picks up the second overload, so we accept variadic any-args and return `any` to satisfy both at runtime.
-        if (args.length === 0)
-            return registries/* globalRegistry */.fd.get(this);
-        const cl = this.clone();
-        registries/* globalRegistry */.fd.add(cl, args[0]);
-        return cl;
-    },
-    isOptional() {
-        return this.safeParse(undefined).success;
-    },
-    isNullable() {
-        return this.safeParse(null).success;
-    },
-    apply(fn, ...args) {
-        return args.length === 0 ? fn(this) : fn(this, ...args);
-    },
-    // Overrides core's `~standard` to add `jsonSchema`. Must stay a prototype entry: redefining it per instance demotes instances to dictionary mode.
-    get "~standard"() {
-        return core_util/* hide */.jD(this, "~standard", {
-            ...schemas/* standardProps */.YK(this),
-            jsonSchema: {
-                input: (0,to_json_schema/* createStandardJSONSchemaMethod */.uE)(this, "input"),
-                output: (0,to_json_schema/* createStandardJSONSchemaMethod */.uE)(this, "output"),
-            },
-        });
-    },
-    set "~standard"(value) {
-        core_util/* own */.qh(this, "~standard", value);
-    },
-    parse: function _parse(data, params) {
-        return parse/* parse */.qg(this, data, params, { callee: _parse });
-    },
-    parseAsync: async function _parseAsync(data, params) {
-        return await parse/* parseAsync */.EJ(this, data, params, { callee: _parseAsync });
-    },
-    safeParse(data, params) {
-        return parse/* safeParse */.xL(this, data, params);
-    },
-    async safeParseAsync(data, params) {
-        return parse/* safeParseAsync */.bp(this, data, params);
-    },
-    // `spa` is an alias: same function object as `safeParseAsync`, as before.
-    get spa() {
-        return this?.safeParseAsync;
-    },
-    set spa(value) {
-        core_util/* own */.qh(this, "spa", value);
-    },
-    validate(data, params) {
-        return core_parse/* validate */.tf(this, data, params);
-    },
-    validateAsync(data, params) {
-        return core_parse/* validateAsync */.F0(this, data, params);
-    },
-    encode: function _encode(data, params) {
-        return parse/* encode */.lF(this, data, params, { callee: _encode });
-    },
-    decode: function _decode(data, params) {
-        return parse/* decode */.D4(this, data, params, { callee: _decode });
-    },
-    encodeAsync: async function _encodeAsync(data, params) {
-        return await parse/* encodeAsync */.X$(this, data, params, { callee: _encodeAsync });
-    },
-    decodeAsync: async function _decodeAsync(data, params) {
-        return await parse/* decodeAsync */.Re(this, data, params, { callee: _decodeAsync });
-    },
-    safeEncode(data, params) {
-        return parse/* safeEncode */.wy(this, data, params);
-    },
-    safeDecode(data, params) {
-        return parse/* safeDecode */.ex(this, data, params);
-    },
-    async safeEncodeAsync(data, params) {
-        return parse/* safeEncodeAsync */.EM(this, data, params);
-    },
-    async safeDecodeAsync(data, params) {
-        return parse/* safeDecodeAsync */.yR(this, data, params);
-    },
-    toJSONSchema(params) {
-        return (0,to_json_schema/* createToJSONSchemaMethod */.OA)(this, {})(params);
-    },
-    // Reads through to the registry on every access, so it must not cache.
-    get description() {
-        return registries/* globalRegistry */.fd.get(this)?.description;
-    },
-    // No setter: `schema._def = x` throws, as it did when `_def` was a non-writable own property.
-    get _def() {
-        return this._zod.def;
-    },
-});
-/** @internal */
-const _ZodString = /*@__PURE__*/ core_core/* $constructor */.xI("_ZodString", (inst, def) => {
-    schemas/* $ZodString */.$v.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* stringProcessor */.SW(inst, ctx, json, params);
-}, 
-/*@__PURE__*/ core_util/* derived */.un({
-    format: (inst) => json_schema_processors/* aggregateChecks */.Fs(inst).format ?? null,
-    minLength: (inst) => json_schema_processors/* aggregateChecks */.Fs(inst).minimum ?? null,
-    maxLength: (inst) => json_schema_processors/* aggregateChecks */.Fs(inst).maximum ?? null,
-}, {
-    regex(...args) {
-        return this.check(api/* _regex */.Fk(...args));
-    },
-    includes(...args) {
-        return this.check(api/* _includes */.dR(...args));
-    },
-    startsWith(...args) {
-        return this.check(api/* _startsWith */.$S(...args));
-    },
-    endsWith(...args) {
-        return this.check(api/* _endsWith */.ER(...args));
-    },
-    min(...args) {
-        return this.check(api/* _minLength */.m9(...args));
-    },
-    max(...args) {
-        return this.check(api/* _maxLength */.Eb(...args));
-    },
-    length(...args) {
-        return this.check(api/* _length */.YA(...args));
-    },
-    nonempty(...args) {
-        return this.check(api/* _minLength */.m9(1, ...args));
-    },
-    lowercase(params) {
-        return this.check(api/* _lowercase */.hH(params));
-    },
-    uppercase(params) {
-        return this.check(api/* _uppercase */.qF(params));
-    },
-    trim() {
-        return this.check(api/* _trim */.WN());
-    },
-    normalize(...args) {
-        return this.check(api/* _normalize */.lo(...args));
-    },
-    toLowerCase() {
-        return this.check(api/* _toLowerCase */.Il());
-    },
-    toUpperCase() {
-        return this.check(api/* _toUpperCase */.xY());
-    },
-    slugify() {
-        return this.check(api/* _slugify */.TL());
-    },
-}));
-const ZodString = /*@__PURE__*/ core_core/* $constructor */.xI("ZodString", (inst, def) => {
-    schemas/* $ZodString */.$v.init(inst, def);
-    _ZodString.init(inst, def);
-}, {
-    email(params) {
-        return this.check(api/* _email */.Mu(ZodEmail, params));
-    },
-    url(params) {
-        return this.check(api/* _url */.Fn(ZodURL, params));
-    },
-    jwt(params) {
-        return this.check(api/* _jwt */.rk(ZodJWT, params));
-    },
-    emoji(params) {
-        return this.check(api/* _emoji */.aC(ZodEmoji, params));
-    },
-    guid(params) {
-        return this.check(api/* _guid */.tB(ZodGUID, params));
-    },
-    uuid(params) {
-        return this.check(api/* _uuid */.Be(ZodUUID, params));
-    },
-    uuidv4(params) {
-        return this.check(api/* _uuidv4 */.nA(ZodUUID, params));
-    },
-    uuidv6(params) {
-        return this.check(api/* _uuidv6 */.pY(ZodUUID, params));
-    },
-    uuidv7(params) {
-        return this.check(api/* _uuidv7 */.wA(ZodUUID, params));
-    },
-    nanoid(params) {
-        return this.check(api/* _nanoid */.Dl(ZodNanoID, params));
-    },
-    cuid(params) {
-        return this.check(api/* _cuid */.fs(ZodCUID, params));
-    },
-    cuid2(params) {
-        return this.check(api/* _cuid2 */.Bj(ZodCUID2, params));
-    },
-    ulid(params) {
-        return this.check(api/* _ulid */.Ct(ZodULID, params));
-    },
-    base64(params) {
-        return this.check(api/* _base64 */.rt(ZodBase64, params));
-    },
-    base64url(params) {
-        return this.check(api/* _base64url */.cU(ZodBase64URL, params));
-    },
-    xid(params) {
-        return this.check(api/* _xid */.Pw(ZodXID, params));
-    },
-    ksuid(params) {
-        return this.check(api/* _ksuid */._z(ZodKSUID, params));
-    },
-    ipv4(params) {
-        return this.check(api/* _ipv4 */.Ny(ZodIPv4, params));
-    },
-    ipv6(params) {
-        return this.check(api/* _ipv6 */.$O(ZodIPv6, params));
-    },
-    cidrv4(params) {
-        return this.check(api/* _cidrv4 */.Uy(ZodCIDRv4, params));
-    },
-    cidrv6(params) {
-        return this.check(api/* _cidrv6 */.gP(ZodCIDRv6, params));
-    },
-    e164(params) {
-        return this.check(api/* _e164 */.KB(ZodE164, params));
-    },
-    datetime(params) {
-        return this.check(api/* _isoDateTime */.G1(ZodISODateTime, params));
-    },
-    date(params) {
-        return this.check(api/* _isoDate */.db(ZodISODate, params));
-    },
-    time(params) {
-        return this.check(api/* _isoTime */.Kn(ZodISOTime, params));
-    },
-    duration(params) {
-        return this.check(api/* _isoDuration */.f2(ZodISODuration, params));
-    },
-});
-function string(params) {
-    return api/* _string */.Rl(ZodString, params);
-}
-const ZodStringFormat = /*@__PURE__*/ core_core/* $constructor */.xI("ZodStringFormat", (inst, def) => {
-    schemas/* $ZodStringFormat */.EY.init(inst, def);
-    _ZodString.init(inst, def);
-});
-const ZodISODateTime = /*@__PURE__*/ core_core/* $constructor */.xI("ZodISODateTime", (inst, def) => {
-    schemas/* $ZodISODateTime */.Ko.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-const ZodISODate = /*@__PURE__*/ core_core/* $constructor */.xI("ZodISODate", (inst, def) => {
-    schemas/* $ZodISODate */.v1.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-const ZodISOTime = /*@__PURE__*/ core_core/* $constructor */.xI("ZodISOTime", (inst, def) => {
-    schemas/* $ZodISOTime */.Ax.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-const ZodISODuration = /*@__PURE__*/ core_core/* $constructor */.xI("ZodISODuration", (inst, def) => {
-    schemas/* $ZodISODuration */.$N.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-const ZodEmail = /*@__PURE__*/ core_core/* $constructor */.xI("ZodEmail", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodEmail */.qG.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function email(params) {
-    return core._email(ZodEmail, params);
-}
-const ZodGUID = /*@__PURE__*/ core_core/* $constructor */.xI("ZodGUID", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodGUID */.Zc.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function guid(params) {
-    return core._guid(ZodGUID, params);
-}
-const ZodUUID = /*@__PURE__*/ core_core/* $constructor */.xI("ZodUUID", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodUUID */.Zn.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function uuid(params) {
-    return core._uuid(ZodUUID, params);
-}
-function uuidv4(params) {
-    return core._uuidv4(ZodUUID, params);
-}
-// ZodUUIDv6
-function uuidv6(params) {
-    return core._uuidv6(ZodUUID, params);
-}
-// ZodUUIDv7
-function uuidv7(params) {
-    return core._uuidv7(ZodUUID, params);
-}
-const ZodURL = /*@__PURE__*/ core_core/* $constructor */.xI("ZodURL", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodURL */.VY.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function url(params) {
-    return core._url(ZodURL, params);
-}
-function httpUrl(params) {
-    return core._url(ZodURL, {
-        protocol: regexes.httpProtocol,
-        hostname: regexes.domain,
-        ...util.normalizeParams(params),
-    });
-}
-const ZodEmoji = /*@__PURE__*/ core_core/* $constructor */.xI("ZodEmoji", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodEmoji */.cG.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function emoji(params) {
-    return core._emoji(ZodEmoji, params);
-}
-const ZodNanoID = /*@__PURE__*/ core_core/* $constructor */.xI("ZodNanoID", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodNanoID */.Py.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function nanoid(params) {
-    return core._nanoid(ZodNanoID, params);
-}
-/**
- * @deprecated CUID v1 is deprecated by its authors due to information leakage
- * (timestamps embedded in the id). Use {@link ZodCUID2} instead.
- * See https://github.com/paralleldrive/cuid.
- */
-const ZodCUID = /*@__PURE__*/ core_core/* $constructor */.xI("ZodCUID", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodCUID */.bl.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-/**
- * Validates a CUID v1 string.
- *
- * @deprecated CUID v1 is deprecated by its authors due to information leakage
- * (timestamps embedded in the id). Use {@link cuid2 | `z.cuid2()`} instead.
- * See https://github.com/paralleldrive/cuid.
- */
-function cuid(params) {
-    return core._cuid(ZodCUID, params);
-}
-const ZodCUID2 = /*@__PURE__*/ core_core/* $constructor */.xI("ZodCUID2", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodCUID2 */.Zu.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function cuid2(params) {
-    return core._cuid2(ZodCUID2, params);
-}
-const ZodULID = /*@__PURE__*/ core_core/* $constructor */.xI("ZodULID", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodULID */.g5.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function ulid(params) {
-    return core._ulid(ZodULID, params);
-}
-const ZodXID = /*@__PURE__*/ core_core/* $constructor */.xI("ZodXID", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodXID */.TF.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function xid(params) {
-    return core._xid(ZodXID, params);
-}
-const ZodKSUID = /*@__PURE__*/ core_core/* $constructor */.xI("ZodKSUID", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodKSUID */.GY.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function ksuid(params) {
-    return core._ksuid(ZodKSUID, params);
-}
-const ZodIPv4 = /*@__PURE__*/ core_core/* $constructor */.xI("ZodIPv4", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodIPv4 */.Lc.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function ipv4(params) {
-    return core._ipv4(ZodIPv4, params);
-}
-const ZodMAC = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodMAC", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    core.$ZodMAC.init(inst, def);
-    ZodStringFormat.init(inst, def);
-})));
-function mac(params) {
-    return core._mac(ZodMAC, params);
-}
-const ZodIPv6 = /*@__PURE__*/ core_core/* $constructor */.xI("ZodIPv6", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodIPv6 */.Zy.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function ipv6(params) {
-    return core._ipv6(ZodIPv6, params);
-}
-const ZodCIDRv4 = /*@__PURE__*/ core_core/* $constructor */.xI("ZodCIDRv4", (inst, def) => {
-    schemas/* $ZodCIDRv4 */.CI.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function cidrv4(params) {
-    return core._cidrv4(ZodCIDRv4, params);
-}
-const ZodCIDRv6 = /*@__PURE__*/ core_core/* $constructor */.xI("ZodCIDRv6", (inst, def) => {
-    schemas/* $ZodCIDRv6 */.Cn.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function cidrv6(params) {
-    return core._cidrv6(ZodCIDRv6, params);
-}
-const ZodBase64 = /*@__PURE__*/ core_core/* $constructor */.xI("ZodBase64", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodBase64 */.Dq.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function base64(params) {
-    return core._base64(ZodBase64, params);
-}
-const ZodBase64URL = /*@__PURE__*/ core_core/* $constructor */.xI("ZodBase64URL", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodBase64URL */.CQ.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function base64url(params) {
-    return core._base64url(ZodBase64URL, params);
-}
-const ZodE164 = /*@__PURE__*/ core_core/* $constructor */.xI("ZodE164", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodE164 */.Oy.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function e164(params) {
-    return core._e164(ZodE164, params);
-}
-const ZodCreditCard = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodCreditCard", (inst, def) => {
-    core.$ZodCreditCard.init(inst, def);
-    ZodStringFormat.init(inst, def);
-})));
-function creditCard(params) {
-    return core._creditCard(ZodCreditCard, params);
-}
-const ZodIBAN = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodIBAN", (inst, def) => {
-    core.$ZodIBAN.init(inst, def);
-    ZodStringFormat.init(inst, def);
-})));
-function iban(params) {
-    return core._iban(ZodIBAN, params);
-}
-const ZodJWT = /*@__PURE__*/ core_core/* $constructor */.xI("ZodJWT", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    schemas/* $ZodJWT */.h8.init(inst, def);
-    ZodStringFormat.init(inst, def);
-});
-function jwt(params) {
-    return core._jwt(ZodJWT, params);
-}
-const ZodCustomStringFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodCustomStringFormat", (inst, def) => {
-    // ZodStringFormat.init(inst, def);
-    core.$ZodCustomStringFormat.init(inst, def);
-    ZodStringFormat.init(inst, def);
-})));
-function stringFormat(format, fnOrRegex, _params = {}) {
-    return core._stringFormat(ZodCustomStringFormat, format, fnOrRegex, _params);
-}
-function hostname(_params) {
-    return core._stringFormat(ZodCustomStringFormat, "hostname", regexes.hostname, _params);
-}
-function hex(_params) {
-    return core._stringFormat(ZodCustomStringFormat, "hex", regexes.hex, _params);
-}
-function currencyCode(_params) {
-    return core._stringFormat(ZodCustomStringFormat, "currency_code", regexes.currencyCode, _params);
-}
-function hash(alg, params) {
-    const enc = params?.enc ?? "hex";
-    const format = `${alg}_${enc}`;
-    const regex = core.regexes[format];
-    if (!regex)
-        throw new Error(`Unrecognized hash format: ${format}`);
-    return core._stringFormat(ZodCustomStringFormat, format, regex, params);
-}
-const ZodNumber = /*@__PURE__*/ core_core/* $constructor */.xI("ZodNumber", (inst, def) => {
-    schemas/* $ZodNumber */.vz.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* numberProcessor */.Wg(inst, ctx, json, params);
-    inst.isFinite = true;
-}, 
-/*@__PURE__*/ core_util/* derived */.un({
-    minValue: (inst) => {
-        const { minimum, exclusiveMinimum } = json_schema_processors/* aggregateChecks */.Fs(inst);
-        return Math.max(minimum ?? Number.NEGATIVE_INFINITY, exclusiveMinimum ?? Number.NEGATIVE_INFINITY);
-    },
-    maxValue: (inst) => {
-        const { maximum, exclusiveMaximum } = json_schema_processors/* aggregateChecks */.Fs(inst);
-        return Math.min(maximum ?? Number.POSITIVE_INFINITY, exclusiveMaximum ?? Number.POSITIVE_INFINITY);
-    },
-    isInt: (inst) => {
-        const { isInt, multipleOf } = json_schema_processors/* aggregateChecks */.Fs(inst);
-        return !!isInt || !!multipleOf?.some(Number.isSafeInteger);
-    },
-    format: (inst) => json_schema_processors/* aggregateChecks */.Fs(inst).format ?? null,
-}, {
-    gt(value, params) {
-        return this.check(api/* _gt */.Tx(value, params));
-    },
-    gte(value, params) {
-        return this.check(api/* _gte */.qm(value, params));
-    },
-    min(value, params) {
-        return this.check(api/* _gte */.qm(value, params));
-    },
-    lt(value, params) {
-        return this.check(api/* _lt */.Au(value, params));
-    },
-    lte(value, params) {
-        return this.check(api/* _lte */.Zm(value, params));
-    },
-    max(value, params) {
-        return this.check(api/* _lte */.Zm(value, params));
-    },
-    int(params) {
-        return this.check(schemas_int(params));
-    },
-    safe(params) {
-        return this.check(schemas_int(params));
-    },
-    positive(params) {
-        return this.check(api/* _gt */.Tx(0, params));
-    },
-    nonnegative(params) {
-        return this.check(api/* _gte */.qm(0, params));
-    },
-    negative(params) {
-        return this.check(api/* _lt */.Au(0, params));
-    },
-    nonpositive(params) {
-        return this.check(api/* _lte */.Zm(0, params));
-    },
-    multipleOf(value, params) {
-        return this.check(api/* _multipleOf */.Hi(value, params));
-    },
-    step(value, params) {
-        return this.check(api/* _multipleOf */.Hi(value, params));
-    },
-    finite() {
-        return this;
-    },
-}));
-function number(params) {
-    return api/* _number */.F7(ZodNumber, params);
-}
-const ZodNumberFormat = /*@__PURE__*/ core_core/* $constructor */.xI("ZodNumberFormat", (inst, def) => {
-    schemas/* $ZodNumberFormat */.I.init(inst, def);
-    ZodNumber.init(inst, def);
-});
-function schemas_int(params) {
-    return api/* _int */.LK(ZodNumberFormat, params);
-}
-function float32(params) {
-    return core._float32(ZodNumberFormat, params);
-}
-function float64(params) {
-    return core._float64(ZodNumberFormat, params);
-}
-function int32(params) {
-    return core._int32(ZodNumberFormat, params);
-}
-function uint32(params) {
-    return core._uint32(ZodNumberFormat, params);
-}
-const ZodBoolean = /*@__PURE__*/ core_core/* $constructor */.xI("ZodBoolean", (inst, def) => {
-    schemas/* $ZodBoolean */.sF.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* booleanProcessor */.dO(inst, ctx, json, params);
-});
-function schemas_boolean(params) {
-    return api/* _boolean */._L(ZodBoolean, params);
-}
-const ZodBigInt = /*@__PURE__*/ core_core/* $constructor */.xI("ZodBigInt", (inst, def) => {
-    schemas/* $ZodBigInt */.BN.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* bigintProcessor */.Y8(inst, ctx, json, params);
-}, 
-/*@__PURE__*/ core_util/* derived */.un({
-    minValue: (inst) => json_schema_processors/* aggregateChecks */.Fs(inst).minimum ?? null,
-    maxValue: (inst) => json_schema_processors/* aggregateChecks */.Fs(inst).maximum ?? null,
-    format: (inst) => json_schema_processors/* aggregateChecks */.Fs(inst).format ?? null,
-}, {
-    gte(value, params) {
-        return this.check(api/* _gte */.qm(value, params));
-    },
-    min(value, params) {
-        return this.check(api/* _gte */.qm(value, params));
-    },
-    gt(value, params) {
-        return this.check(api/* _gt */.Tx(value, params));
-    },
-    lt(value, params) {
-        return this.check(api/* _lt */.Au(value, params));
-    },
-    lte(value, params) {
-        return this.check(api/* _lte */.Zm(value, params));
-    },
-    max(value, params) {
-        return this.check(api/* _lte */.Zm(value, params));
-    },
-    positive(params) {
-        return this.check(api/* _gt */.Tx(BigInt(0), params));
-    },
-    negative(params) {
-        return this.check(api/* _lt */.Au(BigInt(0), params));
-    },
-    nonpositive(params) {
-        return this.check(api/* _lte */.Zm(BigInt(0), params));
-    },
-    nonnegative(params) {
-        return this.check(api/* _gte */.qm(BigInt(0), params));
-    },
-    multipleOf(value, params) {
-        return this.check(api/* _multipleOf */.Hi(value, params));
-    },
-}));
-function bigint(params) {
-    return core._bigint(ZodBigInt, params);
-}
-const ZodBigIntFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodBigIntFormat", (inst, def) => {
-    core.$ZodBigIntFormat.init(inst, def);
-    ZodBigInt.init(inst, def);
-})));
-function int64(params) {
-    return core._int64(ZodBigIntFormat, params);
-}
-function uint64(params) {
-    return core._uint64(ZodBigIntFormat, params);
-}
-const ZodSymbol = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodSymbol", (inst, def) => {
-    core.$ZodSymbol.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.symbolProcessor(inst, ctx, json, params);
-})));
-function symbol(params) {
-    return core._symbol(ZodSymbol, params);
-}
-const ZodUndefined = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodUndefined", (inst, def) => {
-    core.$ZodUndefined.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.undefinedProcessor(inst, ctx, json, params);
-})));
-function _undefined(params) {
-    return core._undefined(ZodUndefined, params);
-}
-
-const ZodNull = /*@__PURE__*/ core_core/* $constructor */.xI("ZodNull", (inst, def) => {
-    schemas/* $ZodNull */.x8.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* nullProcessor */.In(inst, ctx, json, params);
-});
-function _null(params) {
-    return api/* _null */.jw(ZodNull, params);
-}
-
-const ZodAny = /*@__PURE__*/ core_core/* $constructor */.xI("ZodAny", (inst, def) => {
-    schemas/* $ZodAny */.Gb.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* anyProcessor */.NX(inst, ctx, json, params);
-});
-function any() {
-    return api/* _any */.KA(ZodAny);
-}
-const ZodUnknown = /*@__PURE__*/ core_core/* $constructor */.xI("ZodUnknown", (inst, def) => {
-    schemas/* $ZodUnknown */.GP.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* unknownProcessor */.NV(inst, ctx, json, params);
-});
-function unknown() {
-    return api/* _unknown */.em(ZodUnknown);
-}
-const ZodNever = /*@__PURE__*/ core_core/* $constructor */.xI("ZodNever", (inst, def) => {
-    schemas/* $ZodNever */.Um.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* neverProcessor */.RH(inst, ctx, json, params);
-});
-function never(params) {
-    return api/* _never */.G8(ZodNever, params);
-}
-const ZodVoid = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodVoid", (inst, def) => {
-    core.$ZodVoid.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.voidProcessor(inst, ctx, json, params);
-})));
-function _void(params) {
-    return core._void(ZodVoid, params);
-}
-
-const ZodDate = /*@__PURE__*/ core_core/* $constructor */.xI("ZodDate", (inst, def) => {
-    schemas/* $ZodDate */.o5.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* dateProcessor */.Fl(inst, ctx, json, params);
-    inst.min = (value, params) => inst.check(api/* _gte */.qm(value, params));
-    inst.max = (value, params) => inst.check(api/* _lte */.Zm(value, params));
-}, 
-/*@__PURE__*/ core_util/* derived */.un({
-    minDate: (inst) => {
-        const { minimum } = json_schema_processors/* aggregateChecks */.Fs(inst);
-        return minimum ? new Date(minimum) : null;
-    },
-    maxDate: (inst) => {
-        const { maximum } = json_schema_processors/* aggregateChecks */.Fs(inst);
-        return maximum ? new Date(maximum) : null;
-    },
-}, {}));
-function date(params) {
-    return core._date(ZodDate, params);
-}
-const ZodArray = /*@__PURE__*/ core_core/* $constructor */.xI("ZodArray", (inst, def) => {
-    _ensureDefaultMemoizer();
-    schemas/* $ZodArray */.$p.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* arrayProcessor */.cY(inst, ctx, json, params);
-    inst.element = def.element;
-}, {
-    min(n, params) {
-        return this.check(api/* _minLength */.m9(n, params));
-    },
-    nonempty(params) {
-        return this.check(api/* _minLength */.m9(1, params));
-    },
-    max(n, params) {
-        return this.check(api/* _maxLength */.Eb(n, params));
-    },
-    length(n, params) {
-        return this.check(api/* _length */.YA(n, params));
-    },
-    unwrap() {
-        return this.element;
-    },
-});
-function array(element, params) {
-    return api/* _array */.dZ(ZodArray, element, params);
-}
-// .keyof
-function keyof(schema) {
-    const shape = schema._zod.def.shape;
-    return _enum(Object.keys(shape));
-}
-const ZodObject = /*@__PURE__*/ core_core/* $constructor */.xI("ZodObject", (inst, def) => {
-    _ensureDefaultMemoizer();
-    schemas/* $ZodObjectJIT */.w.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* objectProcessor */.Ec(inst, ctx, json, params);
-    core_util/* installLazyProp */.X(inst, "shape", (self) => self._zod.def.shape, false);
-}, {
-    keyof() {
-        return _enum(Object.keys(this._zod.def.shape));
-    },
-    catchall(catchall) {
-        // `mergeDefs` rather than a spread: spreading reads `shape`, and resolving it can mint a whole fresh subtree
-        return this.clone(core_util/* mergeDefs */.zM(this._zod.def, { catchall: catchall }));
-    },
-    passthrough() {
-        return this.clone(core_util/* mergeDefs */.zM(this._zod.def, { catchall: unknown() }));
-    },
-    loose() {
-        return this.clone(core_util/* mergeDefs */.zM(this._zod.def, { catchall: unknown() }));
-    },
-    strict() {
-        return this.clone(core_util/* mergeDefs */.zM(this._zod.def, { catchall: never() }));
-    },
-    strip() {
-        return this.clone(core_util/* mergeDefs */.zM(this._zod.def, { catchall: undefined }));
-    },
-    extend(incoming) {
-        return core_util/* extend */.X$(this, incoming);
-    },
-    safeExtend(incoming) {
-        return core_util/* safeExtend */.W0(this, incoming);
-    },
-    merge(other) {
-        return core_util/* merge */.h1(this, other);
-    },
-    pick(mask) {
-        return core_util/* pick */.Up(this, mask);
-    },
-    omit(mask) {
-        return core_util/* omit */.cJ(this, mask);
-    },
-    partial(...args) {
-        return core_util/* partial */.OH(ZodOptional, this, args[0]);
-    },
-    exactPartial(...args) {
-        return core_util/* partial */.OH(ZodExactOptional, this, args[0], "exactPartial");
-    },
-    required(...args) {
-        return core_util/* required */.mw(ZodNonOptional, this, args[0]);
-    },
-});
-function object(shape, params) {
-    const def = {
-        type: "object",
-        shape: shape ?? {},
-        ...core_util/* normalizeParams */.A2(params),
-    };
-    return new ZodObject(def);
-}
-// strictObject
-function strictObject(shape, params) {
-    return new ZodObject({
-        type: "object",
-        shape,
-        catchall: never(),
-        ...core_util/* normalizeParams */.A2(params),
-    });
-}
-// looseObject
-function looseObject(shape, params) {
-    return new ZodObject({
-        type: "object",
-        shape,
-        catchall: unknown(),
-        ...core_util/* normalizeParams */.A2(params),
-    });
-}
-const ZodUnion = /*@__PURE__*/ core_core/* $constructor */.xI("ZodUnion", (inst, def) => {
-    schemas/* $ZodUnion */.cu.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* unionProcessor */.iC(inst, ctx, json, params);
-    inst.options = def.options;
-});
-function union(options, params) {
-    return new ZodUnion({
-        type: "union",
-        options: options,
-        ...core_util/* normalizeParams */.A2(params),
-    });
-}
-const ZodXor = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodXor", (inst, def) => {
-    ZodUnion.init(inst, def);
-    core.$ZodXor.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.unionProcessor(inst, ctx, json, params);
-    inst.options = def.options;
-})));
-/** Creates an exclusive union (XOR) where exactly one option must match.
- * Unlike regular unions that succeed when any option matches, xor fails if
- * zero or more than one option matches the input. */
-function xor(options, params) {
-    return new ZodXor({
-        type: "union",
-        options: options,
-        inclusive: false,
-        ...util.normalizeParams(params),
-    });
-}
-const ZodDiscriminatedUnion = /*@__PURE__*/ core_core/* $constructor */.xI("ZodDiscriminatedUnion", (inst, def) => {
-    ZodUnion.init(inst, def);
-    schemas/* $ZodDiscriminatedUnion */.P0.init(inst, def);
-});
-function discriminatedUnion(discriminator, options, params) {
-    // const [options, params] = args;
-    return new ZodDiscriminatedUnion({
-        type: "union",
-        options: options,
-        discriminator,
-        ...core_util/* normalizeParams */.A2(params),
-    });
-}
-const ZodIntersection = /*@__PURE__*/ core_core/* $constructor */.xI("ZodIntersection", (inst, def) => {
-    schemas/* $ZodIntersection */.LJ.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* intersectionProcessor */.i_(inst, ctx, json, params);
-});
-function intersection(left, right) {
-    return new ZodIntersection({
-        type: "intersection",
-        left: left,
-        right: right,
-    });
-}
-const ZodTuple = /*@__PURE__*/ core_core/* $constructor */.xI("ZodTuple", (inst, def) => {
-    _ensureDefaultMemoizer();
-    schemas/* $ZodTuple */.G3.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* tupleProcessor */.CN(inst, ctx, json, params);
-}, {
-    rest(rest) {
-        return this.clone({
-            ...this._zod.def,
-            rest: rest,
-        });
-    },
-    partial() {
-        const def = this._zod.def;
-        // a refinement was authored against the full arity; partialing would run it on a shorter array
-        if (def.checks?.length)
-            throw new Error(".partial() cannot be used on tuple schemas containing refinements");
-        return this.clone({
-            ...def,
-            items: def.items.map((item) => new ZodOptional({ type: "optional", innerType: item })),
-        });
-    },
-});
-function tuple(items, _paramsOrRest, _params) {
-    const hasRest = _paramsOrRest instanceof schemas/* $ZodType */.W4;
-    const params = hasRest ? _params : _paramsOrRest;
-    const rest = hasRest ? _paramsOrRest : null;
-    return new ZodTuple({
-        type: "tuple",
-        items: items,
-        rest,
-        ...core_util/* normalizeParams */.A2(params),
-    });
-}
-const ZodRecord = /*@__PURE__*/ core_core/* $constructor */.xI("ZodRecord", (inst, def) => {
-    _ensureDefaultMemoizer();
-    schemas/* $ZodRecord */.h.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* recordProcessor */.GC(inst, ctx, json, params);
-    inst.keyType = def.keyType;
-    inst.valueType = def.valueType;
-});
-function record(keyType, valueType, params) {
-    // v3-compat: z.record(valueType, params?) — defaults keyType to z.string()
-    if (!valueType || !valueType._zod) {
-        return new ZodRecord({
-            type: "record",
-            keyType: string(),
-            valueType: keyType,
-            ...core_util/* normalizeParams */.A2(valueType),
-        });
-    }
-    return new ZodRecord({
-        type: "record",
-        keyType,
-        valueType: valueType,
-        ...core_util/* normalizeParams */.A2(params),
-    });
-}
-// type alksjf = core.output<core.$ZodRecordKey>;
-function partialRecord(keyType, valueType, params) {
-    return new ZodRecord({
-        type: "record",
-        keyType,
-        valueType: valueType,
-        ...core_util/* normalizeParams */.A2(params),
-        partial: true,
-    });
-}
-function looseRecord(keyType, valueType, params) {
-    return new ZodRecord({
-        type: "record",
-        keyType,
-        valueType: valueType,
-        mode: "loose",
-        ...util.normalizeParams(params),
-    });
-}
-const ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodMap", (inst, def) => {
-    _ensureDefaultMemoizer();
-    core.$ZodMap.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.mapProcessor(inst, ctx, json, params);
-    inst.keyType = def.keyType;
-    inst.valueType = def.valueType;
-    inst.min = (...args) => inst.check(core._minSize(...args));
-    inst.nonempty = (params) => inst.check(core._minSize(1, params));
-    inst.max = (...args) => inst.check(core._maxSize(...args));
-    inst.size = (...args) => inst.check(core._size(...args));
-})));
-function map(keyType, valueType, params) {
-    return new ZodMap({
-        type: "map",
-        keyType: keyType,
-        valueType: valueType,
-        ...util.normalizeParams(params),
-    });
-}
-const ZodSet = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodSet", (inst, def) => {
-    _ensureDefaultMemoizer();
-    core.$ZodSet.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.setProcessor(inst, ctx, json, params);
-    inst.min = (...args) => inst.check(core._minSize(...args));
-    inst.nonempty = (params) => inst.check(core._minSize(1, params));
-    inst.max = (...args) => inst.check(core._maxSize(...args));
-    inst.size = (...args) => inst.check(core._size(...args));
-})));
-function set(valueType, params) {
-    return new ZodSet({
-        type: "set",
-        valueType: valueType,
-        ...util.normalizeParams(params),
-    });
-}
-const ZodEnum = /*@__PURE__*/ core_core/* $constructor */.xI("ZodEnum", (inst, def) => {
-    schemas/* $ZodEnum */.VO.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* enumProcessor */.C0(inst, ctx, json, params);
-    inst.enum = def.entries;
-    // reuse the parsed value set so a numeric TS enum's reverse-mapping keys stay out
-    inst.options = [...inst._zod.values];
-    const keys = new Set(Object.keys(def.entries));
-    inst.extract = (values, params) => {
-        const newEntries = {};
-        for (const value of values) {
-            if (keys.has(value)) {
-                newEntries[value] = def.entries[value];
-            }
-            else
-                throw new Error(`Key ${value} not found in enum`);
-        }
-        return new ZodEnum({
-            ...def,
-            checks: [],
-            ...core_util/* normalizeParams */.A2(params),
-            entries: newEntries,
-        });
-    };
-    inst.exclude = (values, params) => {
-        const newEntries = { ...def.entries };
-        for (const value of values) {
-            if (keys.has(value)) {
-                delete newEntries[value];
-            }
-            else
-                throw new Error(`Key ${value} not found in enum`);
-        }
-        return new ZodEnum({
-            ...def,
-            checks: [],
-            ...core_util/* normalizeParams */.A2(params),
-            entries: newEntries,
-        });
-    };
-});
-function _enum(values, params) {
-    const entries = Array.isArray(values) ? Object.fromEntries(values.map((v) => [v, v])) : values;
-    return new ZodEnum({
-        type: "enum",
-        entries,
-        ...core_util/* normalizeParams */.A2(params),
-    });
-}
-
-/** @deprecated This API has been merged into `z.enum()`. Use `z.enum()` instead.
- *
- * ```ts
- * enum Colors { red, green, blue }
- * z.enum(Colors);
- * ```
- */
-function nativeEnum(entries, params) {
-    return new ZodEnum({
-        type: "enum",
-        entries,
-        ...util.normalizeParams(params),
-    });
-}
-const ZodLiteral = /*@__PURE__*/ core_core/* $constructor */.xI("ZodLiteral", (inst, def) => {
-    schemas/* $ZodLiteral */.nu.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* literalProcessor */.Yv(inst, ctx, json, params);
-    inst.values = new Set(def.values);
-    Object.defineProperty(inst, "value", {
-        get() {
-            if (def.values.length > 1) {
-                throw new Error("This schema contains multiple valid literal values. Use `.values` instead.");
-            }
-            return def.values[0];
-        },
-    });
-});
-function literal(value, params) {
-    return new ZodLiteral({
-        type: "literal",
-        values: Array.isArray(value) ? value : [value],
-        ...core_util/* normalizeParams */.A2(params),
-    });
-}
-const ZodFile = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodFile", (inst, def) => {
-    core.$ZodFile.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.fileProcessor(inst, ctx, json, params);
-    inst.min = (size, params) => inst.check(core._minSize(size, params));
-    inst.max = (size, params) => inst.check(core._maxSize(size, params));
-    inst.mime = (types, params) => inst.check(core._mime(Array.isArray(types) ? types : [types], params));
-})));
-function file(params) {
-    return core._file(ZodFile, params);
-}
-const ZodTransform = /*@__PURE__*/ core_core/* $constructor */.xI("ZodTransform", (inst, def) => {
-    _ensureDefaultMemoizer();
-    schemas/* $ZodTransform */.Wc.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* transformProcessor */.xi(inst, ctx, json, params);
-    inst._zod.parse = (payload, _ctx) => {
-        if (_ctx.direction === "backward") {
-            throw new core_core/* $ZodEncodeError */.cV(inst.constructor.name);
-        }
-        payload.addIssue = (issue) => {
-            if (typeof issue === "string") {
-                payload.issues.push(core_util/* issue */.sn(issue, payload.value, def));
-            }
-            else {
-                // for Zod 3 backwards compatibility
-                const _issue = issue;
-                if (_issue.fatal)
-                    _issue.continue = false;
-                _issue.code ?? (_issue.code = "custom");
-                if (!("input" in _issue))
-                    _issue.input = payload.value;
-                _issue.inst ?? (_issue.inst = inst);
-                // _issue.continue ??= true;
-                payload.issues.push(core_util/* issue */.sn(_issue));
-            }
-        };
-        const output = def.transform(payload.value, payload);
-        if (output instanceof Promise) {
-            return output.then((output) => {
-                payload.value = output;
-                return payload;
-            });
-        }
-        payload.value = output;
-        return payload;
-    };
-});
-function transform(fn) {
-    return new ZodTransform({
-        type: "transform",
-        transform: fn,
-    });
-}
-const ZodOptional = /*@__PURE__*/ core_core/* $constructor */.xI("ZodOptional", (inst, def) => {
-    schemas/* $ZodOptional */.ig.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* optionalProcessor */.$k(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-});
-function optional(innerType) {
-    return new ZodOptional({
-        type: "optional",
-        innerType: innerType,
-    });
-}
-const ZodExactOptional = /*@__PURE__*/ core_core/* $constructor */.xI("ZodExactOptional", (inst, def) => {
-    schemas/* $ZodExactOptional */.RL.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* optionalProcessor */.$k(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-});
-function exactOptional(innerType) {
-    return new ZodExactOptional({
-        type: "optional",
-        innerType: innerType,
-    });
-}
-const ZodNullable = /*@__PURE__*/ core_core/* $constructor */.xI("ZodNullable", (inst, def) => {
-    schemas/* $ZodNullable */.qc.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* nullableProcessor */.yq(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-});
-function nullable(innerType) {
-    return new ZodNullable({
-        type: "nullable",
-        innerType: innerType,
-    });
-}
-// nullish
-function nullish(innerType) {
-    return optional(nullable(innerType));
-}
-const ZodDefault = /*@__PURE__*/ core_core/* $constructor */.xI("ZodDefault", (inst, def) => {
-    schemas/* $ZodDefault */.rv.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* defaultProcessor */.mh(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-    inst.removeDefault = inst.unwrap;
-});
-function _default(innerType, defaultValue) {
-    return new ZodDefault({
-        type: "default",
-        innerType: innerType,
-        get defaultValue() {
-            return typeof defaultValue === "function" ? defaultValue() : core_util/* shallowClone */.yG(defaultValue);
-        },
-    });
-}
-const ZodPrefault = /*@__PURE__*/ core_core/* $constructor */.xI("ZodPrefault", (inst, def) => {
-    schemas/* $ZodPrefault */.VF.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* prefaultProcessor */.A(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-});
-function prefault(innerType, defaultValue) {
-    return new ZodPrefault({
-        type: "prefault",
-        innerType: innerType,
-        get defaultValue() {
-            return typeof defaultValue === "function" ? defaultValue() : core_util/* shallowClone */.yG(defaultValue);
-        },
-    });
-}
-const ZodNonOptional = /*@__PURE__*/ core_core/* $constructor */.xI("ZodNonOptional", (inst, def) => {
-    schemas/* $ZodNonOptional */.N$.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* nonoptionalProcessor */.cR(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-});
-function nonoptional(innerType, params) {
-    return new ZodNonOptional({
-        type: "nonoptional",
-        innerType: innerType,
-        ...core_util/* normalizeParams */.A2(params),
-    });
-}
-const ZodSuccess = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodSuccess", (inst, def) => {
-    core.$ZodSuccess.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.successProcessor(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-})));
-function success(innerType) {
-    return new ZodSuccess({
-        type: "success",
-        innerType: innerType,
-    });
-}
-const ZodCatch = /*@__PURE__*/ core_core/* $constructor */.xI("ZodCatch", (inst, def) => {
-    schemas/* $ZodCatch */.t$.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* catchProcessor */.Q9(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-    inst.removeCatch = inst.unwrap;
-});
-function _catch(innerType, catchValue) {
-    return new ZodCatch({
-        type: "catch",
-        innerType: innerType,
-        catchValue: (typeof catchValue === "function" ? catchValue : core_util/* constantCatch */.SS(catchValue)),
-    });
-}
-
-const ZodNaN = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodNaN", (inst, def) => {
-    core.$ZodNaN.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.nanProcessor(inst, ctx, json, params);
-})));
-function nan(params) {
-    return core._nan(ZodNaN, params);
-}
-const ZodPipe = /*@__PURE__*/ core_core/* $constructor */.xI("ZodPipe", (inst, def) => {
-    schemas/* $ZodPipe */._m.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* pipeProcessor */.fs(inst, ctx, json, params);
-    inst.in = def.in;
-    inst.out = def.out;
-});
-function pipe(in_, out) {
-    return new ZodPipe({
-        type: "pipe",
-        in: in_,
-        out: out,
-        // ...util.normalizeParams(params),
-    });
-}
-const ZodCodec = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodCodec", (inst, def) => {
-    ZodPipe.init(inst, def);
-    core.$ZodCodec.init(inst, def);
-})));
-function codec(in_, out, params) {
-    return new ZodCodec({
-        type: "pipe",
-        in: in_,
-        out: out,
-        transform: params.decode,
-        reverseTransform: params.encode,
-    });
-}
-function invertCodec(codec) {
-    const def = codec._zod.def;
-    return new ZodCodec({
-        type: "pipe",
-        in: def.out,
-        out: def.in,
-        transform: def.reverseTransform,
-        reverseTransform: def.transform,
-    });
-}
-const ZodPreprocess = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodPreprocess", (inst, def) => {
-    ZodPipe.init(inst, def);
-    core.$ZodPreprocess.init(inst, def);
-})));
-const ZodReadonly = /*@__PURE__*/ core_core/* $constructor */.xI("ZodReadonly", (inst, def) => {
-    schemas/* $ZodReadonly */.Sb.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* readonlyProcessor */.$X(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-});
-function readonly(innerType) {
-    return new ZodReadonly({
-        type: "readonly",
-        innerType: innerType,
-    });
-}
-const ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodTemplateLiteral", (inst, def) => {
-    core.$ZodTemplateLiteral.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.templateLiteralProcessor(inst, ctx, json, params);
-})));
-function templateLiteral(parts, params) {
-    return new ZodTemplateLiteral({
-        type: "template_literal",
-        parts,
-        ...util.normalizeParams(params),
-    });
-}
-const ZodLazy = /*@__PURE__*/ core_core/* $constructor */.xI("ZodLazy", (inst, def) => {
-    schemas/* $ZodLazy */.kU.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* lazyProcessor */.Tr(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.getter();
-});
-function lazy(getter) {
-    return new ZodLazy({
-        type: "lazy",
-        getter: getter,
-    });
-}
-const ZodPromise = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodPromise", (inst, def) => {
-    core.$ZodPromise.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.promiseProcessor(inst, ctx, json, params);
-    inst.unwrap = () => inst._zod.def.innerType;
-})));
-function promise(innerType) {
-    return new ZodPromise({
-        type: "promise",
-        innerType: innerType,
-    });
-}
-const ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("ZodFunction", (inst, def) => {
-    core.$ZodFunction.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => processors.functionProcessor(inst, ctx, json, params);
-})));
-function _function(params) {
-    return new ZodFunction({
-        type: "function",
-        input: Array.isArray(params?.input) ? tuple(params?.input) : (params?.input ?? array(unknown())),
-        output: params?.output ?? unknown(),
-    });
-}
-
-const ZodCustom = /*@__PURE__*/ core_core/* $constructor */.xI("ZodCustom", (inst, def) => {
-    schemas/* $ZodCustom */.b0.init(inst, def);
-    ZodType.init(inst, def);
-    inst._zod.processJSONSchema = (ctx, json, params) => json_schema_processors/* customProcessor */.A6(inst, ctx, json, params);
-});
-// custom checks
-function check(fn) {
-    const ch = new core.$ZodCheck({
-        check: "custom",
-        // ...util.normalizeParams(params),
-    });
-    ch._zod.check = fn;
-    return ch;
-}
-function custom(fn, _params) {
-    return api/* _custom */.FO(ZodCustom, fn ?? (() => true), _params);
-}
-function refine(fn, _params = {}) {
-    return api/* _refine */.fU(ZodCustom, fn, _params);
-}
-// superRefine
-function superRefine(fn, params) {
-    return api/* _superRefine */.MB(fn, params);
-}
-// Re-export describe and meta from core
-const describe = api/* describe */.q0;
-const meta = api/* meta */.mI;
-const ZodInstanceOf = /*@__PURE__*/ core_core/* $constructor */.xI("ZodInstanceOf", (inst, def) => {
-    ZodCustom.init(inst, def);
-}, {
-    properties(shape, params) {
-        // asserts in place, so the narrowed output type is truthful without a wrapper
-        return this.check(api/* _properties */.T2(shape, params));
-    },
-});
-function _instanceof(cls, params = {}) {
-    const inst = new ZodInstanceOf({
-        type: "custom",
-        check: "custom",
-        fn: (data) => data instanceof cls,
-        abort: true,
-        ...core_util/* normalizeParams */.A2(params),
-    });
-    inst._zod.bag.Class = cls;
-    // Override check to emit invalid_type instead of custom
-    inst._zod.check = (payload) => {
-        if (!(payload.value instanceof cls)) {
-            payload.issues.push({
-                code: "invalid_type",
-                expected: cls.name,
-                input: payload.value,
-                inst,
-                path: [...(inst._zod.def.path ?? [])],
-            });
-        }
-    };
-    return inst;
-}
-
-// stringbool
-const stringbool = (...args) => core._stringbool({
-    Codec: ZodCodec,
-    Boolean: ZodBoolean,
-    String: ZodString,
-}, ...args);
-function json(params) {
-    const jsonSchema = lazy(() => {
-        return union([string(params), number(), schemas_boolean(), _null(), array(jsonSchema), record(string(), jsonSchema)]);
-    });
-    return jsonSchema;
-}
-// preprocess
-function preprocess(fn, schema) {
-    return new ZodPreprocess({
-        type: "pipe",
-        in: transform(fn),
-        out: schema,
-    });
-}
-
-
-/***/ }),
-
-/***/ 48144:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 4239
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   $O: () => (/* binding */ _ipv6),
@@ -8255,14 +6957,11 @@ function preprocess(fn, schema) {
 /* harmony export */   LK: () => (/* binding */ _int),
 /* harmony export */   MB: () => (/* binding */ _superRefine),
 /* harmony export */   Mu: () => (/* binding */ _email),
-/* harmony export */   NC: () => (/* binding */ _positive),
 /* harmony export */   Ny: () => (/* binding */ _ipv4),
 /* harmony export */   Pw: () => (/* binding */ _xid),
 /* harmony export */   Rl: () => (/* binding */ _string),
-/* harmony export */   T2: () => (/* binding */ _properties),
 /* harmony export */   TL: () => (/* binding */ _slugify),
 /* harmony export */   Tx: () => (/* binding */ _gt),
-/* harmony export */   UI: () => (/* binding */ _nonnegative),
 /* harmony export */   Uy: () => (/* binding */ _cidrv4),
 /* harmony export */   WN: () => (/* binding */ _trim),
 /* harmony export */   YA: () => (/* binding */ _length),
@@ -8297,10 +6996,13 @@ function preprocess(fn, schema) {
 /* harmony export */   wA: () => (/* binding */ _uuidv7),
 /* harmony export */   xY: () => (/* binding */ _toUpperCase)
 /* harmony export */ });
-/* unused harmony exports _coercedString, _mac, _creditCard, _iban, TimePrecision, _float32, _float64, _int32, _uint32, _coercedBoolean, _bigint, _coercedBigint, _int64, _uint64, _symbol, _undefined, _void, _date, _coercedDate, _nan, _max, _min, _negative, _nonpositive, _maxSize, _minSize, _size, _property, _mime, _union, _xor, _discriminatedUnion, _intersection, _tuple, _record, _map, _set, _enum, _nativeEnum, _literal, _file, _transform, _optional, _nullable, _default, _nonoptional, _success, _catch, _pipe, _readonly, _templateLiteral, _lazy, _promise, _check, _stringbool, _stringFormat */
-/* harmony import */ var _checks_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(5519);
-/* harmony import */ var _registries_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(56045);
-/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(24366);
+/* unused harmony exports _coercedString, _mac, _creditCard, _iban, TimePrecision, _float32, _float64, _int32, _uint32, _coercedBoolean, _bigint, _coercedBigint, _int64, _uint64, _symbol, _undefined, _void, _date, _coercedDate, _nan, _max, _min, _positive, _negative, _nonpositive, _nonnegative, _maxSize, _minSize, _size, _property, _properties, _mime, _union, _xor, _discriminatedUnion, _intersection, _tuple, _record, _map, _set, _enum, _nativeEnum, _literal, _file, _transform, _optional, _nullable, _default, _nonoptional, _success, _catch, _pipe, _readonly, _templateLiteral, _lazy, _promise, _check, _stringbool, _stringFormat */
+/* unused harmony import specifier */ var checks;
+/* unused harmony import specifier */ var schemas;
+/* unused harmony import specifier */ var util;
+/* harmony import */ var _checks_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(59354);
+/* harmony import */ var _registries_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(40724);
+/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(72515);
 
 
 
@@ -8312,7 +7014,7 @@ function snapshotChecks(def) {
 }
 // @__NO_SIDE_EFFECTS__
 function _string(Class, params) {
-    return new Class(snapshotChecks({ type: "string", ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params) }));
+    return new Class(snapshotChecks({ type: "string", ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params) }));
 }
 // @__NO_SIDE_EFFECTS__
 function _coercedString(Class, params) {
@@ -8325,7 +7027,7 @@ function _email(Class, params) {
         format: "email",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8335,7 +7037,7 @@ function _guid(Class, params) {
         format: "guid",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8345,7 +7047,7 @@ function _uuid(Class, params) {
         format: "uuid",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8356,7 +7058,7 @@ function _uuidv4(Class, params) {
         check: "string_format",
         abort: false,
         version: "v4",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8367,7 +7069,7 @@ function _uuidv6(Class, params) {
         check: "string_format",
         abort: false,
         version: "v6",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8378,7 +7080,7 @@ function _uuidv7(Class, params) {
         check: "string_format",
         abort: false,
         version: "v7",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8388,7 +7090,7 @@ function _url(Class, params) {
         format: "url",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8398,7 +7100,7 @@ function _emoji(Class, params) {
         format: "emoji",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8408,7 +7110,7 @@ function _nanoid(Class, params) {
         format: "nanoid",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 /**
@@ -8423,7 +7125,7 @@ function _cuid(Class, params) {
         format: "cuid",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8433,7 +7135,7 @@ function _cuid2(Class, params) {
         format: "cuid2",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8443,7 +7145,7 @@ function _ulid(Class, params) {
         format: "ulid",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8453,7 +7155,7 @@ function _xid(Class, params) {
         format: "xid",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8463,7 +7165,7 @@ function _ksuid(Class, params) {
         format: "ksuid",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8473,7 +7175,7 @@ function _ipv4(Class, params) {
         format: "ipv4",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8483,7 +7185,7 @@ function _ipv6(Class, params) {
         format: "ipv6",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8503,7 +7205,7 @@ function _cidrv4(Class, params) {
         format: "cidrv4",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8513,7 +7215,7 @@ function _cidrv6(Class, params) {
         format: "cidrv6",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8523,7 +7225,7 @@ function _base64(Class, params) {
         format: "base64",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8533,7 +7235,7 @@ function _base64url(Class, params) {
         format: "base64url",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8543,7 +7245,7 @@ function _e164(Class, params) {
         format: "e164",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8573,16 +7275,16 @@ function _jwt(Class, params) {
         format: "jwt",
         check: "string_format",
         abort: false,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
-const TimePrecision = {
+const TimePrecision = (/* unused pure expression or super */ null && ({
     Any: null,
     Minute: -1,
     Second: 0,
     Millisecond: 3,
     Microsecond: 6,
-};
+}));
 // @__NO_SIDE_EFFECTS__
 function _isoDateTime(Class, params) {
     return new Class({
@@ -8592,7 +7294,7 @@ function _isoDateTime(Class, params) {
         offset: false,
         local: false,
         precision: null,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8601,7 +7303,7 @@ function _isoDate(Class, params) {
         type: "string",
         format: "date",
         check: "string_format",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8611,7 +7313,7 @@ function _isoTime(Class, params) {
         format: "time",
         check: "string_format",
         precision: null,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8620,16 +7322,16 @@ function _isoDuration(Class, params) {
         type: "string",
         format: "duration",
         check: "string_format",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _number(Class, params) {
-    return new Class(snapshotChecks({ type: "number", checks: [], ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params) }));
+    return new Class(snapshotChecks({ type: "number", checks: [], ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params) }));
 }
 // @__NO_SIDE_EFFECTS__
 function _coercedNumber(Class, params) {
-    return new Class(snapshotChecks({ type: "number", coerce: true, checks: [], ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params) }));
+    return new Class(snapshotChecks({ type: "number", coerce: true, checks: [], ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params) }));
 }
 // @__NO_SIDE_EFFECTS__
 function _int(Class, params) {
@@ -8638,7 +7340,7 @@ function _int(Class, params) {
         check: "number_format",
         abort: false,
         format: "safeint",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8685,7 +7387,7 @@ function _uint32(Class, params) {
 function _boolean(Class, params) {
     return new Class({
         type: "boolean",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8749,7 +7451,7 @@ function _undefined(Class, params) {
 function _null(Class, params) {
     return new Class({
         type: "null",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8768,7 +7470,7 @@ function _unknown(Class) {
 function _never(Class, params) {
     return new Class({
         type: "never",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8802,18 +7504,18 @@ function _nan(Class, params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _lt(value, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckLessThan */ .sm({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckLessThan */ .sm({
         check: "less_than",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         value,
         inclusive: false,
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _lte(value, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckLessThan */ .sm({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckLessThan */ .sm({
         check: "less_than",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         value,
         inclusive: true,
     });
@@ -8821,18 +7523,18 @@ function _lte(value, params) {
 
 // @__NO_SIDE_EFFECTS__
 function _gt(value, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckGreaterThan */ .J_({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckGreaterThan */ .J_({
         check: "greater_than",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         value,
         inclusive: false,
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _gte(value, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckGreaterThan */ .J_({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckGreaterThan */ .J_({
         check: "greater_than",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         value,
         inclusive: true,
     });
@@ -8859,9 +7561,9 @@ function _nonnegative(params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _multipleOf(value, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckMultipleOf */ .Jk({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckMultipleOf */ .Jk({
         check: "multiple_of",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         value,
     });
 }
@@ -8891,78 +7593,78 @@ function _size(size, params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _maxLength(maximum, params) {
-    const ch = new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckMaxLength */ .Yk({
+    const ch = new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckMaxLength */ .Yk({
         check: "max_length",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         maximum,
     });
     return ch;
 }
 // @__NO_SIDE_EFFECTS__
 function _minLength(minimum, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckMinLength */ .Kk({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckMinLength */ .Kk({
         check: "min_length",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         minimum,
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _length(length, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckLengthEquals */ .RM({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckLengthEquals */ .RM({
         check: "length_equals",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         length,
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _regex(pattern, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckRegex */ .DG({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckRegex */ .DG({
         check: "string_format",
         format: "regex",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         pattern,
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _lowercase(params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckLowerCase */ .NI({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckLowerCase */ .NI({
         check: "string_format",
         format: "lowercase",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _uppercase(params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckUpperCase */ .kH({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckUpperCase */ .kH({
         check: "string_format",
         format: "uppercase",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _includes(includes, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckIncludes */ .Tt({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckIncludes */ .Tt({
         check: "string_format",
         format: "includes",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         includes,
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _startsWith(prefix, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckStartsWith */ .J({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckStartsWith */ .J({
         check: "string_format",
         format: "starts_with",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         prefix,
     });
 }
 // @__NO_SIDE_EFFECTS__
 function _endsWith(suffix, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckEndsWith */ .E6({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckEndsWith */ .E6({
         check: "string_format",
         format: "ends_with",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
         suffix,
     });
 }
@@ -8977,10 +7679,10 @@ function _property(property, schema, params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _properties(shape, params) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckProperties */ .nJ({
+    return new checks.$ZodCheckProperties({
         check: "properties",
         shape,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ...util.normalizeParams(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -8993,7 +7695,7 @@ function _mime(types, params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _overwrite(tx) {
-    return new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheckOverwrite */ .v$({
+    return new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheckOverwrite */ .v$({
         check: "overwrite",
         tx,
     });
@@ -9021,7 +7723,7 @@ function _toUpperCase() {
 // slugify
 // @__NO_SIDE_EFFECTS__
 function _slugify() {
-    return _overwrite((input) => _util_js__WEBPACK_IMPORTED_MODULE_0__/* .slugify */ .Yv(input));
+    return _overwrite((input) => _util_js__WEBPACK_IMPORTED_MODULE_2__/* .slugify */ .Yv(input));
 }
 // @__NO_SIDE_EFFECTS__
 function _array(Class, element, params) {
@@ -9031,7 +7733,7 @@ function _array(Class, element, params) {
         // get element() {
         //   return element;
         // },
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
 }
 // @__NO_SIDE_EFFECTS__
@@ -9253,7 +7955,7 @@ function _promise(Class, innerType) {
 }
 // @__NO_SIDE_EFFECTS__
 function _custom(Class, fn, _params) {
-    const norm = _util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(_params);
+    const norm = _util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(_params);
     norm.abort ?? (norm.abort = true); // default to abort:false
     const schema = new Class({
         type: "custom",
@@ -9270,7 +7972,7 @@ function _refine(Class, fn, _params) {
         type: "custom",
         check: "custom",
         fn: fn,
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(_params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(_params),
     });
     return schema;
 }
@@ -9279,7 +7981,7 @@ function _superRefine(fn, params) {
     const ch = _check((payload) => {
         payload.addIssue = (issue) => {
             if (typeof issue === "string") {
-                payload.issues.push(_util_js__WEBPACK_IMPORTED_MODULE_0__/* .issue */ .sn(issue, payload.value, ch._zod.def));
+                payload.issues.push(_util_js__WEBPACK_IMPORTED_MODULE_2__/* .issue */ .sn(issue, payload.value, ch._zod.def));
             }
             else {
                 // for Zod 3 backwards compatibility
@@ -9291,7 +7993,7 @@ function _superRefine(fn, params) {
                     _issue.input = payload.value;
                 _issue.inst ?? (_issue.inst = ch);
                 _issue.continue ?? (_issue.continue = !ch._zod.def.abort); // abort is always undefined, so this is always true...
-                payload.issues.push(_util_js__WEBPACK_IMPORTED_MODULE_0__/* .issue */ .sn(_issue));
+                payload.issues.push(_util_js__WEBPACK_IMPORTED_MODULE_2__/* .issue */ .sn(_issue));
             }
         };
         return fn(payload.value, payload);
@@ -9300,20 +8002,20 @@ function _superRefine(fn, params) {
 }
 // @__NO_SIDE_EFFECTS__
 function _check(fn, params) {
-    const ch = new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheck */ .QP({
+    const ch = new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheck */ .QP({
         check: "custom",
-        ..._util_js__WEBPACK_IMPORTED_MODULE_0__/* .normalizeParams */ .A2(params),
+        ..._util_js__WEBPACK_IMPORTED_MODULE_2__/* .normalizeParams */ .A2(params),
     });
     ch._zod.check = fn;
     return ch;
 }
 // @__NO_SIDE_EFFECTS__
 function describe(description) {
-    const ch = new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheck */ .QP({ check: "describe" });
+    const ch = new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheck */ .QP({ check: "describe" });
     ch._zod.onattach = [
         (inst) => {
-            const existing = _registries_js__WEBPACK_IMPORTED_MODULE_2__/* .globalRegistry */ .fd.get(inst) ?? {};
-            _registries_js__WEBPACK_IMPORTED_MODULE_2__/* .globalRegistry */ .fd.add(inst, { ...existing, description });
+            const existing = _registries_js__WEBPACK_IMPORTED_MODULE_1__/* .globalRegistry */ .fd.get(inst) ?? {};
+            _registries_js__WEBPACK_IMPORTED_MODULE_1__/* .globalRegistry */ .fd.add(inst, { ...existing, description });
         },
     ];
     ch._zod.check = () => { }; // no-op check
@@ -9321,11 +8023,11 @@ function describe(description) {
 }
 // @__NO_SIDE_EFFECTS__
 function meta(metadata) {
-    const ch = new _checks_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodCheck */ .QP({ check: "meta" });
+    const ch = new _checks_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodCheck */ .QP({ check: "meta" });
     ch._zod.onattach = [
         (inst) => {
-            const existing = _registries_js__WEBPACK_IMPORTED_MODULE_2__/* .globalRegistry */ .fd.get(inst) ?? {};
-            _registries_js__WEBPACK_IMPORTED_MODULE_2__/* .globalRegistry */ .fd.add(inst, { ...existing, ...metadata });
+            const existing = _registries_js__WEBPACK_IMPORTED_MODULE_1__/* .globalRegistry */ .fd.get(inst) ?? {};
+            _registries_js__WEBPACK_IMPORTED_MODULE_1__/* .globalRegistry */ .fd.add(inst, { ...existing, ...metadata });
         },
     ];
     ch._zod.check = () => { }; // no-op check
@@ -9406,10 +8108,10 @@ function _stringFormat(Class, format, fnOrRegex, _params = {}) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5519:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 59354
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DG: () => (/* binding */ $ZodCheckRegex),
@@ -9425,15 +8127,16 @@ function _stringFormat(Class, format, fnOrRegex, _params = {}) {
 /* harmony export */   Tt: () => (/* binding */ $ZodCheckIncludes),
 /* harmony export */   Yk: () => (/* binding */ $ZodCheckMaxLength),
 /* harmony export */   kH: () => (/* binding */ $ZodCheckUpperCase),
-/* harmony export */   nJ: () => (/* binding */ $ZodCheckProperties),
 /* harmony export */   ql: () => (/* binding */ $ZodCheckStringFormat),
 /* harmony export */   sm: () => (/* binding */ $ZodCheckLessThan),
 /* harmony export */   v$: () => (/* binding */ $ZodCheckOverwrite)
 /* harmony export */ });
-/* unused harmony exports $ZodCheckBigIntFormat, $ZodCheckMaxSize, $ZodCheckMinSize, $ZodCheckSizeEquals, $ZodCheckProperty, $ZodCheckMimeType */
-/* harmony import */ var _core_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(48149);
-/* harmony import */ var _regexes_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(63983);
-/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(24366);
+/* unused harmony exports $ZodCheckBigIntFormat, $ZodCheckMaxSize, $ZodCheckMinSize, $ZodCheckSizeEquals, $ZodCheckProperty, $ZodCheckProperties, $ZodCheckMimeType */
+/* unused harmony import specifier */ var core;
+/* unused harmony import specifier */ var util;
+/* harmony import */ var _core_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(54996);
+/* harmony import */ var _regexes_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(42468);
+/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(72515);
 // import { $ZodType } from "./schemas.js";
 
 
@@ -9452,7 +8155,7 @@ const _whenHasSize = (payload) => {
 /** Default `when` for length-based checks: run only on non-nullish values with a `length`. */
 const _whenHasLength = (payload) => {
     const val = payload.value;
-    return !_util_js__WEBPACK_IMPORTED_MODULE_1__/* .nullish */ .cl(val) && val.length !== undefined;
+    return !_util_js__WEBPACK_IMPORTED_MODULE_2__/* .nullish */ .cl(val) && val.length !== undefined;
 };
 const numericOriginMap = {
     number: "number",
@@ -9504,7 +8207,7 @@ const $ZodCheckMultipleOf =
         const isMultiple = typeof payload.value === "bigint"
             ? // `value % 0n` throws, and nothing is a multiple of zero — the number branch already fails this way via NaN
                 def.value !== BigInt(0) && payload.value % def.value === BigInt(0)
-            : _util_js__WEBPACK_IMPORTED_MODULE_1__/* .floatSafeRemainder */ .LG(payload.value, def.value) === 0;
+            : _util_js__WEBPACK_IMPORTED_MODULE_2__/* .floatSafeRemainder */ .LG(payload.value, def.value) === 0;
         if (isMultiple)
             return;
         payload.issues.push({
@@ -9522,7 +8225,7 @@ const $ZodCheckNumberFormat = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0_
     def.format = def.format || "float64";
     const isInt = def.format?.includes("int");
     const origin = isInt ? "int" : "number";
-    const [minimum, maximum] = _util_js__WEBPACK_IMPORTED_MODULE_1__/* .NUMBER_FORMAT_RANGES */ .zH[def.format];
+    const [minimum, maximum] = _util_js__WEBPACK_IMPORTED_MODULE_2__/* .NUMBER_FORMAT_RANGES */ .zH[def.format];
     inst._zod.check = (payload) => {
         const input = payload.value;
         if (isInt) {
@@ -9706,10 +8409,10 @@ const $ZodCheckMaxLength = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/*
         const input = payload.value;
         const units = input.length;
         // Strings are measured in Unicode code points, not UTF-16 units. A code point is at most two units, so a string that already fits in units fits in code points; only an overflow has to be counted.
-        const length = typeof input === "string" && units > def.maximum ? _util_js__WEBPACK_IMPORTED_MODULE_1__/* .codePointLength */ .O7(input) : units;
+        const length = typeof input === "string" && units > def.maximum ? _util_js__WEBPACK_IMPORTED_MODULE_2__/* .codePointLength */ .O7(input) : units;
         if (length <= def.maximum)
             return;
-        const origin = _util_js__WEBPACK_IMPORTED_MODULE_1__/* .getLengthableOrigin */ .Rc(input);
+        const origin = _util_js__WEBPACK_IMPORTED_MODULE_2__/* .getLengthableOrigin */ .Rc(input);
         payload.issues.push({
             origin,
             code: "too_big",
@@ -9730,11 +8433,11 @@ const $ZodCheckMinLength = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/*
         const units = input.length;
         // A code point is one or two UTF-16 units, so fewer units than the floor can never reach it and twice the floor always clears it. Only in between is the exact count in doubt.
         const length = typeof input === "string" && units >= def.minimum && units < def.minimum * 2
-            ? _util_js__WEBPACK_IMPORTED_MODULE_1__/* .codePointLength */ .O7(input)
+            ? _util_js__WEBPACK_IMPORTED_MODULE_2__/* .codePointLength */ .O7(input)
             : units;
         if (length >= def.minimum)
             return;
-        const origin = _util_js__WEBPACK_IMPORTED_MODULE_1__/* .getLengthableOrigin */ .Rc(input);
+        const origin = _util_js__WEBPACK_IMPORTED_MODULE_2__/* .getLengthableOrigin */ .Rc(input);
         payload.issues.push({
             origin,
             code: "too_small",
@@ -9755,11 +8458,11 @@ const $ZodCheckLengthEquals = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0_
         const units = input.length;
         // A code point is one or two UTF-16 units, so outside `[length, length * 2]` units the target is missed either way — and missed in the same direction in both measures.
         const length = typeof input === "string" && units >= def.length && units <= def.length * 2
-            ? _util_js__WEBPACK_IMPORTED_MODULE_1__/* .codePointLength */ .O7(input)
+            ? _util_js__WEBPACK_IMPORTED_MODULE_2__/* .codePointLength */ .O7(input)
             : units;
         if (length === def.length)
             return;
-        const origin = _util_js__WEBPACK_IMPORTED_MODULE_1__/* .getLengthableOrigin */ .Rc(input);
+        const origin = _util_js__WEBPACK_IMPORTED_MODULE_2__/* .getLengthableOrigin */ .Rc(input);
         const tooBig = length > def.length;
         payload.issues.push({
             origin,
@@ -9811,16 +8514,16 @@ const $ZodCheckRegex = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/* .$c
     };
 });
 const $ZodCheckLowerCase = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/* .$constructor */ .xI("$ZodCheckLowerCase", (inst, def) => {
-    def.pattern ?? (def.pattern = _regexes_js__WEBPACK_IMPORTED_MODULE_2__/* .lowercase */ .AC);
+    def.pattern ?? (def.pattern = _regexes_js__WEBPACK_IMPORTED_MODULE_1__/* .lowercase */ .AC);
     $ZodCheckStringFormat.init(inst, def);
 });
 const $ZodCheckUpperCase = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/* .$constructor */ .xI("$ZodCheckUpperCase", (inst, def) => {
-    def.pattern ?? (def.pattern = _regexes_js__WEBPACK_IMPORTED_MODULE_2__/* .uppercase */ .Zv);
+    def.pattern ?? (def.pattern = _regexes_js__WEBPACK_IMPORTED_MODULE_1__/* .uppercase */ .Zv);
     $ZodCheckStringFormat.init(inst, def);
 });
 const $ZodCheckIncludes = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/* .$constructor */ .xI("$ZodCheckIncludes", (inst, def) => {
     $ZodCheck.init(inst, def);
-    const escapedRegex = _util_js__WEBPACK_IMPORTED_MODULE_1__/* .escapeRegex */ .sD(def.includes);
+    const escapedRegex = _util_js__WEBPACK_IMPORTED_MODULE_2__/* .escapeRegex */ .sD(def.includes);
     // `String.prototype.includes(sub, position)` matches `sub` at `position`
     // OR LATER, so the pattern must allow at least `position` leading chars
     // (`{N,}`), not exactly `position` chars (`{N}`).
@@ -9842,7 +8545,7 @@ const $ZodCheckIncludes = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/* 
 });
 const $ZodCheckStartsWith = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/* .$constructor */ .xI("$ZodCheckStartsWith", (inst, def) => {
     $ZodCheck.init(inst, def);
-    const pattern = new RegExp(`^${_util_js__WEBPACK_IMPORTED_MODULE_1__/* .escapeRegex */ .sD(def.prefix)}.*`);
+    const pattern = new RegExp(`^${_util_js__WEBPACK_IMPORTED_MODULE_2__/* .escapeRegex */ .sD(def.prefix)}.*`);
     def.pattern ?? (def.pattern = pattern);
     inst._zod.check = (payload) => {
         if (payload.value.startsWith(def.prefix))
@@ -9860,7 +8563,7 @@ const $ZodCheckStartsWith = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/
 });
 const $ZodCheckEndsWith = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/* .$constructor */ .xI("$ZodCheckEndsWith", (inst, def) => {
     $ZodCheck.init(inst, def);
-    const pattern = new RegExp(`.*${_util_js__WEBPACK_IMPORTED_MODULE_1__/* .escapeRegex */ .sD(def.suffix)}$`);
+    const pattern = new RegExp(`.*${_util_js__WEBPACK_IMPORTED_MODULE_2__/* .escapeRegex */ .sD(def.suffix)}$`);
     def.pattern ?? (def.pattern = pattern);
     inst._zod.check = (payload) => {
         if (payload.value.endsWith(def.suffix))
@@ -9881,7 +8584,7 @@ const $ZodCheckEndsWith = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/* 
 ///////////////////////////////////
 function handleCheckPropertyResult(result, payload, property) {
     if (result.issues.length) {
-        payload.issues.push(..._util_js__WEBPACK_IMPORTED_MODULE_1__/* .prefixIssues */ .lQ(property, result.issues));
+        payload.issues.push(...util.prefixIssues(property, result.issues));
     }
 }
 const $ZodCheckProperty = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCheckProperty", (inst, def) => {
@@ -9898,9 +8601,9 @@ const $ZodCheckProperty = /*@__PURE__*/ (/* unused pure expression or super */ n
         return;
     };
 })));
-const $ZodCheckProperties = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/* .$constructor */ .xI("$ZodCheckProperties", (inst, def) => {
+const $ZodCheckProperties = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCheckProperties", (inst, def) => {
     $ZodCheck.init(inst, def);
-    _util_js__WEBPACK_IMPORTED_MODULE_1__/* .hide */ .jD(inst, Symbol.iterator, function* () {
+    util.hide(inst, Symbol.iterator, function* () {
         yield inst;
     });
     // key and schema snapshotted together: reading one live and the other cached lets a later mutation of the caller's shape object pair a stale key with a missing schema
@@ -9928,7 +8631,7 @@ const $ZodCheckProperties = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/
             return Promise.all(proms).then(() => undefined);
         return undefined;
     };
-});
+})));
 const $ZodCheckMimeType = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCheckMimeType", (inst, def) => {
     $ZodCheck.init(inst, def);
     const mimeSet = new Set(def.mime);
@@ -9952,27 +8655,26 @@ const $ZodCheckOverwrite = /*@__PURE__*/ _core_js__WEBPACK_IMPORTED_MODULE_0__/*
 });
 
 
-/***/ }),
+/***/ },
 
-/***/ 48149:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 54996
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   $W: () => (/* binding */ config),
 /* harmony export */   GT: () => (/* binding */ $ZodAsyncError),
 /* harmony export */   cV: () => (/* binding */ $ZodEncodeError),
 /* harmony export */   cr: () => (/* binding */ globalConfig),
-/* harmony export */   tm: () => (/* binding */ NEVER),
 /* harmony export */   xI: () => (/* binding */ $constructor)
 /* harmony export */ });
-/* unused harmony export $brand */
-/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(24366);
+/* unused harmony exports NEVER, $brand */
+/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(72515);
 var _a;
 
 /** A special constant with type `never` */
-const NEVER = /*@__PURE__*/ Object.freeze({
+const NEVER = /*@__PURE__*/ (/* unused pure expression or super */ null && (Object.freeze({
     status: "aborted",
-});
+})));
 /* Shared descriptor for installing `_zod`; defineProperty reads it
  * synchronously, so reusing one object avoids a per-instance allocation. */
 const _zodDesc = { value: undefined, enumerable: false };
@@ -10110,10 +8812,10 @@ function config(newConfig) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 89053:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 63508
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   JM: () => (/* binding */ flattenError),
@@ -10122,8 +8824,8 @@ function config(newConfig) {
 /* harmony export */   a$: () => (/* binding */ $ZodError)
 /* harmony export */ });
 /* unused harmony exports treeifyError, toDotPath, prettifyError */
-/* harmony import */ var _core_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(48149);
-/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(24366);
+/* harmony import */ var _core_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(54996);
+/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(72515);
 
 
 /* Computing the message eagerly is expensive (pretty-printed JSON of all
@@ -10134,7 +8836,7 @@ function config(newConfig) {
  * overwrite `message`. */
 function _getMessage() {
     const internals = this._zod;
-    internals.message ?? (internals.message = JSON.stringify(internals.def, _util_js__WEBPACK_IMPORTED_MODULE_0__/* .jsonStringifyReplacer */ .k8, 2));
+    internals.message ?? (internals.message = JSON.stringify(internals.def, _util_js__WEBPACK_IMPORTED_MODULE_1__/* .jsonStringifyReplacer */ .k8, 2));
     return internals.message;
 }
 function _setMessage(value) {
@@ -10179,8 +8881,8 @@ const initializer = (inst, def) => {
         });
     }
 };
-const $ZodError = (0,_core_js__WEBPACK_IMPORTED_MODULE_1__/* .$constructor */ .xI)("$ZodError", initializer);
-const $ZodRealError = (0,_core_js__WEBPACK_IMPORTED_MODULE_1__/* .$constructor */ .xI)("$ZodError", initializer, undefined, {
+const $ZodError = (0,_core_js__WEBPACK_IMPORTED_MODULE_0__/* .$constructor */ .xI)("$ZodError", initializer);
+const $ZodRealError = (0,_core_js__WEBPACK_IMPORTED_MODULE_0__/* .$constructor */ .xI)("$ZodError", initializer, undefined, {
     Parent: Error,
 });
 /** Get-or-create `obj[key]` as an own data property. A path segment naming an inherited member
@@ -10393,10 +9095,10 @@ function prettifyError(error) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 72514:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 55207
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   $X: () => (/* binding */ readonlyProcessor),
@@ -10406,7 +9108,6 @@ function prettifyError(error) {
 /* harmony export */   C0: () => (/* binding */ enumProcessor),
 /* harmony export */   CN: () => (/* binding */ tupleProcessor),
 /* harmony export */   Ec: () => (/* binding */ objectProcessor),
-/* harmony export */   Fl: () => (/* binding */ dateProcessor),
 /* harmony export */   Fs: () => (/* binding */ aggregateChecks),
 /* harmony export */   GC: () => (/* binding */ recordProcessor),
 /* harmony export */   In: () => (/* binding */ nullProcessor),
@@ -10417,7 +9118,6 @@ function prettifyError(error) {
 /* harmony export */   SW: () => (/* binding */ stringProcessor),
 /* harmony export */   Tr: () => (/* binding */ lazyProcessor),
 /* harmony export */   Wg: () => (/* binding */ numberProcessor),
-/* harmony export */   Y8: () => (/* binding */ bigintProcessor),
 /* harmony export */   Yv: () => (/* binding */ literalProcessor),
 /* harmony export */   bl: () => (/* binding */ toJSONSchema),
 /* harmony export */   cR: () => (/* binding */ nonoptionalProcessor),
@@ -10430,11 +9130,11 @@ function prettifyError(error) {
 /* harmony export */   xi: () => (/* binding */ transformProcessor),
 /* harmony export */   yq: () => (/* binding */ nullableProcessor)
 /* harmony export */ });
-/* unused harmony exports symbolProcessor, undefinedProcessor, voidProcessor, nanProcessor, templateLiteralProcessor, fileProcessor, successProcessor, functionProcessor, mapProcessor, setProcessor, promiseProcessor, allProcessors */
-/* harmony import */ var _regexes_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(63983);
-/* harmony import */ var _schemas_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(97385);
-/* harmony import */ var _to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(75920);
-/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(24366);
+/* unused harmony exports bigintProcessor, symbolProcessor, undefinedProcessor, voidProcessor, dateProcessor, nanProcessor, templateLiteralProcessor, fileProcessor, successProcessor, functionProcessor, mapProcessor, setProcessor, promiseProcessor, allProcessors */
+/* harmony import */ var _regexes_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(42468);
+/* harmony import */ var _schemas_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(58521);
+/* harmony import */ var _to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(92821);
+/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(72515);
 
 
 
@@ -10481,8 +9181,8 @@ const contributors = {
     greater_than: (agg, def) => narrowMin(agg, def.inclusive ? "minimum" : "exclusiveMinimum", def.value),
     less_than: (agg, def) => narrowMax(agg, def.inclusive ? "maximum" : "exclusiveMaximum", def.value),
     multiple_of: (agg, def) => addDivisor(agg, def.value),
-    number_format: formatContributor(_util_js__WEBPACK_IMPORTED_MODULE_0__/* .NUMBER_FORMAT_RANGES */ .zH),
-    bigint_format: formatContributor(_util_js__WEBPACK_IMPORTED_MODULE_0__/* .BIGINT_FORMAT_RANGES */ .NR),
+    number_format: formatContributor(_util_js__WEBPACK_IMPORTED_MODULE_3__/* .NUMBER_FORMAT_RANGES */ .zH),
+    bigint_format: formatContributor(_util_js__WEBPACK_IMPORTED_MODULE_3__/* .BIGINT_FORMAT_RANGES */ .NR),
     min_length: minContributor,
     max_length: maxContributor,
     length_equals: (agg, def) => narrowBoth(agg, def.length),
@@ -10542,8 +9242,8 @@ const formatMap = {
 // ==================== SIMPLE TYPE PROCESSORS ====================
 // the runtime patterns are lax so parse paths never overflow the regex stack; the emitted schema swaps in the exact block forms, which zod itself never executes
 const exactPatterns = new Map([
-    [_schemas_js__WEBPACK_IMPORTED_MODULE_1__/* .base64Charset */ .cq, _regexes_js__WEBPACK_IMPORTED_MODULE_2__/* .base64 */ .K3],
-    [_schemas_js__WEBPACK_IMPORTED_MODULE_1__/* .base64urlCharset */ .xE, _regexes_js__WEBPACK_IMPORTED_MODULE_2__/* .base64url */ .r0],
+    [_schemas_js__WEBPACK_IMPORTED_MODULE_1__/* .base64Charset */ .cq, _regexes_js__WEBPACK_IMPORTED_MODULE_0__/* .base64 */ .K3],
+    [_schemas_js__WEBPACK_IMPORTED_MODULE_1__/* .base64urlCharset */ .xE, _regexes_js__WEBPACK_IMPORTED_MODULE_0__/* .base64url */ .r0],
 ]);
 const exactPattern = (p) => exactPatterns.get(p) ?? p;
 const stringProcessor = (schema, ctx, _json, _params) => {
@@ -10621,7 +9321,7 @@ const numberProcessor = (schema, ctx, _json, params) => {
             if (Number.isFinite(divisor) && divisor !== 0)
                 divisors.add(Math.abs(divisor));
             else
-                (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, `A multipleOf divisor of ${divisor} cannot be represented in JSON Schema`);
+                (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, `A multipleOf divisor of ${divisor} cannot be represented in JSON Schema`);
         }
         // chained divisors are a conjunction the keyword cannot carry alone, so extras ride an allOf, same as stacked patterns
         const [first, ...rest] = divisors;
@@ -10635,10 +9335,10 @@ const booleanProcessor = (_schema, _ctx, json, _params) => {
     json.type = "boolean";
 };
 const bigintProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "BigInt cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "BigInt cannot be represented in JSON Schema");
 };
 const symbolProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Symbols cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Symbols cannot be represented in JSON Schema");
 };
 const nullProcessor = (_schema, ctx, json, _params) => {
     if (ctx.target === "openapi-3.0") {
@@ -10651,10 +9351,10 @@ const nullProcessor = (_schema, ctx, json, _params) => {
     }
 };
 const undefinedProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Undefined cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Undefined cannot be represented in JSON Schema");
 };
 const voidProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Void cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Void cannot be represented in JSON Schema");
 };
 const neverProcessor = (_schema, _ctx, json, _params) => {
     json.not = {};
@@ -10666,11 +9366,11 @@ const unknownProcessor = (_schema, _ctx, _json, _params) => {
     // empty schema accepts anything
 };
 const dateProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Date cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Date cannot be represented in JSON Schema");
 };
 const enumProcessor = (schema, _ctx, json, _params) => {
     const def = schema._zod.def;
-    const values = (0,_util_js__WEBPACK_IMPORTED_MODULE_0__/* .getEnumValues */ .w5)(def.entries);
+    const values = (0,_util_js__WEBPACK_IMPORTED_MODULE_3__/* .getEnumValues */ .w5)(def.entries);
     // an empty enum accepts nothing, same as z.never()
     if (values.length === 0) {
         json.not = {};
@@ -10694,12 +9394,12 @@ const literalProcessor = (schema, ctx, json, params) => {
     for (const val of def.values) {
         if (val === undefined) {
             // a custom schema replaces the whole literal, so there is nothing left to accumulate
-            if ((0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Literal `undefined` cannot be represented in JSON Schema"))
+            if ((0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Literal `undefined` cannot be represented in JSON Schema"))
                 return;
             // otherwise do not add to vals
         }
         else if (typeof val === "bigint") {
-            if ((0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "BigInt literals cannot be represented in JSON Schema"))
+            if ((0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "BigInt literals cannot be represented in JSON Schema"))
                 return;
             vals.push(Number(val));
         }
@@ -10733,7 +9433,7 @@ const literalProcessor = (schema, ctx, json, params) => {
     }
 };
 const nanProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "NaN cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "NaN cannot be represented in JSON Schema");
 };
 const templateLiteralProcessor = (schema, _ctx, json, _params) => {
     const _json = json;
@@ -10768,19 +9468,19 @@ const successProcessor = (_schema, _ctx, json, _params) => {
     json.type = "boolean";
 };
 const customProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Custom types cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Custom types cannot be represented in JSON Schema");
 };
 const functionProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Function types cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Function types cannot be represented in JSON Schema");
 };
 const transformProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Transforms cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Transforms cannot be represented in JSON Schema");
 };
 const mapProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Map cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Map cannot be represented in JSON Schema");
 };
 const setProcessor = (schema, ctx, json, params) => {
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Set cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Set cannot be represented in JSON Schema");
 };
 // ==================== COMPOSITE TYPE PROCESSORS ====================
 const arrayProcessor = (schema, ctx, _json, params) => {
@@ -10792,7 +9492,7 @@ const arrayProcessor = (schema, ctx, _json, params) => {
     if (typeof maximum === "number")
         json.maxItems = maximum;
     json.type = "array";
-    json.items = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.element, ctx, {
+    json.items = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.element, ctx, {
         ...params,
         path: [...params.path, "items"],
     });
@@ -10819,14 +9519,14 @@ const objectProcessor = (schema, ctx, _json, params) => {
     // dropping it while still emitting `additionalProperties: false` would emit a schema that rejects data this one requires
     const symbolKeys = Object.getOwnPropertySymbols(shape);
     if (symbolKeys.length &&
-        (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Symbol keys cannot be represented in JSON Schema")) {
+        (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Symbol keys cannot be represented in JSON Schema")) {
         return;
     }
     json.type = "object";
     json.properties = {};
     for (const key in shape) {
         // assignProp so a __proto__ key becomes an own property instead of hitting the inherited setter on the plain {} we build into
-        (0,_util_js__WEBPACK_IMPORTED_MODULE_0__/* .assignProp */ .Vy)(json.properties, key, (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(shape[key], ctx, {
+        (0,_util_js__WEBPACK_IMPORTED_MODULE_3__/* .assignProp */ .Vy)(json.properties, key, (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(shape[key], ctx, {
             ...params,
             path: [...params.path, "properties", key],
         }));
@@ -10853,7 +9553,7 @@ const objectProcessor = (schema, ctx, _json, params) => {
             json.additionalProperties = false;
     }
     else if (def.catchall) {
-        json.additionalProperties = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.catchall, ctx, {
+        json.additionalProperties = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.catchall, ctx, {
             ...params,
             path: [...params.path, "additionalProperties"],
         });
@@ -10863,7 +9563,7 @@ const unionProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
     // Exclusive unions (inclusive === false) use oneOf (exactly one match) instead of anyOf (one or more matches). This includes both z.xor() and discriminated unions
     const isExclusive = def.inclusive === false;
-    const options = def.options.map((x, i) => (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(x, ctx, {
+    const options = def.options.map((x, i) => (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(x, ctx, {
         ...params,
         path: [...params.path, isExclusive ? "oneOf" : "anyOf", i],
     }));
@@ -10876,11 +9576,11 @@ const unionProcessor = (schema, ctx, json, params) => {
 };
 const intersectionProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    const a = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.left, ctx, {
+    const a = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.left, ctx, {
         ...params,
         path: [...params.path, "allOf", 0],
     });
-    const b = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.right, ctx, {
+    const b = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.right, ctx, {
         ...params,
         path: [...params.path, "allOf", 1],
     });
@@ -10899,12 +9599,12 @@ const tupleProcessor = (schema, ctx, _json, params) => {
     json.type = "array";
     const prefixPath = ctx.target === "draft-2020-12" ? "prefixItems" : "items";
     const restPath = ctx.target === "draft-2020-12" ? "items" : ctx.target === "openapi-3.0" ? "items" : "additionalItems";
-    const prefixItems = def.items.map((x, i) => (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(x, ctx, {
+    const prefixItems = def.items.map((x, i) => (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(x, ctx, {
         ...params,
         path: [...params.path, prefixPath, i],
     }));
     const rest = def.rest
-        ? (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.rest, ctx, {
+        ? (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.rest, ctx, {
             ...params,
             path: [...params.path, restPath, ...(ctx.target === "openapi-3.0" ? [def.items.length] : [])],
         })
@@ -11012,7 +9712,7 @@ function stringifyKeyNames(bySchema, json, visited) {
         return rest;
     rest.type = "string";
     if (!values)
-        rest.pattern = (types.includes("number") ? _regexes_js__WEBPACK_IMPORTED_MODULE_2__/* .number */ .ai : _regexes_js__WEBPACK_IMPORTED_MODULE_2__/* .integer */ .nd).source;
+        rest.pattern = (types.includes("number") ? _regexes_js__WEBPACK_IMPORTED_MODULE_0__/* .number */ .ai : _regexes_js__WEBPACK_IMPORTED_MODULE_0__/* .integer */ .nd).source;
     return rest;
 }
 /** Every record of one conversion, so the carriers are found in a single pass rather than once per record. */
@@ -11054,19 +9754,19 @@ const recordProcessor = (schema, ctx, _json, params) => {
     const patterns = aggregateChecks(keyType).patterns;
     if (def.mode === "loose" && patterns && patterns.size > 0) {
         // Use patternProperties for looseRecord with regex patterns
-        const valueSchema = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.valueType, ctx, {
+        const valueSchema = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.valueType, ctx, {
             ...params,
             path: [...params.path, "patternProperties", "*"],
         });
         json.patternProperties = {};
         for (const pattern of patterns) {
-            (0,_util_js__WEBPACK_IMPORTED_MODULE_0__/* .assignProp */ .Vy)(json.patternProperties, exactPattern(pattern).source, valueSchema);
+            (0,_util_js__WEBPACK_IMPORTED_MODULE_3__/* .assignProp */ .Vy)(json.patternProperties, exactPattern(pattern).source, valueSchema);
         }
     }
     else {
         // Default behavior: use propertyNames + additionalProperties
         if (ctx.target === "draft-07" || ctx.target === "draft-2020-12") {
-            json.propertyNames = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.keyType, ctx, {
+            json.propertyNames = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.keyType, ctx, {
                 ...params,
                 path: [...params.path, "propertyNames"],
             });
@@ -11078,7 +9778,7 @@ const recordProcessor = (schema, ctx, _json, params) => {
             }
             pending.push(schema);
         }
-        json.additionalProperties = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.valueType, ctx, {
+        json.additionalProperties = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.valueType, ctx, {
             ...params,
             path: [...params.path, "additionalProperties"],
         });
@@ -11096,7 +9796,7 @@ const recordProcessor = (schema, ctx, _json, params) => {
 };
 const nullableProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    const inner = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.innerType, ctx, params);
+    const inner = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     if (ctx.target === "openapi-3.0") {
         seen.ref = def.innerType;
@@ -11108,7 +9808,7 @@ const nullableProcessor = (schema, ctx, json, params) => {
 };
 const nonoptionalProcessor = (schema, ctx, _json, params) => {
     const def = schema._zod.def;
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.innerType, ctx, params);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
 };
@@ -11126,12 +9826,12 @@ function serializeDefaultValue(value, schema, ctx, json, params) {
     });
     if (!unrepresentable)
         return JSON.parse(serialized);
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "BigInt defaults cannot be represented in JSON Schema");
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "BigInt defaults cannot be represented in JSON Schema");
     return UNREPRESENTABLE_DEFAULT;
 }
 const defaultProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.innerType, ctx, params);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
     const value = serializeDefaultValue(def.defaultValue, schema, ctx, json, params);
@@ -11140,7 +9840,7 @@ const defaultProcessor = (schema, ctx, json, params) => {
 };
 const prefaultProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.innerType, ctx, params);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
     if (ctx.io !== "input")
@@ -11151,7 +9851,7 @@ const prefaultProcessor = (schema, ctx, json, params) => {
 };
 const catchProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.innerType, ctx, params);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
     let catchValue;
@@ -11159,7 +9859,7 @@ const catchProcessor = (schema, ctx, json, params) => {
         catchValue = def.catchValue(undefined);
     }
     catch {
-        (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Dynamic catch values are not supported in JSON Schema");
+        (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .handleUnrepresentable */ ._S)(schema, ctx, json, params, "Dynamic catch values are not supported in JSON Schema");
         return;
     }
     json.default = catchValue;
@@ -11168,32 +9868,32 @@ const pipeProcessor = (schema, ctx, _json, params) => {
     const def = schema._zod.def;
     const inIsTransform = def.in._zod.traits.has("$ZodTransform");
     const innerType = ctx.io === "input" ? (inIsTransform ? def.out : def.in) : def.out;
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(innerType, ctx, params);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = innerType;
 };
 const readonlyProcessor = (schema, ctx, json, params) => {
     const def = schema._zod.def;
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.innerType, ctx, params);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
     json.readOnly = true;
 };
 const promiseProcessor = (schema, ctx, _json, params) => {
     const def = schema._zod.def;
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.innerType, ctx, params);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
 };
 const optionalProcessor = (schema, ctx, _json, params) => {
     const def = schema._zod.def;
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(def.innerType, ctx, params);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(def.innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = def.innerType;
 };
 const lazyProcessor = (schema, ctx, _json, params) => {
     const innerType = schema._zod.innerType;
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(innerType, ctx, params);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(innerType, ctx, params);
     const seen = ctx.seen.get(schema);
     seen.ref = innerType;
 };
@@ -11243,12 +9943,12 @@ function toJSONSchema(input, params) {
     if ("_idmap" in input) {
         // Registry case
         const registry = input;
-        const ctx = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .initializeContext */ .az)({ ...params, processors: allProcessors });
+        const ctx = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .initializeContext */ .az)({ ...params, processors: allProcessors });
         const defs = {};
         // First pass: process all schemas to build the seen map
         for (const entry of registry._idmap.entries()) {
             const [_, schema] = entry;
-            (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(schema, ctx);
+            (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(schema, ctx);
         }
         const schemas = {};
         const external = {
@@ -11261,8 +9961,8 @@ function toJSONSchema(input, params) {
         // Second pass: emit each schema
         for (const entry of registry._idmap.entries()) {
             const [key, schema] = entry;
-            (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .extractDefs */ .Wb)(ctx, schema);
-            (0,_util_js__WEBPACK_IMPORTED_MODULE_0__/* .assignProp */ .Vy)(schemas, key, (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .finalize */ .jE)(ctx, schema));
+            (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .extractDefs */ .Wb)(ctx, schema);
+            (0,_util_js__WEBPACK_IMPORTED_MODULE_3__/* .assignProp */ .Vy)(schemas, key, (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .finalize */ .jE)(ctx, schema));
         }
         if (Object.keys(defs).length > 0) {
             const defsSegment = ctx.target === "draft-2020-12" ? "$defs" : "definitions";
@@ -11273,17 +9973,17 @@ function toJSONSchema(input, params) {
         return { schemas };
     }
     // Single schema case
-    const ctx = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .initializeContext */ .az)({ ...params, processors: allProcessors });
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .processSchema */ .Lp)(input, ctx);
-    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .extractDefs */ .Wb)(ctx, input);
-    return (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_3__/* .finalize */ .jE)(ctx, input);
+    const ctx = (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .initializeContext */ .az)({ ...params, processors: allProcessors });
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .processSchema */ .Lp)(input, ctx);
+    (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .extractDefs */ .Wb)(ctx, input);
+    return (0,_to_json_schema_js__WEBPACK_IMPORTED_MODULE_2__/* .finalize */ .jE)(ctx, input);
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 96735:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 78244
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   EJ: () => (/* binding */ parseAsync),
@@ -11306,9 +10006,9 @@ function toJSONSchema(input, params) {
 /* harmony export */   xL: () => (/* binding */ safeParse)
 /* harmony export */ });
 /* unused harmony exports encode, decode, encodeAsync, decodeAsync, safeEncode, safeDecode, safeEncodeAsync, safeDecodeAsync */
-/* harmony import */ var _core_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(48149);
-/* harmony import */ var _errors_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(89053);
-/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(24366);
+/* harmony import */ var _core_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(54996);
+/* harmony import */ var _errors_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(63508);
+/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(72515);
 
 
 
@@ -11324,15 +10024,15 @@ const _parse = (_Err) => {
             throw new _core_js__WEBPACK_IMPORTED_MODULE_0__/* .$ZodAsyncError */ .GT();
         }
         if (result.issues.length) {
-            const e = new (_params?.Err ?? _Err)(result.issues.map((iss) => _util_js__WEBPACK_IMPORTED_MODULE_1__/* .finalizeIssue */ .iR(iss, ctx, _core_js__WEBPACK_IMPORTED_MODULE_0__/* .config */ .$W())));
-            _util_js__WEBPACK_IMPORTED_MODULE_1__/* .captureStackTrace */ .gx(e, _params?.callee ?? fn);
+            const e = new (_params?.Err ?? _Err)(result.issues.map((iss) => _util_js__WEBPACK_IMPORTED_MODULE_2__/* .finalizeIssue */ .iR(iss, ctx, _core_js__WEBPACK_IMPORTED_MODULE_0__/* .config */ .$W())));
+            _util_js__WEBPACK_IMPORTED_MODULE_2__/* .captureStackTrace */ .gx(e, _params?.callee ?? fn);
             throw e;
         }
         return result.value;
     };
     return fn;
 };
-const parse = /* @__PURE__*/ _parse(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const parse = /* @__PURE__*/ _parse(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 const _parseAsync = (_Err) => {
     const fn = async (schema, value, _ctx, params) => {
         const ctx = _ctx ? { ..._ctx, async: true } : { async: true };
@@ -11340,15 +10040,15 @@ const _parseAsync = (_Err) => {
         if (result instanceof Promise)
             result = await result;
         if (result.issues.length) {
-            const e = new (params?.Err ?? _Err)(result.issues.map((iss) => _util_js__WEBPACK_IMPORTED_MODULE_1__/* .finalizeIssue */ .iR(iss, ctx, _core_js__WEBPACK_IMPORTED_MODULE_0__/* .config */ .$W())));
-            _util_js__WEBPACK_IMPORTED_MODULE_1__/* .captureStackTrace */ .gx(e, params?.callee ?? fn);
+            const e = new (params?.Err ?? _Err)(result.issues.map((iss) => _util_js__WEBPACK_IMPORTED_MODULE_2__/* .finalizeIssue */ .iR(iss, ctx, _core_js__WEBPACK_IMPORTED_MODULE_0__/* .config */ .$W())));
+            _util_js__WEBPACK_IMPORTED_MODULE_2__/* .captureStackTrace */ .gx(e, params?.callee ?? fn);
             throw e;
         }
         return result.value;
     };
     return fn;
 };
-const parseAsync = /* @__PURE__*/ _parseAsync(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const parseAsync = /* @__PURE__*/ _parseAsync(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 const _safeParse = (_Err) => (schema, value, _ctx) => {
     const ctx = _ctx ? { ..._ctx, async: false } : { async: false };
     const result = schema._zod.run({ value, issues: [] }, ctx);
@@ -11357,7 +10057,7 @@ const _safeParse = (_Err) => (schema, value, _ctx) => {
     }
     return result.issues.length ? failure(_Err, result.issues, ctx) : { success: true, data: result.value };
 };
-const safeParse = /* @__PURE__*/ _safeParse(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const safeParse = /* @__PURE__*/ _safeParse(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 // the error is built on the first read of `error`: finalizing the issues and constructing the instance is most of a failing parse, and a caller that only branches on `success` never pays it. a getter in the literal keeps this small; the alternative, one shared accessor descriptor plus a hidden state slot, reads ~15% faster but costs ~75 B gzipped in every bundle
 function failure(Err, issues, ctx) {
     let error;
@@ -11365,7 +10065,7 @@ function failure(Err, issues, ctx) {
         success: false,
         get error() {
             if (!error) {
-                error = new Err(issues.map((iss) => _util_js__WEBPACK_IMPORTED_MODULE_1__/* .finalizeIssue */ .iR(iss, ctx, _core_js__WEBPACK_IMPORTED_MODULE_0__/* .config */ .$W())));
+                error = new Err(issues.map((iss) => _util_js__WEBPACK_IMPORTED_MODULE_2__/* .finalizeIssue */ .iR(iss, ctx, _core_js__WEBPACK_IMPORTED_MODULE_0__/* .config */ .$W())));
                 // finalizeIssue drops `input`, so the built error holds nothing; keeping the raw issues past this point pins the parsed value for the life of the result
                 issues = undefined;
                 ctx = undefined;
@@ -11387,7 +10087,7 @@ const _safeParseAsync = (_Err) => async (schema, value, _ctx) => {
         result = await result;
     return result.issues.length ? failure(_Err, result.issues, ctx) : { success: true, data: result.value };
 };
-const safeParseAsync = /* @__PURE__*/ _safeParseAsync(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const safeParseAsync = /* @__PURE__*/ _safeParseAsync(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 // registry mirrors of the compiler's sentinels, so this module never imports the compiler
 const COMPILE_INVALID = /* @__PURE__ */ Symbol.for("zod.compile.invalid");
 const COMPILE_FALLBACK = /* @__PURE__ */ Symbol.for("zod.compile.fallback");
@@ -11440,7 +10140,7 @@ const _encode = (_Err) => {
     };
     return fn;
 };
-const encode = /* @__PURE__*/ _encode(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const encode = /* @__PURE__*/ _encode(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 const _decode = (_Err) => {
     const parse = _parse(_Err);
     const fn = (schema, value, _ctx, _params) => {
@@ -11448,7 +10148,7 @@ const _decode = (_Err) => {
     };
     return fn;
 };
-const decode = /* @__PURE__*/ _decode(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const decode = /* @__PURE__*/ _decode(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 const _encodeAsync = (_Err) => {
     const parseAsync = _parseAsync(_Err);
     const fn = async (schema, value, _ctx, _params) => {
@@ -11457,7 +10157,7 @@ const _encodeAsync = (_Err) => {
     };
     return fn;
 };
-const encodeAsync = /* @__PURE__*/ _encodeAsync(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const encodeAsync = /* @__PURE__*/ _encodeAsync(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 const _decodeAsync = (_Err) => {
     const parseAsync = _parseAsync(_Err);
     const fn = async (schema, value, _ctx, _params) => {
@@ -11465,31 +10165,31 @@ const _decodeAsync = (_Err) => {
     };
     return fn;
 };
-const decodeAsync = /* @__PURE__*/ _decodeAsync(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const decodeAsync = /* @__PURE__*/ _decodeAsync(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 const _safeEncode = (_Err) => (schema, value, _ctx) => {
     const ctx = _ctx ? { ..._ctx, direction: "backward" } : { direction: "backward" };
     return _safeParse(_Err)(schema, value, ctx);
 };
-const safeEncode = /* @__PURE__*/ _safeEncode(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const safeEncode = /* @__PURE__*/ _safeEncode(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 const _safeDecode = (_Err) => (schema, value, _ctx) => {
     return _safeParse(_Err)(schema, value, _ctx);
 };
-const safeDecode = /* @__PURE__*/ _safeDecode(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const safeDecode = /* @__PURE__*/ _safeDecode(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 const _safeEncodeAsync = (_Err) => async (schema, value, _ctx) => {
     const ctx = _ctx ? { ..._ctx, direction: "backward" } : { direction: "backward" };
     return _safeParseAsync(_Err)(schema, value, ctx);
 };
-const safeEncodeAsync = /* @__PURE__*/ _safeEncodeAsync(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const safeEncodeAsync = /* @__PURE__*/ _safeEncodeAsync(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 const _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
     return _safeParseAsync(_Err)(schema, value, _ctx);
 };
-const safeDecodeAsync = /* @__PURE__*/ _safeDecodeAsync(_errors_js__WEBPACK_IMPORTED_MODULE_2__/* .$ZodRealError */ .Kd);
+const safeDecodeAsync = /* @__PURE__*/ _safeDecodeAsync(_errors_js__WEBPACK_IMPORTED_MODULE_1__/* .$ZodRealError */ .Kd);
 
 
-/***/ }),
+/***/ },
 
-/***/ 63983:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 42468
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AC: () => (/* binding */ lowercase),
@@ -11513,7 +10213,6 @@ const safeDecodeAsync = /* @__PURE__*/ _safeDecodeAsync(_errors_js__WEBPACK_IMPO
 /* harmony export */   kM: () => (/* binding */ xid),
 /* harmony export */   l7: () => (/* binding */ cidrv6),
 /* harmony export */   nd: () => (/* binding */ integer),
-/* harmony export */   o: () => (/* binding */ bigint),
 /* harmony export */   p0: () => (/* binding */ duration),
 /* harmony export */   p6: () => (/* binding */ date),
 /* harmony export */   r0: () => (/* binding */ base64url),
@@ -11524,7 +10223,8 @@ const safeDecodeAsync = /* @__PURE__*/ _safeDecodeAsync(_errors_js__WEBPACK_IMPO
 /* harmony export */   zM: () => (/* binding */ boolean),
 /* harmony export */   zr: () => (/* binding */ cidrv4)
 /* harmony export */ });
-/* unused harmony exports extendedDuration, uuid4, uuid6, uuid7, html5Email, rfc5322Email, unicodeEmail, idnEmail, browserEmail, mac, hostname, domain, creditCard, currencyCode, iban, string, undefined, hex, md5_hex, md5_base64, md5_base64url, sha1_hex, sha1_base64, sha1_base64url, sha256_hex, sha256_base64, sha256_base64url, sha384_hex, sha384_base64, sha384_base64url, sha512_hex, sha512_base64, sha512_base64url */
+/* unused harmony exports extendedDuration, uuid4, uuid6, uuid7, html5Email, rfc5322Email, unicodeEmail, idnEmail, browserEmail, mac, hostname, domain, creditCard, currencyCode, iban, string, bigint, undefined, hex, md5_hex, md5_base64, md5_base64url, sha1_hex, sha1_base64, sha1_base64url, sha256_hex, sha256_base64, sha256_base64url, sha384_hex, sha384_base64, sha384_base64url, sha512_hex, sha512_base64, sha512_base64url */
+/* unused harmony import specifier */ var util;
 
 /**
  * @deprecated CUID v1 is deprecated by its authors due to information leakage
@@ -11683,10 +10383,10 @@ const sha512_base64 = /*@__PURE__*/ (/* unused pure expression or super */ null 
 const sha512_base64url = /*@__PURE__*/ (/* unused pure expression or super */ null && (fixedBase64url(86)));
 
 
-/***/ }),
+/***/ },
 
-/***/ 56045:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 40724
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   fd: () => (/* binding */ globalRegistry)
@@ -11745,10 +10445,10 @@ function registry() {
 const globalRegistry = globalThis.__zod_globalRegistry;
 
 
-/***/ }),
+/***/ },
 
-/***/ 97385:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 58521
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
 // EXPORTS
@@ -11757,7 +10457,6 @@ __webpack_require__.d(__webpack_exports__, {
   $p: () => (/* binding */ $ZodArray),
   Dq: () => (/* binding */ $ZodBase64),
   CQ: () => (/* binding */ $ZodBase64URL),
-  BN: () => (/* binding */ $ZodBigInt),
   sF: () => (/* binding */ $ZodBoolean),
   CI: () => (/* binding */ $ZodCIDRv4),
   Cn: () => (/* binding */ $ZodCIDRv6),
@@ -11765,7 +10464,6 @@ __webpack_require__.d(__webpack_exports__, {
   Zu: () => (/* binding */ $ZodCUID2),
   t$: () => (/* binding */ $ZodCatch),
   b0: () => (/* binding */ $ZodCustom),
-  o5: () => (/* binding */ $ZodDate),
   rv: () => (/* binding */ $ZodDefault),
   P0: () => (/* binding */ $ZodDiscriminatedUnion),
   Oy: () => (/* binding */ $ZodE164),
@@ -11815,13 +10513,13 @@ __webpack_require__.d(__webpack_exports__, {
   YK: () => (/* binding */ standardProps)
 });
 
-// UNUSED EXPORTS: $ZodBigIntFormat, $ZodCodec, $ZodCreditCard, $ZodCustomStringFormat, $ZodFile, $ZodFunction, $ZodIBAN, $ZodMAC, $ZodMap, $ZodNaN, $ZodPreprocess, $ZodPromise, $ZodSet, $ZodSuccess, $ZodSymbol, $ZodTemplateLiteral, $ZodUndefined, $ZodVoid, $ZodXor, URL_BAD_FORMAT, URL_UNPARSEABLE, canParseURL, clone, getDiscriminatedOption, isValidBase64, isValidBase64URL, isValidCIDRv6, isValidCreditCard, isValidIBAN, isValidIPv6, isValidJWT, mergeValues, parseURLObject, stripTabAndNewline, urlHostnameOk, urlProtocolOk, validateURL
+// UNUSED EXPORTS: $ZodBigInt, $ZodBigIntFormat, $ZodCodec, $ZodCreditCard, $ZodCustomStringFormat, $ZodDate, $ZodFile, $ZodFunction, $ZodIBAN, $ZodMAC, $ZodMap, $ZodNaN, $ZodPreprocess, $ZodPromise, $ZodSet, $ZodSuccess, $ZodSymbol, $ZodTemplateLiteral, $ZodUndefined, $ZodVoid, $ZodXor, URL_BAD_FORMAT, URL_UNPARSEABLE, canParseURL, clone, getDiscriminatedOption, isValidBase64, isValidBase64URL, isValidCIDRv6, isValidCreditCard, isValidIBAN, isValidIPv6, isValidJWT, mergeValues, parseURLObject, stripTabAndNewline, urlHostnameOk, urlProtocolOk, validateURL
 
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js
-var core_checks = __webpack_require__(5519);
+var checks = __webpack_require__(59354);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
-var core_core = __webpack_require__(48149);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js
+var core = __webpack_require__(54996);
+;// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js
 class Doc {
     constructor(args = [], closed = {}) {
         this.content = [];
@@ -11862,17 +10560,23 @@ class Doc {
 }
 
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js
-var core_regexes = __webpack_require__(63983);
+var regexes = __webpack_require__(42468);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js
-var core_util = __webpack_require__(24366);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js
+var util = __webpack_require__(72515);
+;// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js
 const version = {
     major: 4,
     minor: 6,
     patch: 7,
 };
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js
+;// ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js
+/* unused harmony import specifier */ var schemas_checks;
+/* unused harmony import specifier */ var schemas_core;
+/* unused harmony import specifier */ var parse;
+/* unused harmony import specifier */ var parseAsync;
+/* unused harmony import specifier */ var schemas_regexes;
+/* unused harmony import specifier */ var schemas_util;
 
 
 
@@ -11880,7 +10584,7 @@ const version = {
 
 
 
-const $ZodType = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodType", (inst, def) => {
+const $ZodType = /*@__PURE__*/ core/* $constructor */.xI("$ZodType", (inst, def) => {
     var _a;
     inst ?? (inst = {});
     inst._zod.def = def; // set _def property
@@ -11909,11 +10613,11 @@ const $ZodType = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodType", (inst,
         const runChecks = (payload, checks, ctx) => {
             if (payload.memo)
                 return payload;
-            let isAborted = core_util/* aborted */.QH(payload);
+            let isAborted = util/* aborted */.QH(payload);
             let asyncResult;
             for (const ch of checks) {
                 if (ch._zod.def.when) {
-                    if (core_util/* explicitlyAborted */.rL(payload))
+                    if (util/* explicitlyAborted */.rL(payload))
                         continue;
                     const shouldRun = ch._zod.def.when(payload);
                     if (!shouldRun)
@@ -11925,7 +10629,7 @@ const $ZodType = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodType", (inst,
                 const currLen = payload.issues.length;
                 const _ = ch._zod.check(payload);
                 if (_ instanceof Promise && ctx?.async === false) {
-                    throw new core_core/* $ZodAsyncError */.GT();
+                    throw new core/* $ZodAsyncError */.GT();
                 }
                 if (asyncResult || _ instanceof Promise) {
                     asyncResult = (asyncResult ?? Promise.resolve()).then(async () => {
@@ -11933,18 +10637,18 @@ const $ZodType = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodType", (inst,
                         const nextLen = payload.issues.length;
                         if (nextLen === currLen)
                             return;
-                        core_util/* attachSchema */.d3(payload.issues, currLen, inst);
+                        util/* attachSchema */.d3(payload.issues, currLen, inst);
                         if (!isAborted)
-                            isAborted = core_util/* aborted */.QH(payload, currLen);
+                            isAborted = util/* aborted */.QH(payload, currLen);
                     });
                 }
                 else {
                     const nextLen = payload.issues.length;
                     if (nextLen === currLen)
                         continue;
-                    core_util/* attachSchema */.d3(payload.issues, currLen, inst);
+                    util/* attachSchema */.d3(payload.issues, currLen, inst);
                     if (!isAborted)
-                        isAborted = core_util/* aborted */.QH(payload, currLen);
+                        isAborted = util/* aborted */.QH(payload, currLen);
                 }
             }
             if (asyncResult) {
@@ -11956,7 +10660,7 @@ const $ZodType = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodType", (inst,
         };
         const handleCanaryResult = (canary, payload, ctx) => {
             // abort if the canary is aborted
-            if (core_util/* aborted */.QH(canary)) {
+            if (util/* aborted */.QH(canary)) {
                 canary.aborted = true;
                 return canary;
             }
@@ -11964,7 +10668,7 @@ const $ZodType = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodType", (inst,
             const checkResult = runChecks(payload, checks, ctx);
             if (checkResult instanceof Promise) {
                 if (ctx.async === false)
-                    throw new core_core/* $ZodAsyncError */.GT();
+                    throw new core/* $ZodAsyncError */.GT();
                 return checkResult.then((checkResult) => inst._zod.parse(checkResult, ctx));
             }
             return inst._zod.parse(checkResult, ctx);
@@ -11987,7 +10691,7 @@ const $ZodType = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodType", (inst,
             const result = inst._zod.parse(payload, ctx);
             if (result instanceof Promise) {
                 if (ctx.async === false)
-                    throw new core_core/* $ZodAsyncError */.GT();
+                    throw new core/* $ZodAsyncError */.GT();
                 return result.then((result) => runChecks(result, checks, ctx));
             }
             return runChecks(result, checks, ctx);
@@ -11996,15 +10700,15 @@ const $ZodType = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodType", (inst,
 }, {
     // Wrappers extend this by installing a richer factory over it; reading it eagerly would defeat the laziness.
     get "~standard"() {
-        return core_util/* hide */.jD(this, "~standard", standardProps(this));
+        return util/* hide */.jD(this, "~standard", standardProps(this));
     },
     set "~standard"(value) {
-        core_util/* own */.qh(this, "~standard", value);
+        util/* own */.qh(this, "~standard", value);
     },
 });
 /** The Standard Schema surface for `inst`. Shared so wrappers can extend it without forcing it. */
 // a Standard Schema result only reports issues, so a failure finalizes them straight off the raw payload: no ZodError, and no lazy result to read through
-const toStandardResult = (r, ctx) => r.issues.length ? { issues: r.issues.map((iss) => core_util/* finalizeIssue */.iR(iss, ctx, core_core/* config */.$W())) } : { value: r.value };
+const toStandardResult = (r, ctx) => r.issues.length ? { issues: r.issues.map((iss) => util/* finalizeIssue */.iR(iss, ctx, core/* config */.$W())) } : { value: r.value };
 async function validateAsync(inst, value) {
     const ctx = { async: true };
     return toStandardResult((await inst._zod.run({ value, issues: [] }, ctx)), ctx);
@@ -12027,10 +10731,10 @@ function standardProps(inst) {
     };
 }
 
-const $ZodString = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodString", (inst, def) => {
+const $ZodString = /*@__PURE__*/ core/* $constructor */.xI("$ZodString", (inst, def) => {
     $ZodType.init(inst, def);
     // a format's own pattern, else unbounded; a template literal derives the check-aware form itself
-    inst._zod.pattern = def.pattern ?? core_regexes/* anyString */.gp;
+    inst._zod.pattern = def.pattern ?? regexes/* anyString */.gp;
     inst._zod.parse = (payload, _) => {
         if (def.coerce)
             try {
@@ -12048,16 +10752,16 @@ const $ZodString = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodString", (i
         return payload;
     };
 });
-const $ZodStringFormat = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodStringFormat", (inst, def) => {
+const $ZodStringFormat = /*@__PURE__*/ core/* $constructor */.xI("$ZodStringFormat", (inst, def) => {
     // check initialization must come first
-    core_checks/* $ZodCheckStringFormat */.ql.init(inst, def);
+    checks/* $ZodCheckStringFormat */.ql.init(inst, def);
     $ZodString.init(inst, def);
 });
-const $ZodGUID = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodGUID", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* guid */.Os);
+const $ZodGUID = /*@__PURE__*/ core/* $constructor */.xI("$ZodGUID", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* guid */.Os);
     $ZodStringFormat.init(inst, def);
 });
-const $ZodUUID = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodUUID", (inst, def) => {
+const $ZodUUID = /*@__PURE__*/ core/* $constructor */.xI("$ZodUUID", (inst, def) => {
     if (def.version) {
         const versionMap = {
             v1: 1,
@@ -12072,14 +10776,14 @@ const $ZodUUID = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodUUID", (inst,
         const v = versionMap[def.version];
         if (v === undefined)
             throw new Error(`Invalid UUID version: "${def.version}"`);
-        def.pattern ?? (def.pattern = core_regexes/* uuid */.uR(v));
+        def.pattern ?? (def.pattern = regexes/* uuid */.uR(v));
     }
     else
-        def.pattern ?? (def.pattern = core_regexes/* uuid */.uR());
+        def.pattern ?? (def.pattern = regexes/* uuid */.uR());
     $ZodStringFormat.init(inst, def);
 });
-const $ZodEmail = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodEmail", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* email */.Rp);
+const $ZodEmail = /*@__PURE__*/ core/* $constructor */.xI("$ZodEmail", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* email */.Rp);
     $ZodStringFormat.init(inst, def);
 });
 /** The `://` guard rejected the input before the URL constructor saw it. */
@@ -12106,7 +10810,7 @@ function validateURL(trimmed, def) {
 /** Parses a URL while preserving the non-normalizing HTTP guard. */
 function parseURLObject(trimmed, def) {
     // When normalize is off, require :// for http/https URLs. This prevents strings like "http:example.com" or "https:/path" from being silently accepted
-    if (!def.normalize && def.protocol?.source === core_regexes/* httpProtocol */.F.source && !/^https?:\/\//i.test(trimmed)) {
+    if (!def.normalize && def.protocol?.source === regexes/* httpProtocol */.F.source && !/^https?:\/\//i.test(trimmed)) {
         return URL_BAD_FORMAT;
     }
     try {
@@ -12135,7 +10839,7 @@ function urlProtocolOk(url, protocol) {
     protocol.lastIndex = 0;
     return protocol.test(url.protocol.endsWith(":") ? url.protocol.slice(0, -1) : url.protocol);
 }
-const $ZodURL = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodURL", (inst, def) => {
+const $ZodURL = /*@__PURE__*/ core/* $constructor */.xI("$ZodURL", (inst, def) => {
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
         try {
@@ -12204,14 +10908,14 @@ const $ZodURL = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodURL", (inst, d
         }
     };
 });
-const $ZodEmoji = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodEmoji", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* emoji */.Zg());
+const $ZodEmoji = /*@__PURE__*/ core/* $constructor */.xI("$ZodEmoji", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* emoji */.Zg());
     $ZodStringFormat.init(inst, def);
 });
-const $ZodNanoID = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNanoID", (inst, def) => {
+const $ZodNanoID = /*@__PURE__*/ core/* $constructor */.xI("$ZodNanoID", (inst, def) => {
     if (def.length !== undefined && (!Number.isInteger(def.length) || def.length < 1))
         throw new Error(`Invalid nanoid length: ${def.length}`);
-    def.pattern ?? (def.pattern = def.length === undefined ? core_regexes/* nanoid */.Ak : core_regexes/* nanoidOfLength */.D2(def.length));
+    def.pattern ?? (def.pattern = def.length === undefined ? regexes/* nanoid */.Ak : regexes/* nanoidOfLength */.D2(def.length));
     $ZodStringFormat.init(inst, def);
 });
 /**
@@ -12219,44 +10923,44 @@ const $ZodNanoID = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNanoID", (i
  * (timestamps embedded in the id). Use {@link $ZodCUID2} instead.
  * See https://github.com/paralleldrive/cuid.
  */
-const $ZodCUID = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodCUID", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* cuid */.gF);
+const $ZodCUID = /*@__PURE__*/ core/* $constructor */.xI("$ZodCUID", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* cuid */.gF);
     $ZodStringFormat.init(inst, def);
 });
-const $ZodCUID2 = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodCUID2", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* cuid2 */.Gl);
+const $ZodCUID2 = /*@__PURE__*/ core/* $constructor */.xI("$ZodCUID2", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* cuid2 */.Gl);
     $ZodStringFormat.init(inst, def);
 });
-const $ZodULID = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodULID", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* ulid */.Z0);
+const $ZodULID = /*@__PURE__*/ core/* $constructor */.xI("$ZodULID", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* ulid */.Z0);
     $ZodStringFormat.init(inst, def);
 });
-const $ZodXID = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodXID", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* xid */.kM);
+const $ZodXID = /*@__PURE__*/ core/* $constructor */.xI("$ZodXID", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* xid */.kM);
     $ZodStringFormat.init(inst, def);
 });
-const $ZodKSUID = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodKSUID", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* ksuid */.fO);
+const $ZodKSUID = /*@__PURE__*/ core/* $constructor */.xI("$ZodKSUID", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* ksuid */.fO);
     $ZodStringFormat.init(inst, def);
 });
-const $ZodISODateTime = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodISODateTime", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* datetime */.w$(def));
+const $ZodISODateTime = /*@__PURE__*/ core/* $constructor */.xI("$ZodISODateTime", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* datetime */.w$(def));
     $ZodStringFormat.init(inst, def);
 });
-const $ZodISODate = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodISODate", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* date */.p6);
+const $ZodISODate = /*@__PURE__*/ core/* $constructor */.xI("$ZodISODate", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* date */.p6);
     $ZodStringFormat.init(inst, def);
 });
-const $ZodISOTime = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodISOTime", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* time */.kB(def));
+const $ZodISOTime = /*@__PURE__*/ core/* $constructor */.xI("$ZodISOTime", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* time */.kB(def));
     $ZodStringFormat.init(inst, def);
 });
-const $ZodISODuration = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodISODuration", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* duration */.p0);
+const $ZodISODuration = /*@__PURE__*/ core/* $constructor */.xI("$ZodISODuration", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* duration */.p0);
     $ZodStringFormat.init(inst, def);
 });
-const $ZodIPv4 = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodIPv4", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* ipv4 */.uX);
+const $ZodIPv4 = /*@__PURE__*/ core/* $constructor */.xI("$ZodIPv4", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* ipv4 */.uX);
     $ZodStringFormat.init(inst, def);
 });
 /** An IPv6 address is written with hex digits, colons and dots, and nothing else. The guard is what makes the check below an IPv6 check: `new URL("http://[...]")` parses an authority, not an address, so `@` and `\` re-delimit it and `"::@1\\"` validates against the host `0.0.0.1`. The URL parser also deletes ASCII tab, LF and CR rather than failing, which is how `"::1\n"` validated as `::1`. */
@@ -12266,8 +10970,8 @@ function isValidIPv6(value) {
         return false;
     return canParseURL(`http://[${value}]`);
 }
-const $ZodIPv6 = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodIPv6", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* ipv6 */.ug);
+const $ZodIPv6 = /*@__PURE__*/ core/* $constructor */.xI("$ZodIPv6", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* ipv6 */.ug);
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
         if (!isValidIPv6(payload.value)) {
@@ -12281,12 +10985,12 @@ const $ZodIPv6 = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodIPv6", (inst,
         }
     };
 });
-const $ZodMAC = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodMAC", (inst, def) => {
-    def.pattern ?? (def.pattern = regexes.mac(def.delimiter));
+const $ZodMAC = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodMAC", (inst, def) => {
+    def.pattern ?? (def.pattern = schemas_regexes.mac(def.delimiter));
     $ZodStringFormat.init(inst, def);
 })));
-const $ZodCIDRv4 = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodCIDRv4", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* cidrv4 */.zr);
+const $ZodCIDRv4 = /*@__PURE__*/ core/* $constructor */.xI("$ZodCIDRv4", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* cidrv4 */.zr);
     $ZodStringFormat.init(inst, def);
 });
 function isValidCIDRv6(value) {
@@ -12303,8 +11007,8 @@ function isValidCIDRv6(value) {
         return false;
     return isValidIPv6(address);
 }
-const $ZodCIDRv6 = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodCIDRv6", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* cidrv6 */.l7); // not used for validation
+const $ZodCIDRv6 = /*@__PURE__*/ core/* $constructor */.xI("$ZodCIDRv6", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* cidrv6 */.l7); // not used for validation
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
         if (!isValidCIDRv6(payload.value)) {
@@ -12338,7 +11042,7 @@ function isValidBase64(data) {
 }
 // lax on purpose: the quantified regexes.base64 overflows the regex stack on multi-MB input and its leading ^$| alternation leaks through template-literal composition; isValidBase64 enforces length and padding
 const base64Charset = /^[0-9a-zA-Z+/]*={0,2}$/;
-const $ZodBase64 = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodBase64", (inst, def) => {
+const $ZodBase64 = /*@__PURE__*/ core/* $constructor */.xI("$ZodBase64", (inst, def) => {
     def.pattern ?? (def.pattern = base64Charset);
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
@@ -12363,7 +11067,7 @@ function isValidBase64URL(data) {
     const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
     return isValidBase64(padded);
 }
-const $ZodBase64URL = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodBase64URL", (inst, def) => {
+const $ZodBase64URL = /*@__PURE__*/ core/* $constructor */.xI("$ZodBase64URL", (inst, def) => {
     def.pattern ?? (def.pattern = base64urlCharset);
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
@@ -12378,8 +11082,8 @@ const $ZodBase64URL = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodBase64UR
         });
     };
 });
-const $ZodE164 = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodE164", (inst, def) => {
-    def.pattern ?? (def.pattern = core_regexes/* e164 */.hQ);
+const $ZodE164 = /*@__PURE__*/ core/* $constructor */.xI("$ZodE164", (inst, def) => {
+    def.pattern ?? (def.pattern = regexes/* e164 */.hQ);
     $ZodStringFormat.init(inst, def);
 });
 //////////////////////////////   ZodCreditCard   //////////////////////////////
@@ -12397,13 +11101,13 @@ function isLuhnAlgo(digits) {
     return sum % 10 === 0;
 }
 function isValidCreditCard(input) {
-    if (!regexes.creditCard.test(input))
+    if (!schemas_regexes.creditCard.test(input))
         return false;
     return isLuhnAlgo(input.replace(CC_SANITIZE, ""));
 }
-const $ZodCreditCard = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCreditCard", (inst, def) => {
+const $ZodCreditCard = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodCreditCard", (inst, def) => {
     // Shape only — the Luhn check below is not expressible as a pattern, so consumers of `pattern` (JSON Schema, template literals) get the length and separator rules alone.
-    def.pattern ?? (def.pattern = regexes.creditCard);
+    def.pattern ?? (def.pattern = schemas_regexes.creditCard);
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
         if (isValidCreditCard(payload.value))
@@ -12433,13 +11137,13 @@ function isIso7064Mod97(iban) {
     return remainder === 1;
 }
 function isValidIBAN(input) {
-    if (!regexes.iban.test(input))
+    if (!schemas_regexes.iban.test(input))
         return false;
     return isIso7064Mod97(input);
 }
-const $ZodIBAN = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodIBAN", (inst, def) => {
+const $ZodIBAN = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodIBAN", (inst, def) => {
     // shape only — checksum is not expressible as a pattern
-    def.pattern ?? (def.pattern = regexes.iban);
+    def.pattern ?? (def.pattern = schemas_regexes.iban);
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
         if (isValidIBAN(payload.value))
@@ -12476,7 +11180,7 @@ function isValidJWT(token, algorithm = null) {
         return false;
     }
 }
-const $ZodJWT = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodJWT", (inst, def) => {
+const $ZodJWT = /*@__PURE__*/ core/* $constructor */.xI("$ZodJWT", (inst, def) => {
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
         if (isValidJWT(payload.value, def.alg))
@@ -12490,7 +11194,7 @@ const $ZodJWT = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodJWT", (inst, d
         });
     };
 });
-const $ZodCustomStringFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCustomStringFormat", (inst, def) => {
+const $ZodCustomStringFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodCustomStringFormat", (inst, def) => {
     $ZodStringFormat.init(inst, def);
     inst._zod.check = (payload) => {
         if (def.fn(payload.value))
@@ -12504,9 +11208,9 @@ const $ZodCustomStringFormat = /*@__PURE__*/ (/* unused pure expression or super
         });
     };
 })));
-const $ZodNumber = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNumber", (inst, def) => {
+const $ZodNumber = /*@__PURE__*/ core/* $constructor */.xI("$ZodNumber", (inst, def) => {
     $ZodType.init(inst, def);
-    inst._zod.pattern = core_regexes/* number */.ai;
+    inst._zod.pattern = regexes/* number */.ai;
     inst._zod.parse = (payload, _ctx) => {
         if (def.coerce)
             try {
@@ -12534,13 +11238,13 @@ const $ZodNumber = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNumber", (i
         return payload;
     };
 });
-const $ZodNumberFormat = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNumberFormat", (inst, def) => {
-    core_checks/* $ZodCheckNumberFormat */.KH.init(inst, def);
+const $ZodNumberFormat = /*@__PURE__*/ core/* $constructor */.xI("$ZodNumberFormat", (inst, def) => {
+    checks/* $ZodCheckNumberFormat */.KH.init(inst, def);
     $ZodNumber.init(inst, def); // no format checks
 });
-const $ZodBoolean = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodBoolean", (inst, def) => {
+const $ZodBoolean = /*@__PURE__*/ core/* $constructor */.xI("$ZodBoolean", (inst, def) => {
     $ZodType.init(inst, def);
-    inst._zod.pattern = core_regexes/* boolean */.zM;
+    inst._zod.pattern = regexes/* boolean */.zM;
     inst._zod.parse = (payload, _ctx) => {
         if (def.coerce)
             try {
@@ -12559,9 +11263,9 @@ const $ZodBoolean = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodBoolean", 
         return payload;
     };
 });
-const $ZodBigInt = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodBigInt", (inst, def) => {
+const $ZodBigInt = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodBigInt", (inst, def) => {
     $ZodType.init(inst, def);
-    inst._zod.pattern = core_regexes/* bigint */.o;
+    inst._zod.pattern = schemas_regexes.bigint;
     inst._zod.parse = (payload, _ctx) => {
         if (def.coerce)
             try {
@@ -12578,12 +11282,12 @@ const $ZodBigInt = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodBigInt", (i
         });
         return payload;
     };
-});
-const $ZodBigIntFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodBigIntFormat", (inst, def) => {
-    checks.$ZodCheckBigIntFormat.init(inst, def);
+})));
+const $ZodBigIntFormat = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodBigIntFormat", (inst, def) => {
+    schemas_checks.$ZodCheckBigIntFormat.init(inst, def);
     $ZodBigInt.init(inst, def); // no format checks
 })));
-const $ZodSymbol = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodSymbol", (inst, def) => {
+const $ZodSymbol = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodSymbol", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         const input = payload.value;
@@ -12598,9 +11302,9 @@ const $ZodSymbol = /*@__PURE__*/ (/* unused pure expression or super */ null && 
         return payload;
     };
 })));
-const $ZodUndefined = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodUndefined", (inst, def) => {
+const $ZodUndefined = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodUndefined", (inst, def) => {
     $ZodType.init(inst, def);
-    inst._zod.pattern = regexes.undefined;
+    inst._zod.pattern = schemas_regexes.undefined;
     inst._zod.values = new Set([undefined]);
     inst._zod.parse = (payload, _ctx) => {
         const input = payload.value;
@@ -12615,9 +11319,9 @@ const $ZodUndefined = /*@__PURE__*/ (/* unused pure expression or super */ null 
         return payload;
     };
 })));
-const $ZodNull = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNull", (inst, def) => {
+const $ZodNull = /*@__PURE__*/ core/* $constructor */.xI("$ZodNull", (inst, def) => {
     $ZodType.init(inst, def);
-    inst._zod.pattern = core_regexes/* null */.ch;
+    inst._zod.pattern = regexes/* null */.ch;
     inst._zod.values = new Set([null]);
     inst._zod.parse = (payload, _ctx) => {
         const input = payload.value;
@@ -12632,15 +11336,15 @@ const $ZodNull = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNull", (inst,
         return payload;
     };
 });
-const $ZodAny = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodAny", (inst, def) => {
+const $ZodAny = /*@__PURE__*/ core/* $constructor */.xI("$ZodAny", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload) => payload;
 });
-const $ZodUnknown = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodUnknown", (inst, def) => {
+const $ZodUnknown = /*@__PURE__*/ core/* $constructor */.xI("$ZodUnknown", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload) => payload;
 });
-const $ZodNever = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNever", (inst, def) => {
+const $ZodNever = /*@__PURE__*/ core/* $constructor */.xI("$ZodNever", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         payload.issues.push({
@@ -12652,7 +11356,7 @@ const $ZodNever = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNever", (ins
         return payload;
     };
 });
-const $ZodVoid = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodVoid", (inst, def) => {
+const $ZodVoid = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodVoid", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         const input = payload.value;
@@ -12667,7 +11371,7 @@ const $ZodVoid = /*@__PURE__*/ (/* unused pure expression or super */ null && (c
         return payload;
     };
 })));
-const $ZodDate = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodDate", (inst, def) => {
+const $ZodDate = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodDate", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         if (def.coerce) {
@@ -12690,10 +11394,10 @@ const $ZodDate = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodDate", (inst,
         });
         return payload;
     };
-});
+})));
 // an oversized container fails its leading size checks before any element is parsed
 function capSize(inst, size) {
-    const caps = core_util/* sizeCaps */.hi(inst._zod.def.checks);
+    const caps = util/* sizeCaps */.hi(inst._zod.def.checks);
     if (!caps.length)
         return;
     const cap = Math.min(...caps.map((c) => c[0]));
@@ -12701,13 +11405,13 @@ function capSize(inst, size) {
     inst._zod.parse = (payload, ctx) => {
         const n = size(payload.value);
         if (n > cap && !ctx?.skipChecks && ctx?.direction !== "backward") {
-            for (const [max, ch] of core_util/* sizeCaps */.hi(inst._zod.def.checks)) {
+            for (const [max, ch] of util/* sizeCaps */.hi(inst._zod.def.checks)) {
                 if (n > max && ch._zod.def.when(payload)) {
                     const start = payload.issues.length;
                     ch._zod.check(payload);
                     // the value is still the raw input, so no later check may read it
                     payload.issues[start].continue = false;
-                    core_util/* attachSchema */.d3(payload.issues, start, inst);
+                    util/* attachSchema */.d3(payload.issues, start, inst);
                     return payload;
                 }
             }
@@ -12720,13 +11424,13 @@ const mapSize = (input) => (input instanceof Map ? input.size : -1);
 const setSize = (input) => (input instanceof Set ? input.size : -1);
 function handleArrayResult(result, final, index) {
     if (result.issues.length) {
-        final.issues.push(...core_util/* prefixIssues */.lQ(index, result.issues));
+        final.issues.push(...util/* prefixIssues */.lQ(index, result.issues));
     }
     final.value[index] = result.value;
 }
-const $ZodArray = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodArray", (inst, def) => {
+const $ZodArray = /*@__PURE__*/ core/* $constructor */.xI("$ZodArray", (inst, def) => {
     $ZodType.init(inst, def);
-    const memo = core_core/* globalConfig */.cr.memoizer;
+    const memo = core/* globalConfig */.cr.memoizer;
     memo?.attach(inst);
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
@@ -12754,7 +11458,7 @@ const $ZodArray = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodArray", (ins
             else {
                 handleArrayResult(result, payload, i);
                 // the element's payload is authoritative here, since handleArrayResult forwards every issue; an object's is not, because it drops a failed absent optional
-                if (abortEarly && result.issues.length !== 0 && core_util/* aborted */.QH(result))
+                if (abortEarly && result.issues.length !== 0 && util/* aborted */.QH(result))
                     break;
             }
         }
@@ -12777,7 +11481,7 @@ function handlePropertyResult(result, final, key, input, optin, optout) {
         if (optin !== undefined && isOptionalOut && !isPresent) {
             return;
         }
-        final.issues.push(...core_util/* prefixIssues */.lQ(key, result.issues));
+        final.issues.push(...util/* prefixIssues */.lQ(key, result.issues));
     }
     if (!isPresent && optin === undefined) {
         if (!result.issues.length) {
@@ -12812,7 +11516,7 @@ function normalizeDef(def) {
             throw new Error(`Invalid element at key "${String(k)}": expected a Zod schema`);
         }
     }
-    const okeys = core_util/* optionalKeys */.NM(def.shape);
+    const okeys = util/* optionalKeys */.NM(def.shape);
     return {
         ...def,
         allKeys,
@@ -12834,7 +11538,7 @@ function handleCatchall(proms, input, payload, ctx, def, inst, abortEarly) {
     let seen = 0;
     for (const key in input) {
         if (abortEarly && payload.issues.length !== seen) {
-            if (core_util/* aborted */.QH(payload, seen))
+            if (util/* aborted */.QH(payload, seen))
                 break;
             seen = payload.issues.length;
         }
@@ -12875,7 +11579,7 @@ function handleCatchall(proms, input, payload, ctx, def, inst, abortEarly) {
         return payload;
     });
 }
-const $ZodObject = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodObject", (inst, def) => {
+const $ZodObject = /*@__PURE__*/ core/* $constructor */.xI("$ZodObject", (inst, def) => {
     // requires cast because technically $ZodObject doesn't extend
     $ZodType.init(inst, def);
     const desc = Object.getOwnPropertyDescriptor(def, "shape");
@@ -12892,15 +11596,15 @@ const $ZodObject = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodObject", (i
         get.raw = sh;
         Object.defineProperty(def, "shape", { get });
     }
-    const _normalized = core_util/* cached */.PO(() => normalizeDef(def));
-    core_util/* defineLazyInternal */.v5(inst, "propValues", (zod) => {
+    const _normalized = util/* cached */.PO(() => normalizeDef(def));
+    util/* defineLazyInternal */.v5(inst, "propValues", (zod) => {
         const shape = zod.def.shape;
         const propValues = {};
         for (const key in shape) {
             const field = shape[key]._zod;
             if (field.values) {
                 if (!Object.prototype.hasOwnProperty.call(propValues, key)) {
-                    core_util/* assignProp */.Vy(propValues, key, new Set());
+                    util/* assignProp */.Vy(propValues, key, new Set());
                 }
                 for (const v of field.values)
                     propValues[key].add(v);
@@ -12911,10 +11615,10 @@ const $ZodObject = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodObject", (i
         }
         return propValues;
     });
-    const isObject = core_util/* isObject */.Gv;
+    const isObject = util/* isObject */.Gv;
     const catchall = def.catchall;
     let value;
-    const memo = core_core/* globalConfig */.cr.memoizer;
+    const memo = core/* globalConfig */.cr.memoizer;
     memo?.attach(inst);
     inst._zod.parse = (payload, ctx) => {
         value ?? (value = _normalized.value);
@@ -12935,7 +11639,7 @@ const $ZodObject = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodObject", (i
         let seen = payload.issues.length;
         for (const key of value.allKeys) {
             if (abortEarly && payload.issues.length !== seen) {
-                if (core_util/* aborted */.QH(payload, seen))
+                if (util/* aborted */.QH(payload, seen))
                     break;
                 seen = payload.issues.length;
             }
@@ -12958,12 +11662,12 @@ const $ZodObject = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodObject", (i
         return handleCatchall(proms, input, payload, ctx, _normalized.value, inst, abortEarly === true);
     };
 });
-const $ZodObjectJIT = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodObjectJIT", (inst, def) => {
+const $ZodObjectJIT = /*@__PURE__*/ core/* $constructor */.xI("$ZodObjectJIT", (inst, def) => {
     // requires cast because technically $ZodObject doesn't extend
     $ZodObject.init(inst, def);
     const superParse = inst._zod.parse;
-    const _normalized = core_util/* cached */.PO(() => normalizeDef(def));
-    const memo = core_core/* globalConfig */.cr.memoizer;
+    const _normalized = util/* cached */.PO(() => normalizeDef(def));
+    const memo = core/* globalConfig */.cr.memoizer;
     const generateFastpass = (shape) => {
         const normalized = _normalized.value;
         const syms = normalized.symbolKeys;
@@ -12995,7 +11699,7 @@ const $ZodObjectJIT = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodObjectJI
             if (key === "__proto__")
                 continue;
             const id = ids[key];
-            const k = typeof key === "symbol" ? `syms[${syms.indexOf(key)}]` : core_util/* esc */.UQ(key);
+            const k = typeof key === "symbol" ? `syms[${syms.indexOf(key)}]` : util/* esc */.UQ(key);
             const isPresent = `${k} in input`;
             const schema = shape[key];
             const optin = schema?._zod?.optin;
@@ -13065,9 +11769,9 @@ const $ZodObjectJIT = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodObjectJI
         return doc.compile();
     };
     let fastpass;
-    const isObject = core_util/* isObject */.Gv;
-    const jit = !core_core/* globalConfig */.cr.jitless;
-    const allowsEval = core_util/* allowsEval */.hI;
+    const isObject = util/* isObject */.Gv;
+    const jit = !core/* globalConfig */.cr.jitless;
+    const allowsEval = util/* allowsEval */.hI;
     const fastEnabled = jit && allowsEval.value; // && !def.catchall;
     const catchall = def.catchall;
     let value;
@@ -13102,7 +11806,7 @@ function handleUnionResults(results, final, inst, ctx) {
             return final;
         }
     }
-    const nonaborted = results.filter((r) => !core_util/* aborted */.QH(r));
+    const nonaborted = results.filter((r) => !util/* aborted */.QH(r));
     if (nonaborted.length === 1) {
         final.value = nonaborted[0].value;
         return nonaborted[0];
@@ -13111,28 +11815,28 @@ function handleUnionResults(results, final, inst, ctx) {
         code: "invalid_union",
         input: final.value,
         inst,
-        errors: results.map((result) => result.issues.map((iss) => core_util/* finalizeIssue */.iR(iss, ctx, core_core/* config */.$W()))),
+        errors: results.map((result) => result.issues.map((iss) => util/* finalizeIssue */.iR(iss, ctx, core/* config */.$W()))),
     });
     return final;
 }
-const $ZodUnion = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodUnion", (inst, def) => {
+const $ZodUnion = /*@__PURE__*/ core/* $constructor */.xI("$ZodUnion", (inst, def) => {
     $ZodType.init(inst, def);
-    core_util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.options.some((o) => o._zod.optin === "defaulted")
+    util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.options.some((o) => o._zod.optin === "defaulted")
         ? "defaulted"
         : zod.def.options.some((o) => o._zod.optin !== undefined)
             ? "optional"
             : undefined);
-    core_util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.options.some((o) => o._zod.optout === "optional") ? "optional" : undefined);
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => {
+    util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.options.some((o) => o._zod.optout === "optional") ? "optional" : undefined);
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => {
         if (zod.def.options.every((o) => o._zod.values)) {
             return new Set(zod.def.options.flatMap((option) => Array.from(option._zod.values)));
         }
         return undefined;
     });
-    core_util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
+    util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
         if (zod.def.options.every((o) => o._zod.pattern)) {
             const patterns = zod.def.options.map((o) => o._zod.pattern);
-            return new RegExp(`^(${patterns.map((p) => core_util/* cleanRegex */.p6(p.source)).join("|")})$`);
+            return new RegExp(`^(${patterns.map((p) => util/* cleanRegex */.p6(p.source)).join("|")})$`);
         }
         return undefined;
     });
@@ -13181,7 +11885,7 @@ function handleExclusiveUnionResults(results, final, inst, ctx) {
             code: "invalid_union",
             input: final.value,
             inst,
-            errors: results.map((result) => result.issues.map((iss) => util.finalizeIssue(iss, ctx, core.config()))),
+            errors: results.map((result) => result.issues.map((iss) => schemas_util.finalizeIssue(iss, ctx, schemas_core.config()))),
         });
     }
     else {
@@ -13197,7 +11901,7 @@ function handleExclusiveUnionResults(results, final, inst, ctx) {
     }
     return final;
 }
-const $ZodXor = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodXor", (inst, def) => {
+const $ZodXor = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodXor", (inst, def) => {
     $ZodUnion.init(inst, def);
     def.inclusive = false;
     const first = def.options.length === 1 ? def.options[0]._zod.run : null;
@@ -13262,11 +11966,11 @@ function discriminatorMap(def) {
 }
 const $ZodDiscriminatedUnion = 
 /*@__PURE__*/
-core_core/* $constructor */.xI("$ZodDiscriminatedUnion", (inst, def) => {
+core/* $constructor */.xI("$ZodDiscriminatedUnion", (inst, def) => {
     def.inclusive = false;
     $ZodUnion.init(inst, def);
     const _super = inst._zod.parse;
-    core_util/* defineLazyInternal */.v5(inst, "propValues", (zod) => {
+    util/* defineLazyInternal */.v5(inst, "propValues", (zod) => {
         const propValues = {};
         let undefinedCount = 0;
         for (const option of zod.def.options) {
@@ -13277,7 +11981,7 @@ core_core/* $constructor */.xI("$ZodDiscriminatedUnion", (inst, def) => {
                 undefinedCount++;
             for (const [k, v] of Object.entries(pv)) {
                 if (!Object.prototype.hasOwnProperty.call(propValues, k)) {
-                    core_util/* assignProp */.Vy(propValues, k, new Set());
+                    util/* assignProp */.Vy(propValues, k, new Set());
                 }
                 for (const val of v) {
                     propValues[k].add(val);
@@ -13290,15 +11994,15 @@ core_core/* $constructor */.xI("$ZodDiscriminatedUnion", (inst, def) => {
     });
     // Checked now rather than in the lookup map below, so an option that lacks the discriminator fails at the `discriminatedUnion` call instead of on the first object parsed. Options whose shape cannot be enumerated without resolving it — pipes and lazies — are left to the map.
     def.options.forEach((option, i) => {
-        const propShape = core_util/* rawShape */.MO(option._zod.def);
+        const propShape = util/* rawShape */.MO(option._zod.def);
         if (propShape && !Object.prototype.hasOwnProperty.call(propShape, def.discriminator)) {
             throw new Error(`Invalid discriminated union option at index "${i}"`);
         }
     });
-    const disc = core_util/* cached */.PO(() => discriminatorMap(def));
+    const disc = util/* cached */.PO(() => discriminatorMap(def));
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
-        if (!core_util/* isObject */.Gv(input)) {
+        if (!util/* isObject */.Gv(input)) {
             payload.issues.push({
                 code: "invalid_type",
                 expected: "object",
@@ -13333,7 +12037,7 @@ core_core/* $constructor */.xI("$ZodDiscriminatedUnion", (inst, def) => {
         return payload;
     };
 });
-const $ZodIntersection = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodIntersection", (inst, def) => {
+const $ZodIntersection = /*@__PURE__*/ core/* $constructor */.xI("$ZodIntersection", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
@@ -13357,7 +12061,7 @@ function mergeValues(a, b) {
     if (a instanceof Date && b instanceof Date && +a === +b) {
         return { valid: true, data: a };
     }
-    if (core_util/* isPlainObject */.Qd(a) && core_util/* isPlainObject */.Qd(b)) {
+    if (util/* isPlainObject */.Qd(a) && util/* isPlainObject */.Qd(b)) {
         const bKeys = Object.keys(b);
         const sharedKeys = Object.keys(a).filter((key) => bKeys.indexOf(key) !== -1);
         const newObj = { ...a, ...b };
@@ -13446,17 +12150,17 @@ function handleIntersectionResults(result, left, right) {
     }
     const merged = mergeValues(left.value, right.value);
     if (!merged.valid) {
-        if (core_util/* aborted */.QH(result))
+        if (util/* aborted */.QH(result))
             return result;
         throw new Error(`Unmergable intersection. Error path: ` + `${JSON.stringify(merged.mergeErrorPath)}`);
     }
     result.value = merged.data;
     return result;
 }
-const $ZodTuple = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodTuple", (inst, def) => {
+const $ZodTuple = /*@__PURE__*/ core/* $constructor */.xI("$ZodTuple", (inst, def) => {
     $ZodType.init(inst, def);
     const items = def.items;
-    const memo = core_core/* globalConfig */.cr.memoizer;
+    const memo = core/* globalConfig */.cr.memoizer;
     memo?.attach(inst);
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
@@ -13511,7 +12215,7 @@ const $ZodTuple = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodTuple", (ins
             else {
                 itemResults[i] = r;
                 if (abortEarly && !itemAborted && r.issues.length)
-                    itemAborted = core_util/* aborted */.QH(r);
+                    itemAborted = util/* aborted */.QH(r);
             }
         }
         // sound because rest is non-empty exactly when every fixed index is present, the one case handleTupleResults cannot discard an item's issues
@@ -13521,7 +12225,7 @@ const $ZodTuple = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodTuple", (ins
             let seen = payload.issues.length;
             for (const el of rest) {
                 if (abortEarly && payload.issues.length !== seen) {
-                    if (core_util/* aborted */.QH(payload, seen))
+                    if (util/* aborted */.QH(payload, seen))
                         break;
                     seen = payload.issues.length;
                 }
@@ -13552,7 +12256,7 @@ function getTupleOptStart(items, key) {
 }
 function handleTupleResult(result, final, index) {
     if (result.issues.length) {
-        final.issues.push(...core_util/* prefixIssues */.lQ(index, result.issues));
+        final.issues.push(...util/* prefixIssues */.lQ(index, result.issues));
     }
     final.value[index] = result.value;
 }
@@ -13571,7 +12275,7 @@ function handleTupleResults(itemResults, final, items, input, optoutStart) {
                 final.value.length = i;
                 break;
             }
-            final.issues.push(...core_util/* prefixIssues */.lQ(i, r.issues));
+            final.issues.push(...util/* prefixIssues */.lQ(i, r.issues));
         }
         final.value[i] = r.value;
     }
@@ -13591,13 +12295,13 @@ function handleTupleResults(itemResults, final, items, input, optoutStart) {
     }
     return final;
 }
-const $ZodRecord = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodRecord", (inst, def) => {
+const $ZodRecord = /*@__PURE__*/ core/* $constructor */.xI("$ZodRecord", (inst, def) => {
     $ZodType.init(inst, def);
-    const memo = core_core/* globalConfig */.cr.memoizer;
+    const memo = core/* globalConfig */.cr.memoizer;
     memo?.attach(inst);
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
-        if (!core_util/* isPlainObject */.Qd(input)) {
+        if (!util/* isPlainObject */.Qd(input)) {
             payload.issues.push({
                 expected: "record",
                 code: "invalid_type",
@@ -13626,7 +12330,7 @@ const $ZodRecord = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodRecord", (i
                         payload.issues.push({
                             code: "invalid_key",
                             origin: "record",
-                            issues: keyResult.issues.map((iss) => core_util/* finalizeIssue */.iR(iss, ctx, core_core/* config */.$W())),
+                            issues: keyResult.issues.map((iss) => util/* finalizeIssue */.iR(iss, ctx, core/* config */.$W())),
                             input: key,
                             path: [key],
                             inst,
@@ -13640,14 +12344,14 @@ const $ZodRecord = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodRecord", (i
                     if (result instanceof Promise) {
                         proms.push(result.then((result) => {
                             if (result.issues.length) {
-                                payload.issues.push(...core_util/* prefixIssues */.lQ(key, result.issues));
+                                payload.issues.push(...util/* prefixIssues */.lQ(key, result.issues));
                             }
                             payload.value[outKey] = result.value;
                         }));
                     }
                     else {
                         if (result.issues.length) {
-                            payload.issues.push(...core_util/* prefixIssues */.lQ(key, result.issues));
+                            payload.issues.push(...util/* prefixIssues */.lQ(key, result.issues));
                         }
                         payload.value[outKey] = result.value;
                     }
@@ -13693,7 +12397,7 @@ const $ZodRecord = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodRecord", (i
                     throw new Error("Async schemas not supported in object keys currently");
                 }
                 // Numeric string fallback: if key is a numeric string and failed, retry with Number(key). This handles z.number(), z.literal([1, 2, 3]), and unions containing numeric literals
-                const checkNumericKey = typeof key === "string" && core_regexes/* number */.ai.test(key) && keyResult.issues.length;
+                const checkNumericKey = typeof key === "string" && regexes/* number */.ai.test(key) && keyResult.issues.length;
                 if (checkNumericKey) {
                     const retryResult = def.keyType._zod.run({ value: Number(key), issues: [] }, ctx);
                     if (retryResult instanceof Promise) {
@@ -13717,7 +12421,7 @@ const $ZodRecord = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodRecord", (i
                         payload.issues.push({
                             code: "invalid_key",
                             origin: "record",
-                            issues: keyResult.issues.map((iss) => core_util/* finalizeIssue */.iR(iss, ctx, core_core/* config */.$W())),
+                            issues: keyResult.issues.map((iss) => util/* finalizeIssue */.iR(iss, ctx, core/* config */.$W())),
                             input: key,
                             path: [key],
                             inst,
@@ -13733,14 +12437,14 @@ const $ZodRecord = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodRecord", (i
                 if (result instanceof Promise) {
                     proms.push(result.then((result) => {
                         if (result.issues.length) {
-                            payload.issues.push(...core_util/* prefixIssues */.lQ(key, result.issues));
+                            payload.issues.push(...util/* prefixIssues */.lQ(key, result.issues));
                         }
                         payload.value[outKey] = result.value;
                     }));
                 }
                 else {
                     if (result.issues.length) {
-                        payload.issues.push(...core_util/* prefixIssues */.lQ(key, result.issues));
+                        payload.issues.push(...util/* prefixIssues */.lQ(key, result.issues));
                     }
                     payload.value[outKey] = result.value;
                 }
@@ -13761,9 +12465,9 @@ const $ZodRecord = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodRecord", (i
         return payload;
     };
 });
-const $ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodMap", (inst, def) => {
+const $ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodMap", (inst, def) => {
     $ZodType.init(inst, def);
-    const memo = core.globalConfig.memoizer;
+    const memo = schemas_core.globalConfig.memoizer;
     memo?.attach(inst);
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
@@ -13782,7 +12486,7 @@ const $ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (co
         let seen = payload.issues.length;
         for (const [key, value] of input) {
             if (abortEarly && payload.issues.length !== seen) {
-                if (util.aborted(payload, seen))
+                if (schemas_util.aborted(payload, seen))
                     break;
                 seen = payload.issues.length;
             }
@@ -13805,8 +12509,8 @@ const $ZodMap = /*@__PURE__*/ (/* unused pure expression or super */ null && (co
 })));
 function handleMapResult(keyResult, valueResult, final, key, input, inst, ctx) {
     if (keyResult.issues.length) {
-        if (util.propertyKeyTypes.has(typeof key)) {
-            final.issues.push(...util.prefixIssues(key, keyResult.issues));
+        if (schemas_util.propertyKeyTypes.has(typeof key)) {
+            final.issues.push(...schemas_util.prefixIssues(key, keyResult.issues));
         }
         else {
             final.issues.push({
@@ -13814,13 +12518,13 @@ function handleMapResult(keyResult, valueResult, final, key, input, inst, ctx) {
                 origin: "map",
                 input,
                 inst,
-                issues: keyResult.issues.map((iss) => util.finalizeIssue(iss, ctx, core.config())),
+                issues: keyResult.issues.map((iss) => schemas_util.finalizeIssue(iss, ctx, schemas_core.config())),
             });
         }
     }
     if (valueResult.issues.length) {
-        if (util.propertyKeyTypes.has(typeof key)) {
-            final.issues.push(...util.prefixIssues(key, valueResult.issues));
+        if (schemas_util.propertyKeyTypes.has(typeof key)) {
+            final.issues.push(...schemas_util.prefixIssues(key, valueResult.issues));
         }
         else {
             final.issues.push({
@@ -13829,15 +12533,15 @@ function handleMapResult(keyResult, valueResult, final, key, input, inst, ctx) {
                 input,
                 inst,
                 key: key,
-                issues: valueResult.issues.map((iss) => util.finalizeIssue(iss, ctx, core.config())),
+                issues: valueResult.issues.map((iss) => schemas_util.finalizeIssue(iss, ctx, schemas_core.config())),
             });
         }
     }
     final.value.set(keyResult.value, valueResult.value);
 }
-const $ZodSet = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodSet", (inst, def) => {
+const $ZodSet = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodSet", (inst, def) => {
     $ZodType.init(inst, def);
-    const memo = core.globalConfig.memoizer;
+    const memo = schemas_core.globalConfig.memoizer;
     memo?.attach(inst);
     inst._zod.parse = (payload, ctx) => {
         const input = payload.value;
@@ -13856,7 +12560,7 @@ const $ZodSet = /*@__PURE__*/ (/* unused pure expression or super */ null && (co
         let seen = payload.issues.length;
         for (const item of input) {
             if (abortEarly && payload.issues.length !== seen) {
-                if (util.aborted(payload, seen))
+                if (schemas_util.aborted(payload, seen))
                     break;
                 seen = payload.issues.length;
             }
@@ -13879,15 +12583,15 @@ function handleSetResult(result, final) {
     }
     final.value.add(result.value);
 }
-const $ZodEnum = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodEnum", (inst, def) => {
+const $ZodEnum = /*@__PURE__*/ core/* $constructor */.xI("$ZodEnum", (inst, def) => {
     $ZodType.init(inst, def);
-    const values = core_util/* getEnumValues */.w5(def.entries);
+    const values = util/* getEnumValues */.w5(def.entries);
     const valuesSet = new Set(values);
     inst._zod.values = valuesSet;
-    core_util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
-        const patternValues = core_util/* getEnumValues */.w5(zod.def.entries).filter((k) => core_util/* propertyKeyTypes */.qQ.has(typeof k));
+    util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
+        const patternValues = util/* getEnumValues */.w5(zod.def.entries).filter((k) => util/* propertyKeyTypes */.qQ.has(typeof k));
         // unmatchable fallback, RE2-safe: an empty alternation would compile to /^()$/, which matches ""
-        return new RegExp(patternValues.length ? `^(${patternValues.map((o) => core_util/* escapeRegex */.sD(o.toString())).join("|")})$` : "^[^\\s\\S]$");
+        return new RegExp(patternValues.length ? `^(${patternValues.map((o) => util/* escapeRegex */.sD(o.toString())).join("|")})$` : "^[^\\s\\S]$");
     });
     inst._zod.parse = (payload, _ctx) => {
         const input = payload.value;
@@ -13903,16 +12607,16 @@ const $ZodEnum = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodEnum", (inst,
         return payload;
     };
 });
-const $ZodLiteral = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodLiteral", (inst, def) => {
+const $ZodLiteral = /*@__PURE__*/ core/* $constructor */.xI("$ZodLiteral", (inst, def) => {
     $ZodType.init(inst, def);
     const values = new Set(def.values);
     inst._zod.values = values;
-    core_util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
+    util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
         const vals = zod.def.values;
         // unmatchable fallback, RE2-safe: an empty alternation would compile to /^()$/, which matches ""
         return new RegExp(vals.length
             ? `^(${vals
-                .map((o) => typeof o === "string" ? core_util/* escapeRegex */.sD(o) : o ? core_util/* escapeRegex */.sD(o.toString()) : String(o))
+                .map((o) => typeof o === "string" ? util/* escapeRegex */.sD(o) : o ? util/* escapeRegex */.sD(o.toString()) : String(o))
                 .join("|")})$`
             : "^[^\\s\\S]$");
     });
@@ -13930,7 +12634,7 @@ const $ZodLiteral = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodLiteral", 
         return payload;
     };
 });
-const $ZodFile = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodFile", (inst, def) => {
+const $ZodFile = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodFile", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         const input = payload.value;
@@ -13946,13 +12650,13 @@ const $ZodFile = /*@__PURE__*/ (/* unused pure expression or super */ null && (c
         return payload;
     };
 })));
-const $ZodTransform = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodTransform", (inst, def) => {
+const $ZodTransform = /*@__PURE__*/ core/* $constructor */.xI("$ZodTransform", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.optin = "optional";
-    core_core/* globalConfig */.cr.memoizer?.guard(inst);
+    core/* globalConfig */.cr.memoizer?.guard(inst);
     inst._zod.parse = (payload, ctx) => {
         if (ctx.direction === "backward") {
-            throw new core_core/* $ZodEncodeError */.cV(inst.constructor.name);
+            throw new core/* $ZodEncodeError */.cV(inst.constructor.name);
         }
         const _out = def.transform(payload.value, payload);
         if (ctx.async) {
@@ -13963,7 +12667,7 @@ const $ZodTransform = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodTransfor
             });
         }
         if (_out instanceof Promise) {
-            throw new core_core/* $ZodAsyncError */.GT();
+            throw new core/* $ZodAsyncError */.GT();
         }
         payload.value = _out;
         return payload;
@@ -13974,18 +12678,18 @@ function handleOptionalResult(payload, result) {
     payload.value = result.issues.length ? undefined : result.value;
     return payload;
 }
-const $ZodOptional = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodOptional", (inst, def) => {
+const $ZodOptional = /*@__PURE__*/ core/* $constructor */.xI("$ZodOptional", (inst, def) => {
     $ZodType.init(inst, def);
     // .optional() propagates absence rather than substituting for it, so a defaulted inner keeps its rung.
-    core_util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional");
+    util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional");
     inst._zod.optout = "optional";
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => {
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => {
         const values = zod.def.innerType._zod.values;
         return values ? new Set([...values, undefined]) : undefined;
     });
-    core_util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
+    util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
         const pattern = zod.def.innerType._zod.pattern;
-        return pattern ? new RegExp(`^(${core_util/* cleanRegex */.p6(pattern.source)})?$`) : undefined;
+        return pattern ? new RegExp(`^(${util/* cleanRegex */.p6(pattern.source)})?$`) : undefined;
     });
     inst._zod.parse = (payload, ctx) => {
         if (payload.value === undefined) {
@@ -14001,26 +12705,26 @@ const $ZodOptional = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodOptional"
         return def.innerType._zod.run(payload, ctx);
     };
 });
-const $ZodExactOptional = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodExactOptional", (inst, def) => {
+const $ZodExactOptional = /*@__PURE__*/ core/* $constructor */.xI("$ZodExactOptional", (inst, def) => {
     // Call parent init - inherits optin/optout = "optional"
     $ZodOptional.init(inst, def);
     // Override values/pattern to NOT add undefined
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
-    core_util/* defineLazyInternal */.v5(inst, "pattern", (zod) => zod.def.innerType._zod.pattern);
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
+    util/* defineLazyInternal */.v5(inst, "pattern", (zod) => zod.def.innerType._zod.pattern);
     // Override parse to just delegate (no undefined handling)
     inst._zod.parse = (payload, ctx) => {
         return def.innerType._zod.run(payload, ctx);
     };
 });
-const $ZodNullable = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNullable", (inst, def) => {
+const $ZodNullable = /*@__PURE__*/ core/* $constructor */.xI("$ZodNullable", (inst, def) => {
     $ZodType.init(inst, def);
-    core_util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.innerType._zod.optin);
-    core_util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.innerType._zod.optout);
-    core_util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
+    util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.innerType._zod.optin);
+    util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.innerType._zod.optout);
+    util/* defineLazyInternal */.v5(inst, "pattern", (zod) => {
         const pattern = zod.def.innerType._zod.pattern;
-        return pattern ? new RegExp(`^(${core_util/* cleanRegex */.p6(pattern.source)}|null)$`) : undefined;
+        return pattern ? new RegExp(`^(${util/* cleanRegex */.p6(pattern.source)}|null)$`) : undefined;
     });
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => {
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => {
         return zod.def.innerType._zod.values ? new Set([...zod.def.innerType._zod.values, null]) : undefined;
     });
     inst._zod.parse = (payload, ctx) => {
@@ -14030,11 +12734,11 @@ const $ZodNullable = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNullable"
         return def.innerType._zod.run(payload, ctx);
     };
 });
-const $ZodDefault = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodDefault", (inst, def) => {
+const $ZodDefault = /*@__PURE__*/ core/* $constructor */.xI("$ZodDefault", (inst, def) => {
     $ZodType.init(inst, def);
     // inst._zod.qin = "true";
     inst._zod.optin = "defaulted";
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
     inst._zod.parse = (payload, ctx) => {
         if (ctx.direction === "backward") {
             return def.innerType._zod.run(payload, ctx);
@@ -14061,10 +12765,10 @@ function handleDefaultResult(payload, def) {
     }
     return payload;
 }
-const $ZodPrefault = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodPrefault", (inst, def) => {
+const $ZodPrefault = /*@__PURE__*/ core/* $constructor */.xI("$ZodPrefault", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.optin = "defaulted";
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
     inst._zod.parse = (payload, ctx) => {
         if (ctx.direction === "backward") {
             return def.innerType._zod.run(payload, ctx);
@@ -14076,9 +12780,9 @@ const $ZodPrefault = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodPrefault"
         return def.innerType._zod.run(payload, ctx);
     };
 });
-const $ZodNonOptional = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodNonOptional", (inst, def) => {
+const $ZodNonOptional = /*@__PURE__*/ core/* $constructor */.xI("$ZodNonOptional", (inst, def) => {
     $ZodType.init(inst, def);
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => {
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => {
         const v = zod.def.innerType._zod.values;
         return v ? new Set([...v].filter((x) => x !== undefined)) : undefined;
     });
@@ -14101,11 +12805,11 @@ function handleNonOptionalResult(payload, inst) {
     }
     return payload;
 }
-const $ZodSuccess = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodSuccess", (inst, def) => {
+const $ZodSuccess = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodSuccess", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, ctx) => {
         if (ctx.direction === "backward") {
-            throw new core.$ZodEncodeError("ZodSuccess");
+            throw new schemas_core.$ZodEncodeError("ZodSuccess");
         }
         const result = def.innerType._zod.run(payload, ctx);
         if (result instanceof Promise) {
@@ -14131,17 +12835,17 @@ function handleCatchResult(payload, result, def, ctx) {
         ...result,
         value: payload.value,
         error: {
-            issues: result.issues.map((iss) => core_util/* finalizeIssue */.iR(iss, ctx, core_core/* config */.$W())),
+            issues: result.issues.map((iss) => util/* finalizeIssue */.iR(iss, ctx, core/* config */.$W())),
         },
         input: payload.value,
     });
     return payload;
 }
-const $ZodCatch = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodCatch", (inst, def) => {
+const $ZodCatch = /*@__PURE__*/ core/* $constructor */.xI("$ZodCatch", (inst, def) => {
     $ZodType.init(inst, def);
-    core_util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional");
-    core_util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.innerType._zod.optout);
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
+    util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.innerType._zod.optin === "defaulted" ? "defaulted" : "optional");
+    util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.innerType._zod.optout);
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
     inst._zod.parse = (payload, ctx) => {
         if (ctx.direction === "backward") {
             return def.innerType._zod.run(payload, ctx);
@@ -14154,7 +12858,7 @@ const $ZodCatch = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodCatch", (ins
         return handleCatchResult(payload, result, def, ctx);
     };
 });
-const $ZodNaN = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodNaN", (inst, def) => {
+const $ZodNaN = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodNaN", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _ctx) => {
         if (typeof payload.value !== "number" || !Number.isNaN(payload.value)) {
@@ -14169,12 +12873,12 @@ const $ZodNaN = /*@__PURE__*/ (/* unused pure expression or super */ null && (co
         return payload;
     };
 })));
-const $ZodPipe = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodPipe", (inst, def) => {
+const $ZodPipe = /*@__PURE__*/ core/* $constructor */.xI("$ZodPipe", (inst, def) => {
     $ZodType.init(inst, def);
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.in._zod.values);
-    core_util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.in._zod.optin);
-    core_util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.out._zod.optout);
-    core_util/* defineLazyInternal */.v5(inst, "propValues", (zod) => zod.def.in._zod.propValues);
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.in._zod.values);
+    util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.in._zod.optin);
+    util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.out._zod.optout);
+    util/* defineLazyInternal */.v5(inst, "propValues", (zod) => zod.def.in._zod.propValues);
     inst._zod.parse = (payload, ctx) => {
         if (ctx.direction === "backward") {
             const right = def.out._zod.run(payload, ctx);
@@ -14199,12 +12903,12 @@ function handlePipeResult(left, next, ctx) {
     }
     return next._zod.run({ value: left.value, issues: left.issues }, ctx);
 }
-const $ZodCodec = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodCodec", (inst, def) => {
+const $ZodCodec = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodCodec", (inst, def) => {
     $ZodType.init(inst, def);
-    util.defineLazyInternal(inst, "values", (zod) => zod.def.in._zod.values);
-    util.defineLazyInternal(inst, "optin", (zod) => zod.def.in._zod.optin);
-    util.defineLazyInternal(inst, "optout", (zod) => zod.def.out._zod.optout);
-    util.defineLazyInternal(inst, "propValues", (zod) => zod.def.in._zod.propValues);
+    schemas_util.defineLazyInternal(inst, "values", (zod) => zod.def.in._zod.values);
+    schemas_util.defineLazyInternal(inst, "optin", (zod) => zod.def.in._zod.optin);
+    schemas_util.defineLazyInternal(inst, "optout", (zod) => zod.def.out._zod.optout);
+    schemas_util.defineLazyInternal(inst, "propValues", (zod) => zod.def.in._zod.propValues);
     inst._zod.parse = (payload, ctx) => {
         const direction = ctx.direction || "forward";
         if (direction === "forward") {
@@ -14253,15 +12957,15 @@ function handleCodecTxResult(left, value, nextSchema, ctx) {
     }
     return nextSchema._zod.run({ value, issues: left.issues }, ctx);
 }
-const $ZodPreprocess = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodPreprocess", (inst, def) => {
+const $ZodPreprocess = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodPreprocess", (inst, def) => {
     $ZodPipe.init(inst, def);
 })));
-const $ZodReadonly = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodReadonly", (inst, def) => {
+const $ZodReadonly = /*@__PURE__*/ core/* $constructor */.xI("$ZodReadonly", (inst, def) => {
     $ZodType.init(inst, def);
-    core_util/* defineLazyInternal */.v5(inst, "propValues", (zod) => zod.def.innerType._zod.propValues);
-    core_util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
-    core_util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.innerType?._zod?.optin);
-    core_util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.innerType?._zod?.optout);
+    util/* defineLazyInternal */.v5(inst, "propValues", (zod) => zod.def.innerType._zod.propValues);
+    util/* defineLazyInternal */.v5(inst, "values", (zod) => zod.def.innerType._zod.values);
+    util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.def.innerType?._zod?.optin);
+    util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.def.innerType?._zod?.optout);
     inst._zod.parse = (payload, ctx) => {
         if (ctx.direction === "backward") {
             return def.innerType._zod.run(payload, ctx);
@@ -14304,9 +13008,9 @@ function leafPattern(schema) {
     if (minimum !== undefined && maximum !== undefined && minimum > maximum)
         return "(?!)";
     if (minimum !== undefined || maximum !== undefined)
-        return regexes.string({ minimum, maximum }).source;
+        return schemas_regexes.string({ minimum, maximum }).source;
     const own = schema._zod.pattern;
-    return (isInt && own === regexes.number ? regexes.integer : own)?.source;
+    return (isInt && own === schemas_regexes.number ? schemas_regexes.integer : own)?.source;
 }
 // a part's pattern source. a wrapper's pattern embeds its inner pattern's source verbatim, so the folded form is substituted in place without knowing the wrapper's own composition; a union's options are joined the way the union builds its own pattern
 function partPattern(schema) {
@@ -14318,18 +13022,18 @@ function partPattern(schema) {
         const before = inner._zod.pattern?.source;
         const after = partPattern(inner);
         if (own && before && after && after !== before) {
-            return own.replace(util.cleanRegex(before), () => util.cleanRegex(after));
+            return own.replace(schemas_util.cleanRegex(before), () => schemas_util.cleanRegex(after));
         }
         return own;
     }
     if (def.options) {
         const sources = def.options.map(partPattern);
         if (sources.every(Boolean))
-            return `^(${sources.map((s) => util.cleanRegex(s)).join("|")})$`;
+            return `^(${sources.map((s) => schemas_util.cleanRegex(s)).join("|")})$`;
     }
     return leafPattern(schema);
 }
-const $ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodTemplateLiteral", (inst, def) => {
+const $ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodTemplateLiteral", (inst, def) => {
     $ZodType.init(inst, def);
     const regexParts = [];
     for (const part of def.parts) {
@@ -14339,10 +13043,10 @@ const $ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */
             if (!source) {
                 throw new Error(`Invalid template literal part, no pattern found: ${[...part._zod.traits].shift()}`);
             }
-            regexParts.push(util.cleanRegex(source));
+            regexParts.push(schemas_util.cleanRegex(source));
         }
-        else if (part === null || util.primitiveTypes.has(typeof part)) {
-            regexParts.push(util.escapeRegex(`${part}`));
+        else if (part === null || schemas_util.primitiveTypes.has(typeof part)) {
+            regexParts.push(schemas_util.escapeRegex(`${part}`));
         }
         else {
             throw new Error(`Invalid template literal part: ${part}`);
@@ -14373,7 +13077,7 @@ const $ZodTemplateLiteral = /*@__PURE__*/ (/* unused pure expression or super */
         return payload;
     };
 })));
-const $ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodFunction", (inst, def) => {
+const $ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodFunction", (inst, def) => {
     $ZodType.init(inst, def);
     // Defined, not assigned: the classic prototype exposes `_def` as a getter with no setter.
     Object.defineProperty(inst, "_def", { value: def });
@@ -14454,32 +13158,32 @@ const $ZodFunction = /*@__PURE__*/ (/* unused pure expression or super */ null &
     };
     return inst;
 })));
-const $ZodPromise = /*@__PURE__*/ (/* unused pure expression or super */ null && (core.$constructor("$ZodPromise", (inst, def) => {
+const $ZodPromise = /*@__PURE__*/ (/* unused pure expression or super */ null && (schemas_core.$constructor("$ZodPromise", (inst, def) => {
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, ctx) => {
         return Promise.resolve(payload.value).then((inner) => def.innerType._zod.run({ value: inner, issues: [] }, ctx));
     };
 })));
-const $ZodLazy = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodLazy", (inst, def) => {
+const $ZodLazy = /*@__PURE__*/ core/* $constructor */.xI("$ZodLazy", (inst, def) => {
     $ZodType.init(inst, def);
     // Cache the resolved inner type on the shared `def` so all clones of this lazy (e.g. via `.describe()`/`.meta()`) share the same inner instance, preserving identity for cycle detection on recursive schemas.
-    core_util/* defineLazy */.gJ(inst._zod, "innerType", () => {
+    util/* defineLazy */.gJ(inst._zod, "innerType", () => {
         const d = def;
         if (!d._cachedInner)
             d._cachedInner = def.getter();
         return d._cachedInner;
     });
-    core_util/* defineLazyInternal */.v5(inst, "pattern", (zod) => zod.innerType?._zod?.pattern);
-    core_util/* defineLazyInternal */.v5(inst, "propValues", (zod) => zod.innerType?._zod?.propValues);
-    core_util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.innerType?._zod?.optin ?? undefined);
-    core_util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.innerType?._zod?.optout ?? undefined);
+    util/* defineLazyInternal */.v5(inst, "pattern", (zod) => zod.innerType?._zod?.pattern);
+    util/* defineLazyInternal */.v5(inst, "propValues", (zod) => zod.innerType?._zod?.propValues);
+    util/* defineLazyInternal */.v5(inst, "optin", (zod) => zod.innerType?._zod?.optin ?? undefined);
+    util/* defineLazyInternal */.v5(inst, "optout", (zod) => zod.innerType?._zod?.optout ?? undefined);
     inst._zod.parse = (payload, ctx) => {
         const inner = inst._zod.innerType;
         return inner._zod.run(payload, ctx);
     };
 });
-const $ZodCustom = /*@__PURE__*/ core_core/* $constructor */.xI("$ZodCustom", (inst, def) => {
-    core_checks/* $ZodCheck */.QP.init(inst, def);
+const $ZodCustom = /*@__PURE__*/ core/* $constructor */.xI("$ZodCustom", (inst, def) => {
+    checks/* $ZodCheck */.QP.init(inst, def);
     $ZodType.init(inst, def);
     inst._zod.parse = (payload, _) => {
         return payload;
@@ -14506,15 +13210,15 @@ function handleRefineResult(result, payload, input, inst) {
         };
         if (inst._zod.def.params)
             _iss.params = inst._zod.def.params;
-        payload.issues.push(core_util/* issue */.sn(_iss));
+        payload.issues.push(util/* issue */.sn(_iss));
     }
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 75920:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 92821
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Lp: () => (/* binding */ processSchema),
@@ -14526,15 +13230,15 @@ function handleRefineResult(result, payload, input, inst) {
 /* harmony export */   uE: () => (/* binding */ createStandardJSONSchemaMethod)
 /* harmony export */ });
 /* unused harmony export process */
-/* harmony import */ var _registries_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(56045);
-/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(24366);
+/* harmony import */ var _registries_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(40724);
+/* harmony import */ var _util_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(72515);
 
 
 function assignProps(target, ...sources) {
     for (const source of sources) {
         for (const key of Reflect.ownKeys(source)) {
             if (Object.prototype.propertyIsEnumerable.call(source, key)) {
-                (0,_util_js__WEBPACK_IMPORTED_MODULE_0__/* .assignProp */ .Vy)(target, key, source[key]);
+                (0,_util_js__WEBPACK_IMPORTED_MODULE_1__/* .assignProp */ .Vy)(target, key, source[key]);
             }
         }
     }
@@ -14557,7 +13261,7 @@ function initializeContext(params) {
         target = "draft-07";
     return {
         processors: params.processors ?? {},
-        metadataRegistry: params?.metadata ?? _registries_js__WEBPACK_IMPORTED_MODULE_1__/* .globalRegistry */ .fd,
+        metadataRegistry: params?.metadata ?? _registries_js__WEBPACK_IMPORTED_MODULE_0__/* .globalRegistry */ .fd,
         target,
         unrepresentable: params?.unrepresentable ?? "throw",
         override: params?.override ?? (() => { }),
@@ -14851,7 +13555,7 @@ function foldObjects(members) {
             const merged = parts.length === 1
                 ? parts[0]
                 : (foldObjects(parts) ?? { allOf: parts });
-            (0,_util_js__WEBPACK_IMPORTED_MODULE_0__/* .assignProp */ .Vy)(properties, key, merged);
+            (0,_util_js__WEBPACK_IMPORTED_MODULE_1__/* .assignProp */ .Vy)(properties, key, merged);
         }
         for (const key of object.required ?? [])
             required.add(key);
@@ -15063,7 +13767,7 @@ function finalize(ctx, schema) {
             if (seen.def && seen.defId) {
                 if (seen.def.id === seen.defId)
                     delete seen.def.id;
-                (0,_util_js__WEBPACK_IMPORTED_MODULE_0__/* .assignProp */ .Vy)(defs, seen.defId, seen.def);
+                (0,_util_js__WEBPACK_IMPORTED_MODULE_1__/* .assignProp */ .Vy)(defs, seen.defId, seen.def);
             }
         }
     }
@@ -15181,10 +13885,10 @@ const createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params)
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 24366:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 72515
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A2: () => (/* binding */ normalizeParams),
@@ -15239,7 +13943,7 @@ const createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params)
 /* harmony export */   zM: () => (/* binding */ mergeDefs)
 /* harmony export */ });
 /* unused harmony exports assertEqual, assertNotEqual, toZod, assertIs, assertNever, assert, objectClone, cloneDef, getElementAtPath, promiseAllObject, randomString, numKeys, getParsedType, primitiveTypes, createTransparentProxy, unwrapMessage, getSizableOrigin, cleanEnum, base64ToUint8Array, uint8ArrayToBase64, base64urlToUint8Array, uint8ArrayToBase64url, hexToUint8Array, uint8ArrayToHex, Class, CONSTANT_CATCH */
-/* harmony import */ var _core_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(48149);
+/* harmony import */ var _core_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(54996);
 
 // functions
 function assertEqual(val) {
@@ -15560,14 +14264,14 @@ const getParsedType = (data) => {
     }
 };
 const propertyKeyTypes = /* @__PURE__*/ new Set(["string", "number", "symbol"]);
-const primitiveTypes = /* @__PURE__*/ new Set([
+const primitiveTypes = /* @__PURE__*/ (/* unused pure expression or super */ null && (new Set([
     "string",
     "number",
     "bigint",
     "boolean",
     "symbol",
     "undefined",
-]);
+])));
 function escapeRegex(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -16115,15 +14819,15 @@ function constantCatch(value) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 54611:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 35148
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* export default binding */ __WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _core_util_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(24366);
+/* harmony import */ var _core_util_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(72515);
 
 const error = () => {
     const Sizable = {
@@ -16251,6 +14955,6 @@ const error = () => {
 }
 
 
-/***/ })
+/***/ }
 
 };

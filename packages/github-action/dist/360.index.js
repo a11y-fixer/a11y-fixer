@@ -1,9 +1,9 @@
-export const id = 667;
-export const ids = [667];
-export const modules = {
+export const __webpack_esm_id__ = 360;
+export const __webpack_esm_ids__ = [360];
+export const __webpack_esm_modules__ = {
 
-/***/ 18667:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 31360
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
 // EXPORTS
@@ -11,23 +11,25 @@ __webpack_require__.d(__webpack_exports__, {
   createAnthropic: () => (/* binding */ createAnthropic)
 });
 
-// UNUSED EXPORTS: VERSION, anthropic, forwardAnthropicContainerIdFromLastStep
+// UNUSED EXPORTS: VERSION, anthropic, anthropicModelCapabilities, forwardAnthropicContainerIdFromLastStep
 
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.39/node_modules/@ai-sdk/provider/dist/index.js
-var dist = __webpack_require__(30647);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/index.js + 2 modules
-var provider_utils_dist = __webpack_require__(28472);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.43/node_modules/@ai-sdk/provider/dist/index.js
+var dist = __webpack_require__(67571);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/validate-v5KA7GSt.js + 2 modules
+var validate_v5KA7GSt = __webpack_require__(66311);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/schema-CX_Kn4S0.js
+var schema_CX_Kn4S0 = __webpack_require__(33467);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/utils-iWInHWVk.js
+var utils_iWInHWVk = __webpack_require__(1916);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@workflow+serde@4.1.0/node_modules/@workflow/serde/dist/index.js
-var serde_dist = __webpack_require__(23428);
+var serde_dist = __webpack_require__(97061);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js + 1 modules
-var parse = __webpack_require__(23353);
+var parse = __webpack_require__(16643);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
-var core = __webpack_require__(48149);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
-var json_schema_processors = __webpack_require__(72514);
+var core = __webpack_require__(54996);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
-var en = __webpack_require__(54611);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-decision/index.js
+var en = __webpack_require__(35148);
+;// ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-decision/index.js
 
 
 
@@ -88,1058 +90,94 @@ function secureJsonParse(text) {
 	}
 }
 //#endregion
-//#region src/add-additional-properties-to-json-schema.ts
-/**
-* Recursively adds additionalProperties: false to object schemas that do not
-* define a schema for their additional properties. This is necessary because
-* some providers (e.g. OpenAI) do not support additionalProperties: true.
-*/
-function addAdditionalPropertiesToJsonSchema(jsonSchema) {
-	if (jsonSchema.type === "object" || Array.isArray(jsonSchema.type) && jsonSchema.type.includes("object")) {
-		const { additionalProperties } = jsonSchema;
-		jsonSchema.additionalProperties = additionalProperties != null && typeof additionalProperties !== "boolean" ? visit(additionalProperties) : false;
-		const { properties } = jsonSchema;
-		if (properties != null) for (const key of Object.keys(properties)) properties[key] = visit(properties[key]);
-	}
-	if (jsonSchema.items != null) jsonSchema.items = Array.isArray(jsonSchema.items) ? jsonSchema.items.map(visit) : visit(jsonSchema.items);
-	if (jsonSchema.anyOf != null) jsonSchema.anyOf = jsonSchema.anyOf.map(visit);
-	if (jsonSchema.allOf != null) jsonSchema.allOf = jsonSchema.allOf.map(visit);
-	if (jsonSchema.oneOf != null) jsonSchema.oneOf = jsonSchema.oneOf.map(visit);
-	const { definitions } = jsonSchema;
-	if (definitions != null) for (const key of Object.keys(definitions)) definitions[key] = visit(definitions[key]);
-	return jsonSchema;
-}
-function visit(def) {
-	if (typeof def === "boolean") return def;
-	return addAdditionalPropertiesToJsonSchema(def);
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/options.ts
-const ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
-const defaultOptions = {
-	name: void 0,
-	$refStrategy: "root",
-	basePath: ["#"],
-	effectStrategy: "input",
-	pipeStrategy: "all",
-	dateStrategy: "format:date-time",
-	mapStrategy: "entries",
-	removeAdditionalStrategy: "passthrough",
-	allowedAdditionalProperties: true,
-	rejectedAdditionalProperties: false,
-	definitionPath: "definitions",
-	strictUnions: false,
-	definitions: {},
-	errorMessages: false,
-	patternStrategy: "escape",
-	applyRegexFlags: false,
-	emailStrategy: "format:email",
-	base64Strategy: "contentEncoding:base64",
-	nameStrategy: "ref"
-};
-const getDefaultOptions = (options) => typeof options === "string" ? {
-	...defaultOptions,
-	name: options
-} : {
-	...defaultOptions,
-	...options
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/any.ts
-function parseAnyDef() {
-	return {};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/array.ts
-function parseArrayDef(def, refs) {
-	const res = { type: "array" };
-	if (def.type?._def && def.type?._def?.typeName !== "ZodAny") res.items = parseDef(def.type._def, {
-		...refs,
-		currentPath: [...refs.currentPath, "items"]
-	});
-	if (def.minLength) res.minItems = def.minLength.value;
-	if (def.maxLength) res.maxItems = def.maxLength.value;
-	if (def.exactLength) {
-		res.minItems = def.exactLength.value;
-		res.maxItems = def.exactLength.value;
-	}
-	return res;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/bigint.ts
-function parseBigintDef(def) {
-	const res = {
-		type: "integer",
-		format: "int64"
-	};
-	if (!def.checks) return res;
-	for (const check of def.checks) switch (check.kind) {
-		case "min":
-			if (check.inclusive) res.minimum = check.value;
-			else res.exclusiveMinimum = check.value;
-			break;
-		case "max":
-			if (check.inclusive) res.maximum = check.value;
-			else res.exclusiveMaximum = check.value;
-			break;
-		case "multipleOf": res.multipleOf = check.value;
-	}
-	return res;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/boolean.ts
-function parseBooleanDef() {
-	return { type: "boolean" };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/branded.ts
-function parseBrandedDef(_def, refs) {
-	return parseDef(_def.type._def, refs);
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/catch.ts
-const parseCatchDef = (def, refs) => {
-	return parseDef(def.innerType._def, refs);
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/date.ts
-function parseDateDef(def, refs, overrideDateStrategy) {
-	const strategy = overrideDateStrategy ?? refs.dateStrategy;
-	if (Array.isArray(strategy)) return { anyOf: strategy.map((item) => parseDateDef(def, refs, item)) };
-	switch (strategy) {
-		case "string":
-		case "format:date-time": return {
-			type: "string",
-			format: "date-time"
-		};
-		case "format:date": return {
-			type: "string",
-			format: "date"
-		};
-		case "integer": return integerDateParser(def);
-	}
-}
-const integerDateParser = (def) => {
-	const res = {
-		type: "integer",
-		format: "unix-time"
-	};
-	for (const check of def.checks) switch (check.kind) {
-		case "min":
-			res.minimum = check.value;
-			break;
-		case "max": res.maximum = check.value;
-	}
-	return res;
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/default.ts
-function parseDefaultDef(_def, refs) {
-	return {
-		...parseDef(_def.innerType._def, refs),
-		default: _def.defaultValue()
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/effects.ts
-function parseEffectsDef(_def, refs) {
-	return refs.effectStrategy === "input" ? parseDef(_def.schema._def, refs) : parseAnyDef();
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/enum.ts
-function parseEnumDef(def) {
-	return {
-		type: "string",
-		enum: Array.from(def.values)
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/intersection.ts
-const isJsonSchema7AllOfType = (type) => {
-	if ("type" in type && type.type === "string") return false;
-	return "allOf" in type;
-};
-function parseIntersectionDef(def, refs) {
-	const allOf = [parseDef(def.left._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"allOf",
-			"0"
-		]
-	}), parseDef(def.right._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"allOf",
-			"1"
-		]
-	})].filter((x) => !!x);
-	const mergedAllOf = [];
-	allOf.forEach((schema) => {
-		if (isJsonSchema7AllOfType(schema)) mergedAllOf.push(...schema.allOf);
-		else {
-			let nestedSchema = schema;
-			if ("additionalProperties" in schema && schema.additionalProperties === false) {
-				const { additionalProperties: _additionalProperties, ...rest } = schema;
-				nestedSchema = rest;
-			}
-			mergedAllOf.push(nestedSchema);
-		}
-	});
-	return mergedAllOf.length ? { allOf: mergedAllOf } : void 0;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/literal.ts
-function parseLiteralDef(def) {
-	const parsedType = typeof def.value;
-	if (parsedType !== "bigint" && parsedType !== "number" && parsedType !== "boolean" && parsedType !== "string") return { type: Array.isArray(def.value) ? "array" : "object" };
-	return {
-		type: parsedType === "bigint" ? "integer" : parsedType,
-		const: def.value
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/string.ts
-let emojiRegex = void 0;
-/**
-* Generated from the regular expressions found here as of 2024-05-22:
-* https://github.com/colinhacks/zod/blob/master/src/types.ts.
-*
-* Expressions with /i flag have been changed accordingly.
-*/
-const zodPatterns = {
-	/**
-	* `c` was changed to `[cC]` to replicate /i flag
-	*/
-	cuid: /^[cC][^\s-]{8,}$/,
-	cuid2: /^[0-9a-z]+$/,
-	ulid: /^[0-9A-HJKMNP-TV-Z]{26}$/,
-	/**
-	* `a-z` was added to replicate /i flag
-	*/
-	email: /^(?!\.)(?!.*\.\.)([a-zA-Z0-9_'+\-.]*)[a-zA-Z0-9_+-]@([a-zA-Z0-9][a-zA-Z0-9-]*\.)+[a-zA-Z]{2,}$/,
-	/**
-	* Constructed a valid Unicode RegExp
-	*
-	* Lazily instantiate since this type of regex isn't supported
-	* in all envs (e.g. React Native).
-	*
-	* See:
-	* https://github.com/colinhacks/zod/issues/2433
-	* Fix in Zod:
-	* https://github.com/colinhacks/zod/commit/9340fd51e48576a75adc919bff65dbc4a5d4c99b
-	*/
-	emoji: () => {
-		if (emojiRegex === void 0) emojiRegex = RegExp("^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$", "u");
-		return emojiRegex;
-	},
-	/**
-	* Unused
-	*/
-	uuid: /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/,
-	/**
-	* Unused
-	*/
-	ipv4: /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/,
-	ipv4Cidr: /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/,
-	/**
-	* Unused
-	*/
-	ipv6: /^(([a-f0-9]{1,4}:){7}|::([a-f0-9]{1,4}:){0,6}|([a-f0-9]{1,4}:){1}:([a-f0-9]{1,4}:){0,5}|([a-f0-9]{1,4}:){2}:([a-f0-9]{1,4}:){0,4}|([a-f0-9]{1,4}:){3}:([a-f0-9]{1,4}:){0,3}|([a-f0-9]{1,4}:){4}:([a-f0-9]{1,4}:){0,2}|([a-f0-9]{1,4}:){5}:([a-f0-9]{1,4}:){0,1})([a-f0-9]{1,4}|(((25[0-5])|(2[0-4][0-9])|(1[0-9]{2})|([0-9]{1,2}))\.){3}((25[0-5])|(2[0-4][0-9])|(1[0-9]{2})|([0-9]{1,2})))$/,
-	ipv6Cidr: /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/,
-	base64: /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/,
-	base64url: /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/,
-	nanoid: /^[a-zA-Z0-9_-]{21}$/,
-	jwt: /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/
-};
-function parseStringDef(def, refs) {
-	const res = { type: "string" };
-	if (def.checks) for (const check of def.checks) switch (check.kind) {
-		case "min":
-			res.minLength = typeof res.minLength === "number" ? Math.max(res.minLength, check.value) : check.value;
-			break;
-		case "max":
-			res.maxLength = typeof res.maxLength === "number" ? Math.min(res.maxLength, check.value) : check.value;
-			break;
-		case "email":
-			switch (refs.emailStrategy) {
-				case "format:email":
-					addFormat(res, "email", check.message, refs);
-					break;
-				case "format:idn-email":
-					addFormat(res, "idn-email", check.message, refs);
-					break;
-				case "pattern:zod": addPattern(res, zodPatterns.email, check.message, refs);
-			}
-			break;
-		case "url":
-			addFormat(res, "uri", check.message, refs);
-			break;
-		case "uuid":
-			addFormat(res, "uuid", check.message, refs);
-			break;
-		case "regex":
-			addPattern(res, check.regex, check.message, refs);
-			break;
-		case "cuid":
-			addPattern(res, zodPatterns.cuid, check.message, refs);
-			break;
-		case "cuid2":
-			addPattern(res, zodPatterns.cuid2, check.message, refs);
-			break;
-		case "startsWith":
-			addPattern(res, RegExp(`^${escapeLiteralCheckValue(check.value, refs)}`), check.message, refs);
-			break;
-		case "endsWith":
-			addPattern(res, RegExp(`${escapeLiteralCheckValue(check.value, refs)}$`), check.message, refs);
-			break;
-		case "datetime":
-			addFormat(res, "date-time", check.message, refs);
-			break;
-		case "date":
-			addFormat(res, "date", check.message, refs);
-			break;
-		case "time":
-			addFormat(res, "time", check.message, refs);
-			break;
-		case "duration":
-			addFormat(res, "duration", check.message, refs);
-			break;
-		case "length":
-			res.minLength = typeof res.minLength === "number" ? Math.max(res.minLength, check.value) : check.value;
-			res.maxLength = typeof res.maxLength === "number" ? Math.min(res.maxLength, check.value) : check.value;
-			break;
-		case "includes":
-			addPattern(res, RegExp(escapeLiteralCheckValue(check.value, refs)), check.message, refs);
-			break;
-		case "ip":
-			if (check.version !== "v6") addFormat(res, "ipv4", check.message, refs);
-			if (check.version !== "v4") addFormat(res, "ipv6", check.message, refs);
-			break;
-		case "base64url":
-			addPattern(res, zodPatterns.base64url, check.message, refs);
-			break;
-		case "jwt":
-			addPattern(res, zodPatterns.jwt, check.message, refs);
-			break;
-		case "cidr":
-			if (check.version !== "v6") addPattern(res, zodPatterns.ipv4Cidr, check.message, refs);
-			if (check.version !== "v4") addPattern(res, zodPatterns.ipv6Cidr, check.message, refs);
-			break;
-		case "emoji":
-			addPattern(res, zodPatterns.emoji(), check.message, refs);
-			break;
-		case "ulid":
-			addPattern(res, zodPatterns.ulid, check.message, refs);
-			break;
-		case "base64":
-			switch (refs.base64Strategy) {
-				case "format:binary":
-					addFormat(res, "binary", check.message, refs);
-					break;
-				case "contentEncoding:base64":
-					res.contentEncoding = "base64";
-					break;
-				case "pattern:zod": addPattern(res, zodPatterns.base64, check.message, refs);
-			}
-			break;
-		case "nanoid": addPattern(res, zodPatterns.nanoid, check.message, refs);
-	}
-	return res;
-}
-function escapeLiteralCheckValue(literal, refs) {
-	return refs.patternStrategy === "escape" ? escapeNonAlphaNumeric(literal) : literal;
-}
-const ALPHA_NUMERIC = /* @__PURE__ */ new Set("ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvxyz0123456789");
-function escapeNonAlphaNumeric(source) {
-	let result = "";
-	for (let i = 0; i < source.length; i++) {
-		if (!ALPHA_NUMERIC.has(source[i])) result += "\\";
-		result += source[i];
-	}
-	return result;
-}
-function addFormat(schema, value, message, refs) {
-	if (schema.format || schema.anyOf?.some((x) => x.format)) {
-		if (!schema.anyOf) schema.anyOf = [];
-		if (schema.format) {
-			schema.anyOf.push({ format: schema.format });
-			delete schema.format;
-		}
-		schema.anyOf.push({
-			format: value,
-			...message && refs.errorMessages && { errorMessage: { format: message } }
-		});
-	} else schema.format = value;
-}
-function addPattern(schema, regex, message, refs) {
-	if (schema.pattern || schema.allOf?.some((x) => x.pattern)) {
-		if (!schema.allOf) schema.allOf = [];
-		if (schema.pattern) {
-			schema.allOf.push({ pattern: schema.pattern });
-			delete schema.pattern;
-		}
-		schema.allOf.push({
-			pattern: stringifyRegExpWithFlags(regex, refs),
-			...message && refs.errorMessages && { errorMessage: { pattern: message } }
-		});
-	} else schema.pattern = stringifyRegExpWithFlags(regex, refs);
-}
-function stringifyRegExpWithFlags(regex, refs) {
-	if (!refs.applyRegexFlags || !regex.flags) return regex.source;
-	const flags = {
-		i: regex.flags.includes("i"),
-		m: regex.flags.includes("m"),
-		s: regex.flags.includes("s")
-	};
-	const source = flags.i ? regex.source.toLowerCase() : regex.source;
-	let pattern = "";
-	let isEscaped = false;
-	let inCharGroup = false;
-	let inCharRange = false;
-	for (let i = 0; i < source.length; i++) {
-		if (isEscaped) {
-			pattern += source[i];
-			isEscaped = false;
-			continue;
-		}
-		if (flags.i) {
-			if (inCharGroup) {
-				if (source[i].match(/[a-z]/)) {
-					if (inCharRange) {
-						pattern += source[i];
-						pattern += `${source[i - 2]}-${source[i]}`.toUpperCase();
-						inCharRange = false;
-					} else if (source[i + 1] === "-" && source[i + 2]?.match(/[a-z]/)) {
-						pattern += source[i];
-						inCharRange = true;
-					} else pattern += `${source[i]}${source[i].toUpperCase()}`;
-					continue;
-				}
-			} else if (source[i].match(/[a-z]/)) {
-				pattern += `[${source[i]}${source[i].toUpperCase()}]`;
-				continue;
-			}
-		}
-		if (flags.m) {
-			if (source[i] === "^") {
-				pattern += `(^|(?<=[\r\n]))`;
-				continue;
-			} else if (source[i] === "$") {
-				pattern += `($|(?=[\r\n]))`;
-				continue;
-			}
-		}
-		if (flags.s && source[i] === ".") {
-			pattern += inCharGroup ? `${source[i]}\r\n` : `[${source[i]}\r\n]`;
-			continue;
-		}
-		pattern += source[i];
-		if (source[i] === "\\") isEscaped = true;
-		else if (inCharGroup && source[i] === "]") inCharGroup = false;
-		else if (!inCharGroup && source[i] === "[") inCharGroup = true;
-	}
-	try {
-		new RegExp(pattern);
-	} catch {
-		console.warn(`Could not convert regex pattern at ${refs.currentPath.join("/")} to a flag-independent form! Falling back to the flag-ignorant source`);
-		return regex.source;
-	}
-	return pattern;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/record.ts
-function parseRecordDef(def, refs) {
-	const schema = {
-		type: "object",
-		additionalProperties: parseDef(def.valueType._def, {
-			...refs,
-			currentPath: [...refs.currentPath, "additionalProperties"]
-		}) ?? refs.allowedAdditionalProperties
-	};
-	if (def.keyType?._def.typeName === "ZodString" && def.keyType._def.checks?.length) {
-		const { type: _type, ...keyType } = parseStringDef(def.keyType._def, refs);
-		return {
-			...schema,
-			propertyNames: keyType
-		};
-	} else if (def.keyType?._def.typeName === "ZodEnum") return {
-		...schema,
-		propertyNames: { enum: def.keyType._def.values }
-	};
-	else if (def.keyType?._def.typeName === "ZodBranded" && def.keyType._def.type._def.typeName === "ZodString" && def.keyType._def.type._def.checks?.length) {
-		const { type: _type, ...keyType } = parseBrandedDef(def.keyType._def, refs);
-		return {
-			...schema,
-			propertyNames: keyType
-		};
-	}
-	return schema;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/map.ts
-function parseMapDef(def, refs) {
-	if (refs.mapStrategy === "record") return parseRecordDef(def, refs);
-	return {
-		type: "array",
-		maxItems: 125,
-		items: {
-			type: "array",
-			items: [parseDef(def.keyType._def, {
-				...refs,
-				currentPath: [
-					...refs.currentPath,
-					"items",
-					"items",
-					"0"
-				]
-			}) || parseAnyDef(), parseDef(def.valueType._def, {
-				...refs,
-				currentPath: [
-					...refs.currentPath,
-					"items",
-					"items",
-					"1"
-				]
-			}) || parseAnyDef()],
-			minItems: 2,
-			maxItems: 2
-		}
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/native-enum.ts
-function parseNativeEnumDef(def) {
-	const object = def.values;
-	const actualValues = Object.keys(def.values).filter((key) => {
-		return typeof object[object[key]] !== "number";
-	}).map((key) => object[key]);
-	const parsedTypes = Array.from(new Set(actualValues.map((values) => typeof values)));
-	return {
-		type: parsedTypes.length === 1 ? parsedTypes[0] === "string" ? "string" : "number" : ["string", "number"],
-		enum: actualValues
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/never.ts
-function parseNeverDef() {
-	return { not: parseAnyDef() };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/null.ts
-function parseNullDef() {
-	return { type: "null" };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/union.ts
-const primitiveMappings = {
-	ZodString: "string",
-	ZodNumber: "number",
-	ZodBigInt: "integer",
-	ZodBoolean: "boolean",
-	ZodNull: "null"
-};
-function parseUnionDef(def, refs) {
-	const options = def.options instanceof Map ? Array.from(def.options.values()) : def.options;
-	if (options.every((x) => x._def.typeName in primitiveMappings && (!x._def.checks || !x._def.checks.length))) {
-		const types = options.reduce((types, x) => {
-			const type = primitiveMappings[x._def.typeName];
-			return type && !types.includes(type) ? [...types, type] : types;
-		}, []);
-		return { type: types.length > 1 ? types : types[0] };
-	} else if (options.every((x) => x._def.typeName === "ZodLiteral" && !x.description)) {
-		const types = options.reduce((acc, x) => {
-			const type = typeof x._def.value;
-			switch (type) {
-				case "string":
-				case "number":
-				case "boolean": return [...acc, type];
-				case "bigint": return [...acc, "integer"];
-				case "object": if (x._def.value === null) return [...acc, "null"];
-				default: return acc;
-			}
-		}, []);
-		if (types.length === options.length) {
-			const uniqueTypes = types.filter((x, i, a) => a.indexOf(x) === i);
-			return {
-				type: uniqueTypes.length > 1 ? uniqueTypes : uniqueTypes[0],
-				enum: options.reduce((acc, x) => {
-					return acc.includes(x._def.value) ? acc : [...acc, x._def.value];
-				}, [])
-			};
-		}
-	} else if (options.every((x) => x._def.typeName === "ZodEnum")) return {
-		type: "string",
-		enum: options.reduce((acc, x) => [...acc, ...x._def.values.filter((x) => !acc.includes(x))], [])
-	};
-	return asAnyOf(def, refs);
-}
-const asAnyOf = (def, refs) => {
-	const anyOf = (def.options instanceof Map ? Array.from(def.options.values()) : def.options).map((x, i) => parseDef(x._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"anyOf",
-			`${i}`
-		]
-	})).filter((x) => !!x && (!refs.strictUnions || typeof x === "object" && Object.keys(x).length > 0));
-	return anyOf.length ? { anyOf } : void 0;
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/nullable.ts
-function parseNullableDef(def, refs) {
-	if ([
-		"ZodString",
-		"ZodNumber",
-		"ZodBigInt",
-		"ZodBoolean",
-		"ZodNull"
-	].includes(def.innerType._def.typeName) && (!def.innerType._def.checks || !def.innerType._def.checks.length)) return { type: [primitiveMappings[def.innerType._def.typeName], "null"] };
-	const base = parseDef(def.innerType._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"anyOf",
-			"0"
-		]
-	});
-	return base && { anyOf: [base, { type: "null" }] };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/number.ts
-function parseNumberDef(def) {
-	const res = { type: "number" };
-	if (!def.checks) return res;
-	for (const check of def.checks) switch (check.kind) {
-		case "int":
-			res.type = "integer";
-			break;
-		case "min":
-			if (check.inclusive) res.minimum = check.value;
-			else res.exclusiveMinimum = check.value;
-			break;
-		case "max":
-			if (check.inclusive) res.maximum = check.value;
-			else res.exclusiveMaximum = check.value;
-			break;
-		case "multipleOf": res.multipleOf = check.value;
-	}
-	return res;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/object.ts
-function parseObjectDef(def, refs) {
-	const result = {
-		type: "object",
-		properties: {}
-	};
-	const required = [];
-	const shape = def.shape();
-	for (const propName in shape) {
-		let propDef = shape[propName];
-		if (propDef === void 0 || propDef._def === void 0) continue;
-		const propOptional = safeIsOptional(propDef);
-		const parsedDef = parseDef(propDef._def, {
-			...refs,
-			currentPath: [
-				...refs.currentPath,
-				"properties",
-				propName
-			],
-			propertyPath: [
-				...refs.currentPath,
-				"properties",
-				propName
-			]
-		});
-		if (parsedDef === void 0) continue;
-		result.properties[propName] = parsedDef;
-		if (!propOptional) required.push(propName);
-	}
-	if (required.length) result.required = required;
-	const additionalProperties = decideAdditionalProperties(def, refs);
-	if (additionalProperties !== void 0) result.additionalProperties = additionalProperties;
-	return result;
-}
-function decideAdditionalProperties(def, refs) {
-	if (def.catchall._def.typeName !== "ZodNever") return parseDef(def.catchall._def, {
-		...refs,
-		currentPath: [...refs.currentPath, "additionalProperties"]
-	});
-	switch (def.unknownKeys) {
-		case "passthrough": return refs.allowedAdditionalProperties;
-		case "strict": return refs.rejectedAdditionalProperties;
-		case "strip": return refs.removeAdditionalStrategy === "strict" ? refs.allowedAdditionalProperties : refs.rejectedAdditionalProperties;
-	}
-}
-function safeIsOptional(schema) {
-	try {
-		return schema.isOptional();
-	} catch {
-		return true;
-	}
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/optional.ts
-const parseOptionalDef = (def, refs) => {
-	if (refs.currentPath.toString() === refs.propertyPath?.toString()) return parseDef(def.innerType._def, refs);
-	const innerSchema = parseDef(def.innerType._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"anyOf",
-			"1"
-		]
-	});
-	return innerSchema ? { anyOf: [{ not: parseAnyDef() }, innerSchema] } : parseAnyDef();
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/pipeline.ts
-const parsePipelineDef = (def, refs) => {
-	if (refs.pipeStrategy === "input") return parseDef(def.in._def, refs);
-	else if (refs.pipeStrategy === "output") return parseDef(def.out._def, refs);
-	const inputSchema = parseDef(def.in._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"allOf",
-			"0"
-		]
-	});
-	return { allOf: [inputSchema, parseDef(def.out._def, {
-		...refs,
-		currentPath: [
-			...refs.currentPath,
-			"allOf",
-			inputSchema ? "1" : "0"
-		]
-	})].filter((schema) => schema !== void 0) };
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/promise.ts
-function parsePromiseDef(def, refs) {
-	return parseDef(def.type._def, refs);
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/set.ts
-function parseSetDef(def, refs) {
-	const schema = {
-		type: "array",
-		uniqueItems: true,
-		items: parseDef(def.valueType._def, {
-			...refs,
-			currentPath: [...refs.currentPath, "items"]
-		})
-	};
-	if (def.minSize) schema.minItems = def.minSize.value;
-	if (def.maxSize) schema.maxItems = def.maxSize.value;
-	return schema;
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/tuple.ts
-function parseTupleDef(def, refs) {
-	if (def.rest) return {
-		type: "array",
-		minItems: def.items.length,
-		items: def.items.map((x, i) => parseDef(x._def, {
-			...refs,
-			currentPath: [
-				...refs.currentPath,
-				"items",
-				`${i}`
-			]
-		})).reduce((acc, x) => x === void 0 ? acc : [...acc, x], []),
-		additionalItems: parseDef(def.rest._def, {
-			...refs,
-			currentPath: [...refs.currentPath, "additionalItems"]
-		})
-	};
-	else return {
-		type: "array",
-		minItems: def.items.length,
-		maxItems: def.items.length,
-		items: def.items.map((x, i) => parseDef(x._def, {
-			...refs,
-			currentPath: [
-				...refs.currentPath,
-				"items",
-				`${i}`
-			]
-		})).reduce((acc, x) => x === void 0 ? acc : [...acc, x], [])
-	};
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/undefined.ts
-function parseUndefinedDef() {
-	return { not: parseAnyDef() };
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/unknown.ts
-function parseUnknownDef() {
-	return parseAnyDef();
-}
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/readonly.ts
-const parseReadonlyDef = (def, refs) => {
-	return parseDef(def.innerType._def, refs);
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/select-parser.ts
-const selectParser = (def, typeName, refs) => {
-	switch (typeName) {
-		case "ZodString": return parseStringDef(def, refs);
-		case "ZodNumber": return parseNumberDef(def);
-		case "ZodObject": return parseObjectDef(def, refs);
-		case "ZodBigInt": return parseBigintDef(def);
-		case "ZodBoolean": return parseBooleanDef();
-		case "ZodDate": return parseDateDef(def, refs);
-		case "ZodUndefined": return parseUndefinedDef();
-		case "ZodNull": return parseNullDef();
-		case "ZodArray": return parseArrayDef(def, refs);
-		case "ZodUnion":
-		case "ZodDiscriminatedUnion": return parseUnionDef(def, refs);
-		case "ZodIntersection": return parseIntersectionDef(def, refs);
-		case "ZodTuple": return parseTupleDef(def, refs);
-		case "ZodRecord": return parseRecordDef(def, refs);
-		case "ZodLiteral": return parseLiteralDef(def);
-		case "ZodEnum": return parseEnumDef(def);
-		case "ZodNativeEnum": return parseNativeEnumDef(def);
-		case "ZodNullable": return parseNullableDef(def, refs);
-		case "ZodOptional": return parseOptionalDef(def, refs);
-		case "ZodMap": return parseMapDef(def, refs);
-		case "ZodSet": return parseSetDef(def, refs);
-		case "ZodLazy": return () => def.getter()._def;
-		case "ZodPromise": return parsePromiseDef(def, refs);
-		case "ZodNaN":
-		case "ZodNever": return parseNeverDef();
-		case "ZodEffects": return parseEffectsDef(def, refs);
-		case "ZodAny": return parseAnyDef();
-		case "ZodUnknown": return parseUnknownDef();
-		case "ZodDefault": return parseDefaultDef(def, refs);
-		case "ZodBranded": return parseBrandedDef(def, refs);
-		case "ZodReadonly": return parseReadonlyDef(def, refs);
-		case "ZodCatch": return parseCatchDef(def, refs);
-		case "ZodPipeline": return parsePipelineDef(def, refs);
-		case "ZodFunction":
-		case "ZodVoid":
-		case "ZodSymbol": return;
-		default:
- /* c8 ignore next */
-		return ((_) => void 0)(typeName);
-	}
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/get-relative-path.ts
-const getRelativePath = (pathA, pathB) => {
-	let i = 0;
-	for (; i < pathA.length && i < pathB.length; i++) if (pathA[i] !== pathB[i]) break;
-	return [(pathA.length - i).toString(), ...pathB.slice(i)].join("/");
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parse-def.ts
-function parseDef(def, refs, forceResolution = false) {
-	const seenItem = refs.seen.get(def);
-	if (refs.override) {
-		const overrideResult = refs.override?.(def, refs, seenItem, forceResolution);
-		if (overrideResult !== ignoreOverride) return overrideResult;
-	}
-	if (seenItem && !forceResolution) {
-		const seenSchema = get$ref(seenItem, refs);
-		if (seenSchema !== void 0) return seenSchema;
-	}
-	const newItem = {
-		def,
-		path: refs.currentPath,
-		jsonSchema: void 0
-	};
-	refs.seen.set(def, newItem);
-	const jsonSchemaOrGetter = selectParser(def, def.typeName, refs);
-	const jsonSchema = typeof jsonSchemaOrGetter === "function" ? parseDef(jsonSchemaOrGetter(), refs) : jsonSchemaOrGetter;
-	if (jsonSchema) addMeta(def, refs, jsonSchema);
-	if (refs.postProcess) {
-		const postProcessResult = refs.postProcess(jsonSchema, def, refs);
-		newItem.jsonSchema = jsonSchema;
-		return postProcessResult;
-	}
-	newItem.jsonSchema = jsonSchema;
-	return jsonSchema;
-}
-const get$ref = (item, refs) => {
-	switch (refs.$refStrategy) {
-		case "root": return { $ref: item.path.join("/") };
-		case "relative": return { $ref: getRelativePath(refs.currentPath, item.path) };
-		case "none":
-		case "seen":
-			if (item.path.length < refs.currentPath.length && item.path.every((value, index) => refs.currentPath[index] === value)) {
-				console.warn(`Recursive reference detected at ${refs.currentPath.join("/")}! Defaulting to any`);
-				return parseAnyDef();
-			}
-			return refs.$refStrategy === "seen" ? parseAnyDef() : void 0;
-	}
-};
-const addMeta = (def, refs, jsonSchema) => {
-	if (def.description) jsonSchema.description = def.description;
-	return jsonSchema;
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/refs.ts
-const getRefs = (options) => {
-	const _options = getDefaultOptions(options);
-	const currentPath = _options.name !== void 0 ? [
-		..._options.basePath,
-		_options.definitionPath,
-		_options.name
-	] : _options.basePath;
-	return {
-		..._options,
-		currentPath,
-		propertyPath: void 0,
-		seen: new Map(Object.entries(_options.definitions).map(([name, def]) => [def._def, {
-			def: def._def,
-			path: [
-				..._options.basePath,
-				_options.definitionPath,
-				name
-			],
-			jsonSchema: void 0
-		}]))
-	};
-};
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/zod3-to-json-schema.ts
-const zod3ToJsonSchema = (schema, options) => {
-	const refs = getRefs(options);
-	let definitions = typeof options === "object" && options.definitions ? Object.entries(options.definitions).reduce((acc, [name, schema]) => ({
-		...acc,
-		[name]: parseDef(schema._def, {
-			...refs,
-			currentPath: [
-				...refs.basePath,
-				refs.definitionPath,
-				name
-			]
-		}, true) ?? parseAnyDef()
-	}), {}) : void 0;
-	const name = typeof options === "string" ? options : options?.nameStrategy === "title" ? void 0 : options?.name;
-	const main = parseDef(schema._def, name === void 0 ? refs : {
-		...refs,
-		currentPath: [
-			...refs.basePath,
-			refs.definitionPath,
-			name
-		]
-	}, false) ?? parseAnyDef();
-	const title = typeof options === "object" && options.name !== void 0 && options.nameStrategy === "title" ? options.name : void 0;
-	if (title !== void 0) main.title = title;
-	const combined = name === void 0 ? definitions ? {
-		...main,
-		[refs.definitionPath]: definitions
-	} : main : {
-		$ref: [
-			...refs.$refStrategy === "relative" ? [] : refs.basePath,
-			refs.definitionPath,
-			name
-		].join("/"),
-		[refs.definitionPath]: {
-			...definitions,
-			[name]: main
-		}
-	};
-	combined.$schema = "http://json-schema.org/draft-07/schema#";
-	return combined;
-};
-//#endregion
-//#region src/schema.ts
+//#region src/schema-validation.ts
 /**
 * Used to mark schemas so we can support both Zod and custom schemas.
 */
 const schemaSymbol = Symbol.for("vercel.ai.schema");
-/**
-* Create a schema using a JSON Schema.
-*
-* @param jsonSchema The JSON Schema for the schema.
-* @param options.validate Optional. A validation function for the schema.
-*/
-function jsonSchema(jsonSchema, { validate } = {}) {
-	return {
-		[schemaSymbol]: true,
-		_type: void 0,
-		get jsonSchema() {
-			if (typeof jsonSchema === "function") jsonSchema = jsonSchema();
-			return jsonSchema;
-		},
-		validate
-	};
-}
 function isSchema(value) {
 	return typeof value === "object" && value !== null && schemaSymbol in value && value[schemaSymbol] === true && "jsonSchema" in value && "validate" in value;
-}
-function asSchema(schema) {
-	return schema == null ? jsonSchema({
-		type: "object",
-		properties: {},
-		additionalProperties: false
-	}) : isSchema(schema) ? schema : "~standard" in schema ? schema["~standard"].vendor === "zod" ? zodSchema(schema) : standardSchema(schema) : schema();
-}
-function standardSchema(standardSchema) {
-	return jsonSchema(() => {
-		if (!hasStandardJsonSchema(standardSchema)) throw new Error(`Standard schema vendor '${standardSchema["~standard"].vendor}' does not support JSON Schema conversion.`);
-		return addAdditionalPropertiesToJsonSchema(standardSchema["~standard"].jsonSchema.input({ target: "draft-07" }));
-	}, { validate: async (value) => {
-		const result = await standardSchema["~standard"].validate(value);
-		return result.issues === void 0 && "value" in result ? {
-			success: true,
-			value: result.value
-		} : {
-			success: false,
-			error: new dist/* TypeValidationError */.iM({
-				value,
-				cause: result.issues
-			})
-		};
-	} });
-}
-function hasStandardJsonSchema(schema) {
-	return schema["~standard"].jsonSchema != null;
-}
-function zod3Schema(zodSchema, options) {
-	const useReferences = options?.useReferences ?? false;
-	return jsonSchema(() => zod3ToJsonSchema(zodSchema, { $refStrategy: useReferences ? "root" : "none" }), { validate: async (value) => {
-		const result = await zodSchema.safeParseAsync(value);
-		return result.success ? {
-			success: true,
-			value: result.data
-		} : {
-			success: false,
-			error: result.error
-		};
-	} });
-}
-function zod4Schema(zodSchema, options) {
-	if (!(0,core/* config */.$W)().localeError) (0,core/* config */.$W)((0,en/* default */.A)());
-	const useReferences = options?.useReferences ?? false;
-	return jsonSchema(() => addAdditionalPropertiesToJsonSchema((0,json_schema_processors/* toJSONSchema */.bl)(zodSchema, {
-		target: "draft-7",
-		io: "input",
-		reused: useReferences ? "ref" : "inline"
-	})), { validate: async (value) => {
-		const result = await (0,parse/* safeParseAsync */.bp)(zodSchema, value);
-		return result.success ? {
-			success: true,
-			value: result.data
-		} : {
-			success: false,
-			error: result.error
-		};
-	} });
 }
 function isZod4Schema(zodSchema) {
 	return "_zod" in zodSchema;
 }
-function zodSchema(zodSchema, options) {
-	if (isZod4Schema(zodSchema)) return zod4Schema(zodSchema, options);
-	else return zod3Schema(zodSchema, options);
+function ensureZod4DefaultLocale() {
+	if (!(0,core/* config */.$W)().localeError) (0,core/* config */.$W)((0,en/* default */.A)());
+}
+async function validateZod4Schema(zodSchema, value) {
+	ensureZod4DefaultLocale();
+	const result = await (0,parse/* safeParseAsync */.bp)(zodSchema, value);
+	return result.success ? {
+		success: true,
+		value: result.data
+	} : {
+		success: false,
+		error: result.error
+	};
+}
+async function validateZod3Schema(zodSchema, value) {
+	const result = await zodSchema.safeParseAsync(value);
+	return result.success ? {
+		success: true,
+		value: result.data
+	} : {
+		success: false,
+		error: result.error
+	};
+}
+async function validateStandardSchema(standardSchema, value) {
+	const result = await standardSchema["~standard"].validate(value);
+	return result.issues === void 0 && "value" in result ? {
+		success: true,
+		value: result.value
+	} : {
+		success: false,
+		error: new dist/* TypeValidationError */.iM({
+			value,
+			cause: result.issues
+		})
+	};
+}
+function isStandardSchema(value) {
+	return (typeof value === "object" || typeof value === "function") && value !== null && "~standard" in value && typeof value["~standard"] === "object" && value["~standard"] !== null;
+}
+/**
+* Validates a value against any `FlexibleSchema` without pulling in JSON Schema
+* converters (`zod3ToJsonSchema`, `zod/v4/core` `toJSONSchema`).
+*/
+async function validateFlexibleSchema(schema, value) {
+	if (isSchema(schema)) return schema.validate == null ? {
+		success: true,
+		value
+	} : schema.validate(value);
+	if (isStandardSchema(schema)) {
+		if (schema["~standard"].vendor === "zod") {
+			const zodCandidate = schema;
+			return isZod4Schema(zodCandidate) ? validateZod4Schema(zodCandidate, value) : validateZod3Schema(zodCandidate, value);
+		}
+		return validateStandardSchema(schema, value);
+	}
+	if (typeof schema === "function") {
+		const resolved = schema();
+		if (!isSchema(resolved)) return {
+			success: false,
+			error: new dist/* TypeValidationError */.iM({
+				value,
+				cause: /* @__PURE__ */ new Error("Invalid lazy schema.")
+			})
+		};
+		return resolved.validate == null ? {
+			success: true,
+			value
+		} : resolved.validate(value);
+	}
+	return {
+		success: false,
+		error: new dist/* TypeValidationError */.iM({
+			value,
+			cause: /* @__PURE__ */ new Error("Invalid schema.")
+		})
+	};
 }
 //#endregion
 //#region src/validate-types.ts
@@ -1154,14 +192,8 @@ function zodSchema(zodSchema, options) {
 * @returns An object with either a `success` flag and the parsed and typed data, or a `success` flag and an error object.
 */
 async function safeValidateTypes({ value, schema, context }) {
-	const actualSchema = asSchema(schema);
 	try {
-		if (actualSchema.validate == null) return {
-			success: true,
-			value,
-			rawValue: value
-		};
-		const result = await actualSchema.validate(value);
+		const result = await validateFlexibleSchema(schema, value);
 		if (result.success) return {
 			success: true,
 			value: result.value,
@@ -1388,18 +420,18 @@ var DecisionLanguageModel = class DecisionLanguageModel {
 
 
 //# sourceMappingURL=index.js.map
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js
-var experimental_extraction = __webpack_require__(21523);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js
+var experimental_extraction = __webpack_require__(3062);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js + 1 modules
-var schemas = __webpack_require__(3726);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@ai-sdk+anthropic@4.0.108_zod@4.6.7/node_modules/@ai-sdk/anthropic/dist/index.js
+var schemas = __webpack_require__(51491);
+;// ../../node_modules/.pnpm/@ai-sdk+anthropic@4.0.125_zod@4.6.7/node_modules/@ai-sdk/anthropic/dist/index.js
 
 
 
 
 
 //#region src/anthropic-error.ts
-const anthropicErrorDataSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicErrorDataSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("error"),
 	error: schemas/* object */.Ikc({
 		type: schemas/* string */.YjP(),
@@ -1410,13 +442,13 @@ const anthropicErrorDataSchema = (0,provider_utils_dist/* lazySchema */.ID)(() =
 		}).nullish().catch(void 0)
 	})
 })));
-const anthropicFailedResponseHandler = (0,provider_utils_dist/* createJsonErrorResponseHandler */.sl)({
+const anthropicFailedResponseHandler = (0,schema_CX_Kn4S0.i)({
 	errorSchema: anthropicErrorDataSchema,
 	errorToMessage: (data) => data.error.message
 });
 //#endregion
 //#region src/files/anthropic-files-api.ts
-const anthropicUploadFileResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicUploadFileResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	id: schemas/* string */.YjP(),
 	type: schemas/* literal */.euz("file").nullish(),
 	filename: schemas/* string */.YjP().nullish(),
@@ -1426,7 +458,7 @@ const anthropicUploadFileResponseSchema = (0,provider_utils_dist/* lazySchema */
 	downloadable: schemas/* boolean */.zMY().nullish(),
 	expires_at: schemas/* string */.YjP().nullish()
 })));
-const anthropicDeleteFileResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicDeleteFileResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("file_deleted").nullish(),
 	id: schemas/* string */.YjP()
 })));
@@ -1449,20 +481,20 @@ var AnthropicFiles = class {
 		return fileId;
 	}
 	async getHeaders(headers) {
-		return (0,provider_utils_dist/* combineHeaders */.m2)(await (0,provider_utils_dist/* resolve */.hd)(this.config.headers), { "anthropic-beta": "files-api-2025-04-14" }, headers);
+		return (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), { "anthropic-beta": "files-api-2025-04-14" }, headers);
 	}
 	async uploadFile({ data, mediaType, filename, abortSignal, headers }) {
-		const fileBytes = (0,provider_utils_dist/* convertInlineFileDataToUint8Array */.XQ)(data);
+		const fileBytes = (0,utils_iWInHWVk.Kt)(data);
 		const blob = new Blob([fileBytes], { type: mediaType });
 		const formData = new FormData();
 		if (filename != null) formData.append("file", blob, filename);
 		else formData.append("file", blob);
-		const { value: response } = await (0,provider_utils_dist/* postFormDataToApi */.S)({
+		const { value: response } = await (0,utils_iWInHWVk.R)({
 			url: `${this.config.baseURL}/files`,
 			headers: await this.getHeaders(headers),
 			formData,
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicUploadFileResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicUploadFileResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
@@ -1479,13 +511,13 @@ var AnthropicFiles = class {
 	}
 	async deleteFile({ file, abortSignal, headers }) {
 		const fileId = this.getFileId(file);
-		const { value: response } = await (0,provider_utils_dist/* deleteFromApi */._$)({
-			url: `${this.config.baseURL}/files/${(0,provider_utils_dist/* encodePathSegment */.$9)(fileId)}`,
+		const { value: response } = await (0,utils_iWInHWVk.Ot)({
+			url: `${this.config.baseURL}/files/${(0,utils_iWInHWVk.dt)(fileId)}`,
 			headers: await this.getHeaders(headers),
 			abortSignal,
 			fetch: this.config.fetch,
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicDeleteFileResponseSchema)
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicDeleteFileResponseSchema)
 		});
 		return {
 			warnings: [],
@@ -1495,13 +527,13 @@ var AnthropicFiles = class {
 	}
 	async getFileMetadata({ file, abortSignal, headers }) {
 		const fileId = this.getFileId(file);
-		const { value: response } = await (0,provider_utils_dist/* getFromApi */.$b)({
-			url: `${this.config.baseURL}/files/${(0,provider_utils_dist/* encodePathSegment */.$9)(fileId)}`,
+		const { value: response } = await (0,utils_iWInHWVk.at)({
+			url: `${this.config.baseURL}/files/${(0,utils_iWInHWVk.dt)(fileId)}`,
 			headers: await this.getHeaders(headers),
 			abortSignal,
 			fetch: this.config.fetch,
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicUploadFileResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicUploadFileResponseSchema),
 			validateUrl: false
 		});
 		return {
@@ -1527,13 +559,13 @@ var AnthropicFiles = class {
 	}
 	async downloadFile({ file, abortSignal, headers }) {
 		const fileId = this.getFileId(file);
-		const { value: content, responseHeaders } = await (0,provider_utils_dist/* getFromApi */.$b)({
-			url: `${this.config.baseURL}/files/${(0,provider_utils_dist/* encodePathSegment */.$9)(fileId)}/content`,
+		const { value: content, responseHeaders } = await (0,utils_iWInHWVk.at)({
+			url: `${this.config.baseURL}/files/${(0,utils_iWInHWVk.dt)(fileId)}/content`,
 			headers: await this.getHeaders(headers),
 			abortSignal,
 			fetch: this.config.fetch,
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createBinaryStreamResponseHandler */.JM)(),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.n)(),
 			validateUrl: false
 		});
 		const mediaType = responseHeaders?.["content-type"]?.split(";")[0].trim();
@@ -1545,6 +577,52 @@ var AnthropicFiles = class {
 	}
 };
 //#endregion
+//#region src/redact-anthropic-request-credentials.ts
+const REDACTED = "[redacted]";
+/**
+* Anthropic Messages and Message Batches request bodies can carry MCP server
+* credentials in `mcp_servers[].authorization_token` (or nested under
+* `requests[].params.mcp_servers[].authorization_token` for batches). The
+* credentials must reach Anthropic and stay on application-facing errors, but
+* telemetry-only copies must not expose them.
+*/
+function withAnthropicRequestTelemetryRedaction(value) {
+	if (!(0,utils_iWInHWVk.$)(value)) return value;
+	const body = value;
+	if (!hasMcpServerAuthorizationToken(body.mcp_servers) && !hasBatchRequestMcpToken(body.requests)) return value;
+	return (0,utils_iWInHWVk.F)(body, (redacted) => ({
+		...redacted,
+		...hasMcpServerAuthorizationToken(redacted.mcp_servers) && { mcp_servers: redactMcpServers(redacted.mcp_servers) },
+		...Array.isArray(redacted.requests) && hasBatchRequestMcpToken(redacted.requests) && { requests: redacted.requests.map(redactBatchRequest) }
+	}));
+}
+/** Message Batches nest per-request Messages params under `requests[].params`. */
+function redactBatchRequest(request) {
+	if (!(0,utils_iWInHWVk.$)(request) || !(0,utils_iWInHWVk.$)(request.params)) return request;
+	const params = request.params;
+	if (!hasMcpServerAuthorizationToken(params.mcp_servers)) return request;
+	return {
+		...request,
+		params: {
+			...params,
+			mcp_servers: redactMcpServers(params.mcp_servers)
+		}
+	};
+}
+function redactMcpServers(mcpServers) {
+	if (!Array.isArray(mcpServers)) return mcpServers;
+	return mcpServers.map((server) => (0,utils_iWInHWVk.$)(server) && server.authorization_token != null ? {
+		...server,
+		authorization_token: REDACTED
+	} : server);
+}
+function hasMcpServerAuthorizationToken(mcpServers) {
+	return Array.isArray(mcpServers) && mcpServers.some((server) => (0,utils_iWInHWVk.$)(server) && server.authorization_token != null);
+}
+function hasBatchRequestMcpToken(requests) {
+	return Array.isArray(requests) && requests.some((request) => (0,utils_iWInHWVk.$)(request) && (0,utils_iWInHWVk.$)(request.params) && hasMcpServerAuthorizationToken(request.params.mcp_servers));
+}
+//#endregion
 //#region src/anthropic-model-catalog.ts
 /**
 * Options accepted under `providerOptions.anthropic`. The `satisfies` check
@@ -1554,6 +632,7 @@ const anthropicProviderOptions = { language: {
 	thread: { description: "Create or continue a short-lived message thread." },
 	sendReasoning: { description: "Whether to send reasoning to the model." },
 	includePings: { description: "Include transient ping events in streams." },
+	midConversationSystemMessages: { description: "Keep later system messages in the conversation." },
 	structuredOutputMode: { description: "How structured outputs are generated." },
 	thinking: { description: "Extended thinking configuration." },
 	disableParallelToolUse: { description: "Use at most one tool per response." },
@@ -1574,6 +653,12 @@ const anthropicProviderOptions = { language: {
 	contextManagement: { description: "Server-side context management." }
 } };
 const onlyWithoutThinking = { condition: "Only supported when thinking is disabled." };
+const computerToolsetOnly = { condition: "Requires computer_toolset_20260801." };
+const recentComputerProtocols = { condition: "Requires computer_20251124 or computer_toolset_20260801." };
+const computer20250124Only = { condition: "Requires computer_20250124." };
+const computer20251124Only = { condition: "Requires computer_20251124." };
+const computer2025Protocols = { condition: "Requires computer_20250124 or computer_20251124." };
+const contextManagementWithoutCompaction = { condition: "Use clear_tool_uses_20250919; compaction edits are unsupported." };
 /**
 * Language model matrix: model IDs by capability. To add a model, add a row and
 * fill in every column.
@@ -1595,12 +680,16 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: false,
+		computerUse: computerToolsetOnly,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: true,
-		speed: false,
+		speed: true,
 		taskBudget: "unknown"
 	},
 	"claude-opus-5": {
@@ -1609,7 +698,7 @@ const languageModelDefinitions = {
 		knownModel: true,
 		nativeStructuredOutput: true,
 		thinking: {
-			modes: ["adaptive", "budget"],
+			modes: ["adaptive"],
 			canBeDisabled: "up-to-high-effort"
 		},
 		reasoningEfforts: [
@@ -1619,12 +708,16 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: true,
+		computerUse: recentComputerProtocols,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: true,
-		speed: false,
+		speed: true,
 		taskBudget: "unknown"
 	},
 	"claude-sonnet-5-5": {
@@ -1643,10 +736,14 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: false,
+		computerUse: computerToolsetOnly,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: true,
 		speed: false,
 		taskBudget: "unknown"
@@ -1657,7 +754,7 @@ const languageModelDefinitions = {
 		knownModel: true,
 		nativeStructuredOutput: true,
 		thinking: {
-			modes: ["adaptive", "budget"],
+			modes: ["adaptive"],
 			canBeDisabled: "always"
 		},
 		reasoningEfforts: [
@@ -1667,10 +764,14 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: true,
+		computerUse: recentComputerProtocols,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: true,
 		speed: false,
 		taskBudget: "unknown"
@@ -1691,10 +792,14 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: true,
+		computerUse: computerToolsetOnly,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: true,
 		speed: false,
 		taskBudget: "unknown"
@@ -1715,12 +820,16 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: false,
+		computerUse: computerToolsetOnly,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: true,
-		speed: false,
+		speed: true,
 		taskBudget: "unknown"
 	},
 	"claude-fable-5-1": {
@@ -1739,10 +848,14 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: false,
+		computerUse: recentComputerProtocols,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: true,
 		speed: false,
 		taskBudget: "unknown"
@@ -1763,10 +876,14 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: true,
+		computerUse: recentComputerProtocols,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: true,
 		speed: false,
 		taskBudget: "unknown"
@@ -1777,7 +894,7 @@ const languageModelDefinitions = {
 		knownModel: true,
 		nativeStructuredOutput: true,
 		thinking: {
-			modes: ["adaptive", "budget"],
+			modes: ["adaptive"],
 			canBeDisabled: "always"
 		},
 		reasoningEfforts: [
@@ -1787,12 +904,16 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: true,
+		computerUse: recentComputerProtocols,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: true,
-		speed: false,
+		speed: true,
 		taskBudget: "unknown"
 	},
 	"claude-opus-4-7": {
@@ -1801,7 +922,7 @@ const languageModelDefinitions = {
 		knownModel: true,
 		nativeStructuredOutput: true,
 		thinking: {
-			modes: ["adaptive", "budget"],
+			modes: ["adaptive"],
 			canBeDisabled: "always"
 		},
 		reasoningEfforts: [
@@ -1811,10 +932,14 @@ const languageModelDefinitions = {
 			"xhigh",
 			"max"
 		],
-		sampling: onlyWithoutThinking,
+		sampling: false,
 		forcedToolUse: true,
+		computerUse: computer20251124Only,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: false,
+		inferenceGeo: true,
 		effort: true,
 		speed: false,
 		taskBudget: true
@@ -1828,14 +953,23 @@ const languageModelDefinitions = {
 			modes: ["adaptive", "budget"],
 			canBeDisabled: "always"
 		},
-		reasoningEfforts: void 0,
-		sampling: true,
+		reasoningEfforts: [
+			"low",
+			"medium",
+			"high",
+			"max"
+		],
+		sampling: onlyWithoutThinking,
 		forcedToolUse: true,
+		computerUse: computer20251124Only,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: false,
+		inferenceGeo: true,
 		effort: true,
 		speed: true,
-		taskBudget: "unknown"
+		taskBudget: false
 	},
 	"claude-sonnet-4-6": {
 		documented: true,
@@ -1846,14 +980,23 @@ const languageModelDefinitions = {
 			modes: ["adaptive", "budget"],
 			canBeDisabled: "always"
 		},
-		reasoningEfforts: void 0,
-		sampling: true,
+		reasoningEfforts: [
+			"low",
+			"medium",
+			"high",
+			"max"
+		],
+		sampling: onlyWithoutThinking,
 		forcedToolUse: true,
+		computerUse: computer20251124Only,
 		toolSearch: true,
 		compaction: true,
+		contextManagement: true,
+		midConversationSystemMessages: false,
+		inferenceGeo: true,
 		effort: true,
 		speed: false,
-		taskBudget: "unknown"
+		taskBudget: false
 	},
 	"claude-opus-4-5": {
 		documented: true,
@@ -1864,14 +1007,22 @@ const languageModelDefinitions = {
 			modes: ["budget"],
 			canBeDisabled: "always"
 		},
-		reasoningEfforts: void 0,
-		sampling: true,
+		reasoningEfforts: [
+			"low",
+			"medium",
+			"high"
+		],
+		sampling: onlyWithoutThinking,
 		forcedToolUse: true,
+		computerUse: computer2025Protocols,
 		toolSearch: true,
 		compaction: false,
+		contextManagement: contextManagementWithoutCompaction,
+		midConversationSystemMessages: false,
+		inferenceGeo: false,
 		effort: true,
 		speed: false,
-		taskBudget: "unknown"
+		taskBudget: false
 	},
 	"claude-haiku-4-5": {
 		documented: true,
@@ -1882,14 +1033,18 @@ const languageModelDefinitions = {
 			modes: ["budget"],
 			canBeDisabled: "always"
 		},
-		reasoningEfforts: void 0,
-		sampling: true,
+		reasoningEfforts: [],
+		sampling: onlyWithoutThinking,
 		forcedToolUse: true,
+		computerUse: computer20250124Only,
 		toolSearch: true,
 		compaction: false,
+		contextManagement: contextManagementWithoutCompaction,
+		midConversationSystemMessages: false,
+		inferenceGeo: false,
 		effort: false,
 		speed: false,
-		taskBudget: "unknown"
+		taskBudget: false
 	},
 	"claude-sonnet-4-5": {
 		documented: true,
@@ -1900,17 +1055,21 @@ const languageModelDefinitions = {
 			modes: ["budget"],
 			canBeDisabled: "always"
 		},
-		reasoningEfforts: void 0,
-		sampling: true,
+		reasoningEfforts: [],
+		sampling: onlyWithoutThinking,
 		forcedToolUse: true,
+		computerUse: computer20250124Only,
 		toolSearch: true,
 		compaction: false,
+		contextManagement: contextManagementWithoutCompaction,
+		midConversationSystemMessages: false,
+		inferenceGeo: false,
 		effort: false,
 		speed: false,
-		taskBudget: "unknown"
+		taskBudget: false
 	},
 	"claude-opus-4-1": {
-		documented: true,
+		documented: false,
 		maxOutputTokens: 32e3,
 		knownModel: true,
 		nativeStructuredOutput: true,
@@ -1921,14 +1080,18 @@ const languageModelDefinitions = {
 		reasoningEfforts: void 0,
 		sampling: true,
 		forcedToolUse: true,
+		computerUse: true,
 		toolSearch: false,
 		compaction: false,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: false,
 		speed: false,
 		taskBudget: "unknown"
 	},
 	"claude-opus-4-0": {
-		documented: true,
+		documented: false,
 		maxOutputTokens: 32e3,
 		knownModel: true,
 		nativeStructuredOutput: false,
@@ -1939,14 +1102,18 @@ const languageModelDefinitions = {
 		reasoningEfforts: void 0,
 		sampling: true,
 		forcedToolUse: true,
+		computerUse: true,
 		toolSearch: false,
 		compaction: false,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: false,
 		speed: false,
 		taskBudget: "unknown"
 	},
 	"claude-sonnet-4-0": {
-		documented: true,
+		documented: false,
 		maxOutputTokens: 64e3,
 		knownModel: true,
 		nativeStructuredOutput: false,
@@ -1957,8 +1124,12 @@ const languageModelDefinitions = {
 		reasoningEfforts: void 0,
 		sampling: true,
 		forcedToolUse: true,
+		computerUse: true,
 		toolSearch: false,
 		compaction: false,
+		contextManagement: true,
+		midConversationSystemMessages: true,
+		inferenceGeo: true,
 		effort: false,
 		speed: false,
 		taskBudget: "unknown"
@@ -1975,8 +1146,12 @@ const languageModelDefinitions = {
 		reasoningEfforts: void 0,
 		sampling: true,
 		forcedToolUse: true,
+		computerUse: "unknown",
 		toolSearch: "unknown",
 		compaction: "unknown",
+		contextManagement: "unknown",
+		midConversationSystemMessages: "unknown",
+		inferenceGeo: "unknown",
 		effort: "unknown",
 		speed: "unknown",
 		taskBudget: "unknown"
@@ -1990,11 +1165,15 @@ const languageModelDefinitions = {
 			modes: ["budget"],
 			canBeDisabled: "always"
 		},
-		reasoningEfforts: void 0,
-		sampling: true,
+		reasoningEfforts: [],
+		sampling: onlyWithoutThinking,
 		forcedToolUse: true,
+		computerUse: "unknown",
 		toolSearch: "unknown",
 		compaction: "unknown",
+		contextManagement: "unknown",
+		midConversationSystemMessages: "unknown",
+		inferenceGeo: "unknown",
 		effort: "unknown",
 		speed: "unknown",
 		taskBudget: "unknown"
@@ -2011,8 +1190,12 @@ const languageModelDefinitions = {
 		reasoningEfforts: void 0,
 		sampling: true,
 		forcedToolUse: true,
+		computerUse: "unknown",
 		toolSearch: "unknown",
 		compaction: "unknown",
+		contextManagement: "unknown",
+		midConversationSystemMessages: "unknown",
+		inferenceGeo: "unknown",
 		effort: "unknown",
 		speed: "unknown",
 		taskBudget: "unknown"
@@ -2029,8 +1212,12 @@ const languageModelDefinitions = {
 		reasoningEfforts: void 0,
 		sampling: true,
 		forcedToolUse: true,
+		computerUse: "unknown",
 		toolSearch: "unknown",
 		compaction: "unknown",
+		contextManagement: "unknown",
+		midConversationSystemMessages: "unknown",
+		inferenceGeo: "unknown",
 		effort: "unknown",
 		speed: "unknown",
 		taskBudget: "unknown"
@@ -2044,11 +1231,19 @@ const languageModelDefinitions = {
 			modes: ["budget"],
 			canBeDisabled: "always"
 		},
-		reasoningEfforts: void 0,
-		sampling: true,
+		reasoningEfforts: [
+			"low",
+			"medium",
+			"high"
+		],
+		sampling: onlyWithoutThinking,
 		forcedToolUse: true,
+		computerUse: "unknown",
 		toolSearch: "unknown",
 		compaction: "unknown",
+		contextManagement: "unknown",
+		midConversationSystemMessages: "unknown",
+		inferenceGeo: "unknown",
 		effort: "unknown",
 		speed: "unknown",
 		taskBudget: "unknown"
@@ -2065,8 +1260,12 @@ const languageModelDefinitions = {
 		reasoningEfforts: void 0,
 		sampling: true,
 		forcedToolUse: true,
+		computerUse: "unknown",
 		toolSearch: "unknown",
 		compaction: "unknown",
+		contextManagement: "unknown",
+		midConversationSystemMessages: "unknown",
+		inferenceGeo: "unknown",
 		effort: "unknown",
 		speed: "unknown",
 		taskBudget: "unknown"
@@ -2080,11 +1279,15 @@ const languageModelDefinitions = {
 			modes: ["budget"],
 			canBeDisabled: "always"
 		},
-		reasoningEfforts: void 0,
-		sampling: true,
+		reasoningEfforts: [],
+		sampling: onlyWithoutThinking,
 		forcedToolUse: true,
+		computerUse: "unknown",
 		toolSearch: "unknown",
 		compaction: "unknown",
+		contextManagement: "unknown",
+		midConversationSystemMessages: "unknown",
+		inferenceGeo: "unknown",
 		effort: "unknown",
 		speed: "unknown",
 		taskBudget: "unknown"
@@ -2093,7 +1296,30 @@ const languageModelDefinitions = {
 const languageModelRows = Object.entries(languageModelDefinitions);
 /** Entries for every listed model ID, documented or not. */
 const listedLanguageModelEntries = Object.fromEntries(languageModelRows.map(([modelId, row]) => [modelId, createAnthropicLanguageModelEntry(row)]));
-Object.fromEntries(languageModelRows.filter(([, row]) => row.documented).map(([modelId]) => [modelId, listedLanguageModelEntries[modelId]]));
+const anthropicModelCatalog = Object.fromEntries(languageModelRows.filter(([, row]) => row.documented).map(([modelId]) => [modelId, listedLanguageModelEntries[modelId]]));
+/**
+* Returns Messages API catalog metadata, or `undefined` for unlisted IDs.
+*/
+function anthropicModelCapabilities(modelId) {
+	if (!Object.prototype.hasOwnProperty.call(anthropicModelCatalog, modelId)) return;
+	const entry = anthropicModelCatalog[modelId];
+	const { supportsXhighEffort: _supportsXhighEffort, ...reasoning } = entry.capabilities.language.reasoning;
+	return {
+		provider: "anthropic",
+		modelId,
+		endpoints: { messages: {
+			operation: "language",
+			capabilities: {
+				...entry.capabilities.language,
+				reasoning
+			},
+			providerOptions: Object.fromEntries(Object.entries(anthropicProviderOptions.language).map(([name, definition]) => [name, {
+				...definition,
+				support: entry.providerOptions.language[name]
+			}]))
+		} }
+	};
+}
 function getAnthropicLanguageModelEntry(modelId) {
 	return Object.prototype.hasOwnProperty.call(listedLanguageModelEntries, modelId) ? listedLanguageModelEntries[modelId] : createAnthropicLanguageModelEntry(getUnlistedModelRow(modelId));
 }
@@ -2112,7 +1338,7 @@ function createAnthropicLanguageModelEntry(row) {
 				usage: documentedSupport,
 				streaming: documentedSupport,
 				forcedChoice: row.forcedToolUse,
-				computerUse: documentedSupport,
+				computerUse: row.computerUse,
 				webSearch: documentedSupport,
 				toolSearch: row.toolSearch
 			},
@@ -2136,6 +1362,11 @@ function createAnthropicLanguageModelEntry(row) {
 			compaction: row.compaction
 		} },
 		providerOptions: { language: declareProviderOptions(anthropicProviderOptions.language, documentedSupport, {
+			structuredOutputMode: row.documented && !row.forcedToolUse ? { condition: "Use auto or outputFormat; jsonTool is converted to outputFormat." } : documentedSupport,
+			compaction: row.compaction,
+			contextManagement: row.contextManagement,
+			midConversationSystemMessages: row.midConversationSystemMessages,
+			inferenceGeo: row.inferenceGeo,
 			includePings: true,
 			thinking: row.thinking !== false,
 			effort: row.effort,
@@ -2172,10 +1403,14 @@ const unknownClaudeModel = {
 		"xhigh",
 		"max"
 	],
-	sampling: onlyWithoutThinking,
+	sampling: "unknown",
 	forcedToolUse: true,
+	computerUse: "unknown",
 	toolSearch: "unknown",
 	compaction: "unknown",
+	contextManagement: "unknown",
+	midConversationSystemMessages: "unknown",
+	inferenceGeo: "unknown",
 	effort: "unknown",
 	speed: "unknown",
 	taskBudget: "unknown"
@@ -2193,8 +1428,12 @@ const unknownLegacyModel = {
 	reasoningEfforts: void 0,
 	sampling: true,
 	forcedToolUse: true,
+	computerUse: "unknown",
 	toolSearch: "unknown",
 	compaction: "unknown",
+	contextManagement: "unknown",
+	midConversationSystemMessages: "unknown",
+	inferenceGeo: "unknown",
 	effort: "unknown",
 	speed: "unknown",
 	taskBudget: "unknown"
@@ -2298,8 +1537,12 @@ function getUnlistedModelRow(modelId) {
 	return {
 		...unlistedModelFamilies.find((family) => family.matches(modelId))?.row ?? unknownLegacyModel,
 		documented: false,
+		computerUse: "unknown",
 		toolSearch: "unknown",
 		compaction: "unknown",
+		contextManagement: "unknown",
+		midConversationSystemMessages: "unknown",
+		inferenceGeo: "unknown",
 		effort: "unknown",
 		speed: "unknown",
 		taskBudget: "unknown"
@@ -2312,7 +1555,7 @@ function getAnthropicModelCapabilities(modelId) {
 		maxOutputTokens: requestConfig.maxOutputTokens,
 		supportsStructuredOutput: language.structuredOutput.native,
 		supportsAdaptiveThinking: language.reasoning.adaptive,
-		rejectsSamplingParameters: language.sampling.temperature !== true,
+		rejectsSamplingParameters: language.sampling.temperature === false || language.sampling.temperature === "unknown",
 		supportsXhighEffort: language.reasoning.supportsXhighEffort,
 		rejectsThinkingDisabledAboveHighEffort: !language.reasoning.canDisableAboveHighEffort,
 		rejectsThinkingDisabled: !language.reasoning.canDisable,
@@ -2360,7 +1603,7 @@ const anthropicFallbackContentSchema = () => schemas/* object */.Ikc({
 	from: schemas/* object */.Ikc({ model: schemas/* string */.YjP() }),
 	to: schemas/* object */.Ikc({ model: schemas/* string */.YjP() })
 });
-const anthropicFallbackContentSchemaValidator = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(anthropicFallbackContentSchema()));
+const anthropicFallbackContentSchemaValidator = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(anthropicFallbackContentSchema()));
 const anthropicStopDetailsSchema = () => schemas/* object */.Ikc({
 	type: schemas/* string */.YjP(),
 	category: schemas/* string */.YjP().nullish(),
@@ -2444,7 +1687,21 @@ const anthropicInputTransformationSchema = () => schemas/* object */.Ikc({
 	path: schemas/* string */.YjP(),
 	reason: schemas/* string */.YjP()
 });
-const anthropicResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicUsageIterationSchema = () => schemas/* object */.Ikc({
+	type: schemas/* union */.KCZ([
+		schemas/* literal */.euz("compaction"),
+		schemas/* literal */.euz("message"),
+		schemas/* literal */.euz("advisor_message"),
+		schemas/* literal */.euz("fallback_message")
+	]),
+	model: schemas/* string */.YjP().nullish(),
+	input_tokens: schemas/* number */.aig(),
+	output_tokens: schemas/* number */.aig(),
+	cache_creation_input_tokens: schemas/* number */.aig().nullish(),
+	cache_read_input_tokens: schemas/* number */.aig().nullish(),
+	cache_creation: schemas/* custom */.IeY().optional()
+});
+const anthropicResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("message"),
 	id: schemas/* string */.YjP().nullish(),
 	model: schemas/* string */.YjP().nullish(),
@@ -2668,19 +1925,7 @@ const anthropicResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(() =>
 		output_tokens_details: schemas/* object */.Ikc({ thinking_tokens: schemas/* number */.aig().nullish() }).nullish(),
 		cache_creation_input_tokens: schemas/* number */.aig().nullish(),
 		cache_read_input_tokens: schemas/* number */.aig().nullish(),
-		iterations: schemas/* array */.YOg(schemas/* object */.Ikc({
-			type: schemas/* union */.KCZ([
-				schemas/* literal */.euz("compaction"),
-				schemas/* literal */.euz("message"),
-				schemas/* literal */.euz("advisor_message"),
-				schemas/* literal */.euz("fallback_message")
-			]),
-			model: schemas/* string */.YjP().nullish(),
-			input_tokens: schemas/* number */.aig(),
-			output_tokens: schemas/* number */.aig(),
-			cache_creation_input_tokens: schemas/* number */.aig().nullish(),
-			cache_read_input_tokens: schemas/* number */.aig().nullish()
-		})).nullish()
+		iterations: schemas/* array */.YOg(anthropicUsageIterationSchema()).nullish()
 	}),
 	container: schemas/* object */.Ikc({
 		expires_at: schemas/* string */.YjP(),
@@ -2705,7 +1950,170 @@ const anthropicResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(() =>
 		schemas/* object */.Ikc({ type: schemas/* literal */.euz("compact_20260112") })
 	])) }).nullish()
 })));
-const anthropicChunkSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* discriminatedUnion */.gMt("type", [
+function anthropicToolResultSchemas() {
+	return [
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("mcp_tool_result"),
+			tool_use_id: schemas/* string */.YjP(),
+			is_error: schemas/* boolean */.zMY(),
+			content: anthropicMcpToolResultContentSchema()
+		}),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("web_fetch_tool_result"),
+			tool_use_id: schemas/* string */.YjP(),
+			caller: anthropicToolCallCallerSchema().optional(),
+			content: schemas/* union */.KCZ([schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("web_fetch_result"),
+				url: schemas/* string */.YjP(),
+				retrieved_at: schemas/* string */.YjP().nullable(),
+				content: schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("document"),
+					title: schemas/* string */.YjP().nullable(),
+					citations: schemas/* object */.Ikc({ enabled: schemas/* boolean */.zMY() }).optional(),
+					source: schemas/* union */.KCZ([schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("base64"),
+						media_type: schemas/* literal */.euz("application/pdf"),
+						data: schemas/* string */.YjP()
+					}), schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("text"),
+						media_type: schemas/* literal */.euz("text/plain"),
+						data: schemas/* string */.YjP()
+					})])
+				})
+			}), schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("web_fetch_tool_result_error"),
+				error_code: schemas/* string */.YjP()
+			})])
+		}),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("web_search_tool_result"),
+			tool_use_id: schemas/* string */.YjP(),
+			caller: anthropicToolCallCallerSchema().optional(),
+			content: schemas/* union */.KCZ([schemas/* array */.YOg(schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("web_search_result"),
+				url: schemas/* string */.YjP(),
+				title: schemas/* string */.YjP().nullable(),
+				encrypted_content: schemas/* string */.YjP(),
+				page_age: schemas/* string */.YjP().nullish()
+			})), schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("web_search_tool_result_error"),
+				error_code: schemas/* string */.YjP()
+			})])
+		}),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("code_execution_tool_result"),
+			tool_use_id: schemas/* string */.YjP(),
+			content: schemas/* union */.KCZ([
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("code_execution_result"),
+					stdout: schemas/* string */.YjP(),
+					stderr: schemas/* string */.YjP(),
+					return_code: schemas/* number */.aig(),
+					content: schemas/* array */.YOg(schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("code_execution_output"),
+						file_id: schemas/* string */.YjP()
+					})).optional().default([])
+				}),
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("encrypted_code_execution_result"),
+					encrypted_stdout: schemas/* string */.YjP(),
+					stderr: schemas/* string */.YjP(),
+					return_code: schemas/* number */.aig(),
+					content: schemas/* array */.YOg(schemas/* object */.Ikc({
+						type: schemas/* literal */.euz("code_execution_output"),
+						file_id: schemas/* string */.YjP()
+					})).optional().default([])
+				}),
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("code_execution_tool_result_error"),
+					error_code: schemas/* string */.YjP()
+				})
+			])
+		}),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("bash_code_execution_tool_result"),
+			tool_use_id: schemas/* string */.YjP(),
+			content: schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("bash_code_execution_result"),
+				content: schemas/* array */.YOg(schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("bash_code_execution_output"),
+					file_id: schemas/* string */.YjP()
+				})),
+				stdout: schemas/* string */.YjP(),
+				stderr: schemas/* string */.YjP(),
+				return_code: schemas/* number */.aig()
+			}), schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("bash_code_execution_tool_result_error"),
+				error_code: schemas/* string */.YjP()
+			})])
+		}),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("text_editor_code_execution_tool_result"),
+			tool_use_id: schemas/* string */.YjP(),
+			content: schemas/* discriminatedUnion */.gMt("type", [
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("text_editor_code_execution_tool_result_error"),
+					error_code: schemas/* string */.YjP()
+				}),
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("text_editor_code_execution_view_result"),
+					content: schemas/* string */.YjP(),
+					file_type: schemas/* string */.YjP(),
+					num_lines: schemas/* number */.aig().nullable(),
+					start_line: schemas/* number */.aig().nullable(),
+					total_lines: schemas/* number */.aig().nullable()
+				}),
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("text_editor_code_execution_create_result"),
+					is_file_update: schemas/* boolean */.zMY()
+				}),
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("text_editor_code_execution_str_replace_result"),
+					lines: schemas/* array */.YOg(schemas/* string */.YjP()).nullable(),
+					new_lines: schemas/* number */.aig().nullable(),
+					new_start: schemas/* number */.aig().nullable(),
+					old_lines: schemas/* number */.aig().nullable(),
+					old_start: schemas/* number */.aig().nullable()
+				})
+			])
+		}),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("tool_search_tool_result"),
+			tool_use_id: schemas/* string */.YjP(),
+			content: schemas/* union */.KCZ([schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("tool_search_tool_search_result"),
+				tool_references: schemas/* array */.YOg(schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("tool_reference"),
+					tool_name: schemas/* string */.YjP()
+				}))
+			}), schemas/* object */.Ikc({
+				type: schemas/* literal */.euz("tool_search_tool_result_error"),
+				error_code: schemas/* string */.YjP()
+			})])
+		}),
+		schemas/* object */.Ikc({
+			type: schemas/* literal */.euz("advisor_tool_result"),
+			tool_use_id: schemas/* string */.YjP(),
+			content: schemas/* discriminatedUnion */.gMt("type", [
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("advisor_result"),
+					text: schemas/* string */.YjP(),
+					stop_reason: schemas/* string */.YjP().nullish()
+				}),
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("advisor_redacted_result"),
+					encrypted_content: schemas/* string */.YjP(),
+					stop_reason: schemas/* string */.YjP().nullish()
+				}),
+				schemas/* object */.Ikc({
+					type: schemas/* literal */.euz("advisor_tool_result_error"),
+					error_code: schemas/* string */.YjP()
+				})
+			])
+		})
+	];
+}
+const anthropicChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("type", [
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("message_start"),
 		message: schemas/* object */.Ikc({
@@ -2726,7 +2134,7 @@ const anthropicChunkSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0
 				input: schemas/* unknown */.L5J(),
 				caller: anthropicToolCallCallerSchema().optional(),
 				toolset_name: schemas/* string */.YjP().nullish()
-			})])).nullish(),
+			}), ...anthropicToolResultSchemas()])).nullish(),
 			stop_reason: schemas/* string */.YjP().nullish(),
 			input_transformations: schemas/* array */.YOg(anthropicInputTransformationSchema()).nullish(),
 			container: schemas/* object */.Ikc({
@@ -2778,165 +2186,7 @@ const anthropicChunkSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0
 				input: schemas/* unknown */.L5J(),
 				server_name: schemas/* string */.YjP()
 			}),
-			schemas/* object */.Ikc({
-				type: schemas/* literal */.euz("mcp_tool_result"),
-				tool_use_id: schemas/* string */.YjP(),
-				is_error: schemas/* boolean */.zMY(),
-				content: anthropicMcpToolResultContentSchema()
-			}),
-			schemas/* object */.Ikc({
-				type: schemas/* literal */.euz("web_fetch_tool_result"),
-				tool_use_id: schemas/* string */.YjP(),
-				caller: anthropicToolCallCallerSchema().optional(),
-				content: schemas/* union */.KCZ([schemas/* object */.Ikc({
-					type: schemas/* literal */.euz("web_fetch_result"),
-					url: schemas/* string */.YjP(),
-					retrieved_at: schemas/* string */.YjP().nullable(),
-					content: schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("document"),
-						title: schemas/* string */.YjP().nullable(),
-						citations: schemas/* object */.Ikc({ enabled: schemas/* boolean */.zMY() }).optional(),
-						source: schemas/* union */.KCZ([schemas/* object */.Ikc({
-							type: schemas/* literal */.euz("base64"),
-							media_type: schemas/* literal */.euz("application/pdf"),
-							data: schemas/* string */.YjP()
-						}), schemas/* object */.Ikc({
-							type: schemas/* literal */.euz("text"),
-							media_type: schemas/* literal */.euz("text/plain"),
-							data: schemas/* string */.YjP()
-						})])
-					})
-				}), schemas/* object */.Ikc({
-					type: schemas/* literal */.euz("web_fetch_tool_result_error"),
-					error_code: schemas/* string */.YjP()
-				})])
-			}),
-			schemas/* object */.Ikc({
-				type: schemas/* literal */.euz("web_search_tool_result"),
-				tool_use_id: schemas/* string */.YjP(),
-				caller: anthropicToolCallCallerSchema().optional(),
-				content: schemas/* union */.KCZ([schemas/* array */.YOg(schemas/* object */.Ikc({
-					type: schemas/* literal */.euz("web_search_result"),
-					url: schemas/* string */.YjP(),
-					title: schemas/* string */.YjP().nullable(),
-					encrypted_content: schemas/* string */.YjP(),
-					page_age: schemas/* string */.YjP().nullish()
-				})), schemas/* object */.Ikc({
-					type: schemas/* literal */.euz("web_search_tool_result_error"),
-					error_code: schemas/* string */.YjP()
-				})])
-			}),
-			schemas/* object */.Ikc({
-				type: schemas/* literal */.euz("code_execution_tool_result"),
-				tool_use_id: schemas/* string */.YjP(),
-				content: schemas/* union */.KCZ([
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("code_execution_result"),
-						stdout: schemas/* string */.YjP(),
-						stderr: schemas/* string */.YjP(),
-						return_code: schemas/* number */.aig(),
-						content: schemas/* array */.YOg(schemas/* object */.Ikc({
-							type: schemas/* literal */.euz("code_execution_output"),
-							file_id: schemas/* string */.YjP()
-						})).optional().default([])
-					}),
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("encrypted_code_execution_result"),
-						encrypted_stdout: schemas/* string */.YjP(),
-						stderr: schemas/* string */.YjP(),
-						return_code: schemas/* number */.aig(),
-						content: schemas/* array */.YOg(schemas/* object */.Ikc({
-							type: schemas/* literal */.euz("code_execution_output"),
-							file_id: schemas/* string */.YjP()
-						})).optional().default([])
-					}),
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("code_execution_tool_result_error"),
-						error_code: schemas/* string */.YjP()
-					})
-				])
-			}),
-			schemas/* object */.Ikc({
-				type: schemas/* literal */.euz("bash_code_execution_tool_result"),
-				tool_use_id: schemas/* string */.YjP(),
-				content: schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
-					type: schemas/* literal */.euz("bash_code_execution_result"),
-					content: schemas/* array */.YOg(schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("bash_code_execution_output"),
-						file_id: schemas/* string */.YjP()
-					})),
-					stdout: schemas/* string */.YjP(),
-					stderr: schemas/* string */.YjP(),
-					return_code: schemas/* number */.aig()
-				}), schemas/* object */.Ikc({
-					type: schemas/* literal */.euz("bash_code_execution_tool_result_error"),
-					error_code: schemas/* string */.YjP()
-				})])
-			}),
-			schemas/* object */.Ikc({
-				type: schemas/* literal */.euz("text_editor_code_execution_tool_result"),
-				tool_use_id: schemas/* string */.YjP(),
-				content: schemas/* discriminatedUnion */.gMt("type", [
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("text_editor_code_execution_tool_result_error"),
-						error_code: schemas/* string */.YjP()
-					}),
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("text_editor_code_execution_view_result"),
-						content: schemas/* string */.YjP(),
-						file_type: schemas/* string */.YjP(),
-						num_lines: schemas/* number */.aig().nullable(),
-						start_line: schemas/* number */.aig().nullable(),
-						total_lines: schemas/* number */.aig().nullable()
-					}),
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("text_editor_code_execution_create_result"),
-						is_file_update: schemas/* boolean */.zMY()
-					}),
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("text_editor_code_execution_str_replace_result"),
-						lines: schemas/* array */.YOg(schemas/* string */.YjP()).nullable(),
-						new_lines: schemas/* number */.aig().nullable(),
-						new_start: schemas/* number */.aig().nullable(),
-						old_lines: schemas/* number */.aig().nullable(),
-						old_start: schemas/* number */.aig().nullable()
-					})
-				])
-			}),
-			schemas/* object */.Ikc({
-				type: schemas/* literal */.euz("tool_search_tool_result"),
-				tool_use_id: schemas/* string */.YjP(),
-				content: schemas/* union */.KCZ([schemas/* object */.Ikc({
-					type: schemas/* literal */.euz("tool_search_tool_search_result"),
-					tool_references: schemas/* array */.YOg(schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("tool_reference"),
-						tool_name: schemas/* string */.YjP()
-					}))
-				}), schemas/* object */.Ikc({
-					type: schemas/* literal */.euz("tool_search_tool_result_error"),
-					error_code: schemas/* string */.YjP()
-				})])
-			}),
-			schemas/* object */.Ikc({
-				type: schemas/* literal */.euz("advisor_tool_result"),
-				tool_use_id: schemas/* string */.YjP(),
-				content: schemas/* discriminatedUnion */.gMt("type", [
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("advisor_result"),
-						text: schemas/* string */.YjP(),
-						stop_reason: schemas/* string */.YjP().nullish()
-					}),
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("advisor_redacted_result"),
-						encrypted_content: schemas/* string */.YjP(),
-						stop_reason: schemas/* string */.YjP().nullish()
-					}),
-					schemas/* object */.Ikc({
-						type: schemas/* literal */.euz("advisor_tool_result_error"),
-						error_code: schemas/* string */.YjP()
-					})
-				])
-			}),
+			...anthropicToolResultSchemas(),
 			anthropicFallbackContentSchema()
 		])
 	}),
@@ -3009,19 +2259,7 @@ const anthropicChunkSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0
 			output_tokens_details: schemas/* object */.Ikc({ thinking_tokens: schemas/* number */.aig().nullish() }).nullish(),
 			cache_creation_input_tokens: schemas/* number */.aig().nullish(),
 			cache_read_input_tokens: schemas/* number */.aig().nullish(),
-			iterations: schemas/* array */.YOg(schemas/* object */.Ikc({
-				type: schemas/* union */.KCZ([
-					schemas/* literal */.euz("compaction"),
-					schemas/* literal */.euz("message"),
-					schemas/* literal */.euz("advisor_message"),
-					schemas/* literal */.euz("fallback_message")
-				]),
-				model: schemas/* string */.YjP().nullish(),
-				input_tokens: schemas/* number */.aig(),
-				output_tokens: schemas/* number */.aig(),
-				cache_creation_input_tokens: schemas/* number */.aig().nullish(),
-				cache_read_input_tokens: schemas/* number */.aig().nullish()
-			})).nullish()
+			iterations: schemas/* array */.YOg(anthropicUsageIterationSchema()).nullish()
 		}),
 		input_transformations: schemas/* array */.YOg(anthropicInputTransformationSchema()).nullish(),
 		context_management: schemas/* object */.Ikc({ applied_edits: schemas/* array */.YOg(schemas/* union */.KCZ([
@@ -3041,7 +2279,7 @@ const anthropicChunkSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0
 	schemas/* object */.Ikc({ type: schemas/* literal */.euz("message_stop") }),
 	schemas/* object */.Ikc({ type: schemas/* literal */.euz("ping") })
 ])));
-const anthropicReasoningMetadataSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicReasoningMetadataSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	signature: schemas/* string */.YjP().optional(),
 	redactedData: schemas/* string */.YjP().optional()
 })));
@@ -3051,7 +2289,7 @@ const anthropicReasoningMetadataSchema = (0,provider_utils_dist/* lazySchema */.
 * Anthropic file part provider options for document-specific features.
 * These options apply to individual file parts (documents).
 */
-const anthropicFilePartProviderOptions = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicFilePartProviderOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* Upload this file into the code execution container instead of sending it as
 	* a normal document or image content block.
@@ -3081,7 +2319,7 @@ enabled: schemas/* boolean */.zMY() }).optional(),
 /**
 * Anthropic provider options for system messages.
 */
-const anthropicSystemMessageProviderOptions = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicSystemMessageProviderOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* Controls when an ephemeral mid-conversation system message is cleared.
 	*
@@ -3151,7 +2389,7 @@ const anthropicSystemMessageProviderOptions = (0,provider_utils_dist/* lazySchem
 		})
 	])).optional()
 })));
-const anthropicLanguageModelOptions = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicLanguageModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* Create or continue a short-lived server-side message thread.
 	* On continuation, messages must contain only new messages. Keep the full
@@ -3181,6 +2419,15 @@ const anthropicLanguageModelOptions = (0,provider_utils_dist/* lazySchema */.ID)
 	]).optional(),
 	/** Emit typed streaming heartbeat parts. Disabled by default. */
 	includePings: schemas/* boolean */.zMY().optional(),
+	/**
+	* Keep a system message that follows user or assistant messages in the
+	* `messages` array, even when no system message comes before it. By
+	* default the first system message becomes the top-level `system`
+	* prompt wherever it appears, which models without mid-conversation
+	* system message support require. Enable this only for models that
+	* support mid-conversation system messages.
+	*/
+	midConversationSystemMessages: schemas/* boolean */.zMY().optional(),
 	/**
 	* Configuration for enabling Claude's extended thinking.
 	*
@@ -3326,8 +2573,9 @@ userId: schemas/* string */.YjP().optional() }).optional(),
 		remaining: schemas/* number */.aig().int().min(0).optional()
 	}).optional(),
 	/**
-	* Enable fast mode for faster inference (2.5x faster output token speeds).
-	* Only supported with claude-opus-4-6.
+	* Enable fast mode for faster inference.
+	* Supported with claude-opus-4-6, claude-opus-4-8, claude-opus-5, claude-opus-5-5,
+	* and claude-fable-5-2.
 	*/
 	speed: schemas/* enum */.k5n(["fast", "standard"]).optional(),
 	/**
@@ -3486,7 +2734,7 @@ var CacheControlValidator = class {
 };
 //#endregion
 //#region src/tool/advisor_20260301.ts
-const advisor_20260301ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const advisor_20260301ArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	model: schemas/* string */.YjP(),
 	maxUses: schemas/* number */.aig().optional(),
 	maxTokens: schemas/* number */.aig().int().min(1024).optional(),
@@ -3495,7 +2743,7 @@ const advisor_20260301ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(()
 		ttl: schemas/* union */.KCZ([schemas/* literal */.euz("5m"), schemas/* literal */.euz("1h")])
 	}).optional()
 })));
-const advisor_20260301OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* discriminatedUnion */.gMt("type", [
+const advisor_20260301OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("type", [
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("advisor_result"),
 		text: schemas/* string */.YjP(),
@@ -3511,8 +2759,8 @@ const advisor_20260301OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(
 		errorCode: schemas/* string */.YjP()
 	})
 ])));
-const advisor_20260301InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({}).strict()));
-const factory$13 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const advisor_20260301InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({}).strict()));
+const factory$13 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.advisor_20260301",
 	inputSchema: advisor_20260301InputSchema,
 	outputSchema: advisor_20260301OutputSchema,
@@ -3547,7 +2795,7 @@ const computerToolset_20260801Members = [
 	"hold_key",
 	"wait"
 ];
-const computerToolset_20260801InputSchema = (configs) => (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const computerToolset_20260801InputSchema = (configs) => (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	action: schemas/* enum */.k5n(computerToolset_20260801Members.filter((member) => configs?.[member]?.enabled !== false)),
 	coordinate: schemas/* tuple */.PVZ([schemas/* number */.aig().int(), schemas/* number */.aig().int()]).optional(),
 	duration: schemas/* number */.aig().optional(),
@@ -3568,11 +2816,11 @@ const computerToolset_20260801InputSchema = (configs) => (0,provider_utils_dist/
 	start_coordinate: schemas/* tuple */.PVZ([schemas/* number */.aig().int(), schemas/* number */.aig().int()]).optional(),
 	text: schemas/* string */.YjP().optional()
 })));
-const computerToolset_20260801ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ configs: schemas/* partialRecord */.jgl(schemas/* enum */.k5n(computerToolset_20260801Members), schemas/* object */.Ikc({
+const computerToolset_20260801ArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ configs: schemas/* partialRecord */.jgl(schemas/* enum */.k5n(computerToolset_20260801Members), schemas/* object */.Ikc({
 	enabled: schemas/* boolean */.zMY().optional(),
 	deferLoading: schemas/* boolean */.zMY().optional()
 })).optional() })));
-const factory$12 = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const factory$12 = (0,utils_iWInHWVk.M)({
 	id: "anthropic.computer_toolset_20260801",
 	inputSchema: computerToolset_20260801InputSchema()
 });
@@ -3582,8 +2830,8 @@ const computerToolset_20260801 = (args) => ({
 });
 //#endregion
 //#region src/tool/text-editor_20250728.ts
-const textEditor_20250728ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ maxCharacters: schemas/* number */.aig().optional() })));
-const textEditor_20250728InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const textEditor_20250728ArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ maxCharacters: schemas/* number */.aig().optional() })));
+const textEditor_20250728InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	command: schemas/* enum */.k5n([
 		"view",
 		"create",
@@ -3598,7 +2846,7 @@ const textEditor_20250728InputSchema = (0,provider_utils_dist/* lazySchema */.ID
 	old_str: schemas/* string */.YjP().optional(),
 	view_range: schemas/* array */.YOg(schemas/* number */.aig().int()).optional()
 })));
-const factory$11 = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const factory$11 = (0,utils_iWInHWVk.M)({
 	id: "anthropic.text_editor_20250728",
 	inputSchema: textEditor_20250728InputSchema
 });
@@ -3607,10 +2855,15 @@ const textEditor_20250728 = (args = {}) => {
 };
 //#endregion
 //#region src/tool/web-search_20260318.ts
-const webSearch_20260318ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const webSearch_20260318ArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	maxUses: schemas/* number */.aig().optional(),
 	allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	blockedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
+	allowedCallers: schemas/* array */.YOg(schemas/* enum */.k5n([
+		"direct",
+		"code_execution_20250825",
+		"code_execution_20260120"
+	])).optional(),
 	userLocation: schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("approximate"),
 		city: schemas/* string */.YjP().optional(),
@@ -3620,15 +2873,15 @@ const webSearch_20260318ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(
 	}).optional(),
 	responseInclusion: schemas/* enum */.k5n(["full", "excluded"]).optional()
 })));
-const webSearch_20260318OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* array */.YOg(schemas/* object */.Ikc({
+const webSearch_20260318OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* array */.YOg(schemas/* object */.Ikc({
 	url: schemas/* string */.YjP(),
 	title: schemas/* string */.YjP().nullable(),
 	pageAge: schemas/* string */.YjP().nullable(),
 	encryptedContent: schemas/* string */.YjP(),
 	type: schemas/* literal */.euz("web_search_result")
 }))));
-const webSearch_20260318InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ query: schemas/* string */.YjP() })));
-const factory$10 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const webSearch_20260318InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ query: schemas/* string */.YjP() })));
+const factory$10 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.web_search_20260318",
 	inputSchema: webSearch_20260318InputSchema,
 	outputSchema: webSearch_20260318OutputSchema,
@@ -3639,10 +2892,15 @@ const webSearch_20260318 = (args = {}) => {
 };
 //#endregion
 //#region src/tool/web-search_20260209.ts
-const webSearch_20260209ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const webSearch_20260209ArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	maxUses: schemas/* number */.aig().optional(),
 	allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	blockedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
+	allowedCallers: schemas/* array */.YOg(schemas/* enum */.k5n([
+		"direct",
+		"code_execution_20250825",
+		"code_execution_20260120"
+	])).optional(),
 	userLocation: schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("approximate"),
 		city: schemas/* string */.YjP().optional(),
@@ -3651,15 +2909,15 @@ const webSearch_20260209ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(
 		timezone: schemas/* string */.YjP().optional()
 	}).optional()
 })));
-const webSearch_20260209OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* array */.YOg(schemas/* object */.Ikc({
+const webSearch_20260209OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* array */.YOg(schemas/* object */.Ikc({
 	url: schemas/* string */.YjP(),
 	title: schemas/* string */.YjP().nullable(),
 	pageAge: schemas/* string */.YjP().nullable(),
 	encryptedContent: schemas/* string */.YjP(),
 	type: schemas/* literal */.euz("web_search_result")
 }))));
-const webSearch_20260209InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ query: schemas/* string */.YjP() })));
-const factory$9 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const webSearch_20260209InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ query: schemas/* string */.YjP() })));
+const factory$9 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.web_search_20260209",
 	inputSchema: webSearch_20260209InputSchema,
 	outputSchema: webSearch_20260209OutputSchema,
@@ -3670,10 +2928,15 @@ const webSearch_20260209 = (args = {}) => {
 };
 //#endregion
 //#region src/tool/web-search_20250305.ts
-const webSearch_20250305ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const webSearch_20250305ArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	maxUses: schemas/* number */.aig().optional(),
 	allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	blockedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
+	allowedCallers: schemas/* array */.YOg(schemas/* enum */.k5n([
+		"direct",
+		"code_execution_20250825",
+		"code_execution_20260120"
+	])).optional(),
 	userLocation: schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("approximate"),
 		city: schemas/* string */.YjP().optional(),
@@ -3682,15 +2945,15 @@ const webSearch_20250305ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(
 		timezone: schemas/* string */.YjP().optional()
 	}).optional()
 })));
-const webSearch_20250305OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* array */.YOg(schemas/* object */.Ikc({
+const webSearch_20250305OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* array */.YOg(schemas/* object */.Ikc({
 	url: schemas/* string */.YjP(),
 	title: schemas/* string */.YjP().nullable(),
 	pageAge: schemas/* string */.YjP().nullable(),
 	encryptedContent: schemas/* string */.YjP(),
 	type: schemas/* literal */.euz("web_search_result")
 }))));
-const webSearch_20250305InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ query: schemas/* string */.YjP() })));
-const factory$8 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const webSearch_20250305InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ query: schemas/* string */.YjP() })));
+const factory$8 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.web_search_20250305",
 	inputSchema: webSearch_20250305InputSchema,
 	outputSchema: webSearch_20250305OutputSchema,
@@ -3701,16 +2964,21 @@ const webSearch_20250305 = (args = {}) => {
 };
 //#endregion
 //#region src/tool/web-fetch-20260318.ts
-const webFetch_20260318ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const webFetch_20260318ArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	maxUses: schemas/* number */.aig().optional(),
 	allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	blockedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
+	allowedCallers: schemas/* array */.YOg(schemas/* enum */.k5n([
+		"direct",
+		"code_execution_20250825",
+		"code_execution_20260120"
+	])).optional(),
 	citations: schemas/* object */.Ikc({ enabled: schemas/* boolean */.zMY() }).optional(),
 	maxContentTokens: schemas/* number */.aig().optional(),
 	useCache: schemas/* boolean */.zMY().optional(),
 	responseInclusion: schemas/* enum */.k5n(["full", "excluded"]).optional()
 })));
-const webFetch_20260318OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const webFetch_20260318OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("web_fetch_result"),
 	url: schemas/* string */.YjP(),
 	content: schemas/* object */.Ikc({
@@ -3729,8 +2997,8 @@ const webFetch_20260318OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)
 	}),
 	retrievedAt: schemas/* string */.YjP().nullable()
 })));
-const webFetch_20260318InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ url: schemas/* string */.YjP() })));
-const factory$7 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const webFetch_20260318InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ url: schemas/* string */.YjP() })));
+const factory$7 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.web_fetch_20260318",
 	inputSchema: webFetch_20260318InputSchema,
 	outputSchema: webFetch_20260318OutputSchema,
@@ -3741,14 +3009,19 @@ const webFetch_20260318 = (args = {}) => {
 };
 //#endregion
 //#region src/tool/web-fetch-20260209.ts
-const webFetch_20260209ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const webFetch_20260209ArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	maxUses: schemas/* number */.aig().optional(),
 	allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	blockedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
+	allowedCallers: schemas/* array */.YOg(schemas/* enum */.k5n([
+		"direct",
+		"code_execution_20250825",
+		"code_execution_20260120"
+	])).optional(),
 	citations: schemas/* object */.Ikc({ enabled: schemas/* boolean */.zMY() }).optional(),
 	maxContentTokens: schemas/* number */.aig().optional()
 })));
-const webFetch_20260209OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const webFetch_20260209OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("web_fetch_result"),
 	url: schemas/* string */.YjP(),
 	content: schemas/* object */.Ikc({
@@ -3767,8 +3040,8 @@ const webFetch_20260209OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)
 	}),
 	retrievedAt: schemas/* string */.YjP().nullable()
 })));
-const webFetch_20260209InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ url: schemas/* string */.YjP() })));
-const factory$6 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const webFetch_20260209InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ url: schemas/* string */.YjP() })));
+const factory$6 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.web_fetch_20260209",
 	inputSchema: webFetch_20260209InputSchema,
 	outputSchema: webFetch_20260209OutputSchema,
@@ -3779,14 +3052,19 @@ const webFetch_20260209 = (args = {}) => {
 };
 //#endregion
 //#region src/tool/web-fetch-20250910.ts
-const webFetch_20250910ArgsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const webFetch_20250910ArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	maxUses: schemas/* number */.aig().optional(),
 	allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	blockedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
+	allowedCallers: schemas/* array */.YOg(schemas/* enum */.k5n([
+		"direct",
+		"code_execution_20250825",
+		"code_execution_20260120"
+	])).optional(),
 	citations: schemas/* object */.Ikc({ enabled: schemas/* boolean */.zMY() }).optional(),
 	maxContentTokens: schemas/* number */.aig().optional()
 })));
-const webFetch_20250910OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const webFetch_20250910OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("web_fetch_result"),
 	url: schemas/* string */.YjP(),
 	content: schemas/* object */.Ikc({
@@ -3805,8 +3083,8 @@ const webFetch_20250910OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)
 	}),
 	retrievedAt: schemas/* string */.YjP().nullable()
 })));
-const webFetch_20250910InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ url: schemas/* string */.YjP() })));
-const factory$5 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const webFetch_20250910InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ url: schemas/* string */.YjP() })));
+const factory$5 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.web_fetch_20250910",
 	inputSchema: webFetch_20250910InputSchema,
 	outputSchema: webFetch_20250910OutputSchema,
@@ -3906,7 +3184,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 					});
 					break;
 				case "anthropic.computer_toolset_20260801": {
-					const args = await (0,provider_utils_dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: computerToolset_20260801ArgsSchema
 					});
@@ -3957,7 +3235,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 					});
 					break;
 				case "anthropic.text_editor_20250728": {
-					const args = await (0,provider_utils_dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: textEditor_20250728ArgsSchema
 					});
@@ -3994,7 +3272,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 					break;
 				case "anthropic.web_fetch_20250910": {
 					betas.add("web-fetch-2025-09-10");
-					const args = await (0,provider_utils_dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: webFetch_20250910ArgsSchema
 					});
@@ -4004,6 +3282,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 						max_uses: args.maxUses,
 						allowed_domains: args.allowedDomains,
 						blocked_domains: args.blockedDomains,
+						...args.allowedCallers !== void 0 && { allowed_callers: args.allowedCallers },
 						citations: args.citations,
 						max_content_tokens: args.maxContentTokens,
 						cache_control: void 0
@@ -4012,7 +3291,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 				}
 				case "anthropic.web_fetch_20260209": {
 					betas.add("code-execution-web-tools-2026-02-09");
-					const args = await (0,provider_utils_dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: webFetch_20260209ArgsSchema
 					});
@@ -4022,6 +3301,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 						max_uses: args.maxUses,
 						allowed_domains: args.allowedDomains,
 						blocked_domains: args.blockedDomains,
+						...args.allowedCallers !== void 0 && { allowed_callers: args.allowedCallers },
 						citations: args.citations,
 						max_content_tokens: args.maxContentTokens,
 						cache_control: void 0
@@ -4029,7 +3309,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 					break;
 				}
 				case "anthropic.web_fetch_20260318": {
-					const args = await (0,provider_utils_dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: webFetch_20260318ArgsSchema
 					});
@@ -4039,6 +3319,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 						max_uses: args.maxUses,
 						allowed_domains: args.allowedDomains,
 						blocked_domains: args.blockedDomains,
+						...args.allowedCallers !== void 0 && { allowed_callers: args.allowedCallers },
 						citations: args.citations,
 						max_content_tokens: args.maxContentTokens,
 						use_cache: args.useCache,
@@ -4048,7 +3329,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 					break;
 				}
 				case "anthropic.web_search_20250305": {
-					const args = await (0,provider_utils_dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: webSearch_20250305ArgsSchema
 					});
@@ -4058,6 +3339,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 						max_uses: args.maxUses,
 						allowed_domains: args.allowedDomains,
 						blocked_domains: args.blockedDomains,
+						...args.allowedCallers !== void 0 && { allowed_callers: args.allowedCallers },
 						user_location: args.userLocation,
 						cache_control: void 0
 					});
@@ -4065,7 +3347,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 				}
 				case "anthropic.web_search_20260209": {
 					betas.add("code-execution-web-tools-2026-02-09");
-					const args = await (0,provider_utils_dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: webSearch_20260209ArgsSchema
 					});
@@ -4075,13 +3357,14 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 						max_uses: args.maxUses,
 						allowed_domains: args.allowedDomains,
 						blocked_domains: args.blockedDomains,
+						...args.allowedCallers !== void 0 && { allowed_callers: args.allowedCallers },
 						user_location: args.userLocation,
 						cache_control: void 0
 					});
 					break;
 				}
 				case "anthropic.web_search_20260318": {
-					const args = await (0,provider_utils_dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: webSearch_20260318ArgsSchema
 					});
@@ -4091,6 +3374,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 						max_uses: args.maxUses,
 						allowed_domains: args.allowedDomains,
 						blocked_domains: args.blockedDomains,
+						...args.allowedCallers !== void 0 && { allowed_callers: args.allowedCallers },
 						user_location: args.userLocation,
 						response_inclusion: args.responseInclusion,
 						cache_control: void 0
@@ -4111,7 +3395,7 @@ async function prepareTools({ tools, toolChoice, hasInlineTools = false, disable
 					break;
 				case "anthropic.advisor_20260301": {
 					betas.add("advisor-tool-2026-03-01");
-					const args = await (0,provider_utils_dist/* validateTypes */.k5)({
+					const args = await (0,validate_v5KA7GSt.c)({
 						value: tool.args,
 						schema: advisor_20260301ArgsSchema
 					});
@@ -4265,7 +3549,7 @@ function convertAnthropicUsage({ usage, rawUsage }) {
 }
 //#endregion
 //#region src/tool/code-execution_20250522.ts
-const codeExecution_20250522OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const codeExecution_20250522OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("code_execution_result"),
 	stdout: schemas/* string */.YjP(),
 	stderr: schemas/* string */.YjP(),
@@ -4275,8 +3559,8 @@ const codeExecution_20250522OutputSchema = (0,provider_utils_dist/* lazySchema *
 		file_id: schemas/* string */.YjP()
 	})).optional().default([])
 })));
-const codeExecution_20250522InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ code: schemas/* string */.YjP() })));
-const factory$4 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const codeExecution_20250522InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ code: schemas/* string */.YjP() })));
+const factory$4 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.code_execution_20250522",
 	inputSchema: codeExecution_20250522InputSchema,
 	outputSchema: codeExecution_20250522OutputSchema
@@ -4286,7 +3570,7 @@ const codeExecution_20250522 = (args = {}) => {
 };
 //#endregion
 //#region src/tool/code-execution_20250825.ts
-const codeExecution_20250825OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* discriminatedUnion */.gMt("type", [
+const codeExecution_20250825OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("type", [
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("code_execution_result"),
 		stdout: schemas/* string */.YjP(),
@@ -4336,7 +3620,7 @@ const codeExecution_20250825OutputSchema = (0,provider_utils_dist/* lazySchema *
 		old_start: schemas/* number */.aig().nullable()
 	})
 ])));
-const codeExecution_20250825InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* discriminatedUnion */.gMt("type", [
+const codeExecution_20250825InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("type", [
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("programmatic-tool-call"),
 		code: schemas/* string */.YjP()
@@ -4366,14 +3650,14 @@ const codeExecution_20250825InputSchema = (0,provider_utils_dist/* lazySchema */
 		})
 	])
 ])));
-const factory$3 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const factory$3 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.code_execution_20250825",
 	inputSchema: codeExecution_20250825InputSchema,
 	outputSchema: codeExecution_20250825OutputSchema,
 	supportsDeferredResults: true
 });
 const codeExecution_20250825 = (args = {}) => {
-	return (0,provider_utils_dist/* experimental_toolCaller */.rV)(factory$3(args), {
+	return (0,utils_iWInHWVk.r)(factory$3(args), {
 		type: "provider",
 		prepareProviderOptions: (providerOptions) => {
 			const anthropicOptions = providerOptions?.anthropic;
@@ -4389,7 +3673,7 @@ const codeExecution_20250825 = (args = {}) => {
 };
 //#endregion
 //#region src/tool/code-execution_20260120.ts
-const codeExecution_20260120OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* discriminatedUnion */.gMt("type", [
+const codeExecution_20260120OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("type", [
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("code_execution_result"),
 		stdout: schemas/* string */.YjP(),
@@ -4449,7 +3733,7 @@ const codeExecution_20260120OutputSchema = (0,provider_utils_dist/* lazySchema *
 		old_start: schemas/* number */.aig().nullable()
 	})
 ])));
-const codeExecution_20260120InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* discriminatedUnion */.gMt("type", [
+const codeExecution_20260120InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("type", [
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("programmatic-tool-call"),
 		code: schemas/* string */.YjP()
@@ -4479,14 +3763,14 @@ const codeExecution_20260120InputSchema = (0,provider_utils_dist/* lazySchema */
 		})
 	])
 ])));
-const factory$2 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const factory$2 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.code_execution_20260120",
 	inputSchema: codeExecution_20260120InputSchema,
 	outputSchema: codeExecution_20260120OutputSchema,
 	supportsDeferredResults: true
 });
 const codeExecution_20260120 = (args = {}) => {
-	return (0,provider_utils_dist/* experimental_toolCaller */.rV)(factory$2(args), {
+	return (0,utils_iWInHWVk.r)(factory$2(args), {
 		type: "provider",
 		prepareProviderOptions: (providerOptions) => {
 			const anthropicOptions = providerOptions?.anthropic;
@@ -4506,7 +3790,7 @@ const codeExecution_20260120 = (args = {}) => {
 * Output schema for tool search results - returns tool references
 * that are automatically expanded into full tool definitions by the API.
 */
-const toolSearchRegex_20251119OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* array */.YOg(schemas/* object */.Ikc({
+const toolSearchRegex_20251119OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* array */.YOg(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("tool_reference"),
 	toolName: schemas/* string */.YjP()
 }))));
@@ -4514,7 +3798,7 @@ const toolSearchRegex_20251119OutputSchema = (0,provider_utils_dist/* lazySchema
 * Input schema for regex-based tool search.
 * Claude constructs regex patterns using Python's re.search() syntax.
 */
-const toolSearchRegex_20251119InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const toolSearchRegex_20251119InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* A regex pattern to search for tools.
 	* Uses Python re.search() syntax. Maximum 200 characters.
@@ -4531,7 +3815,7 @@ const toolSearchRegex_20251119InputSchema = (0,provider_utils_dist/* lazySchema 
 	*/
 	limit: schemas/* number */.aig().optional()
 })));
-const factory$1 = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const factory$1 = (0,utils_iWInHWVk.j)({
 	id: "anthropic.tool_search_regex_20251119",
 	inputSchema: toolSearchRegex_20251119InputSchema,
 	outputSchema: toolSearchRegex_20251119OutputSchema,
@@ -4568,7 +3852,7 @@ const toolSearchRegex_20251119 = (args = {}) => {
 //#endregion
 //#region src/convert-to-anthropic-prompt.ts
 function convertBytesDataToString(data) {
-	if (typeof data === "string") return new TextDecoder().decode((0,provider_utils_dist/* convertBase64ToUint8Array */.Z9)(data));
+	if (typeof data === "string") return new TextDecoder().decode((0,utils_iWInHWVk.qt)(data));
 	return new TextDecoder().decode(data);
 }
 /**
@@ -4577,7 +3861,7 @@ function convertBytesDataToString(data) {
 */
 function extractErrorValue(value) {
 	try {
-		if (typeof value === "string") return (0,provider_utils_dist/* secureJsonParse */.ZA)(value);
+		if (typeof value === "string") return (0,utils_iWInHWVk.H)(value);
 		else if (typeof value === "object" && value !== null) return value;
 	} catch {
 		const extractedErrorCode = value?.errorCode;
@@ -4597,7 +3881,7 @@ async function getInlineToolsFromPrompt(prompt) {
 	const inlineTools = [];
 	for (const message of prompt) {
 		if (message.role !== "system" || message.providerOptions == null) continue;
-		const options = await (0,provider_utils_dist/* parseProviderOptions */.xI)({
+		const options = await (0,validate_v5KA7GSt.n)({
 			provider: "anthropic",
 			providerOptions: message.providerOptions,
 			schema: anthropicSystemMessageProviderOptions
@@ -4609,7 +3893,7 @@ async function getInlineToolsFromPrompt(prompt) {
 	}
 	return inlineTools;
 }
-async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cacheControlValidator, toolNameMapping, toolsetNames = {}, convertMediaPart, convertInlineTool }) {
+async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cacheControlValidator, toolNameMapping, toolsetNames = {}, convertMediaPart, convertInlineTool, keepMidConversationSystemMessages = false }) {
 	const betas = /* @__PURE__ */ new Set();
 	const blocks = groupIntoBlocks(prompt);
 	const validator = cacheControlValidator || new CacheControlValidator();
@@ -4617,21 +3901,21 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 	const messages = [];
 	let lastUserMessageIndex = -1;
 	async function shouldEnableCitations(providerMetadata) {
-		return (await (0,provider_utils_dist/* parseProviderOptions */.xI)({
+		return (await (0,validate_v5KA7GSt.n)({
 			provider: "anthropic",
 			providerOptions: providerMetadata,
 			schema: anthropicFilePartProviderOptions
 		}))?.citations?.enabled ?? false;
 	}
 	async function shouldUseContainerUpload(providerMetadata) {
-		return (await (0,provider_utils_dist/* parseProviderOptions */.xI)({
+		return (await (0,validate_v5KA7GSt.n)({
 			provider: "anthropic",
 			providerOptions: providerMetadata,
 			schema: anthropicFilePartProviderOptions
 		}))?.containerUpload ?? false;
 	}
 	async function getDocumentMetadata(providerMetadata) {
-		const anthropicOptions = await (0,provider_utils_dist/* parseProviderOptions */.xI)({
+		const anthropicOptions = await (0,validate_v5KA7GSt.n)({
 			provider: "anthropic",
 			providerOptions: providerMetadata,
 			schema: anthropicFilePartProviderOptions
@@ -4649,14 +3933,15 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 			case "system": {
 				const convertedMessages = [];
 				for (const { content: text, providerOptions } of block.messages) {
-					const systemMessageOptions = await (0,provider_utils_dist/* parseProviderOptions */.xI)({
+					const systemMessageOptions = await (0,validate_v5KA7GSt.n)({
 						provider: "anthropic",
 						providerOptions,
 						schema: anthropicSystemMessageProviderOptions
 					});
 					const toolChanges = systemMessageOptions?.toolChanges ?? [];
 					const content = [];
-					if (text !== "" || toolChanges.length === 0 && systemMessageOptions?.clearAt == null && systemMessageOptions?.effort == null) content.push({
+					const emitsText = text !== "" || toolChanges.length === 0 && systemMessageOptions?.clearAt == null && systemMessageOptions?.effort == null;
+					if (emitsText) content.push({
 						type: "text",
 						text,
 						cache_control: validator.getCacheControl(providerOptions, {
@@ -4701,6 +3986,15 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 						});
 						toolChangeCount++;
 					}
+					const lastToolChange = content.at(-1);
+					const definesOwnCacheControl = lastToolChange?.type === "tool_addition" && lastToolChange.tool.type === "tool_definition" && "cache_control" in lastToolChange.tool.definition && lastToolChange.tool.definition.cache_control != null;
+					if (!emitsText && lastToolChange != null && !definesOwnCacheControl) {
+						const cacheControl = validator.getCacheControl(providerOptions, {
+							type: "system message",
+							canCache: true
+						});
+						if (cacheControl != null) lastToolChange.cache_control = cacheControl;
+					}
 					if (content.length === 0 && systemMessageOptions?.clearAt == null && systemMessageOptions?.effort == null) continue;
 					convertedMessages.push({
 						content,
@@ -4712,7 +4006,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 				}
 				const toolChangeCount = convertedMessages.reduce((count, message) => count + message.toolChangeCount, 0);
 				const hasInlineSystemOptions = convertedMessages.some((message) => message.clearAt != null || message.effort != null);
-				if (i === 0 || system == null && toolChangeCount === 0 && !hasInlineSystemOptions) {
+				if (i === 0 || !keepMidConversationSystemMessages && system == null && toolChangeCount === 0 && !hasInlineSystemOptions) {
 					if (toolChangeCount > 0) warnings.push({
 						type: "other",
 						message: "tool changes on the initial system message are not supported by Anthropic. Configure the initial tool set via the tools option instead. The tool changes have been ignored."
@@ -4782,7 +4076,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 										}
 										switch (part.data.type) {
 											case "reference": {
-												const fileId = (0,provider_utils_dist/* resolveProviderReference */.p5)({
+												const fileId = (0,utils_iWInHWVk.D)({
 													reference: part.data.reference,
 													provider: "anthropic"
 												});
@@ -4791,7 +4085,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 													type: "container_upload",
 													file_id: fileId
 												});
-												else if ((0,provider_utils_dist/* getTopLevelMediaType */.yu)(part.mediaType) === "image") anthropicContent.push({
+												else if ((0,utils_iWInHWVk.Et)(part.mediaType) === "image") anthropicContent.push({
 													type: "image",
 													source: {
 														type: "file",
@@ -4828,7 +4122,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 											}
 											case "url":
 											case "data": {
-												const topLevel = (0,provider_utils_dist/* getTopLevelMediaType */.yu)(part.mediaType);
+												const topLevel = (0,utils_iWInHWVk.Et)(part.mediaType);
 												if (topLevel === "image") anthropicContent.push({
 													type: "image",
 													source: part.data.type === "url" ? {
@@ -4836,12 +4130,12 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 														url: part.data.url.toString()
 													} : {
 														type: "base64",
-														media_type: (0,provider_utils_dist/* resolveFullMediaType */.SL)({ part }),
-														data: (0,provider_utils_dist/* convertToBase64 */.ej)(part.data.data)
+														media_type: (0,utils_iWInHWVk.O)({ part }),
+														data: (0,utils_iWInHWVk.Jt)(part.data.data)
 													},
 													cache_control: cacheControl
 												});
-												else if (topLevel === "application" && (part.data.type === "url" ? part.mediaType === "application/pdf" : (0,provider_utils_dist/* resolveFullMediaType */.SL)({ part }) === "application/pdf")) {
+												else if (topLevel === "application" && (part.data.type === "url" ? part.mediaType === "application/pdf" : (0,utils_iWInHWVk.O)({ part }) === "application/pdf")) {
 													betas.add("pdfs-2024-09-25");
 													const enableCitations = await shouldEnableCitations(part.providerOptions);
 													const metadata = await getDocumentMetadata(part.providerOptions);
@@ -4853,7 +4147,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 														} : {
 															type: "base64",
 															media_type: "application/pdf",
-															data: (0,provider_utils_dist/* convertToBase64 */.ej)(part.data.data)
+															data: (0,utils_iWInHWVk.Jt)(part.data.data)
 														},
 														title: metadata.title ?? part.filename,
 														...metadata.context && { context: metadata.context },
@@ -4914,9 +4208,9 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 													text: contentPart.text
 												};
 												case "file": {
-													const topLevel = (0,provider_utils_dist/* getTopLevelMediaType */.yu)(contentPart.mediaType);
+													const topLevel = (0,utils_iWInHWVk.Et)(contentPart.mediaType);
 													if (contentPart.data.type === "reference") {
-														const fileId = (0,provider_utils_dist/* resolveProviderReference */.p5)({
+														const fileId = (0,utils_iWInHWVk.D)({
 															reference: contentPart.data.reference,
 															provider: "anthropic"
 														});
@@ -4957,18 +4251,18 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 															type: "image",
 															source: {
 																type: "base64",
-																media_type: (0,provider_utils_dist/* resolveFullMediaType */.SL)({ part: contentPart }),
-																data: (0,provider_utils_dist/* convertToBase64 */.ej)(contentPart.data.data)
+																media_type: (0,utils_iWInHWVk.O)({ part: contentPart }),
+																data: (0,utils_iWInHWVk.Jt)(contentPart.data.data)
 															}
 														};
-														if ((0,provider_utils_dist/* resolveFullMediaType */.SL)({ part: contentPart }) === "application/pdf") {
+														if ((0,utils_iWInHWVk.O)({ part: contentPart }) === "application/pdf") {
 															betas.add("pdfs-2024-09-25");
 															return {
 																type: "document",
 																source: {
 																	type: "base64",
 																	media_type: "application/pdf",
-																	data: (0,provider_utils_dist/* convertToBase64 */.ej)(contentPart.data.data)
+																	data: (0,utils_iWInHWVk.Jt)(contentPart.data.data)
 																}
 															};
 														}
@@ -4996,14 +4290,12 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 													});
 													return;
 												}
-												default:
-													warnings.push({
-														type: "other",
-														message: `unsupported tool content part type: ${contentPart.type}`
-													});
-													return;
+												default: warnings.push({
+													type: "other",
+													message: `unsupported tool content part type: ${contentPart.type}`
+												});
 											}
-										}).filter(provider_utils_dist/* isNonNullable */.R);
+										}).filter(utils_iWInHWVk.tt);
 										break;
 									case "text":
 									case "error-text":
@@ -5012,7 +4304,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 									case "execution-denied":
 										contentValue = output.reason ?? "Tool call execution denied.";
 										break;
-									default: contentValue = (0,provider_utils_dist/* stringifyWithBigIntAndCycles */.f3)(output.value);
+									default: contentValue = (0,utils_iWInHWVk.t)(output.value);
 								}
 								const toolsetName = getAnthropicToolsetName({
 									toolName: part.toolName,
@@ -5077,7 +4369,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 							}
 							case "reasoning":
 								if (sendReasoning) {
-									const reasoningMetadata = await (0,provider_utils_dist/* parseProviderOptions */.xI)({
+									const reasoningMetadata = await (0,validate_v5KA7GSt.n)({
 										provider: "anthropic",
 										providerOptions: part.providerOptions,
 										schema: anthropicReasoningMetadataSchema
@@ -5117,7 +4409,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 								break;
 							case "custom": {
 								if (part.kind !== "anthropic.fallback") break;
-								const fallbackMetadata = await (0,provider_utils_dist/* safeValidateTypes */.ZZ)({
+								const fallbackMetadata = await (0,validate_v5KA7GSt.s)({
 									value: part.providerOptions?.anthropic,
 									schema: anthropicFallbackContentSchemaValidator
 								});
@@ -5266,7 +4558,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 									if (output.type === "error-text" || output.type === "error-json") {
 										let errorInfo = {};
 										try {
-											if (typeof output.value === "string") errorInfo = (0,provider_utils_dist/* secureJsonParse */.ZA)(output.value);
+											if (typeof output.value === "string") errorInfo = (0,utils_iWInHWVk.H)(output.value);
 											else if (typeof output.value === "object" && output.value !== null) errorInfo = output.value;
 										} catch {}
 										if (errorInfo.type === "code_execution_tool_result_error") anthropicContent.push({
@@ -5304,7 +4596,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 										break;
 									}
 									if (output.value.type === "code_execution_result") {
-										const codeExecutionOutput = await (0,provider_utils_dist/* validateTypes */.k5)({
+										const codeExecutionOutput = await (0,validate_v5KA7GSt.c)({
 											value: output.value,
 											schema: codeExecution_20250522OutputSchema
 										});
@@ -5321,7 +4613,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 											cache_control: cacheControl
 										});
 									} else if (output.value.type === "encrypted_code_execution_result") {
-										const codeExecutionOutput = await (0,provider_utils_dist/* validateTypes */.k5)({
+										const codeExecutionOutput = await (0,validate_v5KA7GSt.c)({
 											value: output.value,
 											schema: codeExecution_20260120OutputSchema
 										});
@@ -5338,7 +4630,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 											cache_control: cacheControl
 										});
 									} else {
-										const codeExecutionOutput = await (0,provider_utils_dist/* validateTypes */.k5)({
+										const codeExecutionOutput = await (0,validate_v5KA7GSt.c)({
 											value: output.value,
 											schema: codeExecution_20250825OutputSchema
 										});
@@ -5397,7 +4689,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 										});
 										break;
 									}
-									const webFetchOutput = await (0,provider_utils_dist/* validateTypes */.k5)({
+									const webFetchOutput = await (0,validate_v5KA7GSt.c)({
 										value: output.value,
 										schema: webFetch_20250910OutputSchema
 									});
@@ -5446,7 +4738,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 										});
 										break;
 									}
-									const webSearchOutput = await (0,provider_utils_dist/* validateTypes */.k5)({
+									const webSearchOutput = await (0,validate_v5KA7GSt.c)({
 										value: output.value,
 										schema: webSearch_20250305OutputSchema
 									});
@@ -5486,7 +4778,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 										});
 										break;
 									}
-									const toolReferences = (await (0,provider_utils_dist/* validateTypes */.k5)({
+									const toolReferences = (await (0,validate_v5KA7GSt.c)({
 										value: output.value,
 										schema: toolSearchRegex_20251119OutputSchema
 									})).map((ref) => ({
@@ -5513,7 +4805,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings, cache
 										});
 										break;
 									}
-									const advisorOutput = await (0,provider_utils_dist/* validateTypes */.k5)({
+									const advisorOutput = await (0,validate_v5KA7GSt.c)({
 										value: output.value,
 										schema: advisor_20260301OutputSchema
 									});
@@ -5684,7 +4976,7 @@ function getAnthropicCaller(providerOptions) {
 }
 function toAnthropicToolInput(input) {
 	if (typeof input === "string") try {
-		const parsed = (0,provider_utils_dist/* secureJsonParse */.ZA)(input);
+		const parsed = (0,utils_iWInHWVk.H)(input);
 		if (typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)) return parsed;
 	} catch {}
 	return typeof input === "object" && input !== null && !Array.isArray(input) ? input : { rawInvalidInput: input };
@@ -5706,6 +4998,33 @@ function mapAnthropicStopReason({ finishReason, isJsonResponseFromTool }) {
 		case "compaction": return "other";
 		default: return "other";
 	}
+}
+//#endregion
+//#region src/map-anthropic-usage-iteration.ts
+function mapAnthropicUsageIteration(iteration) {
+	const cacheCreation = mapCacheCreation(iteration.cache_creation);
+	return {
+		type: iteration.type,
+		...iteration.model != null ? { model: iteration.model } : {},
+		inputTokens: iteration.input_tokens,
+		outputTokens: iteration.output_tokens,
+		...iteration.cache_creation_input_tokens ? { cacheCreationInputTokens: iteration.cache_creation_input_tokens } : {},
+		...iteration.cache_read_input_tokens ? { cacheReadInputTokens: iteration.cache_read_input_tokens } : {},
+		...cacheCreation !== void 0 ? { cacheCreation } : {}
+	};
+}
+function mapCacheCreation(value) {
+	if (!(0,utils_iWInHWVk.$)(value)) return void 0;
+	const { ephemeral_5m_input_tokens: tokens5m, ephemeral_1h_input_tokens: tokens1h } = value;
+	if (!isOptionalTokenCount(tokens5m) || !isOptionalTokenCount(tokens1h)) return;
+	if ((tokens5m ?? 0) === 0 && (tokens1h ?? 0) === 0) return void 0;
+	return {
+		...tokens5m != null ? { ephemeral5mInputTokens: tokens5m } : {},
+		...tokens1h != null ? { ephemeral1hInputTokens: tokens1h } : {}
+	};
+}
+function isOptionalTokenCount(value) {
+	return value == null || typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 }
 //#endregion
 //#region src/sanitize-json-schema.ts
@@ -5748,7 +5067,7 @@ function sanitizeJsonSchema(schema) {
 	return sanitizeSchema(schema);
 }
 function sanitizeDefinition(definition) {
-	if (typeof definition === "boolean" || !(0,provider_utils_dist/* isRecord */.u4)(definition)) return definition;
+	if (typeof definition === "boolean" || !(0,utils_iWInHWVk.$)(definition)) return definition;
 	return sanitizeSchema(definition);
 }
 function sanitizeSchema(schema) {
@@ -5845,10 +5164,10 @@ function collectLocalRefs(node, refs = []) {
 		for (const item of node) collectLocalRefs(item, refs);
 		return refs;
 	}
-	if (!(0,provider_utils_dist/* isRecord */.u4)(node)) return refs;
+	if (!(0,utils_iWInHWVk.$)(node)) return refs;
 	for (const [key, value] of Object.entries(node)) if (key === "$ref") {
 		if (typeof value === "string" && value.startsWith("#")) refs.push(value);
-	} else if (SCHEMA_MAP_KEYWORDS.has(key) && (0,provider_utils_dist/* isRecord */.u4)(value)) for (const subschema of Object.values(value)) collectLocalRefs(subschema, refs);
+	} else if (SCHEMA_MAP_KEYWORDS.has(key) && (0,utils_iWInHWVk.$)(value)) for (const subschema of Object.values(value)) collectLocalRefs(subschema, refs);
 	else if (key !== "$defs" && key !== "definitions" && !DATA_KEYWORDS.has(key)) collectLocalRefs(value, refs);
 	return refs;
 }
@@ -5865,7 +5184,7 @@ function resolveSchemaPointer(schema, pointer) {
 	for (const rawSegment of decodedPointer.split("/")) {
 		const segment = rawSegment.replace(/~1/g, "/").replace(/~0/g, "~");
 		if (Array.isArray(current)) current = current[Number(segment)];
-		else if ((0,provider_utils_dist/* isRecord */.u4)(current)) current = current[segment];
+		else if ((0,utils_iWInHWVk.$)(current)) current = current[segment];
 		else return;
 	}
 	return current;
@@ -5912,7 +5231,7 @@ function getSchemaStats(node, root, refStats) {
 		optionalProperties: 0,
 		hasOpenObject: false
 	};
-	if (!(0,provider_utils_dist/* isRecord */.u4)(node)) return stats;
+	if (!(0,utils_iWInHWVk.$)(node)) return stats;
 	const add = (child) => {
 		const childStats = getSchemaStats(child, root, refStats);
 		stats.optionalProperties += childStats.optionalProperties;
@@ -5928,7 +5247,7 @@ function getSchemaStats(node, root, refStats) {
 		stats.hasOpenObject ||= resolved.hasOpenObject;
 	}
 	if (isOpenObject(node)) stats.hasOpenObject = true;
-	if ((0,provider_utils_dist/* isRecord */.u4)(node.properties)) {
+	if ((0,utils_iWInHWVk.$)(node.properties)) {
 		const required = new Set(Array.isArray(node.required) ? node.required : []);
 		stats.optionalProperties += Object.keys(node.properties).filter((name) => !required.has(name)).length;
 	}
@@ -5943,14 +5262,14 @@ function getSchemaStats(node, root, refStats) {
 	}
 	for (const keyword of SUBSCHEMA_MAP_KEYWORDS) {
 		const value = node[keyword];
-		if ((0,provider_utils_dist/* isRecord */.u4)(value)) Object.values(value).forEach(add);
+		if ((0,utils_iWInHWVk.$)(value)) Object.values(value).forEach(add);
 	}
 	return stats;
 }
 function isOpenObject(node) {
 	const { additionalProperties, patternProperties, properties, type } = node;
-	if (additionalProperties === true || (0,provider_utils_dist/* isRecord */.u4)(additionalProperties)) return true;
-	if ((0,provider_utils_dist/* isRecord */.u4)(patternProperties) && Object.keys(patternProperties).length > 0) return true;
+	if (additionalProperties === true || (0,utils_iWInHWVk.$)(additionalProperties)) return true;
+	if ((0,utils_iWInHWVk.$)(patternProperties) && Object.keys(patternProperties).length > 0) return true;
 	return (type === "object" || Array.isArray(type) && type.includes("object")) && properties == null && additionalProperties !== false;
 }
 //#endregion
@@ -5967,7 +5286,7 @@ function validateToolsetMember({ toolsetName, memberName, tools }) {
 }
 function createAnthropicStreamError(error) {
 	const inferredMetadata = getAnthropicStreamErrorMetadata(error.type);
-	return (0,provider_utils_dist/* createProviderStreamError */.iH)({
+	return (0,utils_iWInHWVk.Lt)({
 		message: error.message,
 		type: error.type,
 		code: error.code ?? void 0,
@@ -6115,7 +5434,7 @@ function getJsonResponseToolFallbackText(content, stopReason) {
 }
 var AnthropicLanguageModel = class AnthropicLanguageModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,provider_utils_dist/* serializeModelOptions */.Qf)({
+		return (0,utils_iWInHWVk.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -6127,7 +5446,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 		this.specificationVersion = "v4";
 		this.modelId = modelId;
 		this.config = config;
-		this.generateId = config.generateId ?? provider_utils_dist/* generateId */.$C;
+		this.generateId = config.generateId ?? utils_iWInHWVk.ct;
 	}
 	supportsUrl(url) {
 		return url.protocol === "https:";
@@ -6177,12 +5496,12 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 			});
 		}
 		const providerOptionsName = getProviderOptionsName(config.provider);
-		const canonicalOptions = await (0,provider_utils_dist/* parseProviderOptions */.xI)({
+		const canonicalOptions = await (0,validate_v5KA7GSt.n)({
 			provider: "anthropic",
 			providerOptions,
 			schema: anthropicLanguageModelOptions
 		});
-		const { options: customProviderOptions, namespaces: [customProviderOptionsName] } = await (0,provider_utils_dist/* resolveProviderOptions */.Wo)({
+		const { options: customProviderOptions, namespaces: [customProviderOptionsName] } = await (0,validate_v5KA7GSt.t)({
 			providerOptions,
 			namespaces: providerOptionsName !== "anthropic" ? [providerOptionsName, ...Object.hasOwn(LEGACY_PROVIDER_OPTIONS_NAMES, providerOptionsName) ? LEGACY_PROVIDER_OPTIONS_NAMES[providerOptionsName] : []] : [],
 			resolution: "first",
@@ -6276,7 +5595,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 		const cacheControlValidator = new CacheControlValidator(config.cacheControlProviderOptionsName, thread != null && anthropicOptions?.cacheControl != null ? 1 : 0);
 		const defaultEagerInputStreaming = stream && (anthropicOptions?.toolStreaming ?? true);
 		const inlineTools = await getInlineToolsFromPrompt(prompt);
-		const toolNameMapping = (0,provider_utils_dist/* createToolNameMapping */.CR)({
+		const toolNameMapping = (0,utils_iWInHWVk.zt)({
 			tools: [...inlineTools, ...tools ?? []],
 			providerToolNames: {
 				"anthropic.code_execution_20250522": "code_execution",
@@ -6314,6 +5633,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 			toolNameMapping,
 			toolsetNames,
 			convertMediaPart: config.convertMediaPart,
+			keepMidConversationSystemMessages: anthropicOptions?.midConversationSystemMessages ?? false,
 			convertInlineTool: async (tool) => {
 				const { tools: definitions, toolWarnings, betas } = await prepareTools({
 					tools: [tool],
@@ -6346,7 +5666,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 				details: "Continuation uses the system prompt and tool definitions stored by the create request; supplied definitions are omitted from the wire request. Supply identical tools for local tool handling and fixed request settings. To change system instructions or tools, start a new thread."
 			});
 		}
-		if ((0,provider_utils_dist/* isCustomReasoning */.g6)(reasoning) && anthropicOptions?.effort == null) {
+		if ((0,utils_iWInHWVk.G)(reasoning) && anthropicOptions?.effort == null) {
 			const reasoningConfig = resolveAnthropicReasoningConfig({
 				reasoning,
 				modelId,
@@ -6456,7 +5776,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 				id: anthropicOptions.container.id,
 				skills: anthropicOptions.container.skills.map((skill) => ({
 					type: skill.type,
-					skill_id: skill.type === "custom" ? (0,provider_utils_dist/* resolveProviderReference */.p5)({
+					skill_id: skill.type === "custom" ? (0,utils_iWInHWVk.D)({
 						reference: skill.providerReference,
 						provider: "anthropic"
 					}) : skill.skillId,
@@ -6498,12 +5818,10 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 						...edit.pauseAfterCompaction !== void 0 && { pause_after_compaction: edit.pauseAfterCompaction },
 						...edit.instructions !== void 0 && { instructions: edit.instructions }
 					};
-					default:
-						warnings.push({
-							type: "other",
-							message: `Unknown context management strategy: ${strategy}`
-						});
-						return;
+					default: warnings.push({
+						type: "other",
+						message: `Unknown context management strategy: ${strategy}`
+					});
 				}
 			}).filter((edit) => edit !== void 0) } }
 		};
@@ -6624,12 +5942,12 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 		}
 		const cacheWarnings = cacheControlValidator.getWarnings();
 		return {
-			args: {
+			args: withAnthropicRequestTelemetryRedaction({
 				...baseArgs,
 				tools: thread?.type === "continue" ? void 0 : anthropicTools,
 				tool_choice: anthropicToolChoice,
 				stream: stream === true ? true : void 0
-			},
+			}),
 			warnings: [
 				...warnings,
 				...toolWarnings,
@@ -6659,7 +5977,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 		});
 	}
 	async getHeaders({ betas, configHeaders, headers, providerOptions }) {
-		const combinedHeaders = (0,provider_utils_dist/* combineHeaders */.m2)(configHeaders, headers, betas.size > 0 ? { "anthropic-beta": Array.from(betas).join(",") } : {});
+		const combinedHeaders = (0,utils_iWInHWVk.on)(configHeaders, headers, betas.size > 0 ? { "anthropic-beta": Array.from(betas).join(",") } : {});
 		return this.config.transformRequestHeaders ? this.config.transformRequestHeaders(combinedHeaders, providerOptions) : combinedHeaders;
 	}
 	getBetasFromHeaders(configHeaders, requestHeaders) {
@@ -6671,7 +5989,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 		return this.config.buildRequestUrl?.(this.config.baseURL, isStreaming) ?? `${this.config.baseURL}/messages`;
 	}
 	transformRequestBody(args, betas) {
-		return this.config.transformRequestBody?.(args, betas) ?? args;
+		return this.config.transformRequestBody != null ? withAnthropicRequestTelemetryRedaction(this.config.transformRequestBody(args, betas)) : args;
 	}
 	extractCitationDocuments(prompt) {
 		const isCitationPart = (part) => {
@@ -6689,14 +6007,14 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 		});
 	}
 	async doGenerate(options) {
-		const configHeaders = this.config.headers ? await (0,provider_utils_dist/* resolve */.hd)(this.config.headers) : void 0;
+		const configHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
 		const { args, warnings, betas, usesJsonResponseTool, markCodeExecutionDynamic, toolNameMapping, preparedTools, providerOptionsName, usedCustomProviderKey } = await this.getArgs({
 			...options,
 			stream: false,
 			userSuppliedBetas: this.getBetasFromHeaders(configHeaders, options.headers)
 		});
 		const citationDocuments = [...this.extractCitationDocuments(options.prompt)];
-		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,provider_utils_dist/* postJsonToApi */.GU)({
+		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
 			url: this.buildRequestUrl(false),
 			headers: await this.getHeaders({
 				betas,
@@ -6706,7 +6024,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 			}),
 			body: this.transformRequestBody(args, betas),
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -7092,14 +6410,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 					...stopDetails != null ? { stopDetails } : {},
 					...response.input_transformations != null ? { inputTransformations: response.input_transformations } : {},
 					...response.safeguard_results != null ? { safeguardResults: response.safeguard_results } : {},
-					iterations: response.usage.iterations ? response.usage.iterations.map((iter) => ({
-						type: iter.type,
-						...iter.model != null ? { model: iter.model } : {},
-						inputTokens: iter.input_tokens,
-						outputTokens: iter.output_tokens,
-						...iter.cache_creation_input_tokens ? { cacheCreationInputTokens: iter.cache_creation_input_tokens } : {},
-						...iter.cache_read_input_tokens ? { cacheReadInputTokens: iter.cache_read_input_tokens } : {}
-					})) : null,
+					iterations: response.usage.iterations?.map(mapAnthropicUsageIteration) ?? null,
 					container: response.container ? {
 						expiresAt: response.container.expires_at,
 						id: response.container.id,
@@ -7119,7 +6430,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 	}
 	async doStream(options) {
 		"use step";
-		const configHeaders = this.config.headers ? await (0,provider_utils_dist/* resolve */.hd)(this.config.headers) : void 0;
+		const configHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
 		const { args: body, warnings, betas, usesJsonResponseTool, markCodeExecutionDynamic, includePings, toolNameMapping, preparedTools, providerOptionsName, usedCustomProviderKey } = await this.getArgs({
 			...options,
 			stream: true,
@@ -7127,7 +6438,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 		});
 		const citationDocuments = [...this.extractCitationDocuments(options.prompt)];
 		const url = this.buildRequestUrl(true);
-		const { responseHeaders, value: response } = await (0,provider_utils_dist/* postJsonToApi */.GU)({
+		const { responseHeaders, value: response } = await (0,utils_iWInHWVk.z)({
 			url,
 			headers: await this.getHeaders({
 				betas,
@@ -7137,7 +6448,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 			}),
 			body: this.transformRequestBody(body, betas),
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createEventSourceResponseHandler */.Ds)(anthropicChunkSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.r)(anthropicChunkSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -7188,9 +6499,9 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 					warnings
 				});
 			},
-			transform(chunk, controller) {
+			transform: function transformChunk(chunk, controller, emitRawChunks = true) {
 				if (hasInvalidMessageSequence) return;
-				if (options.includeRawChunks) controller.enqueue({
+				if (options.includeRawChunks && emitRawChunks) controller.enqueue({
 					type: "raw",
 					rawValue: chunk.rawValue
 				});
@@ -7637,7 +6948,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 									if (contentBlock.toolset != null) {
 										let memberInput = {};
 										try {
-											memberInput = contentBlock.input === "" ? {} : (0,provider_utils_dist/* secureJsonParse */.ZA)(contentBlock.input);
+											memberInput = contentBlock.input === "" ? {} : (0,utils_iWInHWVk.H)(contentBlock.input);
 										} catch {
 											throw new dist/* InvalidResponseDataError */.xn({
 												data: contentBlock.input,
@@ -7660,7 +6971,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 									});
 									let finalInput = contentBlock.input === "" ? "{}" : contentBlock.input;
 									if (contentBlock.providerToolName === "code_execution") try {
-										const parsed = (0,provider_utils_dist/* secureJsonParse */.ZA)(finalInput);
+										const parsed = (0,utils_iWInHWVk.H)(finalInput);
 										if (parsed != null && typeof parsed === "object" && "code" in parsed && !("type" in parsed)) finalInput = JSON.stringify({
 											type: "programmatic-tool-call",
 											...parsed
@@ -7838,7 +7149,15 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 									input: inputStr,
 									...callerInfo && { providerMetadata: { anthropic: { caller: callerInfo } } }
 								});
-							}
+							} else transformChunk({
+								success: true,
+								value: {
+									type: "content_block_start",
+									index: contentIndex,
+									content_block: part
+								},
+								rawValue: part
+							}, controller, false);
 						}
 						return;
 					case "message_delta":
@@ -7885,14 +7204,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 							...stopDetails != null ? { stopDetails } : {},
 							...inputTransformations != null ? { inputTransformations } : {},
 							...safeguardResults != null ? { safeguardResults } : {},
-							iterations: usage.iterations ? usage.iterations.map((iter) => ({
-								type: iter.type,
-								...iter.model != null ? { model: iter.model } : {},
-								inputTokens: iter.input_tokens,
-								outputTokens: iter.output_tokens,
-								...iter.cache_creation_input_tokens ? { cacheCreationInputTokens: iter.cache_creation_input_tokens } : {},
-								...iter.cache_read_input_tokens ? { cacheReadInputTokens: iter.cache_read_input_tokens } : {}
-							})) : null,
+							iterations: usage.iterations?.map(mapAnthropicUsageIteration) ?? null,
 							container,
 							contextManagement
 						};
@@ -7994,7 +7306,7 @@ var AnthropicLanguageModel = class AnthropicLanguageModel {
 			while (result.value?.type === "raw" || result.value?.type === "ping") result = await firstChunkReader.read();
 			if (result.value?.type === "error") {
 				const error = result.value.error;
-				if (!(0,provider_utils_dist/* isProviderStreamError */.ks)(error)) throw new Error("Expected a normalized Anthropic stream error");
+				if (!(0,utils_iWInHWVk.Rt)(error)) throw new Error("Expected a normalized Anthropic stream error");
 				throw new dist/* APICallError */.hL({
 					message: error.message,
 					url,
@@ -8033,7 +7345,7 @@ function hasDynamicFilteringWebToolWithoutCodeExecution(tools) {
 	return hasDynamicFilteringWebTool && !hasCodeExecutionTool;
 }
 function resolveAnthropicReasoningConfig({ reasoning, modelId, supportsAdaptiveThinking, supportsXhighEffort, rejectsThinkingDisabled, supportsBetweenToolsThinking, maxOutputTokensForModel, warnings }) {
-	if (!(0,provider_utils_dist/* isCustomReasoning */.g6)(reasoning)) return;
+	if (!(0,utils_iWInHWVk.G)(reasoning)) return;
 	if (reasoning === "none") {
 		if (supportsBetweenToolsThinking) {
 			warnings.push({
@@ -8058,7 +7370,7 @@ function resolveAnthropicReasoningConfig({ reasoning, modelId, supportsAdaptiveT
 			type: "adaptive",
 			display: "summarized"
 		},
-		effort: (0,provider_utils_dist/* mapReasoningToProviderEffort */.jv)({
+		effort: (0,utils_iWInHWVk.q)({
 			reasoning,
 			effortMap: {
 				low: "low",
@@ -8072,7 +7384,7 @@ function resolveAnthropicReasoningConfig({ reasoning, modelId, supportsAdaptiveT
 	};
 	return { thinking: {
 		type: "enabled",
-		budgetTokens: (0,provider_utils_dist/* mapReasoningToProviderBudget */.sq)({
+		budgetTokens: (0,utils_iWInHWVk.K)({
 			reasoning,
 			maxOutputTokens: maxOutputTokensForModel,
 			maxReasoningBudget: maxOutputTokensForModel,
@@ -8109,7 +7421,7 @@ function mapAnthropicStopDetails$1(stopDetails) {
 //#endregion
 //#region src/anthropic-batch.ts
 const anthropicBatchRequestIdPattern = /^[A-Za-z0-9_-]{1,64}$/;
-const anthropicBatchProviderOptionsSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ anthropicBeta: schemas/* array */.YOg(schemas/* string */.YjP()).optional() })));
+const anthropicBatchProviderOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ anthropicBeta: schemas/* array */.YOg(schemas/* string */.YjP()).optional() })));
 const anthropicBatchResponseZodSchema = () => schemas/* object */.Ikc({
 	id: schemas/* string */.YjP(),
 	type: schemas/* literal */.euz("message_batch"),
@@ -8128,8 +7440,8 @@ const anthropicBatchResponseZodSchema = () => schemas/* object */.Ikc({
 	ended_at: schemas/* string */.YjP().nullish(),
 	results_url: schemas/* string */.YjP().nullish()
 });
-const anthropicBatchResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(anthropicBatchResponseZodSchema()));
-const anthropicBatchListResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicBatchResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(anthropicBatchResponseZodSchema()));
+const anthropicBatchListResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	data: schemas/* array */.YOg(anthropicBatchResponseZodSchema()),
 	has_more: schemas/* boolean */.zMY(),
 	last_id: schemas/* string */.YjP().nullish()
@@ -8153,7 +7465,7 @@ const knownAnthropicBatchContentTypes = /* @__PURE__ */ new Set([
 	"web_fetch_tool_result",
 	"web_search_tool_result"
 ]);
-const anthropicBatchResultSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* discriminatedUnion */.gMt("type", [
+const anthropicBatchResultSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("type", [
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("succeeded"),
 		message: schemas/* unknown */.L5J()
@@ -8172,7 +7484,7 @@ const anthropicBatchResultSchema = (0,provider_utils_dist/* lazySchema */.ID)(()
 	schemas/* object */.Ikc({ type: schemas/* literal */.euz("canceled") }),
 	schemas/* object */.Ikc({ type: schemas/* literal */.euz("expired") })
 ])));
-const anthropicBatchResultLineSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicBatchResultLineSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	custom_id: schemas/* string */.YjP(),
 	result: schemas/* unknown */.L5J()
 })));
@@ -8191,7 +7503,7 @@ var AnthropicBatch = class {
 		this.specificationVersion = "v4";
 		this.provider = options.provider;
 		this.supportedUrls = options.supportedUrls;
-		this.generateId = options.config.generateId ?? provider_utils_dist/* generateId */.$C;
+		this.generateId = options.config.generateId ?? utils_iWInHWVk.ct;
 	}
 	async doStartBatch({ requests, providerOptions, headers, abortSignal, webhookUrl }) {
 		assertTextBatchRequests(requests);
@@ -8252,15 +7564,15 @@ var AnthropicBatch = class {
 				warning
 			});
 		}
-		const { value: batch } = await (0,provider_utils_dist/* postJsonToApi */.GU)({
+		const { value: batch } = await (0,utils_iWInHWVk.z)({
 			url: this.getBatchUrl(""),
 			headers: await this.getStartBatchHeaders({
 				betas: batchBetas,
 				headers
 			}),
-			body: { requests: preparedRequests },
+			body: withAnthropicRequestTelemetryRedaction({ requests: preparedRequests }),
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicBatchResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicBatchResponseSchema),
 			abortSignal,
 			fetch: this.options.config.fetch
 		});
@@ -8274,12 +7586,12 @@ var AnthropicBatch = class {
 		return convertAnthropicBatchStatus(await this.retrieveBatch(options));
 	}
 	async doCancelBatch(options) {
-		await (0,provider_utils_dist/* postJsonToApi */.GU)({
+		await (0,utils_iWInHWVk.z)({
 			url: this.getBatchUrl(`/${encodeURIComponent(options.batchId)}/cancel`),
 			headers: await this.getBatchHeaders(options.headers),
 			body: {},
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicBatchResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicBatchResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
@@ -8289,12 +7601,12 @@ var AnthropicBatch = class {
 		const url = new URL(this.getBatchUrl(""));
 		if (options.limit != null) url.searchParams.set("limit", String(options.limit));
 		if (options.cursor != null) url.searchParams.set("after_id", options.cursor);
-		const { value: page } = await (0,provider_utils_dist/* getFromApi */.$b)({
+		const { value: page } = await (0,utils_iWInHWVk.at)({
 			url: url.toString(),
 			validateUrl: false,
 			headers: await this.getBatchHeaders(options.headers),
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicBatchListResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicBatchListResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
@@ -8320,26 +7632,26 @@ var AnthropicBatch = class {
 			data: batch,
 			message: `Anthropic batch "${options.batchId}" completed without batch output.`
 		});
-		const { value: lines } = await (0,provider_utils_dist/* getFromApi */.$b)({
+		const { value: lines } = await (0,utils_iWInHWVk.at)({
 			url: batch.results_url,
 			validateUrl: true,
 			credentialedOrigin: this.options.config.baseURL,
 			trustedOrigin: this.options.config.baseURL,
 			headers: await this.getBatchHeaders(options.headers),
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonLinesResponseHandler */.ny)(anthropicBatchResultLineSchema, { maxLineBytes: this.options.maxLineBytes }),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.a)(anthropicBatchResultLineSchema, { maxLineBytes: this.options.maxLineBytes }),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
-		return (0,provider_utils_dist/* convertAsyncIteratorToReadableStream */.NR)(this.iterateBatchResults(lines));
+		return (0,utils_iWInHWVk.Qt)(this.iterateBatchResults(lines));
 	}
 	async retrieveBatch(options) {
-		const { value: batch } = await (0,provider_utils_dist/* getFromApi */.$b)({
+		const { value: batch } = await (0,utils_iWInHWVk.at)({
 			url: this.getBatchUrl(`/${encodeURIComponent(options.batchId)}`),
 			validateUrl: false,
 			headers: await this.getBatchHeaders(options.headers),
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicBatchResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicBatchResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
@@ -8352,20 +7664,20 @@ var AnthropicBatch = class {
 		return `${this.options.config.baseURL}/messages/batches${path}`;
 	}
 	async getStartBatchHeaders({ betas, headers }) {
-		return (0,provider_utils_dist/* combineHeaders */.m2)((0,provider_utils_dist/* normalizeHeaders */.qx)(await this.getBatchHeaders(headers)), { "anthropic-beta": betas.size > 0 ? Array.from(betas).join(",") : void 0 });
+		return (0,utils_iWInHWVk.on)((0,utils_iWInHWVk.At)(await this.getBatchHeaders(headers)), { "anthropic-beta": betas.size > 0 ? Array.from(betas).join(",") : void 0 });
 	}
 	async getBatchHeaders(headers) {
-		return (0,provider_utils_dist/* combineHeaders */.m2)(this.options.config.headers ? await (0,provider_utils_dist/* resolve */.hd)(this.options.config.headers) : void 0, headers);
+		return (0,utils_iWInHWVk.on)(this.options.config.headers ? await (0,utils_iWInHWVk.k)(this.options.config.headers) : void 0, headers);
 	}
 };
 async function getAnthropicBatchProviderBetas({ provider, providerOptions }) {
 	const providerOptionsName = provider.split(".")[0];
-	const canonicalOptions = await (0,provider_utils_dist/* parseProviderOptions */.xI)({
+	const canonicalOptions = await (0,validate_v5KA7GSt.n)({
 		provider: "anthropic",
 		providerOptions,
 		schema: anthropicBatchProviderOptionsSchema
 	});
-	const customOptions = providerOptionsName !== "anthropic" ? await (0,provider_utils_dist/* parseProviderOptions */.xI)({
+	const customOptions = providerOptionsName !== "anthropic" ? await (0,validate_v5KA7GSt.n)({
 		provider: providerOptionsName,
 		providerOptions,
 		schema: anthropicBatchProviderOptionsSchema
@@ -8420,7 +7732,7 @@ function mapAnthropicBatchStatus(rawStatus) {
 	}
 }
 function convertAnthropicRequestCounts(counts) {
-	return (0,provider_utils_dist/* normalizeBatchRequestCounts */.F8)({
+	return (0,utils_iWInHWVk.U)({
 		total: counts.processing + counts.succeeded + counts.errored + counts.canceled + counts.expired,
 		pending: counts.processing,
 		completed: counts.succeeded,
@@ -8428,7 +7740,7 @@ function convertAnthropicRequestCounts(counts) {
 	});
 }
 async function convertAnthropicBatchResult(line, generateId) {
-	const resultValidation = await (0,provider_utils_dist/* safeValidateTypes */.ZZ)({
+	const resultValidation = await (0,validate_v5KA7GSt.s)({
 		value: line.result,
 		schema: anthropicBatchResultSchema
 	});
@@ -8482,15 +7794,15 @@ function invalidAnthropicBatchResult(id) {
 	};
 }
 async function parseAnthropicBatchResponse(message) {
-	const validation = await (0,provider_utils_dist/* safeValidateTypes */.ZZ)({
+	const validation = await (0,validate_v5KA7GSt.s)({
 		value: message,
 		schema: anthropicResponseSchema
 	});
 	if (validation.success) return validation.value;
-	if (!(0,provider_utils_dist/* isRecord */.u4)(message) || !Array.isArray(message.content)) return;
+	if (!(0,utils_iWInHWVk.$)(message) || !Array.isArray(message.content)) return;
 	const content = [];
 	for (const part of message.content) {
-		const partValidation = await (0,provider_utils_dist/* safeValidateTypes */.ZZ)({
+		const partValidation = await (0,validate_v5KA7GSt.s)({
 			value: {
 				...message,
 				content: [part]
@@ -8500,9 +7812,9 @@ async function parseAnthropicBatchResponse(message) {
 		if (partValidation.success) {
 			const [validatedPart] = partValidation.value.content;
 			if (validatedPart != null) content.push(validatedPart);
-		} else if (!(0,provider_utils_dist/* isRecord */.u4)(part) || typeof part.type !== "string" || knownAnthropicBatchContentTypes.has(part.type)) return;
+		} else if (!(0,utils_iWInHWVk.$)(part) || typeof part.type !== "string" || knownAnthropicBatchContentTypes.has(part.type)) return;
 	}
-	const recovered = await (0,provider_utils_dist/* safeValidateTypes */.ZZ)({
+	const recovered = await (0,validate_v5KA7GSt.s)({
 		value: {
 			...message,
 			content
@@ -8796,14 +8108,7 @@ function convertAnthropicMessageMetadata(response) {
 		...stopDetails != null ? { stopDetails } : {},
 		...response.input_transformations != null ? { inputTransformations: response.input_transformations } : {},
 		...response.safeguard_results != null ? { safeguardResults: response.safeguard_results } : {},
-		iterations: response.usage.iterations ? response.usage.iterations.map((iteration) => ({
-			type: iteration.type,
-			...iteration.model != null ? { model: iteration.model } : {},
-			inputTokens: iteration.input_tokens,
-			outputTokens: iteration.output_tokens,
-			...iteration.cache_creation_input_tokens ? { cacheCreationInputTokens: iteration.cache_creation_input_tokens } : {},
-			...iteration.cache_read_input_tokens ? { cacheReadInputTokens: iteration.cache_read_input_tokens } : {}
-		})) : null,
+		iterations: response.usage.iterations?.map(mapAnthropicUsageIteration) ?? null,
 		container: response.container ? {
 			expiresAt: response.container.expires_at,
 			id: response.container.id,
@@ -8844,11 +8149,11 @@ function mapAnthropicStopDetails(stopDetails) {
 }
 //#endregion
 //#region src/tool/bash_20241022.ts
-const bash_20241022InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const bash_20241022InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	command: schemas/* string */.YjP(),
 	restart: schemas/* boolean */.zMY().optional()
 })));
-const bash_20241022_internal = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const bash_20241022_internal = (0,utils_iWInHWVk.M)({
 	id: "anthropic.bash_20241022",
 	inputSchema: bash_20241022InputSchema
 });
@@ -8871,11 +8176,11 @@ function bash_20241022(options = {}) {
 }
 //#endregion
 //#region src/tool/bash_20250124.ts
-const bash_20250124InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const bash_20250124InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	command: schemas/* string */.YjP(),
 	restart: schemas/* boolean */.zMY().optional()
 })));
-const bash_20250124_internal = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const bash_20250124_internal = (0,utils_iWInHWVk.M)({
 	id: "anthropic.bash_20250124",
 	inputSchema: bash_20250124InputSchema
 });
@@ -8898,7 +8203,7 @@ function bash_20250124(options = {}) {
 }
 //#endregion
 //#region src/tool/computer_20241022.ts
-const computer_20241022InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const computer_20241022InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	action: schemas/* enum */.k5n([
 		"key",
 		"type",
@@ -8914,13 +8219,13 @@ const computer_20241022InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(
 	coordinate: schemas/* array */.YOg(schemas/* number */.aig().int()).optional(),
 	text: schemas/* string */.YjP().optional()
 })));
-const computer_20241022 = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const computer_20241022 = (0,utils_iWInHWVk.M)({
 	id: "anthropic.computer_20241022",
 	inputSchema: computer_20241022InputSchema
 });
 //#endregion
 //#region src/tool/computer_20250124.ts
-const computer_20250124InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const computer_20250124InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	action: schemas/* enum */.k5n([
 		"key",
 		"hold_key",
@@ -8951,13 +8256,13 @@ const computer_20250124InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(
 	start_coordinate: schemas/* tuple */.PVZ([schemas/* number */.aig().int(), schemas/* number */.aig().int()]).optional(),
 	text: schemas/* string */.YjP().optional()
 })));
-const computer_20250124 = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const computer_20250124 = (0,utils_iWInHWVk.M)({
 	id: "anthropic.computer_20250124",
 	inputSchema: computer_20250124InputSchema
 });
 //#endregion
 //#region src/tool/computer_20251124.ts
-const computer_20251124InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const computer_20251124InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	action: schemas/* enum */.k5n([
 		"key",
 		"hold_key",
@@ -8995,13 +8300,13 @@ const computer_20251124InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(
 	start_coordinate: schemas/* tuple */.PVZ([schemas/* number */.aig().int(), schemas/* number */.aig().int()]).optional(),
 	text: schemas/* string */.YjP().optional()
 })));
-const computer_20251124 = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const computer_20251124 = (0,utils_iWInHWVk.M)({
 	id: "anthropic.computer_20251124",
 	inputSchema: computer_20251124InputSchema
 });
 //#endregion
 //#region src/tool/memory_20250818.ts
-const memory_20250818InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* discriminatedUnion */.gMt("command", [
+const memory_20250818InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("command", [
 	schemas/* object */.Ikc({
 		command: schemas/* literal */.euz("view"),
 		path: schemas/* string */.YjP(),
@@ -9034,13 +8339,13 @@ const memory_20250818InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(()
 		new_path: schemas/* string */.YjP()
 	})
 ])));
-const memory_20250818 = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const memory_20250818 = (0,utils_iWInHWVk.M)({
 	id: "anthropic.memory_20250818",
 	inputSchema: memory_20250818InputSchema
 });
 //#endregion
 //#region src/tool/text-editor_20241022.ts
-const textEditor_20241022InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const textEditor_20241022InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	command: schemas/* enum */.k5n([
 		"view",
 		"create",
@@ -9056,13 +8361,13 @@ const textEditor_20241022InputSchema = (0,provider_utils_dist/* lazySchema */.ID
 	old_str: schemas/* string */.YjP().optional(),
 	view_range: schemas/* array */.YOg(schemas/* number */.aig().int()).optional()
 })));
-const textEditor_20241022 = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const textEditor_20241022 = (0,utils_iWInHWVk.M)({
 	id: "anthropic.text_editor_20241022",
 	inputSchema: textEditor_20241022InputSchema
 });
 //#endregion
 //#region src/tool/text-editor_20250124.ts
-const textEditor_20250124InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const textEditor_20250124InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	command: schemas/* enum */.k5n([
 		"view",
 		"create",
@@ -9078,13 +8383,13 @@ const textEditor_20250124InputSchema = (0,provider_utils_dist/* lazySchema */.ID
 	old_str: schemas/* string */.YjP().optional(),
 	view_range: schemas/* array */.YOg(schemas/* number */.aig().int()).optional()
 })));
-const textEditor_20250124 = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const textEditor_20250124 = (0,utils_iWInHWVk.M)({
 	id: "anthropic.text_editor_20250124",
 	inputSchema: textEditor_20250124InputSchema
 });
 //#endregion
 //#region src/tool/text-editor_20250429.ts
-const textEditor_20250429InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const textEditor_20250429InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	command: schemas/* enum */.k5n([
 		"view",
 		"create",
@@ -9099,7 +8404,7 @@ const textEditor_20250429InputSchema = (0,provider_utils_dist/* lazySchema */.ID
 	old_str: schemas/* string */.YjP().optional(),
 	view_range: schemas/* array */.YOg(schemas/* number */.aig().int()).optional()
 })));
-const textEditor_20250429 = (0,provider_utils_dist/* createProviderDefinedToolFactory */.hL)({
+const textEditor_20250429 = (0,utils_iWInHWVk.M)({
 	id: "anthropic.text_editor_20250429",
 	inputSchema: textEditor_20250429InputSchema
 });
@@ -9109,7 +8414,7 @@ const textEditor_20250429 = (0,provider_utils_dist/* createProviderDefinedToolFa
 * Output schema for tool search results - returns tool references
 * that are automatically expanded into full tool definitions by the API.
 */
-const toolSearchBm25_20251119OutputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* array */.YOg(schemas/* object */.Ikc({
+const toolSearchBm25_20251119OutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* array */.YOg(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("tool_reference"),
 	toolName: schemas/* string */.YjP()
 }))));
@@ -9117,7 +8422,7 @@ const toolSearchBm25_20251119OutputSchema = (0,provider_utils_dist/* lazySchema 
 * Input schema for BM25-based tool search.
 * Claude uses natural language queries to search for tools.
 */
-const toolSearchBm25_20251119InputSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const toolSearchBm25_20251119InputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	/**
 	* A natural language query to search for tools.
 	* Claude will use BM25 text search to find relevant tools.
@@ -9128,7 +8433,7 @@ const toolSearchBm25_20251119InputSchema = (0,provider_utils_dist/* lazySchema *
 	*/
 	limit: schemas/* number */.aig().optional()
 })));
-const factory = (0,provider_utils_dist/* createProviderExecutedToolFactory */.z)({
+const factory = (0,utils_iWInHWVk.j)({
 	id: "anthropic.tool_search_bm25_20251119",
 	inputSchema: toolSearchBm25_20251119InputSchema,
 	outputSchema: toolSearchBm25_20251119OutputSchema,
@@ -9442,7 +8747,7 @@ const anthropicTools = {
 };
 //#endregion
 //#region src/skills/anthropic-skills-api.ts
-const anthropicSkillResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+const anthropicSkillResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	id: schemas/* string */.YjP(),
 	display_title: schemas/* string */.YjP().nullish(),
 	name: schemas/* string */.YjP().nullish(),
@@ -9452,8 +8757,8 @@ const anthropicSkillResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(
 	created_at: schemas/* string */.YjP(),
 	updated_at: schemas/* string */.YjP()
 })));
-(0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({ data: schemas/* array */.YOg(schemas/* object */.Ikc({ version: schemas/* string */.YjP() })) })));
-const anthropicSkillVersionResponseSchema = (0,provider_utils_dist/* lazySchema */.ID)(() => (0,provider_utils_dist/* zodSchema */.C_)(schemas/* object */.Ikc({
+(0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ data: schemas/* array */.YOg(schemas/* object */.Ikc({ version: schemas/* string */.YjP() })) })));
+const anthropicSkillVersionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
 	type: schemas/* string */.YjP(),
 	skill_id: schemas/* string */.YjP(),
 	name: schemas/* string */.YjP().nullish(),
@@ -9470,15 +8775,15 @@ var AnthropicSkills = class {
 		this.specificationVersion = "v4";
 	}
 	async getHeaders() {
-		return (0,provider_utils_dist/* combineHeaders */.m2)(await (0,provider_utils_dist/* resolve */.hd)(this.config.headers), { "anthropic-beta": "skills-2025-10-02" });
+		return (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), { "anthropic-beta": "skills-2025-10-02" });
 	}
 	async fetchVersionMetadata({ skillId, version }) {
-		const { value: versionResponse } = await (0,provider_utils_dist/* getFromApi */.$b)({
-			url: `${this.config.baseURL}/skills/${(0,provider_utils_dist/* encodePathSegment */.$9)(skillId)}/versions/${(0,provider_utils_dist/* encodePathSegment */.$9)(version)}`,
+		const { value: versionResponse } = await (0,utils_iWInHWVk.at)({
+			url: `${this.config.baseURL}/skills/${(0,utils_iWInHWVk.dt)(skillId)}/versions/${(0,utils_iWInHWVk.dt)(version)}`,
 			validateUrl: false,
 			headers: await this.getHeaders(),
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicSkillVersionResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicSkillVersionResponseSchema),
 			fetch: this.config.fetch
 		});
 		return {
@@ -9491,15 +8796,15 @@ var AnthropicSkills = class {
 		const formData = new FormData();
 		if (params.displayTitle != null) formData.append("display_title", params.displayTitle);
 		for (const file of params.files) {
-			const content = (0,provider_utils_dist/* convertInlineFileDataToUint8Array */.XQ)(file.data);
+			const content = (0,utils_iWInHWVk.Kt)(file.data);
 			formData.append("files[]", new Blob([content]), file.path);
 		}
-		const { value: response } = await (0,provider_utils_dist/* postFormDataToApi */.S)({
+		const { value: response } = await (0,utils_iWInHWVk.R)({
 			url: `${this.config.baseURL}/skills`,
 			headers: await this.getHeaders(),
 			formData,
 			failedResponseHandler: anthropicFailedResponseHandler,
-			successfulResponseHandler: (0,provider_utils_dist/* createJsonResponseHandler */.cV)(anthropicSkillResponseSchema),
+			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(anthropicSkillResponseSchema),
 			fetch: this.config.fetch
 		});
 		const versionMetadata = response.latest_version != null ? await this.fetchVersionMetadata({
@@ -9525,20 +8830,20 @@ var AnthropicSkills = class {
 };
 //#endregion
 //#region src/version.ts
-const VERSION = "4.0.108";
+const VERSION = "4.0.125";
 //#endregion
 //#region src/anthropic-provider.ts
 const ANTHROPIC_API_URL = "https://api.anthropic.com";
 const ANTHROPIC_API_VERSIONED_URL = `${ANTHROPIC_API_URL}/v1`;
 function normalizeBaseURL(baseURL) {
-	const baseURLWithoutTrailingSlash = (0,provider_utils_dist/* withoutTrailingSlash */.ae)((0,provider_utils_dist/* validateBaseURL */.Nv)(baseURL));
+	const baseURLWithoutTrailingSlash = (0,utils_iWInHWVk.o)((0,utils_iWInHWVk.s)(baseURL));
 	return baseURLWithoutTrailingSlash === ANTHROPIC_API_URL ? ANTHROPIC_API_VERSIONED_URL : baseURLWithoutTrailingSlash;
 }
 /**
 * Create an Anthropic provider instance.
 */
 function createAnthropic(options = {}) {
-	const baseURL = normalizeBaseURL((0,provider_utils_dist/* loadOptionalSetting */.x3)({
+	const baseURL = normalizeBaseURL((0,utils_iWInHWVk.Y)({
 		settingValue: options.baseURL,
 		environmentVariableName: "ANTHROPIC_BASE_URL"
 	})) ?? ANTHROPIC_API_VERSIONED_URL;
@@ -9551,7 +8856,7 @@ function createAnthropic(options = {}) {
 		argument: "apiKey/authToken",
 		message: "Both apiKey and authToken were provided. Please use only one authentication method."
 	});
-	const createHeaders = (authHeaders) => (0,provider_utils_dist/* withUserAgentSuffix */.WZ)({
+	const createHeaders = (authHeaders) => (0,utils_iWInHWVk.kt)({
 		"anthropic-version": "2023-06-01",
 		...authHeaders,
 		...options.headers
@@ -9561,9 +8866,9 @@ function createAnthropic(options = {}) {
 		if (authToken) {
 			const token = typeof authToken === "function" ? authToken() : authToken;
 			const createBearerHeaders = (token) => createHeaders({ Authorization: `Bearer ${token}` });
-			return typeof token === "string" ? createBearerHeaders(token) : (0,provider_utils_dist/* resolve */.hd)(token).then(createBearerHeaders);
+			return typeof token === "string" ? createBearerHeaders(token) : (0,utils_iWInHWVk.k)(token).then(createBearerHeaders);
 		}
-		return createHeaders({ "x-api-key": (0,provider_utils_dist/* loadApiKey */.WL)({
+		return createHeaders({ "x-api-key": (0,utils_iWInHWVk.X)({
 			apiKey: options.apiKey,
 			environmentVariableName: "ANTHROPIC_API_KEY",
 			description: "Anthropic"
@@ -9575,7 +8880,7 @@ function createAnthropic(options = {}) {
 		baseURL,
 		headers: getHeaders,
 		fetch: options.fetch,
-		generateId: options.generateId ?? provider_utils_dist/* generateId */.$C,
+		generateId: options.generateId ?? utils_iWInHWVk.ct,
 		supportedUrls: () => supportedUrls
 	};
 	const createChatModel = (modelId) => new AnthropicLanguageModel(modelId, languageModelConfig);
@@ -9657,6 +8962,6 @@ function forwardAnthropicContainerIdFromLastStep({ steps }) {
 
 //# sourceMappingURL=index.js.map
 
-/***/ })
+/***/ }
 
 };

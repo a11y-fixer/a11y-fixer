@@ -1,9 +1,9 @@
-export const id = 639;
-export const ids = [639];
-export const modules = {
+export const __webpack_esm_id__ = 251;
+export const __webpack_esm_ids__ = [251];
+export const __webpack_esm_modules__ = {
 
-/***/ 91639:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 89251
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
 // EXPORTS
@@ -13,7 +13,7 @@ __webpack_require__.d(__webpack_exports__, {
 
 // UNUSED EXPORTS: Hfs, NodeHfs, NodeHfsImpl
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/hfs.js
+;// ../../node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/hfs.js
 /**
  * @fileoverview The main file for the humanfs package.
  * @author Nicholas C. Zakas
@@ -714,7 +714,7 @@ class Hfs {
 	}
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/path.js
+;// ../../node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/path.js
 /**
  * @fileoverview The Path class.
  * @author Nicholas C. Zakas
@@ -953,7 +953,7 @@ class Path {
 	}
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/errors.js
+;// ../../node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/errors.js
 /**
  * @fileoverview Common error classes
  * @author Nicholas C. Zakas
@@ -1060,7 +1060,7 @@ class NotEmptyError extends Error {
 	}
 }
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/index.js
+;// ../../node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/index.js
 /**
  * @fileoverview API entrypoint for hfs/core
  * @author Nicholas C. Zakas
@@ -1071,8 +1071,8 @@ class NotEmptyError extends Error {
 
 
 // EXTERNAL MODULE: external "node:path"
-var external_node_path_ = __webpack_require__(76760);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@humanwhocodes+retry@0.4.3/node_modules/@humanwhocodes/retry/dist/retrier.js
+var external_node_path_ = __webpack_require__(75663);
+;// ../../node_modules/.pnpm/@humanwhocodes+retry@0.4.3/node_modules/@humanwhocodes/retry/dist/retrier.js
 // @ts-self-types="./retrier.d.ts"
 /**
  * @fileoverview A utility for retrying failed async method calls.
@@ -1552,10 +1552,10 @@ class Retrier {
 
 
 // EXTERNAL MODULE: external "node:fs/promises"
-var promises_ = __webpack_require__(51455);
+var promises_ = __webpack_require__(58298);
 // EXTERNAL MODULE: external "node:url"
-var external_node_url_ = __webpack_require__(73136);
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@humanfs+node@0.16.8/node_modules/@humanfs/node/src/node-hfs.js
+var external_node_url_ = __webpack_require__(39061);
+;// ../../node_modules/.pnpm/@humanfs+node@0.16.8/node_modules/@humanfs/node/src/node-hfs.js
 /**
  * @fileoverview The main file for the hfs package.
  * @author Nicholas C. Zakas
@@ -1658,7 +1658,7 @@ class NodeHfsImpl {
 	 * @param {object} [options] The options for the instance.
 	 * @param {Fsp} [options.fsp] The file system module to use.
 	 */
-	constructor({ fsp = promises_ } = {}) {
+	constructor({ fsp = promises_["default"] } = {}) {
 		this.#fsp = fsp;
 		this.#retrier = new Retrier(error => RETRY_ERROR_CODES.has(error.code));
 	}
@@ -1702,7 +1702,7 @@ class NodeHfsImpl {
 			.catch(error => {
 				// the directory may not exist, so create it
 				if (error.code === "ENOENT") {
-					const dirPath = external_node_path_.dirname(
+					const dirPath = external_node_path_["default"].dirname(
 						filePath instanceof URL
 							? (0,external_node_url_.fileURLToPath)(filePath)
 							: filePath,
@@ -1735,7 +1735,7 @@ class NodeHfsImpl {
 			.catch(error => {
 				// the directory may not exist, so create it
 				if (error.code === "ENOENT") {
-					const dirPath = external_node_path_.dirname(
+					const dirPath = external_node_path_["default"].dirname(
 						filePath instanceof URL
 							? (0,external_node_url_.fileURLToPath)(filePath)
 							: filePath,
@@ -1953,8 +1953,8 @@ class NodeHfsImpl {
 		await this.createDirectory(destination);
 
 		for await (const entry of this.list(source)) {
-			const fromEntryPath = external_node_path_.join(sourceStr, entry.name);
-			const toEntryPath = external_node_path_.join(destinationStr, entry.name);
+			const fromEntryPath = external_node_path_["default"].join(sourceStr, entry.name);
+			const toEntryPath = external_node_path_["default"].join(destinationStr, entry.name);
 
 			if (entry.isSymlink) {
 				const target = await this.#fsp.readlink(fromEntryPath);
@@ -2017,7 +2017,7 @@ class NodeHfs extends Hfs {
 
 const hfs = new NodeHfs();
 
-;// CONCATENATED MODULE: ../../node_modules/.pnpm/@humanfs+node@0.16.8/node_modules/@humanfs/node/src/index.js
+;// ../../node_modules/.pnpm/@humanfs+node@0.16.8/node_modules/@humanfs/node/src/index.js
 /**
  * @fileoverview This file exports everything for this package.
  * @author Nicholas C. Zakas
@@ -2027,6 +2027,6 @@ const hfs = new NodeHfs();
 
 
 
-/***/ })
+/***/ }
 
 };

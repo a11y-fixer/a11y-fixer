@@ -1,9 +1,9 @@
-export const id = 934;
-export const ids = [934];
-export const modules = {
+export const __webpack_esm_id__ = 544;
+export const __webpack_esm_ids__ = [544];
+export const __webpack_esm_modules__ = {
 
-/***/ 88934:
-/***/ ((module) => {
+/***/ 3544
+(module) {
 
 function webpackEmptyContext(req) {
 	var e = new Error("Cannot find module '" + req + "'");
@@ -12,9 +12,9 @@ function webpackEmptyContext(req) {
 }
 webpackEmptyContext.keys = () => ([]);
 webpackEmptyContext.resolve = webpackEmptyContext;
-webpackEmptyContext.id = 88934;
+webpackEmptyContext.id = 3544;
 module.exports = webpackEmptyContext;
 
-/***/ })
+/***/ }
 
 };
