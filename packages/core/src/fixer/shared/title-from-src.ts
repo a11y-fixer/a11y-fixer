@@ -7,7 +7,12 @@
  * alt text) without inventing content: the words already live in the path.
  */
 export function titleFromSrc(src: string): string | null {
-  const withoutQuery = src.split(/[?#]/)[0].replace(/\/+$/, '');
+  // Trim trailing slashes by scanning (not a regex): `/\/+$/` is polynomial —
+  // its `+` is retried from every position when the input has no trailing slash.
+  const base = src.split(/[?#]/)[0];
+  let end = base.length;
+  while (end > 0 && base.charCodeAt(end - 1) === 47 /* '/' */) end--;
+  const withoutQuery = base.slice(0, end);
   const segment = withoutQuery.split('/').pop() ?? '';
   let decoded: string;
   try {

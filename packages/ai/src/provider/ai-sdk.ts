@@ -2,6 +2,7 @@ import type {
   AltTextProposalDraft,
   LinkNameProposalDraft,
   SensoryInstructionProposalDraft,
+  DescriptiveTextProposalDraft,
 } from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 
@@ -148,6 +149,32 @@ const SENSORY_INSTRUCTION_PROPOSAL_SCHEMA = {
     rationale: {
       type: 'string',
       description: 'One sentence: what in the context names the target (or why you are unsure).',
+    },
+  },
+} as const;
+
+/**
+ * JSON schema for the structured headings-and-labels proposal (WCAG 2.4.6).
+ * Mirrors {@link ALT_TEXT_PROPOSAL_SCHEMA}; kept a plain object for the same reason.
+ */
+const DESCRIPTIVE_TEXT_PROPOSAL_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['descriptiveText', 'confidence', 'rationale'],
+  properties: {
+    descriptiveText: {
+      type: 'string',
+      description:
+        'Concise heading or label text that states the topic or purpose of the section/control from the context — never generic ("Section", "More", "Info", "Untitled").',
+    },
+    confidence: {
+      type: 'number',
+      description:
+        'Your confidence in [0,1] that this heading/label accurately describes the topic or purpose, scored against: (a) context sufficiency, (b) specificity to this section/control rather than a generic guess, (c) no filler or hedging. Low when the context is thin.',
+    },
+    rationale: {
+      type: 'string',
+      description: 'One sentence: what in the context supports this heading/label (or why you are unsure).',
     },
   },
 } as const;
@@ -314,6 +341,35 @@ export class AISDKProvider implements AIProvider {
     });
     return narrowSensoryInstructionProposal(object);
   }
+
+  async proposeDescriptiveText(context: string): Promise<DescriptiveTextProposalDraft> {
+    const model = await this.getModel();
+    const { object } = await this.generateObj({
+      model,
+      maxOutputTokens: 200,
+      schema: DESCRIPTIVE_TEXT_PROPOSAL_SCHEMA,
+      prompt:
+        `Propose a descriptive heading or label for one whose current text is vague ` +
+        `("Section", "More", "Info", "Untitled"), from the surrounding code/context, ` +
+        `so it states the topic or purpose of the section or control. ` +
+        `Score your own confidence honestly: low when the context does not tell you what the section/control is for. ` +
+        `Context: ${context}.`,
+    });
+    return narrowDescriptiveTextProposal(object);
+  }
+}
+
+/**
+ * Narrow the model's structured headings-and-labels output into a well-typed
+ * proposal. Defensive like {@link narrowAltTextProposal}: a bad shape yields an
+ * empty/zero proposal the veto floor rejects, never a thrown error.
+ */
+function narrowDescriptiveTextProposal(object: unknown): DescriptiveTextProposalDraft {
+  const o = (object ?? {}) as Record<string, unknown>;
+  const descriptiveText = typeof o.descriptiveText === 'string' ? o.descriptiveText : '';
+  const rationale = typeof o.rationale === 'string' ? o.rationale : '';
+  const confidence = typeof o.confidence === 'number' && Number.isFinite(o.confidence) ? o.confidence : 0;
+  return { descriptiveText, confidence, rationale };
 }
 
 /**

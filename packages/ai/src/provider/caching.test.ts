@@ -171,4 +171,19 @@ describe('CachingProvider', () => {
     expect(() => withoutStructured.proposeLinkName('ctx')).toThrow(/does not support proposeLinkName/);
     expect(() => withoutStructured.proposeAltText('ctx')).toThrow(/does not support proposeAltText/);
   });
+
+  it('proposeSensoryInstruction / proposeDescriptiveText forward to a structured delegate, else throw', async () => {
+    const base = new CountingProvider();
+    const structured = Object.assign(new CountingProvider(), {
+      proposeSensoryInstruction: vi.fn(async () => ({ instructionText: 'Click Save', confidence: 0.7, rationale: 'r' })),
+      proposeDescriptiveText: vi.fn(async () => ({ descriptiveText: 'Pricing plans', confidence: 0.7, rationale: 'r' })),
+    });
+
+    const withStructured = new CachingProvider(structured);
+    expect(await withStructured.proposeSensoryInstruction('ctx')).toMatchObject({ instructionText: 'Click Save' });
+    expect(await withStructured.proposeDescriptiveText('ctx')).toMatchObject({ descriptiveText: 'Pricing plans' });
+
+    const withoutStructured = new CachingProvider(base);
+    expect(() => withoutStructured.proposeDescriptiveText('ctx')).toThrow(/does not support proposeDescriptiveText/);
+  });
 });

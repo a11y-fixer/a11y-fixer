@@ -4,6 +4,7 @@ import type {
   AltTextProposalDraft,
   LinkNameProposalDraft,
   SensoryInstructionProposalDraft,
+  DescriptiveTextProposalDraft,
 } from '@a11y-fixer/core/semantic';
 import type { AIProvider } from './index.js';
 
@@ -101,6 +102,18 @@ export class CachingProvider implements AIProvider {
       throw new Error('CachingProvider: delegate does not support proposeSensoryInstruction.');
     }
     return this.delegate.proposeSensoryInstruction(context);
+  }
+
+  /**
+   * Structured headings-and-labels proposal — forwarded to the delegate,
+   * string-only memoize does not cache it (same as {@link proposeAltText}).
+   * Throws if the delegate has no structured path.
+   */
+  proposeDescriptiveText(context: string): Promise<DescriptiveTextProposalDraft> {
+    if (!this.delegate.proposeDescriptiveText) {
+      throw new Error('CachingProvider: delegate does not support proposeDescriptiveText.');
+    }
+    return this.delegate.proposeDescriptiveText(context);
   }
 
   /**

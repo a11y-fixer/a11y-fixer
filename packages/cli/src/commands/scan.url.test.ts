@@ -106,3 +106,28 @@ describe('scan command --sensory (1.3.3 candidate detector)', () => {
     expect(out).toMatch(/WCAG 1\.3\.3/);
   });
 });
+
+describe('scan command --descriptive (2.4.6 candidate detector)', () => {
+  let dir: string;
+  beforeEach(async () => {
+    scanSourceMock.mockReset();
+    scanSourceMock.mockResolvedValue([]); // isolate the descriptive path (real scanVagueHeadings)
+    dir = await mkdtemp(path.join(tmpdir(), 'cli-descriptive-'));
+  });
+  afterEach(async () => {
+    vi.clearAllMocks();
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  it('also scans markup files and reports a 2.4.6 vague-heading violation', async () => {
+    await writeFile(
+      path.join(dir, 'page.html'),
+      '<html><body><h2>Section</h2><p>body</p></body></html>',
+    );
+    const out = await captureOutput(() =>
+      scanCommand().parseAsync([dir, '--descriptive'], { from: 'user' }),
+    );
+    expect(out).toContain('vague headings/labels');
+    expect(out).toMatch(/WCAG 2\.4\.6/);
+  });
+});

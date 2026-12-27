@@ -51,6 +51,13 @@ export const SENSORY_AGENT: SemanticAgent = {
   label: '1.3.3 sensory characteristics',
 };
 
+/** The headings-and-labels agent (WCAG 2.4.6). */
+export const DESCRIPTIVE_TEXT_AGENT: SemanticAgent = {
+  id: 'descriptive-text-agent',
+  version: '1',
+  label: '2.4.6 headings and labels',
+};
+
 /** Back-compat aliases (the alt-text agent was the only one when these were added). */
 export const SEMANTIC_AGENT = ALT_TEXT_AGENT.id;
 export const SEMANTIC_AGENT_VERSION = ALT_TEXT_AGENT.version;

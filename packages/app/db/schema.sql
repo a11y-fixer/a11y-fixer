@@ -257,7 +257,14 @@ create table if not exists conformance_claim (
   method        text        not null check (method in ('deterministic','runtime','semantic','human')),
   confidence    real        not null check (confidence >= 0 and confidence <= 1),
   asserted_by   text        not null,
-  asserted_at   timestamptz not null,
+  -- INTEGRITY-CRITICAL: asserted_at is covered by both the claim id hash and the
+  -- Ed25519 signature (see SIGN_FIELDS/ID_FIELDS in src/conformance/claim.ts). It
+  -- MUST be stored verbatim as text — a timestamptz round-trips to a normalized
+  -- form (drops sub-second zeros, `Z`→`+00:00`), which changes the hashed bytes and
+  -- makes every claim fail verification with `id-mismatch`. Store the exact ISO
+  -- string the signer saw. The index below still sorts chronologically because
+  -- ISO-8601 UTC is lexically ordered.
+  asserted_at   text        not null,
   prev_claim_id text references conformance_claim(id),
   supersedes    text references conformance_claim(id),
   evidence_hash text references conformance_evidence(hash),

@@ -151,4 +151,31 @@ describe('AISDKProvider', () => {
 
     expect(await provider.proposeLinkName('ctx')).toEqual({ linkText: '', confidence: 0, rationale: '' });
   });
+
+  it('proposeDescriptiveText returns the structured {descriptiveText, confidence, rationale} via generateObject', async () => {
+    const generateObject = vi.fn(async (_a: GenerateObjectArgs) => ({
+      object: { descriptiveText: 'Pricing plans', confidence: 0.72, rationale: 'The section lists pricing tiers.' },
+    }));
+    const provider = new AISDKProvider(cfg(), { modelFactory: async () => FAKE_MODEL, generateObject });
+
+    const proposal = await provider.proposeDescriptiveText('<section><h2>Section</h2>…pricing…</section>');
+
+    expect(proposal).toEqual({
+      descriptiveText: 'Pricing plans',
+      confidence: 0.72,
+      rationale: 'The section lists pricing tiers.',
+    });
+    const args = generateObject.mock.calls[0][0];
+    expect(args.model).toBe(FAKE_MODEL);
+    expect(args.maxOutputTokens).toBe(200);
+    expect(args.prompt).toContain('Context: <section>');
+    expect((args.schema as { required: string[] }).required).toEqual(['descriptiveText', 'confidence', 'rationale']);
+  });
+
+  it('proposeDescriptiveText defensively coerces a malformed model object to a veto-able proposal', async () => {
+    const generateObject = vi.fn(async () => ({ object: { descriptiveText: 99, confidence: 'x' } }));
+    const provider = new AISDKProvider(cfg(), { modelFactory: async () => FAKE_MODEL, generateObject });
+
+    expect(await provider.proposeDescriptiveText('ctx')).toEqual({ descriptiveText: '', confidence: 0, rationale: '' });
+  });
 });

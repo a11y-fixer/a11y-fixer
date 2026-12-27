@@ -83,4 +83,20 @@ describe('LearningProvider', () => {
     await expect(lp.proposeAltText('ctx')).rejects.toThrow(/does not support proposeAltText/);
     await expect(lp.proposeLinkName('ctx')).rejects.toThrow(/does not support proposeLinkName/);
   });
+
+  it('proposeDescriptiveText forwards to a structured delegate (unenriched), else throws', async () => {
+    const spy = Object.assign(new SpyProvider(), {
+      proposeDescriptiveText: async (context: string) => {
+        (spy as SpyProvider).seen['proposeDescriptiveText'] = context;
+        return { descriptiveText: 'Pricing plans', confidence: 0.72, rationale: 'r' };
+      },
+    });
+    const lp = new LearningProvider(spy);
+    const proposal = await lp.proposeDescriptiveText('<section><h2>Section</h2></section>');
+    expect(proposal).toMatchObject({ descriptiveText: 'Pricing plans' });
+    expect(spy.seen['proposeDescriptiveText']).toContain('<h2>Section</h2>');
+
+    await expect(new LearningProvider(new SpyProvider()).proposeDescriptiveText('ctx'))
+      .rejects.toThrow(/does not support proposeDescriptiveText/);
+  });
 });

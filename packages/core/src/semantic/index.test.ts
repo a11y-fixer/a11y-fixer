@@ -7,12 +7,15 @@ import {
   altTextVeto,
   linkNameVeto,
   sensoryCharacteristicsVeto,
+  descriptiveTextVeto,
   ALT_TEXT_CRITERION,
   LINK_PURPOSE_CRITERION,
   SENSORY_CHARACTERISTICS_CRITERION,
+  DESCRIPTIVE_TEXT_CRITERION,
   type AltTextProposal,
   type LinkNameProposal,
   type SensoryInstructionProposal,
+  type DescriptiveTextProposal,
 } from './index.js';
 
 const alt: AltTextProposal = {
@@ -51,15 +54,27 @@ const sensory: SensoryInstructionProposal = {
   context: '<p>Press the button on the right</p>',
 };
 
+const descriptive: DescriptiveTextProposal = {
+  criterion: DESCRIPTIVE_TEXT_CRITERION,
+  path: 'd.tsx',
+  locator: 'line:4',
+  descriptiveText: 'Pricing plans',
+  original: 'Section',
+  confidence: 0.9,
+  rationale: 'r',
+  context: '<section>…pricing tiers…</section>',
+};
+
 describe('semantic dispatch table', () => {
-  it('SEMANTIC_TOOLS covers the three governed criteria', () => {
-    expect(SEMANTIC_TOOLS.map(t => t.criterion).sort()).toEqual(['1.1.1', '1.3.3', '2.4.4']);
+  it('SEMANTIC_TOOLS covers the four governed criteria', () => {
+    expect(SEMANTIC_TOOLS.map(t => t.criterion).sort()).toEqual(['1.1.1', '1.3.3', '2.4.4', '2.4.6']);
   });
 
   it('semanticCriterionOf reads the field, defaulting legacy alt-text to 1.1.1', () => {
     expect(semanticCriterionOf(alt)).toBe('1.1.1');
     expect(semanticCriterionOf(link)).toBe('2.4.4');
     expect(semanticCriterionOf(sensory)).toBe('1.3.3');
+    expect(semanticCriterionOf(descriptive)).toBe('2.4.6');
     expect(semanticCriterionOf(legacyAlt)).toBe('1.1.1');
   });
 
@@ -67,6 +82,7 @@ describe('semantic dispatch table', () => {
     expect(semanticValue(alt)).toBe(alt.altText);
     expect(semanticValue(link)).toBe(link.linkText);
     expect(semanticValue(sensory)).toBe(sensory.instructionText);
+    expect(semanticValue(descriptive)).toBe(descriptive.descriptiveText);
     expect(semanticValue(legacyAlt)).toBe(legacyAlt.altText);
   });
 
@@ -79,6 +95,9 @@ describe('semantic dispatch table', () => {
     );
     expect(semanticVeto(sensory)).toEqual(
       sensoryCharacteristicsVeto({ instructionText: sensory.instructionText, context: sensory.context }),
+    );
+    expect(semanticVeto(descriptive)).toEqual(
+      descriptiveTextVeto({ descriptiveText: descriptive.descriptiveText, context: descriptive.context }),
     );
     // Legacy alt-text (no criterion) routes to the alt-text veto, not a mis-dispatch.
     expect(semanticVeto(legacyAlt)).toEqual(

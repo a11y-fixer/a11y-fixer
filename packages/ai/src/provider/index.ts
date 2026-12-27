@@ -2,6 +2,7 @@ import type {
   AltTextProposalDraft,
   LinkNameProposalDraft,
   SensoryInstructionProposalDraft,
+  DescriptiveTextProposalDraft,
 } from '@a11y-fixer/core/semantic';
 
 export interface AIProvider {
@@ -38,4 +39,13 @@ export interface AIProvider {
    * `@a11y-fixer/core/semantic`).
    */
   proposeSensoryInstruction?(context: string): Promise<SensoryInstructionProposalDraft>;
+  /**
+   * Structured headings-and-labels PROPOSAL: `{ descriptiveText, confidence,
+   * rationale }` via the model's structured-output path, for the Phase 3 semantic
+   * producer (WCAG 2.4.6). Optional — same shape and trust model as
+   * {@link proposeAltText}: the returned `confidence` is UNTRUSTED; the
+   * deterministic veto floor + backend gate decide the authoritative value (see
+   * `@a11y-fixer/core/semantic`).
+   */
+  proposeDescriptiveText?(context: string): Promise<DescriptiveTextProposalDraft>;
 }
