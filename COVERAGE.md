@@ -86,6 +86,9 @@ the free OSS CLI; the paid Action layers these under the AI tier.
 | 1.3.1 | `TableDuplicateNameFixer` | `table-duplicate-name.ts` | `id === 'table-duplicate-name'` (removes a `summary` that duplicates the `<caption>`) |
 | 1.3.1 | `TdHeadersAttrFixer` | `td-headers-attr.ts` | `id === 'td-headers-attr'` (removes a broken `headers` attribute) |
 | 1.3.1 | `MarkdownTableHeaderFixer` | `markdown-table-header.ts` | `id === 'md-table-header'` |
+| 1.3.1 | `LandmarkOneMainFixer` | `landmark-one-main.ts` | `id === 'landmark-one-main'` (promotes the sole generic top-level wrapper to `<main>` when there are zero mains; human-flags every ambiguous case) |
+| 1.3.1 | `LandmarkUniqueFixer` | `landmark-unique.ts` | `id === 'landmark-unique'` (**human-flag only** — disambiguating same-role landmarks needs a meaningful `aria-label` we won't invent) |
+| 1.3.1 | `RegionFixer` | `region.ts` | `id === 'region'` (**human-flag only** — wrapping orphaned content needs a landmark-type choice we won't guess) |
 | 1.4.1 | `LinkInTextBlockFixer` | `link-in-text-block.ts` | `id === 'link-in-text-block'` (adds `text-decoration: underline`) |
 | 1.4.2 | `AutoplayAudioFixer` | `no-autoplay-audio.ts` | `id === 'no-autoplay-audio'` (removes `autoplay` from `<audio>`/`<video>`) |
 | 1.4.3 | `ColorContrastFixer` | `color-contrast.ts` | `id === 'color-contrast'` (luminance-adjusts inline colors) |
@@ -234,7 +237,12 @@ structure, inline text-spacing `!important` overrides and duplicate access keys.
 The genuinely-unfixable remainder (reported, left for a human) still includes:
 
 - Captions/transcripts for media (`video-caption`, 1.2.2)
-- Landmark / region structure (one-main, unique landmarks, `region`)
+- Landmark / region structure — `landmark-one-main` now auto-adds a `<main>` in
+  the one unambiguous case (zero mains + a single generic top-level wrapper to
+  promote), but choosing among multiple mains is left for a human; `landmark-unique`
+  (naming same-role landmarks) and `region` (choosing a landmark type for orphaned
+  content) stay human-flagged, now with specific, actionable notes rather than a
+  generic "no fixer" flag
 - HTML/JSX table header *associations* & captions (`th-has-data-cells`,
   `table-fake-caption` — empty `<th>` text, invalid `scope`, a duplicate table
   `summary`/`caption`, and a *broken* `td`/`th` `headers` reference are now

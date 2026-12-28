@@ -99,6 +99,14 @@ export const AXE_WCAG_MAP: Record<string, string> = {
   'form-field-multiple-labels': '3.3.2',
   'label-content-name-mismatch': '2.5.3',
   'target-size': '2.5.8',
+
+  // Landmark / region structure (best-practice rules axe runs by default,
+  // cat.semantics). All three now carry dedicated deterministic fixers
+  // (landmark-one-main / landmark-unique / region) rather than falling through
+  // to the raw axe id and the registry's generic "No fixer registered" flag.
+  'landmark-one-main': '1.3.1',
+  'landmark-unique': '1.3.1',
+  'region': '1.3.1',
 };
 
 export function toWcagId(axeRuleId: string): string {

@@ -50,6 +50,9 @@ import { FrameTitleUniqueFixer } from './rule-based/frame-title-unique.js';
 import { EmptyHeadingFixer } from './rule-based/empty-heading.js';
 import { LabelInNameFixer } from './rule-based/label-in-name.js';
 import { DuplicateIdFixer } from './rule-based/duplicate-id.js';
+import { LandmarkOneMainFixer } from './rule-based/landmark-one-main.js';
+import { LandmarkUniqueFixer } from './rule-based/landmark-unique.js';
+import { RegionFixer } from './rule-based/region.js';
 
 /** WCAG ids whose ESLint rules eslint-plugin-jsx-a11y can auto-fix with --fix. */
 const ESLINT_FIXABLE_WCAG_IDS = ['3.1.1', '4.1.2', '1.3.1', '2.4.6', '2.4.4'];
@@ -142,6 +145,15 @@ export function registerCoreFixers(
   // 4.1.2 duplicate ids. Keyed on the unique axe id `duplicate-id-aria`
   // (axe-only), so position among the core fixers is free.
   registry.register(new DuplicateIdFixer(rootDir));
+
+  // Batch 7 — 1.3.1 landmark / region structure. Each keyed on a unique axe id
+  // (`landmark-one-main` / `landmark-unique` / `region`; axe-only, no jsx-a11y
+  // equivalent), so position among the core fixers is free. Only
+  // landmark-one-main auto-fixes (the one unambiguous case); the other two
+  // always human-flag rather than invent landmark names or structure.
+  registry.register(new LandmarkOneMainFixer(rootDir));
+  registry.register(new LandmarkUniqueFixer(rootDir));
+  registry.register(new RegionFixer(rootDir));
 
   for (const wcagId of ESLINT_FIXABLE_WCAG_IDS) {
     registry.register(new EslintFixer(wcagId, rootDir));

@@ -49,6 +49,9 @@ describe('toWcagId', () => {
       'select-name': '4.1.2',
       'svg-img-alt': '1.1.1',
       'th-has-data-cells': '1.3.1',
+      'landmark-one-main': '1.3.1',
+      'landmark-unique': '1.3.1',
+      'region': '1.3.1',
     };
     for (const [rule, wcag] of Object.entries(expected)) {
       expect(toWcagId(rule), rule).toBe(wcag);
