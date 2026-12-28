@@ -48,6 +48,7 @@ import { BypassBlocksFixer } from './rule-based/bypass-blocks.js';
 import { AutocompleteValidFixer } from './rule-based/autocomplete-valid.js';
 import { FrameTitleUniqueFixer } from './rule-based/frame-title-unique.js';
 import { EmptyHeadingFixer } from './rule-based/empty-heading.js';
+import { LabelInNameFixer } from './rule-based/label-in-name.js';
 
 /** WCAG ids whose ESLint rules eslint-plugin-jsx-a11y can auto-fix with --fix. */
 const ESLINT_FIXABLE_WCAG_IDS = ['3.1.1', '4.1.2', '1.3.1', '2.4.6', '2.4.4'];
@@ -133,6 +134,10 @@ export function registerCoreFixers(
   registry.register(new AutocompleteValidFixer(rootDir));
   registry.register(new FrameTitleUniqueFixer(rootDir));
   registry.register(new EmptyHeadingFixer(rootDir));
+  // Batch 6 — 2.5.3 Label in Name. Keyed on the unique axe id
+  // `label-content-name-mismatch` (axe-only; no jsx-a11y equivalent), so
+  // position among the core fixers is free.
+  registry.register(new LabelInNameFixer(rootDir));
 
   for (const wcagId of ESLINT_FIXABLE_WCAG_IDS) {
     registry.register(new EslintFixer(wcagId, rootDir));

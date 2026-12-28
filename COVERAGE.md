@@ -102,6 +102,7 @@ the free OSS CLI; the paid Action layers these under the AI tier.
 | 2.4.3 | `TabindexFixer` | `tabindex.ts` | `id === 'tabindex'` |
 | 2.4.6 | `HeadingOrderFixer` | `heading-order.ts` | `id === 'heading-order'` |
 | 2.4.6 | `MarkdownHeadingOrderFixer` | `markdown-heading-order.ts` | `id === 'md-heading-order'` |
+| 2.5.3 | `LabelInNameFixer` | `label-in-name.ts` | `id === 'label-content-name-mismatch'` (folds the visible label into `aria-label`; human-flags `aria-labelledby`/non-inline cases) |
 | 3.1.1 | `HtmlLangFixer` / `HtmlLangValidFixer` / `HtmlXmlLangMismatchFixer` | `html-lang*.ts` | `id === 'html-has-lang'` / `'html-lang-valid'` / `'html-xml-lang-mismatch'` |
 | 3.1.2 | `ValidLangFixer` | `valid-lang.ts` | `id === 'valid-lang'` (canonicalizes element `lang`/`xml:lang`) |
 | 4.1.2 | `AriaHiddenBodyFixer` / `AriaHiddenFocusFixer` | `aria-hidden-*.ts` | `id === 'aria-hidden-body'` / `'aria-hidden-focus'` |
@@ -315,7 +316,8 @@ accessible-name rules, and gate on committed baselines. See
     `AriaBrailleRoledescriptionEquivalentFixer`, `AriaValidAttrFixer`,
     `AriaConditionalAttrFixer`, `AriaValidAttrValueFixer`,
     `TableDuplicateNameFixer`, `TdHeadersAttrFixer`,
-    `MetaRefreshNoExceptionsFixer` and `BypassBlocksFixer`.
+    `MetaRefreshNoExceptionsFixer`, `BypassBlocksFixer` and the new
+    `LabelInNameFixer`.
 - The Markdown fixers run on the Markdown path, which the ACT corpus (HTML/JSX
   only) does not exercise; they have their own unit, registry, and end-to-end
   tests and are tracked here.
