@@ -117,6 +117,7 @@ the free OSS CLI; the paid Action layers these under the AI tier.
 | 4.1.2 | `AriaValidAttrValueFixer` | `aria-valid-attr-value.ts` | `id === 'aria-valid-attr-value'` (normalizes a near-miss boolean ARIA value to `true`/`false`) |
 | 4.1.2 | `AriaDeprecatedRoleFixer` | `aria-deprecated-role.ts` | `id === 'aria-deprecated-role'` (maps a deprecated role to its replacement) |
 | 4.1.2 | `PresentationRoleConflictFixer` | `presentation-role-conflict.ts` | `id === 'presentation-role-conflict'` (drops a conflicting `role="presentation"`/`"none"`) |
+| 4.1.2 | `DuplicateIdFixer` | `duplicate-id.ts` | `id === 'duplicate-id-aria'` (renames later id collisions so `for`/`aria-labelledby`/`aria-describedby`/`headers` resolve unambiguously) |
 | 4.1.2 | `FrameTitleFixer` | `frame-title.ts` | `id === 'frame-title'` |
 | various | `EslintFixer` | `eslint-fixer.ts` | any `jsx-a11y/*` rule whose WCAG id ∈ {3.1.1, 4.1.2, 1.3.1, 2.4.6, 2.4.4} |
 
@@ -238,7 +239,7 @@ The genuinely-unfixable remainder (reported, left for a human) still includes:
   `table-fake-caption` — empty `<th>` text, invalid `scope`, a duplicate table
   `summary`/`caption`, and a *broken* `td`/`th` `headers` reference are now
   fixed, but rebuilding a *correct* set of header ids is left for a human)
-- Duplicate IDs (and bypass blocks when no `<main>` landmark exists to target — `BypassBlocksFixer` adds a skip link only when `<main>` is present)
+- Bypass blocks when no `<main>` landmark exists to target — `BypassBlocksFixer` adds a skip link only when `<main>` is present
 - ARIA value correctness for *token-valued* / tristate / required attributes and
   children — an *invalid* or *deprecated* role, an *unknown* or *conditional*
   attribute, and a *near-miss boolean* value are now fixed, but inventing a

@@ -49,6 +49,7 @@ import { AutocompleteValidFixer } from './rule-based/autocomplete-valid.js';
 import { FrameTitleUniqueFixer } from './rule-based/frame-title-unique.js';
 import { EmptyHeadingFixer } from './rule-based/empty-heading.js';
 import { LabelInNameFixer } from './rule-based/label-in-name.js';
+import { DuplicateIdFixer } from './rule-based/duplicate-id.js';
 
 /** WCAG ids whose ESLint rules eslint-plugin-jsx-a11y can auto-fix with --fix. */
 const ESLINT_FIXABLE_WCAG_IDS = ['3.1.1', '4.1.2', '1.3.1', '2.4.6', '2.4.4'];
@@ -138,6 +139,9 @@ export function registerCoreFixers(
   // `label-content-name-mismatch` (axe-only; no jsx-a11y equivalent), so
   // position among the core fixers is free.
   registry.register(new LabelInNameFixer(rootDir));
+  // 4.1.2 duplicate ids. Keyed on the unique axe id `duplicate-id-aria`
+  // (axe-only), so position among the core fixers is free.
+  registry.register(new DuplicateIdFixer(rootDir));
 
   for (const wcagId of ESLINT_FIXABLE_WCAG_IDS) {
     registry.register(new EslintFixer(wcagId, rootDir));
