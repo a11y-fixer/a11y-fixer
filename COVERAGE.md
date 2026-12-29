@@ -179,6 +179,7 @@ or `'not-evaluated'` (unsettled or empty runs never emit a guessed pass).
 |---|---|---|---|---|
 | 2.4.7 | Focus Visible | `judgeFocusVisible` (`focus-visible-judge.ts`) | `a11y-fixer-focus-visible` (`a11y-fixer.focus-visible/1`) | Walks keyboard focus order on each discovered page to verify a visible focus-indicator delta (`hasVisibleIndicatorDelta`) |
 | 4.1.3 | Status Messages | `judgeObservation` (`judge.ts`) | `a11y-fixer-runtime` (`a11y-fixer.sensor/1`) | Drives SPA client-side route transitions and checks for a live-region text change or focus moving into newly rendered content |
+| 2.1.2 | No Keyboard Trap | `judgeKeyboardTrap` (`no-keyboard-trap-judge.ts`) | `a11y-fixer-no-keyboard-trap` (`a11y-fixer.no-keyboard-trap/1`) | Tabs through each discovered page's focus order; fails when focus is confined to a proper subset with no keyboard escape (Shift+Tab or Escape) |
 | 2.4.3 | Focus Order | `judgeFocusOrder` (`focus-order-judge.ts`) | `a11y-fixer-focus-order` (`a11y-fixer.focus-order/1`) | Walks the real keyboard tab order on each discovered page and flags a meaningful regression of the visual (geometric) reading order (`countFocusOrderRegressions`) |
 
 When adding a new runtime sensor: add its pure facts/judge modules under

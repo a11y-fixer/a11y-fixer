@@ -202,3 +202,166 @@ describe('handleCheckRun — semantic alt-text producer + approval queue', () =>
     expect(await store.listSemanticProposalsByInstallation(100)).toHaveLength(0);
   });
 });
+
+function keyboardTrapEvent(
+  pages: Array<Record<string, unknown>>,
+): CheckRunEvent {
+  return {
+    action: 'completed',
+    installation: { id: 100 },
+    repository,
+    check_run: {
+      id: 9200,
+      name: 'a11y-fixer-no-keyboard-trap',
+      head_sha: 'abc123',
+      status: 'completed',
+      conclusion: 'neutral',
+      completed_at: '2026-01-02T03:04:05Z',
+      output: {
+        annotations_count: 0,
+        text: JSON.stringify({
+          schema: 'a11y-fixer.no-keyboard-trap/1',
+          sha: 'abc123',
+          prNumber: 7,
+          engine: 'puppeteer',
+          engineVersion: '25.18.1',
+          pages,
+        }),
+      },
+      pull_requests: [{ number: 7 }],
+    },
+  };
+}
+
+const trapPage = (routeName: string, facts: Record<string, unknown>) => ({
+  routeName,
+  criterion: '2.1.2',
+  facts,
+});
+
+describe('handleCheckRun — no-keyboard-trap runtime producer (2.1.2)', () => {
+  it('re-judges facts and appends a signed runtime pass that verifies', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      keyboardTrapEvent([
+        trapPage('/app', { routeLabel: '/app', settled: true, focusableCount: 3, confinement: null }),
+      ]),
+      store,
+      () => new Date('2026-01-02T03:04:05Z'),
+      CONF,
+    );
+    const subject = pageSubjectKey(42, '/app');
+    const claims = await store.listClaims(subject);
+    expect(claims).toHaveLength(1);
+    expect(claims[0]).toMatchObject({ criterion: '2.1.2', method: 'runtime', state: 'pass', confidence: 1 });
+    expect(await verifyLedger(store, subject, RING)).toEqual({ ok: true, claims: 1 });
+  });
+
+  it('mints a fail when focus is confined with no keyboard escape', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      keyboardTrapEvent([
+        trapPage('/trap', {
+          routeLabel: '/trap',
+          settled: true,
+          focusableCount: 4,
+          confinement: { cycleSigHashes: ['a', 'b'], escapedByShiftTab: false, escapedByEscape: false },
+        }),
+      ]),
+      store,
+      () => new Date('2026-01-02T03:04:05Z'),
+      CONF,
+    );
+    const claims = await store.listClaims(pageSubjectKey(42, '/trap'));
+    expect(claims).toHaveLength(1);
+    expect(claims[0]).toMatchObject({ criterion: '2.1.2', state: 'fail' });
+  });
+
+  it('writes nothing without conformance config, and rejects a malformed report', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      keyboardTrapEvent([trapPage('/app', { routeLabel: '/app', settled: true, focusableCount: 1, confinement: null })]),
+      store,
+    ); // no conf arg
+    expect(store.claims).toHaveLength(0);
+
+    // Malformed facts (A9): a forged confinement shape drops the page → no claim.
+    await handleCheckRun(
+      keyboardTrapEvent([trapPage('/bad', { routeLabel: '/bad', settled: true, focusableCount: 1, confinement: { cycleSigHashes: [1] } })]),
+      store,
+      () => new Date('2026-01-02T03:04:05Z'),
+      CONF,
+    );
+    expect(store.claims).toHaveLength(0);
+  });
+});
+
+function focusOrderEvent(pages: Array<Record<string, unknown>>): CheckRunEvent {
+  return {
+    action: 'completed',
+    installation: { id: 100 },
+    repository,
+    check_run: {
+      id: 9300,
+      name: 'a11y-fixer-focus-order',
+      head_sha: 'abc123',
+      status: 'completed',
+      conclusion: 'neutral',
+      completed_at: '2026-01-02T03:04:05Z',
+      output: {
+        annotations_count: 0,
+        text: JSON.stringify({
+          schema: 'a11y-fixer.focus-order/1',
+          sha: 'abc123',
+          prNumber: 7,
+          engine: 'puppeteer',
+          engineVersion: '25.18.1',
+          pages,
+        }),
+      },
+      pull_requests: [{ number: 7 }],
+    },
+  };
+}
+
+const orderTarget = (sigHash: string, y: number) => ({ sigHash, x: 0, y, width: 10, height: 10 });
+
+describe('handleCheckRun — focus-order runtime producer (2.4.3)', () => {
+  it('re-judges facts and appends a signed runtime pass that verifies', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      focusOrderEvent([
+        {
+          routeName: '/app',
+          criterion: '2.4.3',
+          facts: {
+            routeLabel: '/app',
+            settled: true,
+            targets: [orderTarget('a', 0), orderTarget('b', 50), orderTarget('c', 100)],
+          },
+        },
+      ]),
+      store,
+      () => new Date('2026-01-02T03:04:05Z'),
+      CONF,
+    );
+    const subject = pageSubjectKey(42, '/app');
+    const claims = await store.listClaims(subject);
+    expect(claims).toHaveLength(1);
+    expect(claims[0]).toMatchObject({ criterion: '2.4.3', method: 'runtime', confidence: 1 });
+    expect(await verifyLedger(store, subject, RING)).toEqual({ ok: true, claims: 1 });
+  });
+
+  it('writes nothing without conformance config, and rejects a malformed report', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(focusOrderEvent([{ routeName: '/app', criterion: '2.4.3', facts: { routeLabel: '/app', settled: true, targets: [] } }]), store); // no conf
+    expect(store.claims).toHaveLength(0);
+    await handleCheckRun(
+      focusOrderEvent([{ routeName: '/bad', criterion: '2.4.3', facts: { routeLabel: '/bad', settled: true, targets: [{ sigHash: 1 }] } }]),
+      store,
+      () => new Date('2026-01-02T03:04:05Z'),
+      CONF,
+    );
+    expect(store.claims).toHaveLength(0);
+  });
+});

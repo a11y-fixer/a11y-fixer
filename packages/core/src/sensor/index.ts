@@ -27,6 +27,13 @@ export type {
 } from './focus-visible-facts.js';
 export { judgeFocusVisible } from './focus-visible-judge.js';
 export type { FocusVisibleObservation as FocusVisibleVerdict } from './focus-visible-judge.js';
+export { canonicalizeKeyboardTrapFacts } from './no-keyboard-trap-facts.js';
+export type {
+  KeyboardTrapConfinement,
+  KeyboardTrapFacts,
+} from './no-keyboard-trap-facts.js';
+export { judgeKeyboardTrap } from './no-keyboard-trap-judge.js';
+export type { KeyboardTrapObservation as KeyboardTrapVerdict } from './no-keyboard-trap-judge.js';
 export {
   countFocusOrderRegressions,
   canonicalizeFocusOrderFacts,

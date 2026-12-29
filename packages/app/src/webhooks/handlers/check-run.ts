@@ -23,6 +23,10 @@ import {
   focusVisibleDerive,
 } from '../../conformance/focus-visible-derive.js';
 import {
+  parseNoKeyboardTrapReport,
+  noKeyboardTrapDerive,
+} from '../../conformance/no-keyboard-trap-derive.js';
+import {
   parseFocusOrderReport,
   focusOrderDerive,
 } from '../../conformance/focus-order-derive.js';
@@ -40,6 +44,8 @@ export const A11Y_FIXER_CHECK_NAME = 'a11y-fixer';
 export const A11Y_FIXER_SENSOR_CHECK_NAME = 'a11y-fixer-runtime';
 /** The Check Run name the focus-visible sensor posts; must match github-action `focus-visible-report.ts`. */
 export const A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME = 'a11y-fixer-focus-visible';
+/** The Check Run name the no-keyboard-trap sensor posts; must match github-action `no-keyboard-trap-report.ts`. */
+export const A11Y_FIXER_NO_KEYBOARD_TRAP_CHECK_NAME = 'a11y-fixer-no-keyboard-trap';
 /** The Check Run name the focus-order sensor posts; must match github-action `focus-order-report.ts`. */
 export const A11Y_FIXER_FOCUS_ORDER_CHECK_NAME = 'a11y-fixer-focus-order';
 
@@ -219,6 +225,7 @@ export async function handleCheckRun(
     run.name !== A11Y_FIXER_CHECK_NAME &&
     run.name !== A11Y_FIXER_SENSOR_CHECK_NAME &&
     run.name !== A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME &&
+    run.name !== A11Y_FIXER_NO_KEYBOARD_TRAP_CHECK_NAME &&
     run.name !== A11Y_FIXER_FOCUS_ORDER_CHECK_NAME &&
     run.name !== A11Y_FIXER_SEMANTIC_CHECK_NAME
   ) {
@@ -272,6 +279,30 @@ export async function handleCheckRun(
       }
     } catch (err) {
       console.error('[conformance] focus-visible claim append failed for check_run', run.id, err);
+    }
+    return;
+  }
+
+  // The no-keyboard-trap sensor posts a separate check carrying raw per-page Tab-walk
+  // facts (2.1.2). Re-judge and append `runtime` claims; no scans/violations row.
+  // Fatal-safe like the other sensor paths.
+  if (run.name === A11Y_FIXER_NO_KEYBOARD_TRAP_CHECK_NAME) {
+    if (!conformance) return;
+    const report = parseNoKeyboardTrapReport(run.output?.text);
+    if (!report) return;
+    try {
+      const assertedAt = run.completed_at ?? now().toISOString();
+      const drafts = noKeyboardTrapDerive(report, event.repository.id, assertedAt);
+      if (drafts.length > 0) {
+        await writeClaims({
+          store,
+          drafts,
+          signingKeyPem: conformance.signingKeyPem,
+          keyId: conformance.keyId,
+        });
+      }
+    } catch (err) {
+      console.error('[conformance] no-keyboard-trap claim append failed for check_run', run.id, err);
     }
     return;
   }
