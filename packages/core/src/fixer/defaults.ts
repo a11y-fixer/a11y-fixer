@@ -41,6 +41,8 @@ import { AriaConditionalAttrFixer } from './rule-based/aria-conditional-attr.js'
 import { AriaValidAttrValueFixer } from './rule-based/aria-valid-attr-value.js';
 import { TableDuplicateNameFixer } from './rule-based/table-duplicate-name.js';
 import { TdHeadersAttrFixer } from './rule-based/td-headers-attr.js';
+import { ThHasDataCellsFixer } from './rule-based/th-has-data-cells.js';
+import { FakeTableCaptionFixer } from './rule-based/fake-table-caption.js';
 import { MetaRefreshNoExceptionsFixer } from './rule-based/meta-refresh-no-exceptions.js';
 import { AvoidInlineSpacingFixer } from './rule-based/avoid-inline-spacing.js';
 import { AccesskeysFixer } from './rule-based/accesskeys.js';
@@ -124,6 +126,13 @@ export function registerCoreFixers(
   registry.register(new AriaValidAttrValueFixer(rootDir));
   registry.register(new TableDuplicateNameFixer(rootDir));
   registry.register(new TdHeadersAttrFixer(rootDir));
+  // 1.3.1 table associations/captions (issue #146). Each id-keyed on a unique id
+  // (`th-has-data-cells` axe; `fake-table-caption` our own custom scanner id), so
+  // position is free. th-has-data-cells always human-flags (rebuilding header/data
+  // structure is an authoring decision); fake-table-caption auto-fixes only the
+  // unambiguous bold-banner-row case and human-flags the rest.
+  registry.register(new ThHasDataCellsFixer(rootDir));
+  registry.register(new FakeTableCaptionFixer(rootDir));
   registry.register(new MetaRefreshNoExceptionsFixer(rootDir));
   // Batch 4 — inline-spacing / accesskey hygiene. Both id-keyed on a unique axe
   // rule id, so position among the core fixers is free.

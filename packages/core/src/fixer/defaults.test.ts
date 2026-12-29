@@ -35,6 +35,8 @@ import { AriaConditionalAttrFixer } from './rule-based/aria-conditional-attr.js'
 import { AriaValidAttrValueFixer } from './rule-based/aria-valid-attr-value.js';
 import { TableDuplicateNameFixer } from './rule-based/table-duplicate-name.js';
 import { TdHeadersAttrFixer } from './rule-based/td-headers-attr.js';
+import { ThHasDataCellsFixer } from './rule-based/th-has-data-cells.js';
+import { FakeTableCaptionFixer } from './rule-based/fake-table-caption.js';
 import { MetaRefreshNoExceptionsFixer } from './rule-based/meta-refresh-no-exceptions.js';
 import { AvoidInlineSpacingFixer } from './rule-based/avoid-inline-spacing.js';
 import { AccesskeysFixer } from './rule-based/accesskeys.js';
@@ -179,6 +181,14 @@ describe('buildCoreRegistry dispatch', () => {
 
   it('routes axe td-headers-attr (WCAG 1.3.1) to TdHeadersAttrFixer', () => {
     expect(registry.getFixer(violation('td-headers-attr', '1.3.1'))).toBeInstanceOf(TdHeadersAttrFixer);
+  });
+
+  it('routes axe th-has-data-cells (WCAG 1.3.1) to ThHasDataCellsFixer', () => {
+    expect(registry.getFixer(violation('th-has-data-cells', '1.3.1'))).toBeInstanceOf(ThHasDataCellsFixer);
+  });
+
+  it('routes fake-table-caption (WCAG 1.3.1) to FakeTableCaptionFixer', () => {
+    expect(registry.getFixer(violation('fake-table-caption', '1.3.1'))).toBeInstanceOf(FakeTableCaptionFixer);
   });
 
   it('routes axe meta-refresh-no-exceptions (WCAG 2.2.4) to MetaRefreshNoExceptionsFixer, not MetaRefreshFixer', () => {

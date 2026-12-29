@@ -85,6 +85,8 @@ the free OSS CLI; the paid Action layers these under the AI tier.
 | 1.3.1 | `ScopeAttrValidFixer` | `scope-attr-valid.ts` | `id === 'scope-attr-valid'` (corrects invalid `scope` token) |
 | 1.3.1 | `TableDuplicateNameFixer` | `table-duplicate-name.ts` | `id === 'table-duplicate-name'` (removes a `summary` that duplicates the `<caption>`) |
 | 1.3.1 | `TdHeadersAttrFixer` | `td-headers-attr.ts` | `id === 'td-headers-attr'` (removes a broken `headers` attribute) |
+| 1.3.1 | `ThHasDataCellsFixer` | `th-has-data-cells.ts` | `id === 'th-has-data-cells'` (**human-flag only** — a `<th>` with no associated data cells; rebuilding the header/data structure is an authoring decision) |
+| 1.3.1 | `FakeTableCaptionFixer` | `fake-table-caption.ts` | `id === 'fake-table-caption'` (our own scanner id; converts an unambiguous bold banner-row to a real `<caption>`, **human-flags** adjacent-text and ambiguous cases) |
 | 1.3.1 | `MarkdownTableHeaderFixer` | `markdown-table-header.ts` | `id === 'md-table-header'` |
 | 1.3.1 | `LandmarkOneMainFixer` | `landmark-one-main.ts` | `id === 'landmark-one-main'` (promotes the sole generic top-level wrapper to `<main>` when there are zero mains; human-flags every ambiguous case) |
 | 1.3.1 | `LandmarkUniqueFixer` | `landmark-unique.ts` | `id === 'landmark-unique'` (**human-flag only** — disambiguating same-role landmarks needs a meaningful `aria-label` we won't invent) |
@@ -244,10 +246,15 @@ The genuinely-unfixable remainder (reported, left for a human) still includes:
   (naming same-role landmarks) and `region` (choosing a landmark type for orphaned
   content) stay human-flagged, now with specific, actionable notes rather than a
   generic "no fixer" flag
-- HTML/JSX table header *associations* & captions (`th-has-data-cells`,
-  `table-fake-caption` — empty `<th>` text, invalid `scope`, a duplicate table
-  `summary`/`caption`, and a *broken* `td`/`th` `headers` reference are now
-  fixed, but rebuilding a *correct* set of header ids is left for a human)
+- HTML/JSX table structure & captions: empty `<th>` text, invalid `scope`, a
+  duplicate table `summary`/`caption`, and a *broken* `td`/`th` `headers`
+  reference are fixed. A `<th>` with **no associated data cells**
+  (`th-has-data-cells`) is human-flagged — rebuilding a *correct* header/data
+  association is an authoring decision. **Fake captions** (a bold banner row or
+  adjacent bolded text instead of a real `<caption>`) are surfaced by our own
+  opt-in `fake-table-caption` scanner (axe's experimental `table-fake-caption`
+  rule stays off, so the detector honesty guard is untouched): the unambiguous
+  bold-banner-row case is converted to a real `<caption>`, the rest human-flagged
 - Bypass blocks when no `<main>` landmark exists to target — `BypassBlocksFixer` adds a skip link only when `<main>` is present
 - ARIA value correctness for *token-valued* / tristate / required attributes and
   children — an *invalid* or *deprecated* role, an *unknown* or *conditional*
@@ -325,9 +332,11 @@ accessible-name rules, and gate on committed baselines. See
     `AriaBrailleLabelEquivalentFixer`,
     `AriaBrailleRoledescriptionEquivalentFixer`, `AriaValidAttrFixer`,
     `AriaConditionalAttrFixer`, `AriaValidAttrValueFixer`,
-    `TableDuplicateNameFixer`, `TdHeadersAttrFixer`,
+    `TableDuplicateNameFixer`, `TdHeadersAttrFixer`, `ThHasDataCellsFixer`,
     `MetaRefreshNoExceptionsFixer`, `BypassBlocksFixer` and the new
-    `LabelInNameFixer`.
+    `LabelInNameFixer`. (`FakeTableCaptionFixer` runs only on the opt-in
+    `fake-table-caption` scanner path, which the ACT corpus does not exercise —
+    like the sensory/vague-heading scanners.)
 - The Markdown fixers run on the Markdown path, which the ACT corpus (HTML/JSX
   only) does not exercise; they have their own unit, registry, and end-to-end
   tests and are tracked here.

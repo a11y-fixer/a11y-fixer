@@ -5,6 +5,7 @@ import {
   scanSource,
   scanMarkdown,
   scanComponents,
+  scanFakeTableCaptions,
   dedupeFixFiles,
   canonicalizeLangTag,
 } from '@a11y-fixer/core';
@@ -115,6 +116,7 @@ export function fixCommand(): Command {
     .option('--html', 'Fix static .html/.htm files with axe-core (requires puppeteer)', false)
     .option('--markdown', 'Also fix .md/.markdown/.mdx files (static source; no browser required)', false)
     .option('--components', 'Also fix component/template markup (.vue/.svelte/.astro, .hbs, .blade.php, Angular .component.html/.component.ts) with axe-core (requires puppeteer)', false)
+    .option('--tables', 'Also fix data tables that fake a caption (WCAG 1.3.1) in .html files — converts a bold banner row to a real <caption>, human-flags adjacent-text cases (static source; no browser required)', false)
     .option('--owner <owner>', 'GitHub repo owner (required for PR)')
     .option('--repo <repo>', 'GitHub repo name (required for PR)')
     .option('--base <branch>', 'Base branch for PR', 'main')
@@ -132,6 +134,7 @@ export function fixCommand(): Command {
       html: boolean;
       markdown: boolean;
       components: boolean;
+      tables: boolean;
       owner?: string;
       repo?: string;
       base: string;
@@ -199,6 +202,7 @@ export function fixCommand(): Command {
           ...base,
           ...(opts.markdown ? await scanMarkdown(rootDir) : []),
           ...(opts.components ? await scanComponents(rootDir) : []),
+          ...(opts.tables ? await scanFakeTableCaptions(rootDir) : []),
         ];
       };
 
