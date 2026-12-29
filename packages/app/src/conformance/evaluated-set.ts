@@ -43,10 +43,13 @@ export function passEligibleCriteria(scanPath: ScanPath): ReadonlySet<string> {
 //  2.4.7 Focus Visible — every keyboard-focusable element observed on a page
 //  showed a visible focus-indicator delta; directly observable as conforming for
 //  the observed page.
+//  2.1.2 No Keyboard Trap — forward Tab traversed the page's focusables without
+//  inescapable confinement (or a confined subset released on Shift+Tab/Escape);
+//  directly observable as conforming for the observed page.
 //  2.4.3 Focus Order — the observed keyboard tab order does not meaningfully
 //  regress the visual reading order; directly observable as conforming for the
 //  observed page.
-const RUNTIME_PASS_ELIGIBLE: readonly string[] = ['4.1.3', '2.4.7', '2.4.3'];
+const RUNTIME_PASS_ELIGIBLE: readonly string[] = ['4.1.3', '2.4.7', '2.1.2', '2.4.3'];
 
 /**
  * The criteria a runtime sensor run may assert a `pass` for. Returns a Set for

@@ -8,6 +8,7 @@ import {
   NextAppRouterDiscovery,
   runRouteSensor,
   runFocusVisibleSensor,
+  runKeyboardTrapSensor,
   runFocusOrderSensor,
 } from '@a11y-fixer/core';
 import type { A11yViolation, FixResult } from '@a11y-fixer/core';
@@ -38,6 +39,7 @@ import {
 import { uploadSarif, type SarifOctokitLike } from './sarif.js';
 import { postSensorCheckRun } from './sensor-report.js';
 import { postFocusVisibleCheckRun } from './focus-visible-report.js';
+import { postNoKeyboardTrapCheckRun } from './no-keyboard-trap-report.js';
 import { postFocusOrderCheckRun } from './focus-order-report.js';
 import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT, SENSORY_AGENT, DESCRIPTIVE_TEXT_AGENT, IMAGE_TEXT_AGENT, type SemanticAgent } from './semantic-report.js';
 import { sendTelemetry, runtimeContext } from './telemetry.js';
@@ -287,12 +289,17 @@ async function maybeRunRuntimeSensor(
     // routes — it walks each page's keyboard focus order. Independent of the
     // route-change sensor, so an empty route-transition run still observes focus.
     const focusObservations = await runFocusVisibleSensor({ baseUrl: opts.url, routes });
+    // The no-keyboard-trap (2.1.2) sensor rides the same opt-in, URL, and routes —
+    // it tabs through each page's focus order to detect inescapable confinement.
+    // Independent of the other sensors.
+    const trapObservations = await runKeyboardTrapSensor({ baseUrl: opts.url, routes });
     // The focus-order (2.4.3) sensor rides the same opt-in, URL, and routes — it
     // walks each page's real tab order and compares it to the visual order.
     const focusOrderObservations = await runFocusOrderSensor({ baseUrl: opts.url, routes });
     if (
       observations.length === 0 &&
       focusObservations.length === 0 &&
+      trapObservations.length === 0 &&
       focusOrderObservations.length === 0
     ) {
       core.info('Runtime sensor: nothing observed.');
@@ -313,6 +320,10 @@ async function maybeRunRuntimeSensor(
     if (focusObservations.length > 0) {
       await postFocusVisibleCheckRun(octokit, { owner, repo, sha }, focusObservations, { prNumber });
       core.info(`Focus-visible sensor: posted ${focusObservations.length} page(s).`);
+    }
+    if (trapObservations.length > 0) {
+      await postNoKeyboardTrapCheckRun(octokit, { owner, repo, sha }, trapObservations, { prNumber });
+      core.info(`No-keyboard-trap sensor: posted ${trapObservations.length} page(s).`);
     }
     if (focusOrderObservations.length > 0) {
       await postFocusOrderCheckRun(octokit, { owner, repo, sha }, focusOrderObservations, { prNumber });
