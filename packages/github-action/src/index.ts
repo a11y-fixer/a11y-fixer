@@ -8,6 +8,7 @@ import {
   NextAppRouterDiscovery,
   runRouteSensor,
   runFocusVisibleSensor,
+  runFocusOrderSensor,
 } from '@a11y-fixer/core';
 import type { A11yViolation, FixResult } from '@a11y-fixer/core';
 import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, scanSensoryInstructions, scanVagueHeadings, scanImagesOfText, resolveLocalImage, generateSemanticProposals, PRODUCER_TOOLS } from '@a11y-fixer/ai';
@@ -37,6 +38,7 @@ import {
 import { uploadSarif, type SarifOctokitLike } from './sarif.js';
 import { postSensorCheckRun } from './sensor-report.js';
 import { postFocusVisibleCheckRun } from './focus-visible-report.js';
+import { postFocusOrderCheckRun } from './focus-order-report.js';
 import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT, SENSORY_AGENT, DESCRIPTIVE_TEXT_AGENT, IMAGE_TEXT_AGENT, type SemanticAgent } from './semantic-report.js';
 import { sendTelemetry, runtimeContext } from './telemetry.js';
 import path from 'node:path';
@@ -285,7 +287,14 @@ async function maybeRunRuntimeSensor(
     // routes — it walks each page's keyboard focus order. Independent of the
     // route-change sensor, so an empty route-transition run still observes focus.
     const focusObservations = await runFocusVisibleSensor({ baseUrl: opts.url, routes });
-    if (observations.length === 0 && focusObservations.length === 0) {
+    // The focus-order (2.4.3) sensor rides the same opt-in, URL, and routes — it
+    // walks each page's real tab order and compares it to the visual order.
+    const focusOrderObservations = await runFocusOrderSensor({ baseUrl: opts.url, routes });
+    if (
+      observations.length === 0 &&
+      focusObservations.length === 0 &&
+      focusOrderObservations.length === 0
+    ) {
       core.info('Runtime sensor: nothing observed.');
       return;
     }
@@ -304,6 +313,10 @@ async function maybeRunRuntimeSensor(
     if (focusObservations.length > 0) {
       await postFocusVisibleCheckRun(octokit, { owner, repo, sha }, focusObservations, { prNumber });
       core.info(`Focus-visible sensor: posted ${focusObservations.length} page(s).`);
+    }
+    if (focusOrderObservations.length > 0) {
+      await postFocusOrderCheckRun(octokit, { owner, repo, sha }, focusOrderObservations, { prNumber });
+      core.info(`Focus-order sensor: posted ${focusOrderObservations.length} page(s).`);
     }
   } catch (err) {
     core.warning(`Runtime sensor skipped: ${err instanceof Error ? err.message : String(err)}`);

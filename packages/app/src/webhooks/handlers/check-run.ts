@@ -23,6 +23,10 @@ import {
   focusVisibleDerive,
 } from '../../conformance/focus-visible-derive.js';
 import {
+  parseFocusOrderReport,
+  focusOrderDerive,
+} from '../../conformance/focus-order-derive.js';
+import {
   parseSemanticReport,
   deriveSemantic,
   semanticTelemetry,
@@ -36,6 +40,8 @@ export const A11Y_FIXER_CHECK_NAME = 'a11y-fixer';
 export const A11Y_FIXER_SENSOR_CHECK_NAME = 'a11y-fixer-runtime';
 /** The Check Run name the focus-visible sensor posts; must match github-action `focus-visible-report.ts`. */
 export const A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME = 'a11y-fixer-focus-visible';
+/** The Check Run name the focus-order sensor posts; must match github-action `focus-order-report.ts`. */
+export const A11Y_FIXER_FOCUS_ORDER_CHECK_NAME = 'a11y-fixer-focus-order';
 
 /** The Check Run name the alt-text agent posts; must match github-action `semantic-report.ts`. */
 export const A11Y_FIXER_SEMANTIC_CHECK_NAME = 'a11y-fixer-semantic';
@@ -213,6 +219,7 @@ export async function handleCheckRun(
     run.name !== A11Y_FIXER_CHECK_NAME &&
     run.name !== A11Y_FIXER_SENSOR_CHECK_NAME &&
     run.name !== A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME &&
+    run.name !== A11Y_FIXER_FOCUS_ORDER_CHECK_NAME &&
     run.name !== A11Y_FIXER_SEMANTIC_CHECK_NAME
   ) {
     return;
@@ -265,6 +272,30 @@ export async function handleCheckRun(
       }
     } catch (err) {
       console.error('[conformance] focus-visible claim append failed for check_run', run.id, err);
+    }
+    return;
+  }
+
+  // The focus-order sensor posts a separate check carrying raw per-page focus-order
+  // facts (2.4.3). Re-judge and append `runtime` claims; no scans/violations row.
+  // Fatal-safe like the other sensor paths.
+  if (run.name === A11Y_FIXER_FOCUS_ORDER_CHECK_NAME) {
+    if (!conformance) return;
+    const report = parseFocusOrderReport(run.output?.text);
+    if (!report) return;
+    try {
+      const assertedAt = run.completed_at ?? now().toISOString();
+      const drafts = focusOrderDerive(report, event.repository.id, assertedAt);
+      if (drafts.length > 0) {
+        await writeClaims({
+          store,
+          drafts,
+          signingKeyPem: conformance.signingKeyPem,
+          keyId: conformance.keyId,
+        });
+      }
+    } catch (err) {
+      console.error('[conformance] focus-order claim append failed for check_run', run.id, err);
     }
     return;
   }

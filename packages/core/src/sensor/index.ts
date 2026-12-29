@@ -27,5 +27,15 @@ export type {
 } from './focus-visible-facts.js';
 export { judgeFocusVisible } from './focus-visible-judge.js';
 export type { FocusVisibleObservation as FocusVisibleVerdict } from './focus-visible-judge.js';
+export {
+  countFocusOrderRegressions,
+  canonicalizeFocusOrderFacts,
+  verticalCenter,
+  FOCUS_ORDER_BAND,
+  FOCUS_ORDER_TOLERANCE,
+} from './focus-order-facts.js';
+export type { FocusOrderTarget, FocusOrderFacts } from './focus-order-facts.js';
+export { judgeFocusOrder } from './focus-order-judge.js';
+export type { FocusOrderObservation as FocusOrderVerdict } from './focus-order-judge.js';
 export { NextAppRouterDiscovery, resolveFlowName } from './route-discovery.js';
 export type { RouteDiscovery, DiscoveredRoute } from './route-discovery.js';
