@@ -173,7 +173,10 @@ against a running app when enabled with `runtime-sensor: 'true'` and
 GitHub Action (`packages/github-action/src/*-report.ts`) and shares a single pure
 judge (`@a11y-fixer/core/sensor`) with the conformance ledger
 (`packages/app/src/conformance/*-derive.ts`). Verdicts are `'pass'`, `'fail'`,
-or `'not-evaluated'` (unsettled or empty runs never emit a guessed pass).
+or `'not-evaluated'` (unsettled or empty runs never emit a guessed pass). Every
+sensor's signed claim is proven to survive `verifyLedger` (signature + chain +
+evidence) and to fail closed on tampering by
+`packages/app/src/conformance/runtime-ledger-roundtrip.test.ts` (#151).
 
 | WCAG | Criterion | Judge (`@a11y-fixer/core/sensor`) | Check Run (`schema`) | What it observes |
 |---|---|---|---|---|

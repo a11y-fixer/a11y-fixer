@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { generateKeyPairSync } from 'node:crypto';
 import { MemoryStore } from '../../db/memory-store.js';
-import { handleCheckRun, parseScanReport, A11Y_FIXER_SENSOR_CHECK_NAME, A11Y_FIXER_NON_TEXT_CONTRAST_CHECK_NAME, type ConformanceConfig } from './check-run.js';
+import { handleCheckRun, parseScanReport, A11Y_FIXER_SENSOR_CHECK_NAME, A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME, A11Y_FIXER_NO_KEYBOARD_TRAP_CHECK_NAME, A11Y_FIXER_FOCUS_ORDER_CHECK_NAME, A11Y_FIXER_NON_TEXT_CONTRAST_CHECK_NAME, type ConformanceConfig } from './check-run.js';
 import { routeEvent } from '../router.js';
 import type { CheckRunEvent } from '../events.js';
 import { SENSOR_REPORT_SCHEMA } from '../../conformance/sensor-derive.js';
+import { FOCUS_VISIBLE_REPORT_SCHEMA } from '../../conformance/focus-visible-derive.js';
+import { NO_KEYBOARD_TRAP_REPORT_SCHEMA } from '../../conformance/no-keyboard-trap-derive.js';
+import { FOCUS_ORDER_REPORT_SCHEMA } from '../../conformance/focus-order-derive.js';
 import { NON_TEXT_CONTRAST_REPORT_SCHEMA } from '../../conformance/non-text-contrast-derive.js';
 import { flowSubjectKeyForName, pageSubjectKey } from '../../conformance/claim.js';
 
@@ -265,6 +268,121 @@ describe('handleCheckRun — runtime sensor ingest', () => {
     const claims = await store.listClaims(subject);
     expect(claims).toHaveLength(1);
     expect(claims[0]).toMatchObject({ method: 'runtime', state: 'fail', criterion: '1.4.11', subjectKind: 'page' });
+    expect(store.scans.has(9001)).toBe(false);
+  });
+
+  /** A page with an element lacking a visible focus indicator → backend judges fail (2.4.7). */
+  function focusVisibleContract(): string {
+    return JSON.stringify({
+      schema: FOCUS_VISIBLE_REPORT_SCHEMA,
+      sha: 'abc123',
+      prNumber: 7,
+      engine: 'puppeteer',
+      engineVersion: '25.18.1',
+      pages: [
+        {
+          routeName: '/dashboard',
+          criterion: '2.4.7',
+          facts: {
+            routeLabel: '/dashboard',
+            settled: true,
+            targets: [
+              { sigHash: 'a', hasIndicator: true },
+              { sigHash: 'b', hasIndicator: false },
+            ],
+          },
+        },
+      ],
+    });
+  }
+
+  it('appends a signed runtime fail claim on the page subject (2.4.7)', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      event({ name: A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME, output: { text: focusVisibleContract() } }),
+      store,
+      undefined,
+      conformance,
+    );
+    const claims = await store.listClaims(pageSubjectKey(42, '/dashboard'));
+    expect(claims).toHaveLength(1);
+    expect(claims[0]).toMatchObject({ method: 'runtime', state: 'fail', criterion: '2.4.7', subjectKind: 'page' });
+    expect(store.scans.has(9001)).toBe(false);
+  });
+
+  /** A page whose focus is confined with no keyboard escape → backend judges fail (2.1.2). */
+  function noKeyboardTrapContract(): string {
+    return JSON.stringify({
+      schema: NO_KEYBOARD_TRAP_REPORT_SCHEMA,
+      sha: 'abc123',
+      prNumber: 7,
+      engine: 'puppeteer',
+      engineVersion: '25.18.1',
+      pages: [
+        {
+          routeName: '/dashboard',
+          criterion: '2.1.2',
+          facts: {
+            routeLabel: '/dashboard',
+            settled: true,
+            focusableCount: 4,
+            confinement: { cycleSigHashes: ['a', 'b'], escapedByShiftTab: false, escapedByEscape: false },
+          },
+        },
+      ],
+    });
+  }
+
+  it('appends a signed runtime fail claim on the page subject (2.1.2)', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      event({ name: A11Y_FIXER_NO_KEYBOARD_TRAP_CHECK_NAME, output: { text: noKeyboardTrapContract() } }),
+      store,
+      undefined,
+      conformance,
+    );
+    const claims = await store.listClaims(pageSubjectKey(42, '/dashboard'));
+    expect(claims).toHaveLength(1);
+    expect(claims[0]).toMatchObject({ method: 'runtime', state: 'fail', criterion: '2.1.2', subjectKind: 'page' });
+    expect(store.scans.has(9001)).toBe(false);
+  });
+
+  /** A page with a clean tab order → backend judges pass (2.4.3 is pass-eligible). */
+  function focusOrderContract(): string {
+    return JSON.stringify({
+      schema: FOCUS_ORDER_REPORT_SCHEMA,
+      sha: 'abc123',
+      prNumber: 7,
+      engine: 'puppeteer',
+      engineVersion: '25.18.1',
+      pages: [
+        {
+          routeName: '/dashboard',
+          criterion: '2.4.3',
+          facts: {
+            routeLabel: '/dashboard',
+            settled: true,
+            targets: [
+              { sigHash: 'a', x: 0, y: 0, width: 100, height: 20 },
+              { sigHash: 'b', x: 0, y: 100, width: 100, height: 20 },
+            ],
+          },
+        },
+      ],
+    });
+  }
+
+  it('appends a signed runtime pass claim on the page subject (2.4.3)', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      event({ name: A11Y_FIXER_FOCUS_ORDER_CHECK_NAME, output: { text: focusOrderContract() } }),
+      store,
+      undefined,
+      conformance,
+    );
+    const claims = await store.listClaims(pageSubjectKey(42, '/dashboard'));
+    expect(claims).toHaveLength(1);
+    expect(claims[0]).toMatchObject({ method: 'runtime', state: 'pass', criterion: '2.4.3', subjectKind: 'page' });
     expect(store.scans.has(9001)).toBe(false);
   });
 });
