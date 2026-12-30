@@ -181,6 +181,7 @@ or `'not-evaluated'` (unsettled or empty runs never emit a guessed pass).
 | 4.1.3 | Status Messages | `judgeObservation` (`judge.ts`) | `a11y-fixer-runtime` (`a11y-fixer.sensor/1`) | Drives SPA client-side route transitions and checks for a live-region text change or focus moving into newly rendered content |
 | 2.1.2 | No Keyboard Trap | `judgeKeyboardTrap` (`no-keyboard-trap-judge.ts`) | `a11y-fixer-no-keyboard-trap` (`a11y-fixer.no-keyboard-trap/1`) | Tabs through each discovered page's focus order; fails when focus is confined to a proper subset with no keyboard escape (Shift+Tab or Escape) |
 | 2.4.3 | Focus Order | `judgeFocusOrder` (`focus-order-judge.ts`) | `a11y-fixer-focus-order` (`a11y-fixer.focus-order/1`) | Walks the real keyboard tab order on each discovered page and flags a meaningful regression of the visual (geometric) reading order (`countFocusOrderRegressions`) |
+| 1.4.11 | Non-text Contrast | `judgeNonTextContrast` (`non-text-contrast-judge.ts`) | `a11y-fixer-non-text-contrast` (`a11y-fixer.non-text-contrast/1`) | Measures computed-style contrast of UI-component boundaries, focus indicators, and graphical objects against the 3:1 threshold (`contrastRatio`). Detect/fail-only — NOT `RUNTIME_PASS_ELIGIBLE` (graphical objects can't be exhaustively enumerated, so a clean page is `not-evaluated`, never a warranted pass) |
 
 When adding a new runtime sensor: add its pure facts/judge modules under
 `packages/core/src/sensor/`, export them from `@a11y-fixer/core/sensor`, post

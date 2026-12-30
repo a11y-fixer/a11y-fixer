@@ -44,5 +44,17 @@ export {
 export type { FocusOrderTarget, FocusOrderFacts } from './focus-order-facts.js';
 export { judgeFocusOrder } from './focus-order-judge.js';
 export type { FocusOrderObservation as FocusOrderVerdict } from './focus-order-judge.js';
+export {
+  meetsThreshold,
+  canonicalizeNonTextContrastFacts,
+  NON_TEXT_CONTRAST_THRESHOLD,
+} from './non-text-contrast-facts.js';
+export type {
+  NonTextTargetKind,
+  NonTextTarget,
+  NonTextContrastFacts,
+} from './non-text-contrast-facts.js';
+export { judgeNonTextContrast } from './non-text-contrast-judge.js';
+export type { NonTextContrastObservation as NonTextContrastVerdict } from './non-text-contrast-judge.js';
 export { NextAppRouterDiscovery, resolveFlowName } from './route-discovery.js';
 export type { RouteDiscovery, DiscoveredRoute } from './route-discovery.js';

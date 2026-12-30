@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { generateKeyPairSync } from 'node:crypto';
 import { MemoryStore } from '../../db/memory-store.js';
-import { handleCheckRun, parseScanReport, A11Y_FIXER_SENSOR_CHECK_NAME, type ConformanceConfig } from './check-run.js';
+import { handleCheckRun, parseScanReport, A11Y_FIXER_SENSOR_CHECK_NAME, A11Y_FIXER_NON_TEXT_CONTRAST_CHECK_NAME, type ConformanceConfig } from './check-run.js';
 import { routeEvent } from '../router.js';
 import type { CheckRunEvent } from '../events.js';
 import { SENSOR_REPORT_SCHEMA } from '../../conformance/sensor-derive.js';
-import { flowSubjectKeyForName } from '../../conformance/claim.js';
+import { NON_TEXT_CONTRAST_REPORT_SCHEMA } from '../../conformance/non-text-contrast-derive.js';
+import { flowSubjectKeyForName, pageSubjectKey } from '../../conformance/claim.js';
 
 const repository = { id: 42, full_name: 'acme/web', private: false, default_branch: 'main' };
 
@@ -228,5 +229,42 @@ describe('handleCheckRun — runtime sensor ingest', () => {
       conformance,
     );
     expect(await store.listSubjectKeys()).toEqual([]);
+  });
+
+  /** A page with a sub-3:1 UI component → the backend judges fail on the page subject. */
+  function nonTextContrastContract(): string {
+    return JSON.stringify({
+      schema: NON_TEXT_CONTRAST_REPORT_SCHEMA,
+      sha: 'abc123',
+      prNumber: 7,
+      engine: 'puppeteer',
+      engineVersion: '25.18.1',
+      pages: [
+        {
+          routeName: '/dashboard',
+          criterion: '1.4.11',
+          facts: {
+            routeLabel: '/dashboard',
+            settled: true,
+            targets: [{ sigHash: 'a', kind: 'control', ratio: 2, meets: false }],
+          },
+        },
+      ],
+    });
+  }
+
+  it('appends a signed runtime fail claim on the page subject (1.4.11)', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      event({ name: A11Y_FIXER_NON_TEXT_CONTRAST_CHECK_NAME, output: { text: nonTextContrastContract() } }),
+      store,
+      undefined,
+      conformance,
+    );
+    const subject = pageSubjectKey(42, '/dashboard');
+    const claims = await store.listClaims(subject);
+    expect(claims).toHaveLength(1);
+    expect(claims[0]).toMatchObject({ method: 'runtime', state: 'fail', criterion: '1.4.11', subjectKind: 'page' });
+    expect(store.scans.has(9001)).toBe(false);
   });
 });

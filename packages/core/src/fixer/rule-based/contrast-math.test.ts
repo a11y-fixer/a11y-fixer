@@ -1,12 +1,43 @@
 import { describe, it, expect } from 'vitest';
 import {
   parseHex,
+  parseColor,
   toHex,
   relativeLuminance,
   contrastRatio,
   adjustForeground,
   type RGB,
 } from './contrast-math.js';
+
+describe('parseColor', () => {
+  it('parses rgb() and rgba() with commas', () => {
+    expect(parseColor('rgb(255, 255, 255)')).toEqual({ rgb: [255, 255, 255], alpha: 1 });
+    expect(parseColor('rgba(51, 102, 153, 0.5)')).toEqual({ rgb: [51, 102, 153], alpha: 0.5 });
+  });
+
+  it('parses modern space-separated rgb with a slash alpha', () => {
+    expect(parseColor('rgb(0 0 0 / 0.25)')).toEqual({ rgb: [0, 0, 0], alpha: 0.25 });
+    expect(parseColor('rgb(10 20 30)')).toEqual({ rgb: [10, 20, 30], alpha: 1 });
+  });
+
+  it('parses percentage channels and a percentage alpha', () => {
+    expect(parseColor('rgb(100%, 0%, 0%)')).toEqual({ rgb: [255, 0, 0], alpha: 1 });
+    expect(parseColor('rgba(0, 0, 0, 50%)')).toEqual({ rgb: [0, 0, 0], alpha: 0.5 });
+  });
+
+  it('delegates hex to parseHex (alpha 1)', () => {
+    expect(parseColor('#336699')).toEqual({ rgb: [0x33, 0x66, 0x99], alpha: 1 });
+  });
+
+  it('returns null for keywords, gradients, and garbage', () => {
+    expect(parseColor('transparent')).toBeNull();
+    expect(parseColor('none')).toBeNull();
+    expect(parseColor('currentcolor')).toBeNull();
+    expect(parseColor('linear-gradient(red, blue)')).toBeNull();
+    expect(parseColor('rgb(1, 2)')).toBeNull();
+    expect(parseColor('not-a-color')).toBeNull();
+  });
+});
 
 describe('parseHex', () => {
   it('parses #rrggbb', () => {

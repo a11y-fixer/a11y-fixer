@@ -31,6 +31,10 @@ import {
   focusOrderDerive,
 } from '../../conformance/focus-order-derive.js';
 import {
+  parseNonTextContrastReport,
+  nonTextContrastDerive,
+} from '../../conformance/non-text-contrast-derive.js';
+import {
   parseSemanticReport,
   deriveSemantic,
   semanticTelemetry,
@@ -48,6 +52,8 @@ export const A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME = 'a11y-fixer-focus-visible';
 export const A11Y_FIXER_NO_KEYBOARD_TRAP_CHECK_NAME = 'a11y-fixer-no-keyboard-trap';
 /** The Check Run name the focus-order sensor posts; must match github-action `focus-order-report.ts`. */
 export const A11Y_FIXER_FOCUS_ORDER_CHECK_NAME = 'a11y-fixer-focus-order';
+/** The Check Run name the non-text-contrast sensor posts; must match github-action `non-text-contrast-report.ts`. */
+export const A11Y_FIXER_NON_TEXT_CONTRAST_CHECK_NAME = 'a11y-fixer-non-text-contrast';
 
 /** The Check Run name the alt-text agent posts; must match github-action `semantic-report.ts`. */
 export const A11Y_FIXER_SEMANTIC_CHECK_NAME = 'a11y-fixer-semantic';
@@ -227,6 +233,7 @@ export async function handleCheckRun(
     run.name !== A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME &&
     run.name !== A11Y_FIXER_NO_KEYBOARD_TRAP_CHECK_NAME &&
     run.name !== A11Y_FIXER_FOCUS_ORDER_CHECK_NAME &&
+    run.name !== A11Y_FIXER_NON_TEXT_CONTRAST_CHECK_NAME &&
     run.name !== A11Y_FIXER_SEMANTIC_CHECK_NAME
   ) {
     return;
@@ -327,6 +334,30 @@ export async function handleCheckRun(
       }
     } catch (err) {
       console.error('[conformance] focus-order claim append failed for check_run', run.id, err);
+    }
+    return;
+  }
+
+  // The non-text-contrast sensor posts a separate check carrying raw per-page
+  // measured-contrast facts (1.4.11). Re-judge and append `runtime` claims; no
+  // scans/violations row. Fatal-safe like the other sensor paths.
+  if (run.name === A11Y_FIXER_NON_TEXT_CONTRAST_CHECK_NAME) {
+    if (!conformance) return;
+    const report = parseNonTextContrastReport(run.output?.text);
+    if (!report) return;
+    try {
+      const assertedAt = run.completed_at ?? now().toISOString();
+      const drafts = nonTextContrastDerive(report, event.repository.id, assertedAt);
+      if (drafts.length > 0) {
+        await writeClaims({
+          store,
+          drafts,
+          signingKeyPem: conformance.signingKeyPem,
+          keyId: conformance.keyId,
+        });
+      }
+    } catch (err) {
+      console.error('[conformance] non-text-contrast claim append failed for check_run', run.id, err);
     }
     return;
   }

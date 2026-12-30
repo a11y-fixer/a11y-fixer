@@ -42,6 +42,7 @@ export type { Observation } from './sensor/judge.js';
 export { judgeFocusVisible } from './sensor/focus-visible-judge.js';
 export { judgeKeyboardTrap } from './sensor/no-keyboard-trap-judge.js';
 export { judgeFocusOrder } from './sensor/focus-order-judge.js';
+export { judgeNonTextContrast } from './sensor/non-text-contrast-judge.js';
 export {
   NextAppRouterDiscovery,
   resolveFlowName,
@@ -64,6 +65,11 @@ export type {
   RunFocusOrderSensorOptions,
   FocusOrderObservation,
 } from './sensor/observer-focus-order.js';
+export { runNonTextContrastSensor } from './sensor/observer-non-text-contrast.js';
+export type {
+  RunNonTextContrastSensorOptions,
+  NonTextContrastObservation,
+} from './sensor/observer-non-text-contrast.js';
 
 export {
   SUCCESS_CRITERIA,

@@ -23,6 +23,50 @@ export function parseHex(value: string): RGB | null {
   return null;
 }
 
+/**
+ * Parses a computed-style color — `rgb(r,g,b)`, `rgba(r,g,b,a)`, the modern
+ * space-separated `rgb(r g b / a)`, or `#rgb`/`#rrggbb` — into 0-255 RGB plus an
+ * alpha in [0,1]. Returns null for keywords (`transparent`, `none`,
+ * `currentcolor`), gradients, and anything unparseable, so a caller can treat an
+ * unresolvable color as not-measured rather than guessing.
+ *
+ * Regexes are anchored on literals and match only bounded digit runs (no
+ * unbounded `[^x]+x` scan), so they are ReDoS-safe on arbitrary page input.
+ */
+export function parseColor(value: string): { rgb: RGB; alpha: number } | null {
+  const v = value.trim().toLowerCase();
+  if (v === '' || v === 'transparent' || v === 'none' || v === 'currentcolor') return null;
+  if (v.startsWith('#')) {
+    const rgb = parseHex(v);
+    return rgb ? { rgb, alpha: 1 } : null;
+  }
+  // rgb()/rgba() with comma or space separators and an optional `/ alpha`.
+  const m = /^rgba?\(([^)]{1,100})\)$/.exec(v);
+  if (!m) return null;
+  const body = m[1]!.replace(/\//g, ' ').replace(/,/g, ' ').trim();
+  const parts = body.split(/\s+/);
+  if (parts.length < 3 || parts.length > 4) return null;
+  const chan = (s: string): number | null => {
+    if (/^-?\d{1,3}(?:\.\d+)?$/.test(s)) return clamp(parseFloat(s), 0, 255);
+    const pct = /^(\d{1,3}(?:\.\d+)?)%$/.exec(s);
+    if (pct) return clamp((parseFloat(pct[1]!) / 100) * 255, 0, 255);
+    return null;
+  };
+  const r = chan(parts[0]!);
+  const g = chan(parts[1]!);
+  const b = chan(parts[2]!);
+  if (r === null || g === null || b === null) return null;
+  let alpha = 1;
+  if (parts.length === 4) {
+    const a = parts[3]!;
+    const apct = /^(\d{1,3}(?:\.\d+)?)%$/.exec(a);
+    if (apct) alpha = clamp(parseFloat(apct[1]!) / 100, 0, 1);
+    else if (/^-?\d+(?:\.\d+)?$/.test(a)) alpha = clamp(parseFloat(a), 0, 1);
+    else return null;
+  }
+  return { rgb: [r, g, b], alpha };
+}
+
 /** Formats 0-255 RGB as a `#rrggbb` string (lowercase). */
 export function toHex([r, g, b]: RGB): string {
   const h = (n: number) => Math.round(clamp(n, 0, 255)).toString(16).padStart(2, '0');
