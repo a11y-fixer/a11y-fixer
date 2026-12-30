@@ -4,6 +4,7 @@ import type {
   SensoryInstructionProposalDraft,
   DescriptiveTextProposalDraft,
   ImageTextProposalDraft,
+  ErrorSuggestionProposalDraft,
 } from '@a11y-fixer/core/semantic';
 
 /**
@@ -71,4 +72,13 @@ export interface AIProvider {
    * context markup and bias toward `isTextImage: false`.
    */
   proposeImageText?(image: ImageInput | null, context: string): Promise<ImageTextProposalDraft>;
+  /**
+   * Structured error-suggestion PROPOSAL: `{ suggestionText, confidence,
+   * rationale }` via the model's structured-output path, for the Phase 3 semantic
+   * producer (WCAG 3.3.3). Optional — same shape and trust model as
+   * {@link proposeDescriptiveText}: the returned `confidence` is UNTRUSTED; the
+   * deterministic veto floor + backend gate decide the authoritative value (see
+   * `@a11y-fixer/core/semantic`).
+   */
+  proposeErrorSuggestion?(context: string): Promise<ErrorSuggestionProposalDraft>;
 }

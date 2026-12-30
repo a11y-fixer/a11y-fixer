@@ -131,3 +131,28 @@ describe('scan command --descriptive (2.4.6 candidate detector)', () => {
     expect(out).toMatch(/WCAG 2\.4\.6/);
   });
 });
+
+describe('scan command --errors (3.3.3 candidate detector)', () => {
+  let dir: string;
+  beforeEach(async () => {
+    scanSourceMock.mockReset();
+    scanSourceMock.mockResolvedValue([]); // isolate the errors path (real scanErrorSuggestions)
+    dir = await mkdtemp(path.join(tmpdir(), 'cli-errors-'));
+  });
+  afterEach(async () => {
+    vi.clearAllMocks();
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  it('also scans markup files and reports a 3.3.3 suggestion-less error violation', async () => {
+    await writeFile(
+      path.join(dir, 'form.html'),
+      '<html>\n<body>\n<form>\n<span role="alert">Invalid</span>\n</form>\n</body>\n</html>',
+    );
+    const out = await captureOutput(() =>
+      scanCommand().parseAsync([dir, '--errors'], { from: 'user' }),
+    );
+    expect(out).toContain('error messages without suggestions');
+    expect(out).toMatch(/WCAG 3\.3\.3/);
+  });
+});

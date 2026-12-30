@@ -179,6 +179,37 @@ describe('AISDKProvider', () => {
     expect(await provider.proposeDescriptiveText('ctx')).toEqual({ descriptiveText: '', confidence: 0, rationale: '' });
   });
 
+  it('proposeErrorSuggestion returns the structured {suggestionText, confidence, rationale} via generateObject', async () => {
+    const generateObject = vi.fn(async (_a: GenerateObjectArgs) => ({
+      object: {
+        suggestionText: 'Enter an email like name@example.com',
+        confidence: 0.7,
+        rationale: 'The field is an email input.',
+      },
+    }));
+    const provider = new AISDKProvider(cfg(), { modelFactory: async () => FAKE_MODEL, generateObject });
+
+    const proposal = await provider.proposeErrorSuggestion('<input type="email" /><span role="alert">Invalid</span>');
+
+    expect(proposal).toEqual({
+      suggestionText: 'Enter an email like name@example.com',
+      confidence: 0.7,
+      rationale: 'The field is an email input.',
+    });
+    const args = generateObject.mock.calls[0][0];
+    expect(args.model).toBe(FAKE_MODEL);
+    expect(args.maxOutputTokens).toBe(200);
+    expect(args.prompt).toContain('Context: <input');
+    expect((args.schema as { required: string[] }).required).toEqual(['suggestionText', 'confidence', 'rationale']);
+  });
+
+  it('proposeErrorSuggestion defensively coerces a malformed model object to a veto-able proposal', async () => {
+    const generateObject = vi.fn(async () => ({ object: { suggestionText: 42, confidence: 'x' } }));
+    const provider = new AISDKProvider(cfg(), { modelFactory: async () => FAKE_MODEL, generateObject });
+
+    expect(await provider.proposeErrorSuggestion('ctx')).toEqual({ suggestionText: '', confidence: 0, rationale: '' });
+  });
+
   it('proposeImageText sends a multimodal image part and returns the structured proposal', async () => {
     const generateObject = vi.fn(async (_a: GenerateObjectArgs) => ({
       object: { isTextImage: true, text: 'Summer Sale', confidence: 0.77, rationale: 'stylized headline' },

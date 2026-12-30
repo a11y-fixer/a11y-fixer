@@ -64,6 +64,18 @@ export type {
   ImageTextProposal,
 } from './images-of-text.js';
 
+// 3.3.3 error suggestion.
+export {
+  ERROR_SUGGESTION_CRITERION,
+  errorSuggestionVeto,
+  lacksSuggestion,
+  SUGGESTION_MARKERS,
+} from './error-suggestion.js';
+export type {
+  ErrorSuggestionProposalDraft,
+  ErrorSuggestionProposal,
+} from './error-suggestion.js';
+
 import { ALT_TEXT_CRITERION, altTextVeto, type AltTextProposal } from './alt-text.js';
 import { LINK_PURPOSE_CRITERION, linkNameVeto, type LinkNameProposal } from './link-purpose.js';
 import {
@@ -81,6 +93,11 @@ import {
   imageTextVeto,
   type ImageTextProposal,
 } from './images-of-text.js';
+import {
+  ERROR_SUGGESTION_CRITERION,
+  errorSuggestionVeto,
+  type ErrorSuggestionProposal,
+} from './error-suggestion.js';
 import type { VetoResult } from './shared.js';
 
 /**
@@ -94,7 +111,8 @@ export type SemanticProposal =
   | LinkNameProposal
   | SensoryInstructionProposal
   | DescriptiveTextProposal
-  | ImageTextProposal;
+  | ImageTextProposal
+  | ErrorSuggestionProposal;
 
 /**
  * One governed semantic criterion's pure backend contract: how to recognise a
@@ -171,6 +189,16 @@ const IMAGE_TEXT_TOOL: SemanticTool = {
   },
 };
 
+const ERROR_SUGGESTION_TOOL: SemanticTool = {
+  criterion: ERROR_SUGGESTION_CRITERION,
+  matches: (p, criterion) => criterion === ERROR_SUGGESTION_CRITERION && 'suggestionText' in p,
+  valueOf: p => (p as ErrorSuggestionProposal).suggestionText,
+  veto: p => {
+    const e = p as ErrorSuggestionProposal;
+    return errorSuggestionVeto({ suggestionText: e.suggestionText, context: e.context });
+  },
+};
+
 /**
  * Every governed semantic criterion, most-specific first so the alt-text default
  * (its `matches` always passes) is only reached when no shape-specific tool claims
@@ -181,6 +209,7 @@ export const SEMANTIC_TOOLS: readonly SemanticTool[] = [
   SENSORY_TOOL,
   DESCRIPTIVE_TEXT_TOOL,
   IMAGE_TEXT_TOOL,
+  ERROR_SUGGESTION_TOOL,
   ALT_TEXT_TOOL,
 ];
 

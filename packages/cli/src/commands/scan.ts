@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { scanSource, scanMarkdown, scanComponents, scanSensoryInstructions, scanVagueHeadings, scanFakeTableCaptions } from '@a11y-fixer/core';
+import { scanSource, scanMarkdown, scanComponents, scanSensoryInstructions, scanVagueHeadings, scanErrorSuggestions, scanFakeTableCaptions } from '@a11y-fixer/core';
 import { scanPdf } from '@a11y-fixer/core/pdf';
 import path from 'node:path';
 import { printViolations } from './report.js';
@@ -14,11 +14,12 @@ export function scanCommand(): Command {
     .option('--components', 'Also scan component/template markup (.vue/.svelte/.astro, .hbs, .blade.php, Angular .component.html/.component.ts) with axe-core (requires puppeteer)', false)
     .option('--sensory', 'Also flag instructions relying solely on sensory characteristics (WCAG 1.3.3) in .html/.md files (static source; no browser required)', false)
     .option('--descriptive', 'Also flag vague headings/labels (WCAG 2.4.6) in .html/.jsx/.tsx/.md files — present but uninformative ("Section", "More") (static source; no browser required)', false)
+    .option('--errors', 'Also flag form error messages that identify but do not suggest a fix (WCAG 3.3.3) in .html/.jsx/.tsx files — "Invalid"/"Required" without guidance (static source; no browser required)', false)
     .option('--tables', 'Also flag data tables that fake a caption (WCAG 1.3.1) in .html files — a bold banner row or adjacent bolded text instead of a real <caption> (static source; no browser required)', false)
     .option('--url <url>', 'URL to scan with axe-core (requires puppeteer)')
     .option('--pdf <file>', 'Scan a PDF file for PDF/UA accessibility violations (no browser required)')
     .option('--concurrency <n>', 'Parallel scan concurrency', '4')
-    .action(async (dir: string | undefined, opts: { static: boolean; html: boolean; markdown: boolean; components: boolean; sensory: boolean; descriptive: boolean; tables: boolean; url?: string; pdf?: string; concurrency: string }) => {
+    .action(async (dir: string | undefined, opts: { static: boolean; html: boolean; markdown: boolean; components: boolean; sensory: boolean; descriptive: boolean; errors: boolean; tables: boolean; url?: string; pdf?: string; concurrency: string }) => {
       if (opts.pdf) {
         const pdfPath = path.resolve(opts.pdf);
         console.log(`Scanning ${pdfPath} (PDF)...`);
@@ -60,6 +61,9 @@ export function scanCommand(): Command {
       if (opts.descriptive) {
         console.log(`Also scanning ${rootDir} (vague headings/labels)...`);
       }
+      if (opts.errors) {
+        console.log(`Also scanning ${rootDir} (error messages without suggestions)...`);
+      }
       if (opts.tables) {
         console.log(`Also scanning ${rootDir} (fake table captions)...`);
       }
@@ -71,6 +75,7 @@ export function scanCommand(): Command {
         ...(opts.components ? await scanComponents(rootDir) : []),
         ...(opts.sensory ? await scanSensoryInstructions(rootDir) : []),
         ...(opts.descriptive ? await scanVagueHeadings(rootDir) : []),
+        ...(opts.errors ? await scanErrorSuggestions(rootDir) : []),
         ...(opts.tables ? await scanFakeTableCaptions(rootDir) : []),
       ];
 

@@ -5,6 +5,7 @@ import {
   scanComponents,
   scanSensoryInstructions,
   scanVagueHeadings,
+  scanErrorSuggestions,
   scanFakeTableCaptions,
   loadBaseline,
   buildBaseline,
@@ -25,6 +26,7 @@ export function checkCommand(): Command {
     .option('--components', 'Also check component/template markup (.vue/.svelte/.astro, .hbs, .blade.php, Angular .component.html/.component.ts) with axe-core (requires puppeteer)', false)
     .option('--sensory', 'Also flag instructions relying solely on sensory characteristics (WCAG 1.3.3) in .html/.md files (static source; no browser required)', false)
     .option('--descriptive', 'Also flag vague headings/labels (WCAG 2.4.6) in .html/.jsx/.tsx/.md files — present but uninformative ("Section", "More") (static source; no browser required)', false)
+    .option('--errors', 'Also flag form error messages that identify but do not suggest a fix (WCAG 3.3.3) in .html/.jsx/.tsx files — "Invalid"/"Required" without guidance (static source; no browser required)', false)
     .option('--tables', 'Also flag data tables that fake a caption (WCAG 1.3.1) in .html files — a bold banner row or adjacent bolded text instead of a real <caption> (static source; no browser required)', false)
     .option('--url <url>', 'URL to check with axe-core (requires puppeteer)')
     .option('--baseline [file]', `Compare against a baseline file (default: ${DEFAULT_BASELINE_FILE}); fail only on new violations`)
@@ -38,6 +40,7 @@ export function checkCommand(): Command {
           components?: boolean;
           sensory?: boolean;
           descriptive?: boolean;
+          errors?: boolean;
           tables?: boolean;
           url?: string;
           baseline?: string | boolean;
@@ -52,6 +55,7 @@ export function checkCommand(): Command {
           ...(opts.components ? await scanComponents(rootDir) : []),
           ...(opts.sensory ? await scanSensoryInstructions(rootDir) : []),
           ...(opts.descriptive ? await scanVagueHeadings(rootDir) : []),
+          ...(opts.errors ? await scanErrorSuggestions(rootDir) : []),
           ...(opts.tables ? await scanFakeTableCaptions(rootDir) : []),
         ];
 

@@ -260,6 +260,15 @@ The genuinely-unfixable remainder (reported, left for a human) still includes:
   opt-in `fake-table-caption` scanner (axe's experimental `table-fake-caption`
   rule stays off, so the detector honesty guard is untouched): the unambiguous
   bold-banner-row case is converted to a real `<caption>`, the rest human-flagged
+- Error suggestion (3.3.3): our own opt-in `error-suggestion` scanner
+  (`--errors`) surfaces form error messages that *identify* an error but suggest
+  no correction ("Invalid", "Required") in `.html`/`.jsx`/`.tsx`. These are never
+  auto-fixed — they feed the governed **semantic producer** (`@a11y-fixer/ai`,
+  BYOK): the AI proposes a corrective message, the deterministic
+  `errorSuggestionVeto` floor re-checks it, and a human approves via the queue
+  before any `semantic` claim is signed (`confidence < 1`, never self-certified).
+  3.3.1 (whether an error is surfaced at all) is runtime-observable and stays on
+  the sensor path, not here.
 - Bypass blocks when no `<main>` landmark exists to target — `BypassBlocksFixer` adds a skip link only when `<main>` is present
 - ARIA value correctness for *token-valued* / tristate / required attributes and
   children — an *invalid* or *deprecated* role, an *unknown* or *conditional*

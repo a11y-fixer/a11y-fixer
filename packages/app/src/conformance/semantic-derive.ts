@@ -27,6 +27,7 @@ import {
   SENSORY_CHARACTERISTICS_CRITERION,
   DESCRIPTIVE_TEXT_CRITERION,
   IMAGES_OF_TEXT_CRITERION,
+  ERROR_SUGGESTION_CRITERION,
   SEMANTIC_PROPOSAL_SCHEMA,
   SEMANTIC_QUEUE_THRESHOLD,
   type SemanticProposal,
@@ -114,6 +115,22 @@ function parseProposal(v: unknown): SemanticProposal | null {
       path: v.path,
       locator: v.locator,
       descriptiveText: v.descriptiveText,
+      original: v.original,
+      confidence: v.confidence,
+      rationale: v.rationale,
+      context: v.context,
+      diff,
+    };
+  }
+
+  if (criterion === ERROR_SUGGESTION_CRITERION) {
+    if (typeof v.suggestionText !== 'string') return null;
+    if (typeof v.original !== 'string') return null;
+    return {
+      criterion,
+      path: v.path,
+      locator: v.locator,
+      suggestionText: v.suggestionText,
       original: v.original,
       confidence: v.confidence,
       rationale: v.rationale,
@@ -245,6 +262,9 @@ function evidenceBlob(proposal: SemanticProposal): Record<string, unknown> {
   }
   if ('descriptiveText' in proposal) {
     return { descriptiveText: proposal.descriptiveText, original: proposal.original, ...base };
+  }
+  if ('suggestionText' in proposal) {
+    return { suggestionText: proposal.suggestionText, original: proposal.original, ...base };
   }
   if ('isTextImage' in proposal) {
     return { text: proposal.text, isTextImage: proposal.isTextImage, filename: proposal.filename, ...base };

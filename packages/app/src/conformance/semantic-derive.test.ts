@@ -7,6 +7,7 @@ import {
   type SensoryInstructionProposal,
   type DescriptiveTextProposal,
   type ImageTextProposal,
+  type ErrorSuggestionProposal,
   type SemanticProposal,
 } from '@a11y-fixer/core/semantic';
 import {
@@ -593,5 +594,91 @@ describe('semanticDerive — 1.4.5 images of text (vision producer)', () => {
     expect(t.queued).toBe(1);
     expect(t.vetoed).toBe(1);
     expect(t.vetoReasons['not-text-image']).toBe(1);
+  });
+});
+
+const ERROR_CONTEXT = '<input type="email" name="email" /><span role="alert">Invalid</span>';
+
+function errorSuggestionProposal(over: Partial<ErrorSuggestionProposal> = {}): ErrorSuggestionProposal {
+  return {
+    criterion: '3.3.3',
+    path: 'app/SignupForm.tsx',
+    locator: 'line:34',
+    suggestionText: 'Enter an email like name@example.com',
+    original: 'Invalid',
+    confidence: 0.7,
+    rationale: 'The field is an email input.',
+    context: ERROR_CONTEXT,
+    diff: '- <span role="alert">Invalid</span>\n+ <span role="alert">Enter an email like name@example.com</span>',
+    ...over,
+  };
+}
+
+function errorSuggestionReport(proposals: ErrorSuggestionProposal[]) {
+  return { schema: SEMANTIC_PROPOSAL_SCHEMA, agent: 'error-suggestion-agent', agentVersion: '1', proposals };
+}
+
+describe('semanticDerive — 3.3.3 error suggestion (criterion routing)', () => {
+  it('emits a semantic 3.3.3 pass claim with suggestionText evidence', () => {
+    const derivations = deriveSemantic(errorSuggestionReport([errorSuggestionProposal()]), REPO, AT);
+    expect(derivations).toHaveLength(1);
+    const { draft, proposal } = derivations[0];
+    expect(draft.body).toMatchObject({
+      subjectKind: 'component',
+      subjectKey: componentSubjectKey(REPO, 'app/SignupForm.tsx', 'line:34'),
+      criterion: '3.3.3',
+      method: 'semantic',
+      state: 'pass',
+      level: 'AA',
+      assertedBy: 'error-suggestion-agent/1',
+    });
+    expect(draft.body.confidence).toBeLessThan(1);
+    expect(draft.body.confidence).toBeCloseTo(0.7);
+    const blob = draft.evidence?.blob as { suggestionText: string; original: string };
+    expect(blob.suggestionText).toBe('Enter an email like name@example.com');
+    expect(blob.original).toBe('Invalid');
+    expect(proposal.criterion).toBe('3.3.3');
+  });
+
+  it('caps an over-confident (>=1) self-report strictly below the warranty floor', () => {
+    const derivations = deriveSemantic(errorSuggestionReport([errorSuggestionProposal({ confidence: 1 })]), REPO, AT);
+    expect(derivations[0].draft.body.confidence).toBe(0.99);
+  });
+
+  it('declines (no claim) when the error-suggestion veto floor fires', () => {
+    const empty = errorSuggestionProposal({ locator: 'line:1', context: '   ' }); // empty-context
+    const stillBare = errorSuggestionProposal({ locator: 'line:2', suggestionText: 'Invalid input' }); // low-signal
+    expect(semanticDerive(errorSuggestionReport([empty, stillBare]), REPO, AT)).toEqual([]);
+  });
+
+  it('marks a 3.3.3 proposal at/above T as queued, below as not (both still mint a claim)', () => {
+    const above = errorSuggestionProposal({ locator: 'line:1', confidence: SEMANTIC_QUEUE_THRESHOLD + 0.2 });
+    const below = errorSuggestionProposal({ locator: 'line:2', confidence: SEMANTIC_QUEUE_THRESHOLD - 0.2 });
+    const derivations = deriveSemantic(errorSuggestionReport([above, below]), REPO, AT);
+    const byLocator = new Map(derivations.map(d => [d.proposal.locator, d.proposal]));
+    expect(byLocator.get('line:1')!.queued).toBe(true);
+    expect(byLocator.get('line:2')!.queued).toBe(false);
+    expect(derivations).toHaveLength(2);
+  });
+});
+
+describe('parseSemanticReport — 3.3.3 error suggestion', () => {
+  it('validates and routes a 3.3.3 proposal by its criterion field', () => {
+    const parsed = parseSemanticReport(JSON.stringify(errorSuggestionReport([errorSuggestionProposal()])));
+    expect(parsed?.proposals).toHaveLength(1);
+    const p = parsed!.proposals[0] as ErrorSuggestionProposal;
+    expect(p.criterion).toBe('3.3.3');
+    expect(p.suggestionText).toBe('Enter an email like name@example.com');
+    expect(p.original).toBe('Invalid');
+  });
+
+  it('drops a 3.3.3 proposal missing its suggestionText/original fields', () => {
+    const text = JSON.stringify({
+      schema: SEMANTIC_PROPOSAL_SCHEMA,
+      agent: 'error-suggestion-agent',
+      agentVersion: '1',
+      proposals: [{ criterion: '3.3.3', path: 'x', locator: 'y', confidence: 0.8, rationale: 'r', context: 'c' }],
+    });
+    expect(parseSemanticReport(text)?.proposals).toHaveLength(0);
   });
 });

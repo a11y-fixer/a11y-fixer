@@ -124,6 +124,7 @@ export type { MarkdownHeading } from './scanner/markdown.js';
 export { scanComponents, maskNonTemplate } from './scanner/components/index.js';
 export { scanSensoryInstructions, detectSensoryInstruction, SENSORY_INSTRUCTION_RULE } from './scanner/sensory-instructions.js';
 export { scanVagueHeadings, detectVagueHeading, VAGUE_HEADING_RULE } from './scanner/vague-headings.js';
+export { scanErrorSuggestions, detectErrorMessage, ERROR_SUGGESTION_RULE } from './scanner/error-suggestion.js';
 export { scanImagesOfText, detectImageOfText, IMAGES_OF_TEXT_RULE } from './scanner/images-of-text.js';
 export { scanFakeTableCaptions, FAKE_TABLE_CAPTION_RULE } from './scanner/fake-table-caption.js';
 export { stripTags } from './fixer/shared/strip-tags.js';

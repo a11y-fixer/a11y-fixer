@@ -4,6 +4,7 @@ import type {
   SensoryInstructionProposalDraft,
   DescriptiveTextProposalDraft,
   ImageTextProposalDraft,
+  ErrorSuggestionProposalDraft,
 } from '@a11y-fixer/core/semantic';
 import type { AIProvider, ImageInput } from './index.js';
 
@@ -179,6 +180,32 @@ const DESCRIPTIVE_TEXT_PROPOSAL_SCHEMA = {
     rationale: {
       type: 'string',
       description: 'One sentence: what in the context supports this heading/label (or why you are unsure).',
+    },
+  },
+} as const;
+
+/**
+ * JSON schema for the structured error-suggestion proposal (WCAG 3.3.3).
+ * Mirrors {@link DESCRIPTIVE_TEXT_PROPOSAL_SCHEMA}; kept a plain object for the same reason.
+ */
+const ERROR_SUGGESTION_PROPOSAL_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['suggestionText', 'confidence', 'rationale'],
+  properties: {
+    suggestionText: {
+      type: 'string',
+      description:
+        'A concise error message that both names the error AND tells the user how to fix it, phrased as a direct imperative ("Enter an email like name@example.com", "Must be at least 8 characters"). Never a bare identification ("Invalid", "Required", "Error") and never a hedge ("please provide more context").',
+    },
+    confidence: {
+      type: 'number',
+      description:
+        'Your confidence in [0,1] that this message states a CORRECT, actionable fix derivable from the context, scored against: (a) whether the context actually reveals the validation rule, (b) specificity of the suggestion, (c) no filler or hedging. Low when the context does not tell you what valid input is.',
+    },
+    rationale: {
+      type: 'string',
+      description: 'One sentence: what in the context supports this correction (or why you are unsure).',
     },
   },
 } as const;
@@ -432,6 +459,25 @@ export class AISDKProvider implements AIProvider {
     });
     return narrowDescriptiveTextProposal(object);
   }
+
+  async proposeErrorSuggestion(context: string): Promise<ErrorSuggestionProposalDraft> {
+    const model = await this.getModel();
+    const { object } = await this.generateObj({
+      model,
+      maxOutputTokens: 200,
+      schema: ERROR_SUGGESTION_PROPOSAL_SCHEMA,
+      prompt:
+        `Propose a corrective error message for a form error that currently only ` +
+        `IDENTIFIES the problem ("Invalid", "Required", "Error") without suggesting ` +
+        `how to fix it. From the surrounding code/context, write a message that states ` +
+        `the fix as a direct imperative (e.g. "Enter an email like name@example.com", ` +
+        `"Use at least 8 characters"). Do NOT hedge or ask for more context. ` +
+        `Score your own confidence honestly: low when the context does not reveal the ` +
+        `validation rule. ` +
+        `Context: ${context}.`,
+    });
+    return narrowErrorSuggestionProposal(object);
+  }
 }
 
 /**
@@ -445,6 +491,19 @@ function narrowDescriptiveTextProposal(object: unknown): DescriptiveTextProposal
   const rationale = typeof o.rationale === 'string' ? o.rationale : '';
   const confidence = typeof o.confidence === 'number' && Number.isFinite(o.confidence) ? o.confidence : 0;
   return { descriptiveText, confidence, rationale };
+}
+
+/**
+ * Narrow the model's structured error-suggestion output into a well-typed
+ * proposal. Defensive like {@link narrowDescriptiveTextProposal}: a bad shape
+ * yields an empty/zero proposal the veto floor rejects, never a thrown error.
+ */
+function narrowErrorSuggestionProposal(object: unknown): ErrorSuggestionProposalDraft {
+  const o = (object ?? {}) as Record<string, unknown>;
+  const suggestionText = typeof o.suggestionText === 'string' ? o.suggestionText : '';
+  const rationale = typeof o.rationale === 'string' ? o.rationale : '';
+  const confidence = typeof o.confidence === 'number' && Number.isFinite(o.confidence) ? o.confidence : 0;
+  return { suggestionText, confidence, rationale };
 }
 
 /**
