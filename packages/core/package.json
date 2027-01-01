@@ -58,7 +58,7 @@
   "dependencies": {
     "@axe-core/puppeteer": "^4.14.1",
     "@octokit/rest": "^22.0.1",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "@vue/compiler-sfc": "^3.5.48",
     "axe-core": "^4.14.1",
     "eslint": "^10.17.0",

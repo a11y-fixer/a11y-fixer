@@ -20,11 +20,11 @@
   },
   "dependencies": {
     "@a11y-fixer/core": "workspace:*",
-    "@ai-sdk/anthropic": "^4.0.125",
-    "@ai-sdk/google": "^4.0.146",
-    "@ai-sdk/openai": "^4.0.141",
-    "@anthropic-ai/sdk": "^1.23.0",
-    "ai": "^7.1.15"
+    "@ai-sdk/anthropic": "^4.0.129",
+    "@ai-sdk/google": "^4.0.149",
+    "@ai-sdk/openai": "^4.0.145",
+    "@anthropic-ai/sdk": "^1.25.0",
+    "ai": "^7.1.21"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
