@@ -43,6 +43,7 @@ export { judgeFocusVisible } from './sensor/focus-visible-judge.js';
 export { judgeKeyboardTrap } from './sensor/no-keyboard-trap-judge.js';
 export { judgeFocusOrder } from './sensor/focus-order-judge.js';
 export { judgeNonTextContrast } from './sensor/non-text-contrast-judge.js';
+export { judgeErrorIdentification } from './sensor/error-identification-judge.js';
 export {
   NextAppRouterDiscovery,
   resolveFlowName,
@@ -70,6 +71,11 @@ export type {
   RunNonTextContrastSensorOptions,
   NonTextContrastObservation,
 } from './sensor/observer-non-text-contrast.js';
+export { runErrorIdentificationSensor } from './sensor/observer-error-identification.js';
+export type {
+  RunErrorIdentificationSensorOptions,
+  ErrorIdentificationObservation,
+} from './sensor/observer-error-identification.js';
 
 export {
   SUCCESS_CRITERIA,
@@ -127,6 +133,7 @@ export { scanVagueHeadings, detectVagueHeading, VAGUE_HEADING_RULE } from './sca
 export { scanErrorSuggestions, detectErrorMessage, ERROR_SUGGESTION_RULE } from './scanner/error-suggestion.js';
 export { scanImagesOfText, detectImageOfText, IMAGES_OF_TEXT_RULE } from './scanner/images-of-text.js';
 export { scanFakeTableCaptions, FAKE_TABLE_CAPTION_RULE } from './scanner/fake-table-caption.js';
+export { scanCharacterKeyShortcuts, detectKeyShortcut, CHARACTER_KEY_SHORTCUT_RULE } from './scanner/character-key-shortcut.js';
 export { stripTags } from './fixer/shared/strip-tags.js';
 export { scanHtmlContent } from './runners/render-locate.js';
 export {

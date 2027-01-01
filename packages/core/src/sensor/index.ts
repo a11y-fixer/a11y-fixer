@@ -56,5 +56,12 @@ export type {
 } from './non-text-contrast-facts.js';
 export { judgeNonTextContrast } from './non-text-contrast-judge.js';
 export type { NonTextContrastObservation as NonTextContrastVerdict } from './non-text-contrast-judge.js';
+export { canonicalizeErrorIdentificationFacts } from './error-identification-facts.js';
+export type {
+  ErrorFormObservation,
+  ErrorIdentificationFacts,
+} from './error-identification-facts.js';
+export { judgeErrorIdentification } from './error-identification-judge.js';
+export type { ErrorIdentificationObservation as ErrorIdentificationVerdict } from './error-identification-judge.js';
 export { NextAppRouterDiscovery, resolveFlowName } from './route-discovery.js';
 export type { RouteDiscovery, DiscoveredRoute } from './route-discovery.js';
