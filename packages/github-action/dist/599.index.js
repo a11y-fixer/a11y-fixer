@@ -1,8 +1,8 @@
-export const __webpack_esm_id__ = 326;
-export const __webpack_esm_ids__ = [326];
+export const __webpack_esm_id__ = 599;
+export const __webpack_esm_ids__ = [599];
 export const __webpack_esm_modules__ = {
 
-/***/ 3062
+/***/ 28581
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -33,16 +33,14 @@ function getTopLevelMediaType(mediaType) {
 	const slashIndex = mediaType.indexOf("/");
 	return slashIndex === -1 ? mediaType : mediaType.substring(0, slashIndex);
 }
-//#endregion
-//#region src/is-record.ts
+// src/is-record.ts
 /**
 * Checks whether a value is a non-null, non-array object.
 */
 function isRecord(value) {
 	return value != null && typeof value === "object" && !Array.isArray(value);
 }
-//#endregion
-//#region src/secure-json-parse.ts
+// src/secure-json-parse.ts
 const suspectProtoRx = /"(?:_|\\u005[Ff])(?:_|\\u005[Ff])(?:p|\\u0070)(?:r|\\u0072)(?:o|\\u006[Ff])(?:t|\\u0074)(?:o|\\u006[Ff])(?:_|\\u005[Ff])(?:_|\\u005[Ff])"\s*:/;
 const suspectConstructorRx = /"(?:c|\\u0063)(?:o|\\u006[Ff])(?:n|\\u006[Ee])(?:s|\\u0073)(?:t|\\u0074)(?:r|\\u0072)(?:u|\\u0075)(?:c|\\u0063)(?:t|\\u0074)(?:o|\\u006[Ff])(?:r|\\u0072)"\s*:/;
 function _parse(text) {
@@ -80,8 +78,7 @@ function secureJsonParse(text) {
 		Error.stackTraceLimit = stackTraceLimit;
 	}
 }
-//#endregion
-//#region src/schema-validation.ts
+// src/schema-validation.ts
 /**
 * Used to mark schemas so we can support both Zod and custom schemas.
 */
@@ -170,8 +167,7 @@ async function validateFlexibleSchema(schema, value) {
 		})
 	};
 }
-//#endregion
-//#region src/validate-types.ts
+// src/validate-types.ts
 /**
 * Safely validates the types of an unknown object using a schema and
 * return a strongly-typed object.
@@ -211,8 +207,7 @@ async function safeValidateTypes({ value, schema, context }) {
 		};
 	}
 }
-//#endregion
-//#region src/parse-json.ts
+// src/parse-json.ts
 async function safeParseJSON({ text, schema }) {
 	try {
 		const value = secureJsonParse(text);
@@ -236,8 +231,7 @@ async function safeParseJSON({ text, schema }) {
 		};
 	}
 }
-//#endregion
-//#region src/extraction-language-model.ts
+// src/extraction-language-model.ts
 const formats = {
 	text: "Text copied from the state.",
 	number: "A finite number.",
@@ -273,7 +267,7 @@ function sum(values) {
 }
 /** Adapts structured language-model output to typed field extraction. */
 var ExtractionLanguageModel = class ExtractionLanguageModel {
-	constructor({ model, provider = `${model.provider}.extraction`, maxFieldsPerCall = Infinity }) {
+	constructor({ model, provider = `${model.provider}.extraction`, maxFieldsPerCall = 1e400 }) {
 		this.specificationVersion = "v4";
 		this.supportedFieldTypes = [
 			"text",
@@ -288,7 +282,7 @@ var ExtractionLanguageModel = class ExtractionLanguageModel {
 			argument: "model",
 			message: "Extraction requires a LanguageModelV4 implementation."
 		});
-		if (maxFieldsPerCall !== Infinity && !(Number.isInteger(maxFieldsPerCall) && maxFieldsPerCall >= 1)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
+		if (maxFieldsPerCall !== 1e400 && !(Number.isInteger(maxFieldsPerCall) && maxFieldsPerCall >= 1)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 			argument: "maxFieldsPerCall",
 			message: "maxFieldsPerCall must be a positive integer or Infinity."
 		});
@@ -438,7 +432,6 @@ var ExtractionLanguageModel = class ExtractionLanguageModel {
 		};
 	}
 };
-//#endregion
 
 
 //# sourceMappingURL=index.js.map

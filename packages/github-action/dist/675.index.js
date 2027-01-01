@@ -1,8 +1,8 @@
-export const __webpack_esm_id__ = 37;
-export const __webpack_esm_ids__ = [37];
+export const __webpack_esm_id__ = 675;
+export const __webpack_esm_ids__ = [675];
 export const __webpack_esm_modules__ = {
 
-/***/ 33467
+/***/ 67489
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -16,17 +16,17 @@ export const __webpack_esm_modules__ = {
 /* harmony export */   t: () => (/* binding */ createBinaryResponseHandler)
 /* harmony export */ });
 /* unused harmony export s */
-/* unused harmony import specifier */ var extractResponseHeaders;
 /* unused harmony import specifier */ var APICallError;
-/* harmony import */ var _utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1916);
-/* harmony import */ var _validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(66311);
-/* harmony import */ var _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(67571);
-/* harmony import */ var zod_v4_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(55207);
+/* unused harmony import specifier */ var extractResponseHeaders;
+/* harmony import */ var _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(67571);
+/* harmony import */ var _utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(44159);
+/* harmony import */ var zod_v4_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(55207);
+/* harmony import */ var _validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(62660);
 
 
 
 
-//#region src/add-additional-properties-to-json-schema.ts
+// src/add-additional-properties-to-json-schema.ts
 /**
 * Recursively adds additionalProperties: false to object schemas that do not
 * define a schema for their additional properties. This is necessary because
@@ -51,8 +51,7 @@ function visit(def) {
 	if (typeof def === "boolean") return def;
 	return addAdditionalPropertiesToJsonSchema(def);
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/options.ts
+// src/to-json-schema/zod3-to-json-schema/options.ts
 const ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
 const defaultOptions = {
 	name: void 0,
@@ -82,13 +81,11 @@ const getDefaultOptions = (options) => typeof options === "string" ? {
 	...defaultOptions,
 	...options
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/any.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/any.ts
 function parseAnyDef() {
 	return {};
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/array.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/array.ts
 function parseArrayDef(def, refs) {
 	const res = { type: "array" };
 	if (def.type?._def && def.type?._def?.typeName !== "ZodAny") res.items = parseDef(def.type._def, {
@@ -103,8 +100,7 @@ function parseArrayDef(def, refs) {
 	}
 	return res;
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/bigint.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/bigint.ts
 function parseBigintDef(def) {
 	const res = {
 		type: "integer",
@@ -124,23 +120,19 @@ function parseBigintDef(def) {
 	}
 	return res;
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/boolean.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/boolean.ts
 function parseBooleanDef() {
 	return { type: "boolean" };
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/branded.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/branded.ts
 function parseBrandedDef(_def, refs) {
 	return parseDef(_def.type._def, refs);
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/catch.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/catch.ts
 const parseCatchDef = (def, refs) => {
 	return parseDef(def.innerType._def, refs);
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/date.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/date.ts
 function parseDateDef(def, refs, overrideDateStrategy) {
 	const strategy = overrideDateStrategy ?? refs.dateStrategy;
 	if (Array.isArray(strategy)) return { anyOf: strategy.map((item) => parseDateDef(def, refs, item)) };
@@ -170,29 +162,25 @@ const integerDateParser = (def) => {
 	}
 	return res;
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/default.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/default.ts
 function parseDefaultDef(_def, refs) {
 	return {
 		...parseDef(_def.innerType._def, refs),
 		default: _def.defaultValue()
 	};
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/effects.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/effects.ts
 function parseEffectsDef(_def, refs) {
 	return refs.effectStrategy === "input" ? parseDef(_def.schema._def, refs) : parseAnyDef();
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/enum.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/enum.ts
 function parseEnumDef(def) {
 	return {
 		type: "string",
 		enum: Array.from(def.values)
 	};
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/intersection.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/intersection.ts
 const isJsonSchema7AllOfType = (type) => {
 	if ("type" in type && type.type === "string") return false;
 	return "allOf" in type;
@@ -227,8 +215,7 @@ function parseIntersectionDef(def, refs) {
 	});
 	return mergedAllOf.length ? { allOf: mergedAllOf } : void 0;
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/literal.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/literal.ts
 function parseLiteralDef(def) {
 	const parsedType = typeof def.value;
 	if (parsedType !== "bigint" && parsedType !== "number" && parsedType !== "boolean" && parsedType !== "string") return { type: Array.isArray(def.value) ? "array" : "object" };
@@ -237,8 +224,7 @@ function parseLiteralDef(def) {
 		const: def.value
 	};
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/string.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/string.ts
 let emojiRegex;
 /**
 * Generated from the regular expressions found here as of 2024-05-22:
@@ -486,8 +472,7 @@ function stringifyRegExpWithFlags(regex, refs) {
 	}
 	return pattern;
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/record.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/record.ts
 function parseRecordDef(def, refs) {
 	const schema = {
 		type: "object",
@@ -515,8 +500,7 @@ function parseRecordDef(def, refs) {
 	}
 	return schema;
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/map.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/map.ts
 function parseMapDef(def, refs) {
 	if (refs.mapStrategy === "record") return parseRecordDef(def, refs);
 	return {
@@ -546,8 +530,7 @@ function parseMapDef(def, refs) {
 		}
 	};
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/native-enum.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/native-enum.ts
 function parseNativeEnumDef(def) {
 	const object = def.values;
 	const actualValues = Object.keys(def.values).filter((key) => {
@@ -559,18 +542,15 @@ function parseNativeEnumDef(def) {
 		enum: actualValues
 	};
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/never.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/never.ts
 function parseNeverDef() {
 	return { not: parseAnyDef() };
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/null.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/null.ts
 function parseNullDef() {
 	return { type: "null" };
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/union.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/union.ts
 const primitiveMappings = {
 	ZodString: "string",
 	ZodNumber: "number",
@@ -633,8 +613,7 @@ const asAnyOf = (def, refs) => {
 	})).filter((x) => !!x && (!refs.strictUnions || typeof x === "object" && Object.keys(x).length > 0));
 	return anyOf.length ? { anyOf } : void 0;
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/nullable.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/nullable.ts
 function parseNullableDef(def, refs) {
 	if ([
 		"ZodString",
@@ -653,8 +632,7 @@ function parseNullableDef(def, refs) {
 	});
 	return base && { anyOf: [base, { type: "null" }] };
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/number.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/number.ts
 function parseNumberDef(def) {
 	const res = { type: "number" };
 	if (!def.checks) return res;
@@ -674,8 +652,7 @@ function parseNumberDef(def) {
 	}
 	return res;
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/object.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/object.ts
 function parseObjectDef(def, refs) {
 	const result = {
 		type: "object",
@@ -727,8 +704,7 @@ function safeIsOptional(schema) {
 		return true;
 	}
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/optional.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/optional.ts
 const parseOptionalDef = (def, refs) => {
 	if (refs.currentPath.toString() === refs.propertyPath?.toString()) return parseDef(def.innerType._def, refs);
 	const innerSchema = parseDef(def.innerType._def, {
@@ -741,8 +717,7 @@ const parseOptionalDef = (def, refs) => {
 	});
 	return innerSchema ? { anyOf: [{ not: parseAnyDef() }, innerSchema] } : parseAnyDef();
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/pipeline.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/pipeline.ts
 const parsePipelineDef = (def, refs) => {
 	if (refs.pipeStrategy === "input") return parseDef(def.in._def, refs);
 	else if (refs.pipeStrategy === "output") return parseDef(def.out._def, refs);
@@ -763,13 +738,11 @@ const parsePipelineDef = (def, refs) => {
 		]
 	})].filter((schema) => schema !== void 0) };
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/promise.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/promise.ts
 function parsePromiseDef(def, refs) {
 	return parseDef(def.type._def, refs);
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/set.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/set.ts
 function parseSetDef(def, refs) {
 	const schema = {
 		type: "array",
@@ -783,8 +756,7 @@ function parseSetDef(def, refs) {
 	if (def.maxSize) schema.maxItems = def.maxSize.value;
 	return schema;
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/tuple.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/tuple.ts
 function parseTupleDef(def, refs) {
 	if (def.rest) return {
 		type: "array",
@@ -816,23 +788,19 @@ function parseTupleDef(def, refs) {
 		})).filter((x) => x !== void 0)
 	};
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/undefined.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/undefined.ts
 function parseUndefinedDef() {
 	return { not: parseAnyDef() };
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/unknown.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/unknown.ts
 function parseUnknownDef() {
 	return parseAnyDef();
 }
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parsers/readonly.ts
+// src/to-json-schema/zod3-to-json-schema/parsers/readonly.ts
 const parseReadonlyDef = (def, refs) => {
 	return parseDef(def.innerType._def, refs);
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/select-parser.ts
+// src/to-json-schema/zod3-to-json-schema/select-parser.ts
 const selectParser = (def, typeName, refs) => {
 	switch (typeName) {
 		case "ZodString": return parseStringDef(def, refs);
@@ -876,15 +844,13 @@ const selectParser = (def, typeName, refs) => {
 		return ((_) => void 0)(typeName);
 	}
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/get-relative-path.ts
+// src/to-json-schema/zod3-to-json-schema/get-relative-path.ts
 const getRelativePath = (pathA, pathB) => {
 	let i = 0;
 	for (; i < pathA.length && i < pathB.length; i++) if (pathA[i] !== pathB[i]) break;
 	return [(pathA.length - i).toString(), ...pathB.slice(i)].join("/");
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/parse-def.ts
+// src/to-json-schema/zod3-to-json-schema/parse-def.ts
 function parseDef(def, refs, forceResolution = false) {
 	const seenItem = refs.seen.get(def);
 	if (refs.override) {
@@ -929,8 +895,7 @@ const addMeta = (def, refs, jsonSchema) => {
 	if (def.description) jsonSchema.description = def.description;
 	return jsonSchema;
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/refs.ts
+// src/to-json-schema/zod3-to-json-schema/refs.ts
 const getRefs = (options) => {
 	const _options = getDefaultOptions(options);
 	const currentPath = _options.name !== void 0 ? [
@@ -953,8 +918,7 @@ const getRefs = (options) => {
 		}]))
 	};
 };
-//#endregion
-//#region src/to-json-schema/zod3-to-json-schema/zod3-to-json-schema.ts
+// src/to-json-schema/zod3-to-json-schema/zod3-to-json-schema.ts
 const zod3ToJsonSchema = (schema, options) => {
 	const refs = getRefs(options);
 	let definitions;
@@ -997,43 +961,41 @@ const zod3ToJsonSchema = (schema, options) => {
 	combined.$schema = "http://json-schema.org/draft-07/schema#";
 	return combined;
 };
-//#endregion
-//#region src/schema.ts
+// src/schema.ts
 function asSchema(schema) {
-	return schema == null ? (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)({
+	return schema == null ? (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.f)({
 		type: "object",
 		properties: {},
 		additionalProperties: false
-	}) : (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.u)(schema) ? schema : "~standard" in schema ? schema["~standard"].vendor === "zod" ? zodSchema(schema) : standardSchema(schema) : schema();
+	}) : (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.u)(schema) ? schema : "~standard" in schema ? schema["~standard"].vendor === "zod" ? zodSchema(schema) : standardSchema(schema) : schema();
 }
 function standardSchema(standardSchema) {
-	return (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)(() => {
+	return (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.f)(() => {
 		if (!hasStandardJsonSchema(standardSchema)) throw new Error(`Standard schema vendor '${standardSchema["~standard"].vendor}' does not support JSON Schema conversion.`);
 		return addAdditionalPropertiesToJsonSchema(standardSchema["~standard"].jsonSchema.input({ target: "draft-07" }));
-	}, { validate: (value) => (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.m)(standardSchema, value) });
+	}, { validate: (value) => (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.m)(standardSchema, value) });
 }
 function hasStandardJsonSchema(schema) {
 	return schema["~standard"].jsonSchema != null;
 }
 function zod3Schema(zodSchema, options) {
 	const useReferences = options?.useReferences ?? false;
-	return (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)(() => zod3ToJsonSchema(zodSchema, { $refStrategy: useReferences ? "root" : "none" }), { validate: (value) => (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.h)(zodSchema, value) });
+	return (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.f)(() => zod3ToJsonSchema(zodSchema, { $refStrategy: useReferences ? "root" : "none" }), { validate: (value) => (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.h)(zodSchema, value) });
 }
 function zod4Schema(zodSchema, options) {
-	(0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.l)();
+	(0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.l)();
 	const useReferences = options?.useReferences ?? false;
-	return (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)(() => addAdditionalPropertiesToJsonSchema((0,zod_v4_core__WEBPACK_IMPORTED_MODULE_3__/* .toJSONSchema */ .bl)(zodSchema, {
+	return (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.f)(() => addAdditionalPropertiesToJsonSchema((0,zod_v4_core__WEBPACK_IMPORTED_MODULE_2__/* .toJSONSchema */ .bl)(zodSchema, {
 		target: "draft-7",
 		io: "input",
 		reused: useReferences ? "ref" : "inline"
-	})), { validate: (value) => (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.g)(zodSchema, value) });
+	})), { validate: (value) => (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.g)(zodSchema, value) });
 }
 function zodSchema(zodSchema, options) {
-	if ((0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.d)(zodSchema)) return zod4Schema(zodSchema, options);
+	if ((0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.d)(zodSchema)) return zod4Schema(zodSchema, options);
 	else return zod3Schema(zodSchema, options);
 }
-//#endregion
-//#region src/json-binary-field-scanner.ts
+// src/json-binary-field-scanner.ts
 /**
 * Streaming extraction of large base64 strings from a JSON response body.
 *
@@ -1079,7 +1041,7 @@ const BLOB = 3;
 function compileBinaryFieldPaths(paths) {
 	const root = /* @__PURE__ */ new Map();
 	for (const path of paths) {
-		if (!/^(?:[\w-]+|\[\*])(?:\.[\w-]+|\[\*])*$/.test(path)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .InvalidArgumentError */ .Di({
+		if (!/^(?:[\w-]+|\[\*])(?:\.[\w-]+|\[\*])*$/.test(path)) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 			argument: "experimental_binaryFields",
 			message: `Invalid binary field path "${path}"`
 		});
@@ -1158,9 +1120,9 @@ function createJsonBinaryFieldScanner(paths, minBytes = DEFAULT_BINARY_FIELD_MIN
 	};
 	const rest = () => bits << (4 - chars) * 6;
 	const restore = () => {
-		for (const part of [...segments, segment.subarray(0, at)]) add(encoder.encode((0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Yt)(part)));
+		for (const part of [...segments, segment.subarray(0, at)]) add(encoder.encode((0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Yt)(part)));
 		const group = rest();
-		add(encoder.encode((0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Yt)(Uint8Array.of(group >> 16, group >> 8, group)).slice(0, chars) + "=".repeat(padding)));
+		add(encoder.encode((0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Yt)(Uint8Array.of(group >> 16, group >> 8, group)).slice(0, chars) + "=".repeat(padding)));
 		reset();
 	};
 	const closeBlob = () => {
@@ -1303,7 +1265,7 @@ function maskBinariesInJson(binaries) {
 function withBinaryFields(schema, binaries) {
 	if (binaries.size === 0) return schema;
 	const actualSchema = asSchema(schema);
-	return (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.f)({}, { validate: async (value) => {
+	return (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.f)({}, { validate: async (value) => {
 		const replaced = replaceBinaryFieldPlaceholders(value, binaries);
 		const unmask = maskBinariesInJson(binaries);
 		const result = actualSchema.validate ? await actualSchema.validate(replaced) : {
@@ -1314,8 +1276,7 @@ function withBinaryFields(schema, binaries) {
 		return result;
 	} });
 }
-//#endregion
-//#region src/response-handler.ts
+// src/response-handler.ts
 const textDecoder = new TextDecoder();
 const DEFAULT_MAX_JSON_LINE_BYTES = 67108864;
 function wrapResponseBodyStream({ stream, url, requestBodyValues, statusCode, responseHeaders }) {
@@ -1337,12 +1298,12 @@ function wrapResponseBodyStream({ stream, url, requestBodyValues, statusCode, re
 				} else controller.enqueue(value);
 			} catch (error) {
 				releaseReader();
-				if ((0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Nt)(error)) {
+				if ((0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Nt)(error)) {
 					controller.error(error);
 					return;
 				}
-				controller.error((0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Mt)({
-					error: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+				controller.error((0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Mt)({
+					error: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 						message: "Failed to process successful response",
 						cause: error,
 						statusCode,
@@ -1365,7 +1326,7 @@ function wrapResponseBodyStream({ stream, url, requestBodyValues, statusCode, re
 	});
 }
 async function readResponseBodyAsText({ response, url }) {
-	return textDecoder.decode(await (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.gt)({
+	return textDecoder.decode(await (0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.gt)({
 		response,
 		url
 	}));
@@ -1375,10 +1336,10 @@ const createJsonErrorResponseHandler = ({ errorSchema, errorToMessage, isRetryab
 		response,
 		url
 	});
-	const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
+	const responseHeaders = (0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Ft)(response);
 	if (responseBody.trim() === "") return {
 		responseHeaders,
-		value: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+		value: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 			message: response.statusText,
 			url,
 			requestBodyValues,
@@ -1389,13 +1350,13 @@ const createJsonErrorResponseHandler = ({ errorSchema, errorToMessage, isRetryab
 		})
 	};
 	try {
-		const parsedError = await (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.a)({
+		const parsedError = await (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.a)({
 			text: responseBody,
 			schema: errorSchema
 		});
 		return {
 			responseHeaders,
-			value: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+			value: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 				message: errorToMessage(parsedError),
 				url,
 				requestBodyValues,
@@ -1409,7 +1370,7 @@ const createJsonErrorResponseHandler = ({ errorSchema, errorToMessage, isRetryab
 	} catch {
 		return {
 			responseHeaders,
-			value: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+			value: new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 				message: response.statusText,
 				url,
 				requestBodyValues,
@@ -1422,11 +1383,11 @@ const createJsonErrorResponseHandler = ({ errorSchema, errorToMessage, isRetryab
 	}
 };
 const createEventSourceResponseHandler = (chunkSchema, { maxEventSize } = {}) => async ({ response, url, requestBodyValues }) => {
-	const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
-	if (response.body == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .EmptyResponseBodyError */ .Tt({});
+	const responseHeaders = (0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Ft)(response);
+	if (response.body == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .EmptyResponseBodyError */ .Tt({});
 	return {
 		responseHeaders,
-		value: (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.r)({
+		value: (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.r)({
 			stream: wrapResponseBodyStream({
 				stream: response.body,
 				url,
@@ -1450,7 +1411,7 @@ const createJsonResponseHandler = (responseSchema, { experimental_binaryFields }
 		});
 		else {
 			const scanner = createJsonBinaryFieldScanner(binaryFieldPaths);
-			await (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.gt)({
+			await (0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.gt)({
 				response,
 				url,
 				onChunk: scanner.push
@@ -1459,12 +1420,12 @@ const createJsonResponseHandler = (responseSchema, { experimental_binaryFields }
 			responseBody = scanned.text;
 			schema = withBinaryFields(responseSchema, scanned.binaries);
 		}
-		const parsedResult = await (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.o)({
+		const parsedResult = await (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.o)({
 			text: responseBody,
 			schema
 		});
-		const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
-		if (!parsedResult.success) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+		const responseHeaders = (0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Ft)(response);
+		if (!parsedResult.success) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 			message: "Invalid JSON response",
 			cause: parsedResult.error,
 			statusCode: response.status,
@@ -1481,13 +1442,13 @@ const createJsonResponseHandler = (responseSchema, { experimental_binaryFields }
 	};
 };
 const createJsonLinesResponseHandler = (responseSchema, { maxLineBytes = DEFAULT_MAX_JSON_LINE_BYTES } = {}) => {
-	if (!Number.isSafeInteger(maxLineBytes) || maxLineBytes <= 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .InvalidArgumentError */ .Di({
+	if (!Number.isSafeInteger(maxLineBytes) || maxLineBytes <= 0) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 		argument: "maxLineBytes",
 		message: "maxLineBytes must be a positive safe integer."
 	});
 	return async ({ response, url }) => {
-		const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
-		if (response.body == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .EmptyResponseBodyError */ .Tt({});
+		const responseHeaders = (0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Ft)(response);
+		if (response.body == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .EmptyResponseBodyError */ .Tt({});
 		return {
 			responseHeaders,
 			value: parseJsonLines({
@@ -1518,7 +1479,7 @@ async function* parseJsonLines({ stream, schema, url, maxLineBytes }) {
 				const lineEnd = value.indexOf(10, offset);
 				const segmentEnd = lineEnd === -1 ? value.length : lineEnd;
 				lineBytes += segmentEnd - offset;
-				if (lineBytes > maxLineBytes) throw new _utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ct({
+				if (lineBytes > maxLineBytes) throw new _utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Ct({
 					message: `JSON Lines response exceeded maximum line size of ${maxLineBytes} bytes.`,
 					url
 				});
@@ -1529,14 +1490,14 @@ async function* parseJsonLines({ stream, schema, url, maxLineBytes }) {
 				buffer = "";
 				lineBytes = 0;
 				offset = decodeEnd;
-				if (line.trim().length > 0) yield await (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.a)({
+				if (line.trim().length > 0) yield await (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.a)({
 					text: line,
 					schema
 				});
 			}
 		}
 		const finalLine = buffer.replace(/\r$/, "");
-		if (finalLine.trim().length > 0) yield await (0,_validate_v5KA7GSt_js__WEBPACK_IMPORTED_MODULE_1__.a)({
+		if (finalLine.trim().length > 0) yield await (0,_validate_5f20661f_js__WEBPACK_IMPORTED_MODULE_3__.a)({
 			text: finalLine,
 			schema
 		});
@@ -1546,8 +1507,8 @@ async function* parseJsonLines({ stream, schema, url, maxLineBytes }) {
 	}
 }
 const createBinaryResponseHandler = () => async ({ response, url, requestBodyValues }) => {
-	const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
-	if (!response.body) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+	const responseHeaders = (0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Ft)(response);
+	if (!response.body) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 		message: "Response body is empty",
 		url,
 		requestBodyValues,
@@ -1562,7 +1523,7 @@ const createBinaryResponseHandler = () => async ({ response, url, requestBodyVal
 			value: new Uint8Array(buffer)
 		};
 	} catch (error) {
-		throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .APICallError */ .hL({
+		throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .APICallError */ .hL({
 			message: "Failed to read response as array buffer",
 			url,
 			requestBodyValues,
@@ -1579,8 +1540,8 @@ const createBinaryResponseHandler = () => async ({ response, url, requestBodyVal
 * responsible for draining or cancelling the stream.
 */
 const createBinaryStreamResponseHandler = () => async ({ response, url, requestBodyValues }) => {
-	const responseHeaders = (0,_utils_iWInHWVk_js__WEBPACK_IMPORTED_MODULE_0__.Ft)(response);
-	if (response.body == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_2__/* .EmptyResponseBodyError */ .Tt({});
+	const responseHeaders = (0,_utils_fd1e595d_js__WEBPACK_IMPORTED_MODULE_1__.Ft)(response);
+	if (response.body == null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .EmptyResponseBodyError */ .Tt({});
 	return {
 		responseHeaders,
 		value: wrapResponseBodyStream({
@@ -1610,14 +1571,13 @@ const createStatusCodeErrorResponseHandler = () => async ({ response, url, reque
 		})
 	};
 };
-//#endregion
 
 
-//# sourceMappingURL=schema-CX_Kn4S0.js.map
+//# sourceMappingURL=schema-ba7249aa.js.map
 
 /***/ },
 
-/***/ 1916
+/***/ 44159
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -1670,6 +1630,7 @@ const createStatusCodeErrorResponseHandler = () => async ({ response, url, reque
 /* harmony export */   an: () => (/* binding */ removeUndefinedEntries),
 /* harmony export */   at: () => (/* binding */ getFromApi),
 /* harmony export */   c: () => (/* binding */ TRANSCRIPTION_STREAM_AUDIO_DONE_FRAME_TYPE),
+/* harmony export */   cn: () => (/* binding */ asArray),
 /* harmony export */   ct: () => (/* binding */ generateId),
 /* harmony export */   d: () => (/* binding */ parseTranscriptionStreamPart),
 /* harmony export */   dt: () => (/* binding */ encodePathSegment),
@@ -1699,7 +1660,7 @@ const createStatusCodeErrorResponseHandler = () => async ({ response, url, reque
 /* harmony export */   r: () => (/* binding */ toolCaller),
 /* harmony export */   rn: () => (/* binding */ waitForWebSocketBufferDrain),
 /* harmony export */   s: () => (/* binding */ validateBaseURL),
-/* harmony export */   sn: () => (/* binding */ asArray),
+/* harmony export */   sn: () => (/* binding */ ASYNC_TOOL_EXECUTION),
 /* harmony export */   st: () => (/* binding */ createIdGenerator),
 /* harmony export */   t: () => (/* binding */ stringifyWithBigIntAndCycles),
 /* harmony export */   tt: () => (/* binding */ isNonNullable),
@@ -1715,22 +1676,23 @@ const createStatusCodeErrorResponseHandler = () => async ({ response, url, reque
 /* unused harmony import specifier */ var LoadSettingError;
 /* harmony import */ var _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(67571);
 
-//#region src/as-array.ts
+// src/as-array.ts
 /**
 * Normalizes a possibly undefined or non-array value into an array.
 */
 function asArray(value) {
 	return value === void 0 ? [] : Array.isArray(value) ? value : [value];
 }
-//#endregion
-//#region src/combine-headers.ts
+// src/async-tool-execution.ts
+/** Opt-in capability for wait tools, kept off the public tool types. */
+const ASYNC_TOOL_EXECUTION = Symbol.for("vercel.ai.tool.asyncToolExecution");
+// src/combine-headers.ts
 function combineHeaders(...headers) {
 	const combinedHeaders = {};
 	for (const currentHeaders of headers) if (currentHeaders != null) Object.assign(combinedHeaders, currentHeaders);
 	return combinedHeaders;
 }
-//#endregion
-//#region src/remove-undefined-entries.ts
+// src/remove-undefined-entries.ts
 /**
 * Removes entries from a record where the value is null or undefined.
 * @param record - The input object whose entries may be null or undefined.
@@ -1739,8 +1701,7 @@ function combineHeaders(...headers) {
 function removeUndefinedEntries(record) {
 	return Object.fromEntries(Object.entries(record).filter(([_key, value]) => value != null));
 }
-//#endregion
-//#region src/delay.ts
+// src/delay.ts
 /**
 * Creates a Promise that resolves after a specified delay
 * @param delayInMs - The delay duration in milliseconds. If null or undefined, resolves immediately.
@@ -1774,8 +1735,7 @@ async function delay(delayInMs, options) {
 function createAbortError() {
 	return new DOMException("Delay was aborted", "AbortError");
 }
-//#endregion
-//#region src/websocket.ts
+// src/websocket.ts
 function getWebSocketConstructor(webSocket) {
 	const WebSocketConstructor = webSocket ?? globalThis.WebSocket;
 	if (WebSocketConstructor == null) throw new Error("No WebSocket implementation available.");
@@ -1826,8 +1786,7 @@ async function waitForWebSocketBufferDrain(socket, { highWaterMark = 1048576, po
 		await delay(pollIntervalMs);
 	}
 }
-//#endregion
-//#region src/connect-to-websocket.ts
+// src/connect-to-websocket.ts
 /**
 * Opens a WebSocket for a provider model, owning the transport-generic layer
 * (analogous to `postToApi` for HTTP): constructor resolution, header hygiene,
@@ -1897,8 +1856,7 @@ function connectToWebSocket({ url, protocols, headers, webSocket, abortSignal, o
 		close
 	};
 }
-//#endregion
-//#region src/convert-async-iterator-to-readable-stream.ts
+// src/convert-async-iterator-to-readable-stream.ts
 /**
 * Converts an AsyncIterator to a ReadableStream.
 *
@@ -1936,8 +1894,7 @@ function convertAsyncIteratorToReadableStream(iterator) {
 		}
 	});
 }
-//#endregion
-//#region src/uint8-utils.ts
+// src/uint8-utils.ts
 const { btoa, atob } = globalThis;
 function convertBase64ToUint8Array(base64String) {
 	const base64Url = base64String.replace(/-/g, "+").replace(/_/g, "/");
@@ -1970,8 +1927,7 @@ function isArrayBuffer(value) {
 function convertToBase64(value) {
 	return isUint8Array(value) ? convertUint8ArrayToBase64(value) : value;
 }
-//#endregion
-//#region src/convert-inline-file-data-to-uint8-array.ts
+// src/convert-inline-file-data-to-uint8-array.ts
 /**
 * Converts inline file data (a tagged `data` or `text` shape) into raw bytes.
 *
@@ -1995,8 +1951,7 @@ function convertInlineFileDataToUint8Array(data) {
 	if (isArrayBuffer(data.data)) return new Uint8Array(data.data);
 	return convertBase64ToUint8Array(data.data);
 }
-//#endregion
-//#region src/convert-image-model-file-to-data-uri.ts
+// src/convert-image-model-file-to-data-uri.ts
 /**
 * Convert an ImageModelV4File to a URL or data URI string.
 *
@@ -2008,8 +1963,7 @@ function convertImageModelFileToDataUri(file) {
 	if (file.type === "url") return file.url;
 	return `data:${file.mediaType};base64,${typeof file.data === "string" ? file.data : convertUint8ArrayToBase64(file.data)}`;
 }
-//#endregion
-//#region src/convert-json-response-tool-stream.ts
+// src/convert-json-response-tool-stream.ts
 /**
 * Providers that cannot use native structured output for a request can use a
 * JSON response tool instead. This utility converts that tool's streamed input
@@ -2087,8 +2041,7 @@ function convertJsonResponseToolStream(toolName) {
 		controller.enqueue(part);
 	} });
 }
-//#endregion
-//#region src/convert-to-form-data.ts
+// src/convert-to-form-data.ts
 /**
 * Converts an input object to FormData for multipart/form-data requests.
 *
@@ -2138,8 +2091,7 @@ function convertToFormData(input, options = {}) {
 	}
 	return formData;
 }
-//#endregion
-//#region src/create-language-model-response-metadata.ts
+// src/create-language-model-response-metadata.ts
 /**
 * Converts common provider response fields into language model response
 * metadata.
@@ -2151,8 +2103,7 @@ function createLanguageModelResponseMetadata({ id, model, created }) {
 		timestamp: created != null ? /* @__PURE__ */ new Date(created * 1e3) : void 0
 	};
 }
-//#endregion
-//#region src/create-null-language-model-usage.ts
+// src/create-null-language-model-usage.ts
 /**
 * Creates an empty language model usage result for unavailable usage data.
 */
@@ -2172,8 +2123,7 @@ function createNullLanguageModelUsage() {
 		raw: void 0
 	};
 }
-//#endregion
-//#region src/create-text-output-capture.ts
+// src/create-text-output-capture.ts
 /**
 * Keeps a prefix of a text stream while counting all UTF-16 code units, like
 * `String.length`. Appending more output does not retain the discarded text.
@@ -2199,8 +2149,7 @@ function createTextOutputCapture({ maxLength }) {
 		}
 	};
 }
-//#endregion
-//#region src/create-tool-name-mapping.ts
+// src/create-tool-name-mapping.ts
 /**
 * @param tools - Tools that were passed to the language model.
 * @param providerToolNames - Maps the provider tool ids to the provider tool names.
@@ -2218,8 +2167,7 @@ function createToolNameMapping({ tools = [], providerToolNames }) {
 		toCustomToolName: (providerToolName) => providerToolNameToCustomToolName[providerToolName] ?? providerToolName
 	};
 }
-//#endregion
-//#region src/create-provider-stream-error.ts
+// src/create-provider-stream-error.ts
 const marker$2 = Symbol.for("vercel.ai.providerStreamError");
 /**
 * Adds provider-owned status and retry metadata to a stream error payload
@@ -2240,8 +2188,7 @@ function createProviderStreamError({ message, type, code, statusCode, isRetryabl
 function isProviderStreamError(error) {
 	return typeof error === "object" && error != null && error[marker$2] === true;
 }
-//#endregion
-//#region src/delayed-promise.ts
+// src/delayed-promise.ts
 /**
 * Delayed promise. It is only constructed once the value is accessed.
 * This is useful to avoid unhandled promise rejections when the promise is created
@@ -2287,8 +2234,7 @@ var DelayedPromise = class {
 		return this.status.type === "pending";
 	}
 };
-//#endregion
-//#region src/extract-response-headers.ts
+// src/extract-response-headers.ts
 /**
 * Extracts the headers from a response object and returns them as a key-value object.
 *
@@ -2298,21 +2244,18 @@ var DelayedPromise = class {
 function extractResponseHeaders(response) {
 	return Object.fromEntries([...response.headers]);
 }
-//#endregion
-//#region src/get-runtime-environment-user-agent.ts
+// src/get-runtime-environment-user-agent.ts
 function getRuntimeEnvironmentUserAgent(globalThisAny = globalThis) {
 	if (globalThisAny.navigator?.userAgent) return globalThisAny.navigator.userAgent.toLowerCase();
 	if (globalThisAny.process?.versions?.node) return `node.js/${globalThisAny.process.version}`;
 	if (globalThisAny.EdgeRuntime) return "vercel-edge";
 	return "";
 }
-//#endregion
-//#region src/is-abort-error.ts
+// src/is-abort-error.ts
 function isAbortError(error) {
 	return (error instanceof Error || typeof DOMException === "function" && error instanceof DOMException) && (error.name === "AbortError" || error.name === "ResponseAborted" || error.name === "TimeoutError");
 }
-//#endregion
-//#region src/handle-fetch-error.ts
+// src/handle-fetch-error.ts
 const FETCH_FAILED_ERROR_MESSAGES = ["fetch failed", "failed to fetch"];
 const RETRYABLE_NETWORK_ERROR_CODES = /* @__PURE__ */ new Set([
 	"ConnectionRefused",
@@ -2372,11 +2315,9 @@ function handleFetchError({ error, url, requestBodyValues }) {
 	}
 	return error;
 }
-//#endregion
-//#region src/version.ts
-const VERSION = "5.0.96";
-//#endregion
-//#region src/normalize-headers.ts
+// src/version.ts
+const VERSION = "5.0.99";
+// src/normalize-headers.ts
 /**
 * Normalizes different header inputs into a plain record with lower-case keys.
 * Entries with `undefined` or `null` values are removed.
@@ -2396,8 +2337,7 @@ function normalizeHeaders(headers) {
 	}
 	return normalized;
 }
-//#endregion
-//#region src/with-user-agent-suffix.ts
+// src/with-user-agent-suffix.ts
 /**
 * Appends suffix parts to the `user-agent` header.
 * If a `user-agent` header already exists, the suffix parts are appended to it.
@@ -2414,8 +2354,7 @@ function withUserAgentSuffix(headers, ...userAgentSuffixParts) {
 	normalizedHeaders.set("user-agent", [currentUserAgentHeader, ...userAgentSuffixParts].filter(Boolean).join(" "));
 	return Object.fromEntries(normalizedHeaders.entries());
 }
-//#endregion
-//#region src/delete-from-api.ts
+// src/delete-from-api.ts
 const getOriginalFetch$3 = () => globalThis.fetch;
 /**
 * Sends a DELETE request. For URLs built from developer-configured endpoints
@@ -2478,8 +2417,7 @@ const deleteFromApi = async ({ url, headers = {}, failedResponseHandler, success
 		});
 	}
 };
-//#endregion
-//#region src/detect-media-type.ts
+// src/detect-media-type.ts
 const imageMediaTypeSignatures = [
 	{
 		mediaType: "image/gif",
@@ -2851,8 +2789,7 @@ function isFullMediaType(mediaType) {
 	const subtype = mediaType.substring(slashIndex + 1);
 	return subtype.length > 0 && subtype !== "*";
 }
-//#endregion
-//#region src/cancel-response-body.ts
+// src/cancel-response-body.ts
 /**
 * Cancels a response body to release the underlying connection.
 *
@@ -2870,8 +2807,7 @@ async function cancelResponseBody(response) {
 		await response.body?.cancel();
 	} catch {}
 }
-//#endregion
-//#region src/download-error.ts
+// src/download-error.ts
 const name$1 = "AI_DownloadError";
 const marker$1 = `vercel.ai.error.${name$1}`;
 const symbol$1 = Symbol.for(marker$1);
@@ -2891,8 +2827,7 @@ var DownloadError = class extends _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/
 		return _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD.hasMarker(error, marker$1);
 	}
 };
-//#endregion
-//#region src/is-browser-runtime.ts
+// src/is-browser-runtime.ts
 /**
 * Returns `true` when running in a browser.
 *
@@ -2904,8 +2839,7 @@ var DownloadError = class extends _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/
 function isBrowserRuntime(globalThisAny = globalThis) {
 	return globalThisAny.window != null;
 }
-//#endregion
-//#region src/is-same-origin.ts
+// src/is-same-origin.ts
 /**
 * Returns true when `url` has the same origin (scheme + host + port) as
 * `baseUrl`.
@@ -2925,8 +2859,7 @@ function isSameOrigin(url, baseUrl) {
 		return false;
 	}
 }
-//#endregion
-//#region src/sanitize-request-headers.ts
+// src/sanitize-request-headers.ts
 /**
 * Request headers stripped before fetching an untrusted URL: host/virtual-host
 * routing, proxy/origin spoofing, cloud-metadata, cookies, and hop-by-hop
@@ -2970,8 +2903,7 @@ function sanitizeRequestHeaders(input) {
 	for (const name of BLOCKED_REQUEST_HEADERS) headers.delete(name);
 	return headers;
 }
-//#endregion
-//#region src/validate-download-url.ts
+// src/validate-download-url.ts
 /**
 * Validates that a URL is safe to download from, blocking private/internal addresses
 * to prevent SSRF attacks.
@@ -2997,7 +2929,10 @@ function validateDownloadUrl(url) {
 		url,
 		message: `URL scheme must be http, https, or data, got ${parsed.protocol}`
 	});
-	const hostname = parsed.hostname.toLowerCase().replace(/\.+$/, "");
+	const lower = parsed.hostname.toLowerCase();
+	let end = lower.length;
+	while (end > 0 && lower[end - 1] === ".") end--;
+	const hostname = lower.slice(0, end);
 	if (!hostname) throw new DownloadError({
 		url,
 		message: `URL must have a hostname`
@@ -3103,8 +3038,7 @@ function isPrivateIPv6(ip) {
 	if (topZero(6) || topZero(5) && groups[5] === 65535 || topZero(4) && groups[4] === 65535 && groups[5] === 0 || groups[0] === 100 && groups[1] === 65435 && groups[2] === 0 && groups[3] === 0 && groups[4] === 0 && groups[5] === 0 || groups[0] === 100 && groups[1] === 65435 && groups[2] === 1) return isPrivateIPv4(`${groups[6] >> 8 & 255}.${groups[6] & 255}.${groups[7] >> 8 & 255}.${groups[7] & 255}`);
 	return false;
 }
-//#endregion
-//#region src/fetch-with-validated-redirects.ts
+// src/fetch-with-validated-redirects.ts
 const MAX_DOWNLOAD_REDIRECTS = 10;
 const REDIRECT_STATUS_CODES = /* @__PURE__ */ new Set([
 	301,
@@ -3227,8 +3161,7 @@ async function fetchWithValidatedRedirects({ url, headers, abortSignal, maxRedir
 		message: `Too many redirects (max ${maxRedirects})`
 	});
 }
-//#endregion
-//#region src/fetch-untrusted-url.ts
+// src/fetch-untrusted-url.ts
 const SAFE_UNTRUSTED_FIRST_HOP_HEADERS = /* @__PURE__ */ new Set([
 	"accept",
 	"accept-language",
@@ -3282,8 +3215,7 @@ async function fetchUntrustedUrl({ headers, credentialedOrigin, untrustedFirstHo
 		headers: firstHopHeaders
 	});
 }
-//#endregion
-//#region src/read-response-with-size-limit.ts
+// src/read-response-with-size-limit.ts
 /**
 * Default maximum download size: 2 GiB.
 *
@@ -3295,7 +3227,7 @@ async function fetchUntrustedUrl({ headers, credentialedOrigin, untrustedFirstHo
 * Setting this limit converts an unrecoverable OOM crash into a catchable
 * `DownloadError`.
 */
-const DEFAULT_MAX_DOWNLOAD_SIZE = 2147483648;
+const DEFAULT_MAX_DOWNLOAD_SIZE = 0x80000000;
 /**
 * Reads a fetch Response body with a size limit to prevent memory exhaustion.
 *
@@ -3359,8 +3291,7 @@ async function readResponseWithSizeLimit({ response, url, maxBytes = DEFAULT_MAX
 	}
 	return result;
 }
-//#endregion
-//#region src/download-blob.ts
+// src/download-blob.ts
 /**
 * Download a file from a URL and return it as a Blob.
 *
@@ -3391,7 +3322,7 @@ async function downloadBlob(url, options) {
 		const data = await readResponseWithSizeLimit({
 			response,
 			url,
-			maxBytes: options?.maxBytes ?? 2147483648
+			maxBytes: options?.maxBytes ?? 0x80000000
 		});
 		const contentType = response.headers.get("content-type") ?? void 0;
 		return new Blob([data], contentType ? { type: contentType } : void 0);
@@ -3403,8 +3334,7 @@ async function downloadBlob(url, options) {
 		});
 	}
 }
-//#endregion
-//#region src/embedding-model-capabilities.ts
+// src/embedding-model-capabilities.ts
 /**
 * Symbol for exposing the UTF-8 input byte budget of an embedding model.
 *
@@ -3420,8 +3350,7 @@ const EMBEDDING_MODEL_MAX_INPUT_BYTES_PER_CALL = Symbol.for("vercel.ai.embedding
 * embedding model specification.
 */
 const EMBEDDING_MODEL_PROVIDER_OPTIONS_TRANSFORMER = Symbol.for("vercel.ai.embeddingModel.providerOptionsTransformer");
-//#endregion
-//#region src/encode-path-segment.ts
+// src/encode-path-segment.ts
 /**
 * Encodes a raw identifier as one URL path segment, including standalone dot
 * segments that URL parsers would otherwise normalize. Pass unencoded values;
@@ -3431,8 +3360,7 @@ function encodePathSegment(value) {
 	const encodedValue = encodeURIComponent(value);
 	return encodedValue === "." ? "%252E" : encodedValue === ".." ? "%252E%252E" : encodedValue;
 }
-//#endregion
-//#region src/extract-lines.ts
+// src/extract-lines.ts
 /**
 * Extracts a 1-based inclusive line range from `text`, auto-detecting the
 * file's line ending (`\r\n`, `\n`, or `\r`, in that priority).
@@ -3450,8 +3378,7 @@ function extractLines({ text, startLine, endLine }) {
 	const end = Math.min(lines.length, endLine ?? lines.length);
 	return lines.slice(start, end).join(lineEnding);
 }
-//#endregion
-//#region src/filter-nullable.ts
+// src/filter-nullable.ts
 /**
 * Filters `null` and `undefined` values out of a list of values.
 *
@@ -3461,8 +3388,7 @@ function extractLines({ text, startLine, endLine }) {
 function filterNullable(...values) {
 	return values.filter((value) => value != null);
 }
-//#endregion
-//#region src/generate-id.ts
+// src/generate-id.ts
 /**
 * Creates an ID generator.
 * The total length of the ID is the sum of the prefix, separator, and random part length.
@@ -3496,8 +3422,7 @@ const generateId = () => {
 	defaultIdGenerator ??= createIdGenerator();
 	return defaultIdGenerator();
 };
-//#endregion
-//#region src/get-from-api.ts
+// src/get-from-api.ts
 const getOriginalFetch$2 = () => globalThis.fetch;
 const getFromApi = async ({ url, headers = {}, successfulResponseHandler, failedResponseHandler, abortSignal, fetch, validateUrl, credentialedOrigin, trustedOrigin }) => {
 	try {
@@ -3563,8 +3488,7 @@ const getFromApi = async ({ url, headers = {}, successfulResponseHandler, failed
 		});
 	}
 };
-//#endregion
-//#region src/get-model-capabilities.ts
+// src/get-model-capabilities.ts
 /** Projects a provider's catalog into public metadata without request defaults. */
 function getModelCapabilities({ provider, modelId, catalog, providerOptions, endpoints: names }) {
 	const entry = Object.prototype.hasOwnProperty.call(catalog, modelId) ? catalog[modelId] : Object.prototype.hasOwnProperty.call(catalog, "*") ? catalog["*"] : void 0;
@@ -3595,8 +3519,7 @@ function getModelCapabilities({ provider, modelId, catalog, providerOptions, end
 		endpoints
 	};
 }
-//#endregion
-//#region src/inject-json-instruction.ts
+// src/inject-json-instruction.ts
 const DEFAULT_SCHEMA_PREFIX = "JSON schema:";
 const DEFAULT_SCHEMA_SUFFIX = "You MUST answer with a JSON object that matches the JSON schema above.";
 const DEFAULT_GENERIC_SUFFIX = "You MUST answer with JSON.";
@@ -3622,8 +3545,7 @@ function injectJsonInstructionIntoMessages({ messages, schema, schemaPrefix, sch
 	});
 	return [systemMessage, ...messages[0]?.role === "system" ? messages.slice(1) : messages];
 }
-//#endregion
-//#region src/is-buffer.ts
+// src/is-buffer.ts
 /**
 * Type-guard for Node.js `Buffer` instances.
 *
@@ -3633,8 +3555,7 @@ function injectJsonInstructionIntoMessages({ messages, schema, schemaPrefix, sch
 function isBuffer(value) {
 	return globalThis.Buffer?.isBuffer(value) ?? false;
 }
-//#endregion
-//#region src/is-non-nullable.ts
+// src/is-non-nullable.ts
 /**
 * Type guard that checks whether a value is not `null` or `undefined`.
 *
@@ -3645,8 +3566,7 @@ function isBuffer(value) {
 function isNonNullable(value) {
 	return value != null;
 }
-//#endregion
-//#region src/is-provider-reference.ts
+// src/is-provider-reference.ts
 /**
 * Checks whether a value is a provider reference (a mapping of provider names
 * to provider-specific identifiers) as opposed to raw bytes, a URL, or a
@@ -3655,16 +3575,14 @@ function isNonNullable(value) {
 function isProviderReference(data) {
 	return typeof data === "object" && data !== null && !isUint8Array(data) && !(data instanceof URL) && !isArrayBuffer(data) && !isBuffer(data) && !("type" in data);
 }
-//#endregion
-//#region src/is-record.ts
+// src/is-record.ts
 /**
 * Checks whether a value is a non-null, non-array object.
 */
 function isRecord(value) {
 	return value != null && typeof value === "object" && !Array.isArray(value);
 }
-//#endregion
-//#region src/is-url-supported.ts
+// src/is-url-supported.ts
 /**
 * Checks if the given URL is supported natively by the model.
 *
@@ -3698,6 +3616,7 @@ function isUrlSupported({ mediaType, url, supportedUrls }) {
 }
 function testRegExpFromStart(pattern, value) {
 	if (!pattern.global && !pattern.sticky) return pattern.test(value);
+	if (Object.getOwnPropertyDescriptor(pattern, "lastIndex")?.writable === false) return new RegExp(pattern).test(value);
 	const lastIndex = pattern.lastIndex;
 	pattern.lastIndex = 0;
 	try {
@@ -3706,8 +3625,7 @@ function testRegExpFromStart(pattern, value) {
 		pattern.lastIndex = lastIndex;
 	}
 }
-//#endregion
-//#region src/is-valid-hostname-part.ts
+// src/is-valid-hostname-part.ts
 /**
 * Checks whether a value is a valid ASCII hostname part: 1–63 letters, digits,
 * or hyphens, without a leading or trailing hyphen.
@@ -3719,8 +3637,7 @@ function testRegExpFromStart(pattern, value) {
 function isValidHostnamePart(value) {
 	return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.exec(value)?.[0] === value;
 }
-//#endregion
-//#region src/load-api-key.ts
+// src/load-api-key.ts
 function loadApiKey({ apiKey, environmentVariableName, apiKeyParameterName = "apiKey", description }) {
 	if (typeof apiKey === "string") return apiKey;
 	if (apiKey != null) throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .LoadAPIKeyError */ .Kq({ message: `${description} API key must be a string.` });
@@ -3730,8 +3647,7 @@ function loadApiKey({ apiKey, environmentVariableName, apiKeyParameterName = "ap
 	if (typeof apiKey !== "string") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .LoadAPIKeyError */ .Kq({ message: `${description} API key must be a string. The value of the ${environmentVariableName} environment variable is not a string.` });
 	return apiKey;
 }
-//#endregion
-//#region src/load-optional-setting.ts
+// src/load-optional-setting.ts
 /**
 * Loads an optional `string` setting from the environment or a parameter.
 *
@@ -3746,8 +3662,7 @@ function loadOptionalSetting({ settingValue, environmentVariableName }) {
 	if (settingValue == null || typeof settingValue !== "string") return;
 	return settingValue;
 }
-//#endregion
-//#region src/load-setting.ts
+// src/load-setting.ts
 /**
 * Loads a `string` setting from the environment or a parameter.
 *
@@ -3766,8 +3681,7 @@ function loadSetting({ settingValue, environmentVariableName, settingName, descr
 	if (typeof settingValue !== "string") throw new LoadSettingError({ message: `${description} setting must be a string. The value of the ${environmentVariableName} environment variable is not a string.` });
 	return settingValue;
 }
-//#endregion
-//#region src/map-reasoning-to-provider.ts
+// src/map-reasoning-to-provider.ts
 /**
 * Reasoning levels in ascending order.
 */
@@ -3857,8 +3771,7 @@ function mapReasoningToProviderBudget({ reasoning, maxOutputTokens, maxReasoning
 	const percentage = budgetPercentages?.[reasoning] ?? DEFAULT_REASONING_BUDGET_PERCENTAGES[reasoning];
 	return Math.min(maxReasoningBudget, Math.max(minReasoningBudget, Math.round(maxOutputTokens * percentage)));
 }
-//#endregion
-//#region src/media-type-to-extension.ts
+// src/media-type-to-extension.ts
 /**
 * Maps a media type to its corresponding file extension.
 * It was originally introduced to set a filename for audio file uploads
@@ -3878,8 +3791,7 @@ function mediaTypeToExtension(mediaType) {
 		"x-m4a": "m4a"
 	}[subtype] ?? subtype;
 }
-//#endregion
-//#region src/normalize-batch-request-counts.ts
+// src/normalize-batch-request-counts.ts
 /**
 * Normalizes complete batch request counts.
 *
@@ -3897,8 +3809,7 @@ function normalizeBatchRequestCounts({ total, pending, completed, failed }) {
 function isNonNegativeSafeInteger(value) {
 	return value != null && Number.isSafeInteger(value) && value >= 0;
 }
-//#endregion
-//#region src/secure-json-parse.ts
+// src/secure-json-parse.ts
 const suspectProtoRx = /"(?:_|\\u005[Ff])(?:_|\\u005[Ff])(?:p|\\u0070)(?:r|\\u0072)(?:o|\\u006[Ff])(?:t|\\u0074)(?:o|\\u006[Ff])(?:_|\\u005[Ff])(?:_|\\u005[Ff])"\s*:/;
 const suspectConstructorRx = /"(?:c|\\u0063)(?:o|\\u006[Ff])(?:n|\\u006[Ee])(?:s|\\u0073)(?:t|\\u0074)(?:r|\\u0072)(?:u|\\u0075)(?:c|\\u0063)(?:t|\\u0074)(?:o|\\u006[Ff])(?:r|\\u0072)"\s*:/;
 function _parse(text) {
@@ -3936,8 +3847,7 @@ function secureJsonParse(text) {
 		Error.stackTraceLimit = stackTraceLimit;
 	}
 }
-//#endregion
-//#region src/post-multipart-stream-to-api.ts
+// src/post-multipart-stream-to-api.ts
 const getOriginalFetch$1 = () => globalThis.fetch;
 function escapeMultipartHeaderValue(value) {
 	return value.replace(/[\r\n]/g, "").replace(/\\/g, "\\\\").replace(/"/g, "\\\"");
@@ -4068,8 +3978,7 @@ const postMultipartStreamToApi = async ({ url, headers = {}, parts, failedRespon
 		});
 	}
 };
-//#endregion
-//#region src/post-to-api.ts
+// src/post-to-api.ts
 const getOriginalFetch = () => globalThis.fetch;
 const postJsonToApi = async ({ url, headers, body, failedResponseHandler, successfulResponseHandler, abortSignal, fetch }) => await postToApi({
 	url,
@@ -4155,8 +4064,7 @@ const postToApi = async ({ url, headers = {}, body, successfulResponseHandler, f
 		});
 	}
 };
-//#endregion
-//#region src/types/tool.ts
+// src/types/tool.ts
 function tool(tool) {
 	return tool;
 }
@@ -4169,8 +4077,7 @@ function dynamicTool(tool) {
 		type: "dynamic"
 	};
 }
-//#endregion
-//#region src/telemetry-redaction.ts
+// src/telemetry-redaction.ts
 const telemetryRedaction = Symbol.for("vercel.ai.telemetry.redact");
 /**
 * Attach a provider-owned telemetry view without changing the original value.
@@ -4197,8 +4104,7 @@ function redactTelemetryValue(value) {
 		return;
 	}
 }
-//#endregion
-//#region src/provider-defined-tool-factory.ts
+// src/provider-defined-tool-factory.ts
 function createProviderDefinedToolFactory({ id, inputSchema, redactArgs }) {
 	return ({ execute, outputSchema, needsApproval, toModelOutput, onInputStart, onInputDelta, onInputAvailable, ...args }) => tool({
 		type: "provider",
@@ -4231,8 +4137,7 @@ function createProviderDefinedToolFactoryWithOutputSchema({ id, inputSchema, out
 		onInputAvailable
 	});
 }
-//#endregion
-//#region src/provider-executed-tool-factory.ts
+// src/provider-executed-tool-factory.ts
 function createProviderExecutedToolFactory({ id, inputSchema, outputSchema, supportsDeferredResults, redactArgs }) {
 	return ({ onInputStart, onInputDelta, onInputAvailable, ...args }) => tool({
 		type: "provider",
@@ -4247,8 +4152,7 @@ function createProviderExecutedToolFactory({ id, inputSchema, outputSchema, supp
 		supportsDeferredResults
 	});
 }
-//#endregion
-//#region src/resolve.ts
+// src/resolve.ts
 /**
 * Resolves a value that could be a raw value, a Promise, a function returning a value,
 * or a function returning a Promise.
@@ -4267,8 +4171,7 @@ function resolveWith(value, transform) {
 	if (resolved != null && (typeof resolved === "object" || typeof resolved === "function") && typeof resolved.then === "function") return Promise.resolve(resolved).then(transform);
 	return transform(resolved);
 }
-//#endregion
-//#region src/resolve-full-media-type.ts
+// src/resolve-full-media-type.ts
 /**
 * Resolves a file part's media type to a full `type/subtype` form required by
 * providers whose API demands the full IANA media type.
@@ -4293,8 +4196,7 @@ function resolveFullMediaType({ part }) {
 	}
 	throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .UnsupportedFunctionalityError */ .b8({ functionality: `file of media type "${part.mediaType}" must specify subtype since it is not passed as inline bytes` });
 }
-//#endregion
-//#region src/resolve-provider-reference.ts
+// src/resolve-provider-reference.ts
 /**
 * Resolves a provider reference to the provider-specific identifier for the
 * given provider. Throws `NoSuchProviderReferenceError` if the provider is not
@@ -4308,8 +4210,7 @@ function resolveProviderReference({ reference, provider }) {
 		reference
 	});
 }
-//#endregion
-//#region src/retry-with-exponential-backoff.ts
+// src/retry-with-exponential-backoff.ts
 /**
 * Retries a failed operation with exponential backoff.
 */
@@ -4359,8 +4260,7 @@ async function retryWithExponentialBackoffInternal(f, { maxRetries, delayInMs, b
 		});
 	}
 }
-//#endregion
-//#region src/is-json-serializable.ts
+// src/is-json-serializable.ts
 /**
 * Checks whether a value can cross a workflow serialization boundary.
 *
@@ -4377,8 +4277,7 @@ function isJSONSerializable(value) {
 	if (Object.getPrototypeOf(value) === Object.prototype) return Object.values(value).every(isJSONSerializable);
 	return false;
 }
-//#endregion
-//#region src/serialization-error.ts
+// src/serialization-error.ts
 const name = "AI_SerializationError";
 const marker = `vercel.ai.error.${name}`;
 const symbol = Symbol.for(marker);
@@ -4395,8 +4294,7 @@ var SerializationError = class extends _ai_sdk_provider__WEBPACK_IMPORTED_MODULE
 		return _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .AISDKError */ .bD.hasMarker(error, marker);
 	}
 };
-//#endregion
-//#region src/serialize-model-options.ts
+// src/serialize-model-options.ts
 /**
 * Serializes a model instance for workflow step boundaries.
 * Returns the `modelId` plus the JSON-serializable config properties.
@@ -4434,8 +4332,7 @@ function resolveSync(value) {
 	if (next instanceof Promise) throw new SerializationError({ message: "Cannot serialize asynchronous model options." });
 	return next;
 }
-//#endregion
-//#region src/serializable-value.ts
+// src/serializable-value.ts
 const tagKey = "__ai_sdk_serializable_value__";
 function jsonEncodeSerializableValue(input) {
 	return encodeValue({
@@ -4462,7 +4359,7 @@ function encodeValue(input) {
 		if (Number.isFinite(value) && !Object.is(value, -0)) return value;
 		return tag({
 			type: "number",
-			value: Number.isNaN(value) ? "NaN" : value === Infinity ? "Infinity" : value === -Infinity ? "-Infinity" : "-0"
+			value: Number.isNaN(value) ? "NaN" : value === 1e400 ? "Infinity" : value === -1e400 ? "-Infinity" : "-0"
 		});
 	}
 	if (value === void 0) return tag({ type: "undefined" });
@@ -4608,8 +4505,8 @@ function decodeTag(input) {
 			return BigInt(payload);
 		case "number":
 			if (payload === "NaN") return NaN;
-			if (payload === "Infinity") return Infinity;
-			if (payload === "-Infinity") return -Infinity;
+			if (payload === "Infinity") return 1e400;
+			if (payload === "-Infinity") return -1e400;
 			if (payload === "-0") return -0;
 			break;
 		case "date":
@@ -4832,8 +4729,7 @@ function createArrayBufferView(input) {
 		default: throw new TypeError("Unsupported ArrayBufferView type.");
 	}
 }
-//#endregion
-//#region src/speech-stream-envelope.ts
+// src/speech-stream-envelope.ts
 /**
 * Experimental speech-stream WebSocket envelope (v1): the standard
 * serialization of `Experimental_StreamingSpeechModelV4.doStream` over a WebSocket. Clients (e.g.
@@ -5071,8 +4967,7 @@ function isUsage(value) {
 		"outputTokens"
 	].every((key) => isOptional$1(value[key], (count) => typeof count === "number"));
 }
-//#endregion
-//#region src/streaming-tool-call-argument-state.ts
+// src/streaming-tool-call-argument-state.ts
 function startsWithStructuredValue(value) {
 	if (typeof value !== "string") return false;
 	const firstCharacter = value.trimStart()[0];
@@ -5131,8 +5026,7 @@ var StreamingToolCallArgumentState = class {
 		this.structure = nextStructure;
 	}
 };
-//#endregion
-//#region src/streaming-tool-call-tracker.ts
+// src/streaming-tool-call-tracker.ts
 /**
 * Tracks streaming tool call state across multiple deltas from an
 * OpenAI-compatible chat completion stream. Handles argument accumulation,
@@ -5373,8 +5267,7 @@ var StreamingToolCallTracker = class {
 		toolCall.hasFinished = true;
 	}
 };
-//#endregion
-//#region src/strip-file-extension.ts
+// src/strip-file-extension.ts
 /**
 * Strips file extension segments from a filename.
 *
@@ -5387,8 +5280,7 @@ function stripFileExtension(filename) {
 	const firstDotIndex = filename.indexOf(".");
 	return firstDotIndex === -1 ? filename : filename.slice(0, firstDotIndex);
 }
-//#endregion
-//#region src/transcription-stream-envelope.ts
+// src/transcription-stream-envelope.ts
 /**
 * Experimental transcription-stream WebSocket envelope (v1): the standard
 * serialization of `TranscriptionModelV4.doStream` over a WebSocket. Clients
@@ -5565,8 +5457,7 @@ function isWarning(value) {
 function isSegment(value) {
 	return isRecord(value) && isString(value.text) && isNumber(value.startSecond) && isNumber(value.endSecond);
 }
-//#endregion
-//#region src/validate-base-url.ts
+// src/validate-base-url.ts
 function validateBaseURL(baseURL) {
 	if (baseURL?.trim() === "") throw new _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__/* .InvalidArgumentError */ .Di({
 		argument: "baseURL",
@@ -5574,26 +5465,22 @@ function validateBaseURL(baseURL) {
 	});
 	return baseURL;
 }
-//#endregion
-//#region src/without-trailing-slash.ts
+// src/without-trailing-slash.ts
 function withoutTrailingSlash(url) {
 	return url?.replace(/\/$/, "");
 }
-//#endregion
-//#region src/types/executable-tool.ts
+// src/types/executable-tool.ts
 /**
 * Checks whether a tool exposes an execute function.
 */
 function isExecutableTool(tool) {
 	return tool != null && typeof tool.execute === "function";
 }
-//#endregion
-//#region src/is-async-iterable.ts
+// src/is-async-iterable.ts
 function isAsyncIterable(obj) {
 	return obj != null && typeof obj[Symbol.asyncIterator] === "function";
 }
-//#endregion
-//#region src/types/execute-tool.ts
+// src/types/execute-tool.ts
 /**
 * Executes a tool function and normalizes its results into a stream of outputs.
 *
@@ -5628,16 +5515,14 @@ async function* executeTool({ tool, input, options }) {
 		output: await result
 	};
 }
-//#endregion
-//#region src/types/tool-caller.ts
+// src/types/tool-caller.ts
 function toolCaller(tool, definition) {
 	return Object.defineProperty({ ...tool }, "experimental_toolCaller", { value: definition });
 }
 function getToolCaller(tool) {
 	return tool?.experimental_toolCaller;
 }
-//#endregion
-//#region src/stringify-with-bigint-and-cycles.ts
+// src/stringify-with-bigint-and-cycles.ts
 /**
 * Serializes a value as JSON, representing BigInt values as decimal strings and
 * ancestor cycles as "[Circular]". Reused objects, toJSON methods, and other JSON
@@ -5654,14 +5539,13 @@ function stringifyWithBigIntAndCycles(value) {
 		return value;
 	});
 }
-//#endregion
 
 
-//# sourceMappingURL=utils-iWInHWVk.js.map
+//# sourceMappingURL=utils-fd1e595d.js.map
 
 /***/ },
 
-/***/ 66311
+/***/ 62660
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -5686,8 +5570,8 @@ __webpack_require__.d(__webpack_exports__, {
 
 // UNUSED EXPORTS: i
 
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/utils-iWInHWVk.js
-var utils_iWInHWVk = __webpack_require__(1916);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.99_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/utils-fd1e595d.js
+var utils_fd1e595d = __webpack_require__(44159);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.43/node_modules/@ai-sdk/provider/dist/index.js
 var dist = __webpack_require__(67571);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js + 1 modules
@@ -5696,7 +5580,7 @@ var parse = __webpack_require__(16643);
 var core = __webpack_require__(54996);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
 var en = __webpack_require__(35148);
-;// ../../node_modules/.pnpm/eventsource-parser@3.1.1/node_modules/eventsource-parser/dist/index.js
+;// ../../node_modules/.pnpm/eventsource-parser@3.1.2/node_modules/eventsource-parser/dist/index.js
 class ParseError extends Error {
   constructor(message, options) {
     super(message), this.name = "ParseError", this.type = options.type, this.field = options.field, this.value = options.value, this.line = options.line;
@@ -5711,7 +5595,7 @@ function createParser(config) {
       "`config` must be an object, got a function instead. Did you mean `createParser({onEvent: fn})`?"
     );
   const { onEvent = noop, onError = noop, onRetry = noop, onComment, maxBufferSize } = config, pendingFragments = [];
-  let pendingFragmentsLength = 0, isFirstChunk = !0, id, data = "", dataLines = 0, eventType, terminated = !1;
+  let pendingFragmentsLength = 0, isFirstChunk = !0, id, data, eventType, terminated = !1;
   function feed(chunk) {
     if (terminated)
       throw new Error(
@@ -5734,11 +5618,11 @@ function createParser(config) {
     trailing !== "" && (pendingFragments.push(trailing), pendingFragmentsLength = trailing.length), checkBufferSize();
   }
   function checkBufferSize() {
-    maxBufferSize !== void 0 && (pendingFragmentsLength + data.length <= maxBufferSize || (terminated = !0, pendingFragments.length = 0, pendingFragmentsLength = 0, id = void 0, data = "", dataLines = 0, eventType = void 0, onError(
+    return terminated ? !0 : maxBufferSize === void 0 || pendingFragmentsLength + (data === void 0 ? 0 : data.length - 1) <= maxBufferSize ? !1 : (terminated = !0, pendingFragments.length = 0, pendingFragmentsLength = 0, id = void 0, data = void 0, eventType = void 0, onError(
       new ParseError(`Buffered data exceeded max buffer size of ${maxBufferSize} characters`, {
         type: "max-buffer-size-exceeded"
       })
-    )));
+    ), !0);
   }
   function processLines(chunk) {
     let searchIndex = 0;
@@ -5747,24 +5631,28 @@ function createParser(config) {
 `, searchIndex);
       for (; lfIndex !== -1; ) {
         if (searchIndex === lfIndex) {
-          dataLines > 0 && onEvent({ id, event: eventType, data }), id = void 0, data = "", dataLines = 0, eventType = void 0, searchIndex = lfIndex + 1, lfIndex = chunk.indexOf(`
+          data !== void 0 && onEvent({
+            id,
+            event: eventType,
+            data: maxBufferSize === void 0 ? data : data.slice(0, -1)
+          }), id = void 0, data = void 0, eventType = void 0, searchIndex = lfIndex + 1, lfIndex = chunk.indexOf(`
 `, searchIndex);
           continue;
         }
         const firstCharCode = chunk.charCodeAt(searchIndex);
         if (isDataPrefix(chunk, searchIndex, firstCharCode)) {
           const valueStart = chunk.charCodeAt(searchIndex + 5) === SPACE ? searchIndex + 6 : searchIndex + 5, value = chunk.slice(valueStart, lfIndex);
-          if (dataLines === 0 && chunk.charCodeAt(lfIndex + 1) === LF) {
-            onEvent({ id, event: eventType, data: value }), id = void 0, data = "", eventType = void 0, searchIndex = lfIndex + 2, lfIndex = chunk.indexOf(`
+          if (data === void 0 && chunk.charCodeAt(lfIndex + 1) === LF) {
+            onEvent({ id, event: eventType, data: value }), id = void 0, data = void 0, eventType = void 0, searchIndex = lfIndex + 2, lfIndex = chunk.indexOf(`
 `, searchIndex);
             continue;
           }
-          data = dataLines === 0 ? value : `${data}
-${value}`, dataLines++;
+          appendData(value);
         } else isEventPrefix(chunk, searchIndex, firstCharCode) ? eventType = chunk.slice(
           chunk.charCodeAt(searchIndex + 6) === SPACE ? searchIndex + 7 : searchIndex + 6,
           lfIndex
         ) || void 0 : parseLine(chunk, searchIndex, lfIndex);
+        if (maxBufferSize !== void 0 && checkBufferSize()) return "";
         searchIndex = lfIndex + 1, lfIndex = chunk.indexOf(`
 `, searchIndex);
       }
@@ -5776,7 +5664,8 @@ ${value}`, dataLines++;
       let lineEnd = -1;
       if (crIndex !== -1 && lfIndex !== -1 ? lineEnd = crIndex < lfIndex ? crIndex : lfIndex : crIndex !== -1 ? crIndex === chunk.length - 1 ? lineEnd = -1 : lineEnd = crIndex : lfIndex !== -1 && (lineEnd = lfIndex), lineEnd === -1)
         break;
-      parseLine(chunk, searchIndex, lineEnd), searchIndex = lineEnd + 1, chunk.charCodeAt(searchIndex - 1) === CR && chunk.charCodeAt(searchIndex) === LF && searchIndex++;
+      if (parseLine(chunk, searchIndex, lineEnd), maxBufferSize !== void 0 && checkBufferSize()) return "";
+      searchIndex = lineEnd + 1, chunk.charCodeAt(searchIndex - 1) === CR && chunk.charCodeAt(searchIndex) === LF && searchIndex++;
     }
     return chunk.slice(searchIndex);
   }
@@ -5788,8 +5677,7 @@ ${value}`, dataLines++;
     const firstCharCode = chunk.charCodeAt(start);
     if (isDataPrefix(chunk, start, firstCharCode)) {
       const valueStart = chunk.charCodeAt(start + 5) === SPACE ? start + 6 : start + 5, value2 = chunk.slice(valueStart, end);
-      data = dataLines === 0 ? value2 : `${data}
-${value2}`, dataLines++;
+      appendData(value2);
       return;
     }
     if (isEventPrefix(chunk, start, firstCharCode)) {
@@ -5816,14 +5704,24 @@ ${value2}`, dataLines++;
     const field = line.slice(0, fieldSeparatorIndex), offset = line.charCodeAt(fieldSeparatorIndex + 1) === SPACE ? 2 : 1, value = line.slice(fieldSeparatorIndex + offset);
     processField(field, value, line);
   }
+  function appendData(value) {
+    if (maxBufferSize === void 0) {
+      data = data === void 0 ? value : data + `
+` + value;
+      return;
+    }
+    const prefix = data != null ? data : "";
+    data = prefix + (prefix.length + value.length <= maxBufferSize ? [value, `
+`].join("") : value + `
+`);
+  }
   function processField(field, value, line) {
     switch (field) {
       case "event":
         eventType = value || void 0;
         break;
       case "data":
-        data = dataLines === 0 ? value : `${data}
-${value}`, dataLines++;
+        appendData(value);
         break;
       case "id":
         value.includes("\0") || (id = value);
@@ -5848,18 +5746,18 @@ ${value}`, dataLines++;
     }
   }
   function dispatchEvent() {
-    dataLines > 0 && onEvent({
+    data !== void 0 && onEvent({
       id,
       event: eventType,
-      data
-    }), id = void 0, data = "", dataLines = 0, eventType = void 0;
+      data: maxBufferSize === void 0 ? data : data.slice(0, -1)
+    }), id = void 0, data = void 0, eventType = void 0;
   }
   function reset(options = {}) {
     if (options.consume && pendingFragments.length > 0) {
       const incompleteLine = pendingFragments.join("");
       parseLine(incompleteLine, 0, incompleteLine.length);
     }
-    isFirstChunk = !0, id = void 0, data = "", dataLines = 0, eventType = void 0, pendingFragments.length = 0, pendingFragmentsLength = 0, terminated = !1;
+    isFirstChunk = !0, id = void 0, data = void 0, eventType = void 0, pendingFragments.length = 0, pendingFragmentsLength = 0, terminated = !1;
   }
   return { feed, reset };
 }
@@ -5872,7 +5770,7 @@ function isEventPrefix(chunk, i, firstCharCode) {
 
 //# sourceMappingURL=index.js.map
 
-;// ../../node_modules/.pnpm/eventsource-parser@3.1.1/node_modules/eventsource-parser/dist/stream.js
+;// ../../node_modules/.pnpm/eventsource-parser@3.1.2/node_modules/eventsource-parser/dist/stream.js
 
 
 class EventSourceParserStream extends TransformStream {
@@ -5901,7 +5799,7 @@ class EventSourceParserStream extends TransformStream {
 
 //# sourceMappingURL=stream.js.map
 
-;// ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/validate-v5KA7GSt.js
+;// ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.99_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/validate-5f20661f.js
 /* unused harmony import specifier */ var secureJsonParse;
 
 
@@ -5909,7 +5807,7 @@ class EventSourceParserStream extends TransformStream {
 
 
 
-//#region src/schema-validation.ts
+// src/schema-validation.ts
 /**
 * Used to mark schemas so we can support both Zod and custom schemas.
 */
@@ -6030,8 +5928,7 @@ async function validateFlexibleSchema(schema, value) {
 		})
 	};
 }
-//#endregion
-//#region src/validate-types.ts
+// src/validate-types.ts
 /**
 * Validates the types of an unknown object using a schema and
 * return a strongly-typed object.
@@ -6094,11 +5991,10 @@ async function safeValidateTypes({ value, schema, context }) {
 		};
 	}
 }
-//#endregion
-//#region src/parse-json.ts
+// src/parse-json.ts
 async function parseJSON({ text, schema }) {
 	try {
-		const value = (0,utils_iWInHWVk.H)(text);
+		const value = (0,utils_fd1e595d.H)(text);
 		if (schema == null) return value;
 		return await validateTypes({
 			value,
@@ -6114,7 +6010,7 @@ async function parseJSON({ text, schema }) {
 }
 async function safeParseJSON({ text, schema }) {
 	try {
-		const value = (0,utils_iWInHWVk.H)(text);
+		const value = (0,utils_fd1e595d.H)(text);
 		if (schema == null) return {
 			success: true,
 			value,
@@ -6143,8 +6039,7 @@ function isParsableJson(input) {
 		return false;
 	}
 }
-//#endregion
-//#region src/parse-json-event-stream.ts
+// src/parse-json-event-stream.ts
 /**
 * Default maximum size of a single event: 64 * 1024 * 1024 characters.
 *
@@ -6165,8 +6060,7 @@ function parseJsonEventStream({ stream, schema, maxEventSize = DEFAULT_MAX_EVENT
 		}));
 	} }));
 }
-//#endregion
-//#region src/parse-provider-options.ts
+// src/parse-provider-options.ts
 async function parseProviderOptions({ provider, providerOptions, schema }) {
 	if (providerOptions?.[provider] == null) return;
 	const parsedProviderOptions = await safeValidateTypes({
@@ -6180,8 +6074,7 @@ async function parseProviderOptions({ provider, providerOptions, schema }) {
 	});
 	return parsedProviderOptions.value;
 }
-//#endregion
-//#region src/resolve-provider-options.ts
+// src/resolve-provider-options.ts
 /**
 * Parses provider options that a model accepts under more than one
 * `providerOptions` namespace, e.g. a canonical key plus a provider-specific
@@ -6215,10 +6108,9 @@ async function resolveProviderOptions({ providerOptions, namespaces, resolution,
 		namespaces: matched
 	};
 }
-//#endregion
 
 
-//# sourceMappingURL=validate-v5KA7GSt.js.map
+//# sourceMappingURL=validate-5f20661f.js.map
 
 /***/ },
 

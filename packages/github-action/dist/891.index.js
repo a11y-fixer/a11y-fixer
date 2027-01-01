@@ -1,8 +1,8 @@
-export const __webpack_esm_id__ = 872;
-export const __webpack_esm_ids__ = [872];
+export const __webpack_esm_id__ = 891;
+export const __webpack_esm_ids__ = [891];
 export const __webpack_esm_modules__ = {
 
-/***/ 89872
+/***/ 87891
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
@@ -11,22 +11,21 @@ export const __webpack_esm_modules__ = {
 /* unused harmony exports Experimental_GoogleInteractionsRealtimeModel, Experimental_GoogleRealtimeModel, Experimental_GoogleSpeechTranslationModel, Experimental_GoogleTranslationModel, GoogleSpeechTranslationModel, GoogleTranscriptionModel, VERSION, createGoogle, google, googleModelCapabilities */
 /* unused harmony import specifier */ var getModelCapabilities;
 /* harmony import */ var _ai_sdk_provider__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(67571);
-/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(1916);
-/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(66311);
-/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(33467);
+/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(44159);
+/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(62660);
+/* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(67489);
 /* harmony import */ var _ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(97061);
 /* harmony import */ var zod_v4__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(51491);
-/* harmony import */ var _ai_sdk_provider_utils_experimental_extraction__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(3062);
+/* harmony import */ var _ai_sdk_provider_utils_experimental_extraction__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(28581);
 
 
 
 
-//#region src/get-model-path.ts
+// src/get-model-path.ts
 function getModelPath(modelId) {
 	return modelId.includes("/") ? modelId : `models/${modelId}`;
 }
-//#endregion
-//#region src/get-realtime-base-url.ts
+// src/get-realtime-base-url.ts
 /**
 * Returns the base URL for Live API (WebSocket) endpoints, stripping a
 * trailing `/v1beta` or `/v1alpha` API version segment: Live API paths carry
@@ -52,16 +51,14 @@ function getRealtimeWebSocketURL(baseURL, webSocketPath) {
 	url.pathname = `${url.pathname.replace(/\/$/, "")}/ws/${webSocketPath}`;
 	return url;
 }
-//#endregion
-//#region src/speech-translation/google-speech-translation-model-options.ts
+// src/speech-translation/google-speech-translation-model-options.ts
 const googleSpeechTranslationModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ 
 /**
 * Whether input audio already in the target language should be echoed
 * instead of producing silence.
 */
 echoTargetLanguage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional() })));
-//#endregion
-//#region src/speech-translation/google-speech-translation-model.ts
+// src/speech-translation/google-speech-translation-model.ts
 const liveWebSocketPath$1 = "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
 /**
 * After the input audio has ended, finish after this much trailing output
@@ -394,8 +391,7 @@ function validateGoogleSpeechTranslationInputAudioFormat(inputAudioFormat) {
 		message: "The Gemini Live translation API only supports 16kHz 16-bit PCM input audio."
 	});
 }
-//#endregion
-//#region src/google-decision-api.ts
+// src/google-decision-api.ts
 const googleDecisionResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => {
 	const probability = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().min(0).max(1);
 	return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
@@ -444,8 +440,7 @@ const googleDecisionFailedResponseHandler = (0,_ai_sdk_provider_utils__WEBPACK_I
 	errorSchema: googleDecisionErrorSchema,
 	errorToMessage: (data) => data.error.message
 });
-//#endregion
-//#region src/google-decision-model-options.ts
+// src/google-decision-model-options.ts
 const resolutionSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 	"low",
 	"medium",
@@ -464,8 +459,7 @@ const googleDecisionFileOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPOR
 * supported for images only.
 */
 resolution: resolutionSchema.optional() })));
-//#endregion
-//#region src/google-decision-model.ts
+// src/google-decision-model.ts
 var DecisionGoogleModel = class DecisionGoogleModel {
 	constructor(modelId, config) {
 		this.modelId = modelId;
@@ -667,11 +661,9 @@ var DecisionGoogleModel = class DecisionGoogleModel {
 function toText(input) {
 	return typeof input === "string" ? input : JSON.stringify(input);
 }
-//#endregion
-//#region src/version.ts
-const VERSION = "4.0.146";
-//#endregion
-//#region src/google-error.ts
+// src/version.ts
+const VERSION = "4.0.149";
+// src/google-error.ts
 const getGoogleErrorSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	code: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullable(),
 	message: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
@@ -704,8 +696,7 @@ function mapGoogleErrorStatusToHttpStatusCode(status) {
 		default: return;
 	}
 }
-//#endregion
-//#region src/google-embedding-model-options.ts
+// src/google-embedding-model-options.ts
 const googleEmbeddingContentPartSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .union */ .KCZ([
 	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ text: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() }),
 	zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ inlineData: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
@@ -756,8 +747,7 @@ const googleEmbeddingModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_
 	*/
 	content: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(googleEmbeddingContentPartSchema()).min(1).nullable()).optional()
 })));
-//#endregion
-//#region src/google-embedding-model.ts
+// src/google-embedding-model.ts
 var GoogleEmbeddingModel = class GoogleEmbeddingModel {
 	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
 		return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.w)({
@@ -876,8 +866,7 @@ const googleGenerativeAISingleEmbeddingResponseSchema = (0,_ai_sdk_provider_util
 function validateMultimodalContentLength({ multimodalContent, values }) {
 	if (multimodalContent != null && multimodalContent.length !== values.length) throw new Error(`The number of multimodal content entries (${multimodalContent.length}) must match the number of values (${values.length}).`);
 }
-//#endregion
-//#region src/continue-google-stream.ts
+// src/continue-google-stream.ts
 /**
 * Concatenates the event streams of a long decode response that spans several
 * requests (Gemini 4 long decode).
@@ -932,8 +921,7 @@ function continueGoogleStream({ stream, getContinuationToken, continueStream }) 
 		}
 	});
 }
-//#endregion
-//#region src/convert-google-usage.ts
+// src/convert-google-usage.ts
 function convertGoogleUsage(usage) {
 	if (usage == null) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Vt)();
 	const promptTokens = usage.promptTokenCount ?? 0;
@@ -991,8 +979,7 @@ function addTokenDetails(a, b) {
 		tokenCount
 	}));
 }
-//#endregion
-//#region src/google-file-part-options.ts
+// src/google-file-part-options.ts
 const googleVideoMetadataSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/** Start offset as a duration in seconds, e.g. `'3.5s'`. */
 	startOffset: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().optional(),
@@ -1055,11 +1042,9 @@ const googleFilePartOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .objec
 function getGoogleFilePartOptions(options) {
 	return googleFilePartOptionsSchema.parse(Object.fromEntries(Object.entries(options ?? {}).filter(([, value]) => value != null)));
 }
-//#endregion
-//#region src/google-supported-file-url.ts
+// src/google-supported-file-url.ts
 const googleFilesUrlPattern = /^https:\/\/generativelanguage\.googleapis\.com\/v1beta\/files\/.*$/;
-//#endregion
-//#region src/tool/code-execution.ts
+// src/tool/code-execution.ts
 const codeExecutionInputSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	language: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().describe("The programming language of the code."),
 	code: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().describe("The code to be executed.")
@@ -1082,8 +1067,7 @@ const codeExecution = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)(
 	inputSchema: codeExecutionInputSchema,
 	outputSchema: codeExecutionOutputSchema
 });
-//#endregion
-//#region src/convert-to-google-messages.ts
+// src/convert-to-google-messages.ts
 function readGoogleProviderOptions(part, names) {
 	for (const name of names) if (part.providerOptions?.[name] != null) return part.providerOptions[name];
 	return names.includes("google") ? part.providerOptions?.googleVertex ?? part.providerOptions?.vertex : part.providerOptions?.google;
@@ -1483,8 +1467,7 @@ function parseToolCallInput(input) {
 		return input;
 	}
 }
-//#endregion
-//#region src/download-tool-result-files.ts
+// src/download-tool-result-files.ts
 /**
 * Download tool result file URLs that Vertex cannot reference directly before
 * converting the prompt to the Google request format.
@@ -1576,8 +1559,7 @@ async function downloadToolResultOutput(output, { abortSignal, fetch, maxBytes, 
 		value
 	};
 }
-//#endregion
-//#region src/sanitize-response-json-schema.ts
+// src/sanitize-response-json-schema.ts
 /**
 * Recursively replaces `const` with a single-value `enum` in the JSON Schema
 * locations supported by Google because `responseJsonSchema` does not support
@@ -1602,8 +1584,7 @@ function sanitizeDefinitions(definitions) {
 function sanitizeDefinition(definition) {
 	return typeof definition === "boolean" ? definition : sanitizeResponseJsonSchema(definition);
 }
-//#endregion
-//#region src/google-language-model-options.ts
+// src/google-language-model-options.ts
 const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	responseModalities: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n([
 		"TEXT",
@@ -1839,8 +1820,7 @@ const googleLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	*/
 	requestType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* ["enum"] */ .k5n(["shared"]).optional()
 })));
-//#endregion
-//#region src/google-model-catalog.ts
+// src/google-model-catalog.ts
 const gemini1ModelPattern = /(^|[/.])gemini-1(?:[.-]|$)/i;
 const gemini2ModelPattern = /(^|[/.])gemini-2(?:[.-]|$)/i;
 const gemini25ModelPattern = /(^|[/.])gemini-2\.5(?:[.-]|$)/i;
@@ -3605,8 +3585,7 @@ function getMinimumThinkingLevelForGemini3Model(modelId) {
 	const minorVersion = Number(versionMatch[2]);
 	return majorVersion > 3 || majorVersion === 3 && minorVersion >= 7 ? "low" : "minimal";
 }
-//#endregion
-//#region src/google-model-capabilities.ts
+// src/google-model-capabilities.ts
 /** Tool capabilities of a model ID, as declared in the model catalog. */
 function getGoogleModelCapabilities(modelId) {
 	const { tools } = getGoogleLanguageModelEntry(modelId).capabilities.language;
@@ -3616,8 +3595,7 @@ function getGoogleModelCapabilities(modelId) {
 		supportsMixedTools: tools.mixed
 	};
 }
-//#endregion
-//#region src/google-prepare-tools.ts
+// src/google-prepare-tools.ts
 function prepareTools({ tools, toolChoice, modelId, isVertexProvider = false }) {
 	if (toolChoice?.type === "none") tools = tools?.filter((tool) => tool.type === "function");
 	tools = tools?.length ? tools : void 0;
@@ -3787,8 +3765,7 @@ function prepareFunctionDeclaration(tool) {
 		parametersJsonSchema: tool.inputSchema
 	};
 }
-//#endregion
-//#region src/google-json-accumulator.ts
+// src/google-json-accumulator.ts
 /**
 * Incrementally builds a JSON object from Google's streaming `partialArgs`
 * chunks emitted during tool-call function calling. Tracks both the structured
@@ -4104,8 +4081,7 @@ function resolvePartialArgValue(arg) {
 		json: "null"
 	};
 }
-//#endregion
-//#region src/map-google-finish-reason.ts
+// src/map-google-finish-reason.ts
 function mapGoogleFinishReason({ finishReason, hasToolCalls }) {
 	switch (finishReason) {
 		case "STOP": return hasToolCalls ? "tool-calls" : "stop";
@@ -4121,8 +4097,7 @@ function mapGoogleFinishReason({ finishReason, hasToolCalls }) {
 		default: return "other";
 	}
 }
-//#endregion
-//#region src/google-language-model.ts
+// src/google-language-model.ts
 const configurableSafetySettingCategories = [
 	"HARM_CATEGORY_HATE_SPEECH",
 	"HARM_CATEGORY_DANGEROUS_CONTENT",
@@ -5342,8 +5317,7 @@ const chunkSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(()
 function isConfirmedPromptBlockReason(blockReason) {
 	return blockReason != null && blockReason !== "" && blockReason !== "BLOCK_REASON_UNSPECIFIED" && blockReason !== "BLOCKED_REASON_UNSPECIFIED";
 }
-//#endregion
-//#region src/tool/google-search.ts
+// src/tool/google-search.ts
 const googleSearchToolArgsBaseSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({
 	searchTypes: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 		webSearch: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({}).optional(),
@@ -5359,8 +5333,7 @@ const googleSearch = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({ queries: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).optional() }))),
 	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
-//#endregion
-//#region src/google-image-model-options.ts
+// src/google-image-model-options.ts
 const googleImageModelOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ 
 /**
 * Enable Google Search grounding for Gemini image models. The value is
@@ -5372,9 +5345,8 @@ const googleImageModelOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTE
 * `generateText` does.
 */
 googleSearch: googleSearchToolArgsBaseSchema().optional() })));
-//#endregion
-//#region src/google-batch.ts
-const googleBatchInputFileMaxBytes = 2147483648;
+// src/google-batch.ts
+const googleBatchInputFileMaxBytes = 0x80000000;
 const googleBatchInlineCreationMaxBytes = 2e7;
 const supportedGoogleBatchContentTypes = /* @__PURE__ */ new Set([
 	"text",
@@ -5429,7 +5401,7 @@ const googleBatchListResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTE
 	nextPageToken: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 })));
 const googleBatchCancelResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})));
-const googleFileUploadResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ file: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+const googleFileUploadResponseSchema$1 = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ file: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
 	expirationTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 }) })));
@@ -5550,7 +5522,7 @@ var GoogleBatch = class {
 				}
 			},
 			failedResponseHandler: googleFailedResponseHandler,
-			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleFileUploadResponseSchema),
+			successfulResponseHandler: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleFileUploadResponseSchema$1),
 			abortSignal: options.abortSignal,
 			fetch: this.batchConfig.fetch
 		});
@@ -5946,15 +5918,13 @@ function convertGoogleImageBatchResult(result) {
 		}
 	};
 }
-//#endregion
-//#region src/tool/enterprise-web-search.ts
+// src/tool/enterprise-web-search.ts
 const enterpriseWebSearch = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	id: "google.enterprise_web_search",
 	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({}))),
 	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
-//#endregion
-//#region src/tool/file-search.ts
+// src/tool/file-search.ts
 (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({
 	/** The names of the file_search_stores to retrieve from.
 	*  Example: `fileSearchStores/my-file-search-store-123`
@@ -5972,15 +5942,13 @@ const fileSearch = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({}))),
 	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
-//#endregion
-//#region src/tool/google-maps.ts
+// src/tool/google-maps.ts
 const googleMaps = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	id: "google.google_maps",
 	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({ queries: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()).optional() }))),
 	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
-//#endregion
-//#region src/redact-google-tool-credentials.ts
+// src/redact-google-tool-credentials.ts
 const REDACTED = "[redacted]";
 /**
 * Google owns both the SDK tool configuration and its Interactions wire
@@ -6009,8 +5977,7 @@ function redactHeaderValues(record) {
 		headers: Object.fromEntries(Object.keys(record.headers).map((name) => [name, REDACTED]))
 	};
 }
-//#endregion
-//#region src/tool/mcp-server.ts
+// src/tool/mcp-server.ts
 /**
 * A remote MCP server that Gemini connects to on the model's behalf.
 *
@@ -6025,8 +5992,7 @@ const mcpServer = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.j)({
 	inputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({}))),
 	outputSchema: (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({})))
 });
-//#endregion
-//#region src/google-tools.ts
+// src/google-tools.ts
 const googleTools = {
 	/**
 	* Creates a Google search tool that gives Google direct access to real-time web content.
@@ -6102,8 +6068,7 @@ const googleTools = {
 	*/
 	mcpServer
 };
-//#endregion
-//#region src/google-image-model.ts
+// src/google-image-model.ts
 const googleImageModelsWithFileInputSupport = /* @__PURE__ */ new Set([
 	"gemini-2.5-flash-image",
 	"gemini-3-pro-image-preview",
@@ -6233,8 +6198,7 @@ var GoogleImageModel = class GoogleImageModel {
 		};
 	}
 };
-//#endregion
-//#region src/google-files.ts
+// src/google-files.ts
 var GoogleFiles = class {
 	get provider() {
 		return this.config.provider;
@@ -6259,7 +6223,8 @@ var GoogleFiles = class {
 		const fileBytes = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Kt)(options.data);
 		const mediaType = options.mediaType;
 		const displayName = googleOptions?.displayName;
-		const initResponse = await fetchFn(`${this.config.baseURL.replace(/\/v1beta$/, "")}/upload/v1beta/files`, {
+		const uploadEndpoint = `${this.config.baseURL.replace(/\/v1beta$/, "")}/upload/v1beta/files`;
+		const initResponse = await fetchFn(uploadEndpoint, {
 			method: "POST",
 			headers: {
 				...await getHeaders(),
@@ -6300,7 +6265,12 @@ var GoogleFiles = class {
 				message: `Failed to upload file data: ${uploadResponse.status} ${errorBody}`
 			});
 		}
-		let file = (await uploadResponse.json()).file;
+		const { value: uploadResult } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleFileUploadResponseSchema)({
+			response: uploadResponse,
+			url: uploadEndpoint,
+			requestBodyValues: {}
+		});
+		let file = uploadResult.file;
 		const pollIntervalMs = googleOptions?.pollIntervalMs ?? 2e3;
 		const pollTimeoutMs = googleOptions?.pollTimeoutMs ?? 3e5;
 		const startTime = Date.now();
@@ -6350,10 +6320,10 @@ function ensureArrayBufferBacked(data) {
 	if (data.buffer instanceof ArrayBuffer) return data;
 	return new Uint8Array(data);
 }
-const googleFileResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+const googleFileSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
 	displayName: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
-	mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	mimeType: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	sizeBytes: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	createTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	updateTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
@@ -6361,14 +6331,15 @@ const googleFileResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MOD
 	sha256Hash: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
 	state: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP()
-})));
+});
+const googleFileResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(googleFileSchema()));
+const googleFileUploadResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ file: googleFileSchema() })));
 const googleFilesUploadOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({
 	displayName: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	pollIntervalMs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().positive().nullish(),
 	pollTimeoutMs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().positive().nullish()
 })));
-//#endregion
-//#region src/google-video-model-options.ts
+// src/google-video-model-options.ts
 const googleVideoModelOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .looseObject */ ._H3({
 	pollIntervalMs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().positive().nullish(),
 	pollTimeoutMs: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().positive().nullish(),
@@ -6383,8 +6354,7 @@ const googleVideoModelOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTE
 		gcsUri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
 	})).nullish()
 })));
-//#endregion
-//#region src/google-video-model.ts
+// src/google-video-model.ts
 function getFirstFrameImage(options) {
 	return options.frameImages?.find((frame) => frame.frameType === "first_frame")?.image;
 }
@@ -6612,8 +6582,7 @@ const googleOperationSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE
 	}).nullish(),
 	response: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ generateVideoResponse: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ generatedSamples: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ video: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ uri: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish() }).nullish() })).nullish() }).nullish() }).nullish()
 })));
-//#endregion
-//#region src/google-speech-api.ts
+// src/google-speech-api.ts
 /**
 * Response schema for the Gemini `:generateContent` endpoint when called with
 * `responseModalities: ['AUDIO']`. The generated audio is returned as base64
@@ -6627,8 +6596,7 @@ const googleSpeechResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_M
 	}).nullish() })).nullish() }).nullish() })).nullish(),
 	usageMetadata: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .json */ .Pq9()).nullish()
 })));
-//#endregion
-//#region src/google-speech-input.ts
+// src/google-speech-input.ts
 /**
 * Inspects speech input without replacing provider option validation. This is
 * also used by intermediaries that need the transcript or voice kind before
@@ -6653,8 +6621,7 @@ function getGoogleSpeechInput({ text, voice, providerOptions }) {
 		usesCustomVoice: voice?.startsWith("voice_") === true || voice?.startsWith("voicekey_") === true || speakers.some((speaker) => speaker != null && typeof speaker === "object" && "voiceConfig" in speaker && speaker.voiceConfig != null && typeof speaker.voiceConfig === "object" && "voice" in speaker.voiceConfig)
 	};
 }
-//#endregion
-//#region src/google-speech-model-options.ts
+// src/google-speech-model-options.ts
 const prebuiltVoiceConfigSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ voiceName: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP() });
 const voiceConfigSchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	prebuiltVoiceConfig: prebuiltVoiceConfigSchema(),
@@ -6689,8 +6656,7 @@ const googleSpeechProviderOptionsSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMP
 		voiceConfig: voiceConfigSchema()
 	})) }).optional()
 })));
-//#endregion
-//#region src/google-speech-model.ts
+// src/google-speech-model.ts
 const DEFAULT_VOICE = "Kore";
 const DEFAULT_SAMPLE_RATE = 24e3;
 var GoogleSpeechModel = class GoogleSpeechModel {
@@ -6924,8 +6890,7 @@ function addWavHeader(pcm, sampleRate) {
 function writeAscii(view, offset, text) {
 	for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
 }
-//#endregion
-//#region src/interactions/convert-google-interactions-usage.ts
+// src/interactions/convert-google-interactions-usage.ts
 function convertGoogleInteractionsUsage(usage) {
 	if (usage == null) return (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_1__.Vt)();
 	const totalInput = usage.total_input_tokens ?? 0;
@@ -6958,8 +6923,7 @@ function getGoogleInteractionsOutputTokensByModality(usage) {
 	for (const entry of byModality) if (entry?.modality != null && entry.tokens != null) result[entry.modality] = entry.tokens;
 	return Object.keys(result).length > 0 ? result : void 0;
 }
-//#endregion
-//#region src/interactions/extract-google-interactions-sources.ts
+// src/interactions/extract-google-interactions-sources.ts
 const KNOWN_DOC_EXTENSIONS = {
 	pdf: "application/pdf",
 	txt: "text/plain",
@@ -7148,8 +7112,7 @@ function annotationsToSources({ annotations, generateId }) {
 	}
 	return sources;
 }
-//#endregion
-//#region src/interactions/map-google-interactions-finish-reason.ts
+// src/interactions/map-google-interactions-finish-reason.ts
 function mapGoogleInteractionsFinishReason({ status, hasFunctionCall }) {
 	switch (status) {
 		case "completed": return hasFunctionCall ? "tool-calls" : "stop";
@@ -7160,8 +7123,7 @@ function mapGoogleInteractionsFinishReason({ status, hasFunctionCall }) {
 		default: return "other";
 	}
 }
-//#endregion
-//#region src/interactions/build-google-interactions-stream-transform.ts
+// src/interactions/build-google-interactions-stream-transform.ts
 const BUILTIN_TOOL_CALL_TYPES$1 = /* @__PURE__ */ new Set([
 	"google_search_call",
 	"code_execution_call",
@@ -7682,8 +7644,7 @@ function buildGoogleInteractionsStreamTransform({ warnings, generateId, includeR
 		}
 	});
 }
-//#endregion
-//#region src/interactions/google-interactions-system-message-options.ts
+// src/interactions/google-interactions-system-message-options.ts
 const googleInteractionsSystemMessageOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/** Send this message as a system_input, even before the first local user turn. */
 	systemInput: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .literal */ .euz(true).optional(),
@@ -7692,8 +7653,7 @@ const googleInteractionsSystemMessageOptionsSchema = zod_v4__WEBPACK_IMPORTED_MO
 	/** Names of registered function tools to remove at this point in the conversation. */
 	removedTools: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .array */ .YOg(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().min(1)).optional()
 });
-//#endregion
-//#region src/interactions/google-interactions-file-options.ts
+// src/interactions/google-interactions-file-options.ts
 const pageOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	/** Page numbers are 1-based and inclusive. */
 	startPage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().int().min(1).optional(),
@@ -7741,8 +7701,7 @@ const googleInteractionsFileOptionsSchema = zod_v4__WEBPACK_IMPORTED_MODULE_5__/
 		])).optional()
 	})]).optional()
 });
-//#endregion
-//#region src/interactions/convert-to-google-interactions-input.ts
+// src/interactions/convert-to-google-interactions-input.ts
 /**
 * Converts an AI SDK `LanguageModelV4Prompt` into the Gemini Interactions
 * request shape (`{ input: Array<Step>, system_instruction }`).
@@ -8340,8 +8299,7 @@ function mergeAdjacentTextContent(content) {
 	}
 	return result;
 }
-//#endregion
-//#region src/interactions/google-interactions-api.ts
+// src/interactions/google-interactions-api.ts
 const tokenByModalitySchema = () => zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
 	modality: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish(),
 	tokens: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .number */ .aig().nullish()
@@ -8684,8 +8642,7 @@ const googleInteractionsEventSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTE
 		unknownEvent
 	]);
 })()));
-//#endregion
-//#region src/interactions/google-interactions-language-model-options.ts
+// src/interactions/google-interactions-language-model-options.ts
 /**
 * Provider-options schema for `google.interactions(...)` calls. Read from the
 * shared `providerOptions.google.*` namespace (per PRD); per-call options that
@@ -8905,8 +8862,7 @@ const googleInteractionsLanguageModelOptions = (0,_ai_sdk_provider_utils__WEBPAC
 		})) })]).nullish()
 	})]).nullish()
 })));
-//#endregion
-//#region src/interactions/parse-google-interactions-outputs.ts
+// src/interactions/parse-google-interactions-outputs.ts
 function googleProviderMetadata({ signature, interactionId, processingId, processingCallId, searchType, serverName }) {
 	const google = {};
 	if (signature != null) google.signature = signature;
@@ -9128,8 +9084,7 @@ function parseGoogleInteractionsOutputs({ steps, generateId, interactionId }) {
 		hasFunctionCall
 	};
 }
-//#endregion
-//#region src/interactions/cancel-google-interaction.ts
+// src/interactions/cancel-google-interaction.ts
 const getOriginalFetch = () => globalThis.fetch;
 /**
 * Best-effort `POST /interactions/{id}/cancel` to stop a background interaction
@@ -9154,8 +9109,7 @@ async function cancelGoogleInteraction({ baseURL, interactionId, headers, fetch 
 		} catch {}
 	} catch {}
 }
-//#endregion
-//#region src/interactions/poll-google-interactions.ts
+// src/interactions/poll-google-interactions.ts
 const TERMINAL_STATUSES = /* @__PURE__ */ new Set([
 	"completed",
 	"failed",
@@ -9214,8 +9168,7 @@ async function pollGoogleInteractionUntilTerminal({ baseURL, interactionId, head
 		throw error;
 	}
 }
-//#endregion
-//#region src/interactions/prepare-google-interactions-tools.ts
+// src/interactions/prepare-google-interactions-tools.ts
 /**
 * Maps AI SDK tool definitions and `toolChoice` onto the Gemini Interactions
 * `tools[]` and `tool_choice` request fields.
@@ -9372,8 +9325,7 @@ function prepareGoogleInteractionsTools({ tools, toolChoice }) {
 		toolWarnings
 	};
 }
-//#endregion
-//#region src/interactions/stream-google-interactions.ts
+// src/interactions/stream-google-interactions.ts
 const DEFAULT_MAX_RETRIES = 3;
 const DEFAULT_RETRY_DELAY_MS = 500;
 /**
@@ -9505,8 +9457,7 @@ function streamGoogleInteractionEvents({ baseURL, interactionId, headers, fetch,
 		}
 	});
 }
-//#endregion
-//#region src/interactions/synthesize-google-interactions-agent-stream.ts
+// src/interactions/synthesize-google-interactions-agent-stream.ts
 /**
 * Synthesizes a `LanguageModelV4StreamPart` stream from a fully-resolved
 * Interaction response (i.e. the `response` returned after polling a
@@ -9646,8 +9597,7 @@ function synthesizeGoogleInteractionsAgentStream({ response, warnings, generateI
 		controller.close();
 	} });
 }
-//#endregion
-//#region src/interactions/google-interactions-language-model.ts
+// src/interactions/google-interactions-language-model.ts
 var GoogleInteractionsLanguageModel = class GoogleInteractionsLanguageModel {
 	static [_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_4__/* .WORKFLOW_SERIALIZE */ .V](model) {
 		return {
@@ -10060,8 +10010,7 @@ function pruneUndefined(obj) {
 	}
 	return result;
 }
-//#endregion
-//#region src/realtime/google-realtime-event-mapper.ts
+// src/realtime/google-realtime-event-mapper.ts
 /**
 * Stateful event mapper for Google's Gemini Live API.
 *
@@ -10469,8 +10418,7 @@ function buildGoogleSessionConfig(config, modelId) {
 	applyThinkingConfig();
 	return setup;
 }
-//#endregion
-//#region src/realtime/google-realtime-model.ts
+// src/realtime/google-realtime-model.ts
 const realtimeWebSocketPath = "google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained";
 const realtimeServerWebSocketPath = "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
 function getAuthTokensURL(baseURL) {
@@ -10487,6 +10435,10 @@ function getServerWebSocketURL(baseURL) {
 	url.pathname = `${url.pathname.replace(/\/$/, "")}/ws/${realtimeServerWebSocketPath}`;
 	return url.toString();
 }
+const googleAuthTokenResponseSchema = (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_2__.p)(() => (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.l)(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({
+	name: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(),
+	expireTime: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP().nullish()
+})));
 var GoogleRealtimeModel = class {
 	constructor(modelId, config) {
 		this.specificationVersion = "v4";
@@ -10509,21 +10461,27 @@ var GoogleRealtimeModel = class {
 		const newSessionExpireTime = new Date(now + openWindowMs).toISOString();
 		const expireTime = new Date(now + openWindowMs + 18e5).toISOString();
 		const setupPayload = buildGoogleSessionConfig(options.sessionConfig, this.modelId);
-		const response = await fetchFn(`${getAuthTokensURL(this.config.baseURL)}?key=${encodeURIComponent(apiKey)}`, {
+		const authTokensURL = getAuthTokensURL(this.config.baseURL);
+		const body = {
+			uses: 0,
+			expireTime,
+			newSessionExpireTime,
+			bidiGenerateContentSetup: setupPayload
+		};
+		const response = await fetchFn(`${authTokensURL}?key=${encodeURIComponent(apiKey)}`, {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({
-				uses: 0,
-				expireTime,
-				newSessionExpireTime,
-				bidiGenerateContentSetup: setupPayload
-			})
+			body: JSON.stringify(body)
 		});
 		if (!response.ok) {
 			const text = await response.text();
 			throw new Error(`Google realtime auth token request failed: ${response.status} ${text}`);
 		}
-		const data = await response.json();
+		const { value: data } = await (0,_ai_sdk_provider_utils__WEBPACK_IMPORTED_MODULE_3__.o)(googleAuthTokenResponseSchema)({
+			response,
+			url: authTokensURL,
+			requestBodyValues: body
+		});
 		return {
 			token: data.name,
 			url: getWebSocketURL(this.config.baseURL),
@@ -10559,8 +10517,7 @@ var GoogleRealtimeModel = class {
 		return buildGoogleSessionConfig(config, this.modelId);
 	}
 };
-//#endregion
-//#region src/realtime/interactions/google-interactions-realtime-event-mapper.ts
+// src/realtime/interactions/google-interactions-realtime-event-mapper.ts
 const thinkingLevels = /* @__PURE__ */ new Set([
 	"minimal",
 	"low",
@@ -11081,8 +11038,7 @@ function compactUsage(usage) {
 	for (const [key, value] of Object.entries(usage)) if (value != null) result[key] = value;
 	return Object.keys(result).length > 0 ? result : void 0;
 }
-//#endregion
-//#region src/realtime/interactions/google-interactions-realtime-model.ts
+// src/realtime/interactions/google-interactions-realtime-model.ts
 function getInteractionsWebSocketURL(baseURL) {
 	const url = new URL(baseURL);
 	url.protocol = url.protocol === "http:" ? "ws:" : "wss:";
@@ -11141,8 +11097,7 @@ var GoogleInteractionsRealtimeModel = class {
 		return buildGoogleInteractionsRealtimeCreate(config, this.modelId, this.conversation);
 	}
 };
-//#endregion
-//#region src/transcription/google-transcription-model-options.ts
+// src/transcription/google-transcription-model-options.ts
 /**
 * Speech recognition options shared by unary (`gemini-3.5-transcribe`) and
 * live (`gemini-3.5-transcribe-live`) transcription. Maps onto Google's
@@ -11193,8 +11148,7 @@ const googleTranscriptionModelOptions = (0,_ai_sdk_provider_utils__WEBPACK_IMPOR
 	*/
 automaticActivityDetection: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .object */ .Ikc({ disabled: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .boolean */ .zMY().optional() }).optional() }).optional()
 })));
-//#endregion
-//#region src/transcription/google-transcription-model.ts
+// src/transcription/google-transcription-model.ts
 const liveWebSocketPath = "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
 /**
 * After the input audio has ended, finish when no terminal signal (idle
@@ -11601,8 +11555,7 @@ const googleInteractionsTranscriptionResponseSchema = (0,_ai_sdk_provider_utils_
 	})).nullish(),
 	usage: zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .record */ .g1P(zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .string */ .YjP(), zod_v4__WEBPACK_IMPORTED_MODULE_5__/* .json */ .Pq9()).nullish()
 })));
-//#endregion
-//#region src/google-provider.ts
+// src/google-provider.ts
 const DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
 const supportedExternalUrlMediaTypes = [
 	"text/html",
@@ -11801,8 +11754,7 @@ function createGoogle(options = {}) {
 * Default Google Generative AI provider instance.
 */
 const google = createGoogle();
-//#endregion
-//#region src/google-model-capabilities-lookup.ts
+// src/google-model-capabilities-lookup.ts
 /** Looks up all declared model operations; undeclared capability details remain omitted. */
 function googleModelCapabilities(modelId) {
 	if (!Object.prototype.hasOwnProperty.call(modelDefinitions, modelId)) return;
@@ -11833,8 +11785,7 @@ function googleModelCapabilities(modelId) {
 		}
 	};
 }
-//#endregion
-//#region src/index.ts
+// src/index.ts
 /**
 * @deprecated Use `GoogleSpeechTranslationModel` instead.
 */
@@ -11843,7 +11794,6 @@ const Experimental_GoogleSpeechTranslationModel = (/* unused pure expression or 
 * @deprecated Use `GoogleSpeechTranslationModel` instead.
 */
 const Experimental_GoogleTranslationModel = (/* unused pure expression or super */ null && (GoogleSpeechTranslationModel));
-//#endregion
 
 
 //# sourceMappingURL=index.js.map

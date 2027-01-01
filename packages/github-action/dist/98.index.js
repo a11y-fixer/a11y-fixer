@@ -1,8 +1,8 @@
-export const __webpack_esm_id__ = 646;
-export const __webpack_esm_ids__ = [646];
+export const __webpack_esm_id__ = 98;
+export const __webpack_esm_ids__ = [98];
 export const __webpack_esm_modules__ = {
 
-/***/ 20646
+/***/ 15098
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -15,14 +15,14 @@ __webpack_require__.d(__webpack_exports__, {
 
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.43/node_modules/@ai-sdk/provider/dist/index.js
 var dist = __webpack_require__(67571);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/validate-v5KA7GSt.js + 2 modules
-var validate_v5KA7GSt = __webpack_require__(66311);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/schema-CX_Kn4S0.js
-var schema_CX_Kn4S0 = __webpack_require__(33467);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.99_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/validate-5f20661f.js + 2 modules
+var validate_5f20661f = __webpack_require__(62660);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.99_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/schema-ba7249aa.js
+var schema_ba7249aa = __webpack_require__(67489);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@workflow+serde@4.1.0/node_modules/@workflow/serde/dist/index.js
 var serde_dist = __webpack_require__(97061);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/utils-iWInHWVk.js
-var utils_iWInHWVk = __webpack_require__(1916);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.99_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/utils-fd1e595d.js
+var utils_fd1e595d = __webpack_require__(44159);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js + 1 modules
 var schemas = __webpack_require__(51491);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js
@@ -48,20 +48,19 @@ function date(params) {
     return core._coercedDate(coerce_schemas.ZodDate, params);
 }
 
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js
-var experimental_extraction = __webpack_require__(3062);
-;// ../../node_modules/.pnpm/@ai-sdk+openai@4.0.141_zod@4.6.7/node_modules/@ai-sdk/openai/dist/index.js
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.99_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js
+var experimental_extraction = __webpack_require__(28581);
+;// ../../node_modules/.pnpm/@ai-sdk+openai@4.0.145_zod@4.6.7/node_modules/@ai-sdk/openai/dist/index.js
 
 
 
 
-//#region src/speech-translation/openai-speech-translation-model-options.ts
-const openAISpeechTranslationModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
-//#endregion
-//#region src/speech-translation/openai-speech-translation-model.ts
+// src/speech-translation/openai-speech-translation-model-options.ts
+const openAISpeechTranslationModelOptions = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({})));
+// src/speech-translation/openai-speech-translation-model.ts
 var OpenAISpeechTranslationModel = class OpenAISpeechTranslationModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -83,7 +82,7 @@ var OpenAISpeechTranslationModel = class OpenAISpeechTranslationModel {
 			message: `targetLanguage is required for translation model '${this.modelId}'.`
 		});
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
-		await (0,validate_v5KA7GSt.n)({
+		await (0,validate_5f20661f.n)({
 			provider: "openai",
 			providerOptions: options.providerOptions,
 			schema: openAISpeechTranslationModelOptions
@@ -100,7 +99,7 @@ var OpenAISpeechTranslationModel = class OpenAISpeechTranslationModel {
 			feature: "outputAudioFormat",
 			details: "The OpenAI Realtime translation API always outputs 24kHz 16-bit PCM audio and does not accept an output audio format."
 		});
-		const headers = (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers);
+		const headers = (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers);
 		const sessionUpdate = buildOpenAIRealtimeSpeechTranslationSession({ targetLanguage: options.targetLanguage });
 		return {
 			request: { body: sessionUpdate },
@@ -110,7 +109,7 @@ var OpenAISpeechTranslationModel = class OpenAISpeechTranslationModel {
 			},
 			stream: createOpenAIRealtimeSpeechTranslationStream({
 				webSocket: this.config.webSocket,
-				url: (0,utils_iWInHWVk.nn)(this.config.url({
+				url: (0,utils_fd1e595d.nn)(this.config.url({
 					path: `/realtime/translations?model=${encodeURIComponent(this.modelId)}`,
 					modelId: this.modelId
 				})),
@@ -173,9 +172,9 @@ function createOpenAIRealtimeSpeechTranslationStream({ webSocket, url, headers, 
 						if (done || finished) break;
 						socket.send(JSON.stringify({
 							type: "session.input_audio_buffer.append",
-							audio: (0,utils_iWInHWVk.Jt)(value)
+							audio: (0,utils_fd1e595d.Jt)(value)
 						}));
-						await (0,utils_iWInHWVk.rn)(socket);
+						await (0,utils_fd1e595d.rn)(socket);
 					}
 				} finally {
 					audioReader.releaseLock();
@@ -183,7 +182,7 @@ function createOpenAIRealtimeSpeechTranslationStream({ webSocket, url, headers, 
 				}
 				if (!finished) socket.send(JSON.stringify({ type: "session.close" }));
 			};
-			connection = (0,utils_iWInHWVk.$t)({
+			connection = (0,utils_fd1e595d.$t)({
 				url,
 				protocols: realtimeConnection.protocols,
 				headers: realtimeConnection.headers,
@@ -201,7 +200,7 @@ function createOpenAIRealtimeSpeechTranslationStream({ webSocket, url, headers, 
 				},
 				onMessageText: async (text) => {
 					if (finished) return;
-					const parsed = await (0,validate_v5KA7GSt.o)({ text });
+					const parsed = await (0,validate_5f20661f.o)({ text });
 					if (!parsed.success) return;
 					const raw = parsed.value;
 					if (includeRawChunks) controller.enqueue({
@@ -285,8 +284,7 @@ function getOpenAIRealtimeConnection$1(headers) {
 		headers: Object.fromEntries(Object.entries(headers).filter(([key]) => key.toLowerCase() !== "authorization"))
 	};
 }
-//#endregion
-//#region src/openai-config.ts
+// src/openai-config.ts
 function prepareOpenAIConfigForWorkflowDeserialize(config) {
 	if (config.provider == null) throw new Error("OpenAI model is missing provider after workflow deserialization.");
 	return {
@@ -299,30 +297,27 @@ function prepareOpenAIConfigForWorkflowDeserialize(config) {
 		headers: typeof config.headers === "function" ? config.headers : config.headers == null ? void 0 : () => config.headers
 	};
 }
-//#endregion
-//#region src/openai-error.ts
+// src/openai-error.ts
 const openaiErrorDataSchema = () => schemas/* object */.Ikc({ error: schemas/* object */.Ikc({
 	message: schemas/* string */.YjP(),
 	type: schemas/* string */.YjP().nullish(),
 	param: schemas/* any */.bzn().nullish(),
 	code: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* number */.aig()]).nullish()
 }) });
-const openaiErrorDataSchemaValidator = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(openaiErrorDataSchema()));
-const openaiFailedResponseHandler = (0,schema_CX_Kn4S0.i)({
+const openaiErrorDataSchemaValidator = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(openaiErrorDataSchema()));
+const openaiFailedResponseHandler = (0,schema_ba7249aa.i)({
 	errorSchema: openaiErrorDataSchemaValidator,
 	errorToMessage: (data) => data.error.message
 });
-//#endregion
-//#region src/openai-decision-model-options.ts
-const openaiDecisionModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/openai-decision-model-options.ts
+const openaiDecisionModelOptions = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	/** An opaque end-user identifier for safety monitoring, up to 128 characters. */
 	safetyIdentifier: schemas/* string */.YjP().max(128).optional(),
 	promptCacheKey: schemas/* string */.YjP().optional()
 })));
-//#endregion
-//#region src/openai-decision-model.ts
+// src/openai-decision-model.ts
 const probability = () => schemas/* number */.aig().min(0).max(1);
-const responseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const responseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	model: schemas/* string */.YjP().nullish(),
 	usage: schemas/* object */.Ikc({
 		input_tokens: schemas/* number */.aig().nullish(),
@@ -381,7 +376,7 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 		return this.config.provider;
 	}
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -394,17 +389,17 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 		return this.doDecide(options);
 	}
 	async doDecide({ state, questions, maxOutputTokens, reasoning, headers, abortSignal, providerOptions }) {
-		const openaiOptions = await (0,validate_v5KA7GSt.n)({
+		const openaiOptions = await (0,validate_5f20661f.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiDecisionModelOptions
 		});
-		const { value: response, rawValue, responseHeaders } = await (0,utils_iWInHWVk.z)({
+		const { value: response, rawValue, responseHeaders } = await (0,utils_fd1e595d.z)({
 			url: this.config.url({
 				path: "/decisions",
 				modelId: this.modelId
 			}),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), headers),
 			body: {
 				model: this.modelId,
 				safety_identifier: openaiOptions?.safetyIdentifier,
@@ -424,7 +419,7 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 							text: JSON.stringify(part.value)
 						};
 						if (part.data.type !== "data") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI decision file input: ${part.mediaType} (${part.data.type})` });
-						const mediaType = (0,utils_iWInHWVk.Dt)(part.mediaType) ? part.mediaType : (0,utils_iWInHWVk.Tt)({
+						const mediaType = (0,utils_fd1e595d.Dt)(part.mediaType) ? part.mediaType : (0,utils_fd1e595d.Tt)({
 							data: part.data.data,
 							topLevelType: "image"
 						});
@@ -437,7 +432,7 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 						const detail = part.providerOptions?.openai?.imageDetail;
 						return {
 							type: "input_image",
-							image_url: `data:${mediaType};base64,${typeof part.data.data === "string" ? part.data.data : (0,utils_iWInHWVk.Yt)(part.data.data)}`,
+							image_url: `data:${mediaType};base64,${typeof part.data.data === "string" ? part.data.data : (0,utils_fd1e595d.Yt)(part.data.data)}`,
 							...detail != null && { detail }
 						};
 					})
@@ -478,7 +473,7 @@ var DecisionOpenAIModel = class DecisionOpenAIModel {
 			abortSignal,
 			fetch: this.config.fetch,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(responseSchema)
+			successfulResponseHandler: (0,schema_ba7249aa.o)(responseSchema)
 		});
 		const answers = Object.fromEntries(response.answers.map((answer) => {
 			if (answer.type === "refusal") {
@@ -556,7 +551,7 @@ const INPUT_JSON_MAX_DEPTH = 32;
 const INPUT_JSON_MAX_VALUES = 1e4;
 const INPUT_JSON_MAX_BYTES = 262144;
 function isInputJsonData(value) {
-	return (Array.isArray(value) ? value.length > 0 && value.every(utils_iWInHWVk.$) : (0,utils_iWInHWVk.$)(value)) && fitsInputJsonLimits(value);
+	return (Array.isArray(value) ? value.length > 0 && value.every(utils_fd1e595d.$) : (0,utils_fd1e595d.$)(value)) && fitsInputJsonLimits(value);
 }
 function fitsInputJsonLimits(value) {
 	let count = 0;
@@ -569,8 +564,7 @@ function fitsInputJsonLimits(value) {
 	};
 	return visit(value, 1) && new TextEncoder().encode(JSON.stringify(value)).length <= INPUT_JSON_MAX_BYTES;
 }
-//#endregion
-//#region src/openai-model-catalog.ts
+// src/openai-model-catalog.ts
 /**
 * Options accepted under `providerOptions.openai`. Language options are the
 * Responses API options. The `satisfies` check keeps this list in sync with
@@ -2977,6 +2971,8 @@ const openaiTranscriptionModelEntries = {
 			transcription: true,
 			streaming: true,
 			streamingDelay: false,
+			streamingKeywords: false,
+			streamingPrompt: true,
 			duration: true,
 			segments: true,
 			language: true
@@ -2991,6 +2987,8 @@ const openaiTranscriptionModelEntries = {
 			transcription: true,
 			streaming: true,
 			streamingDelay: false,
+			streamingKeywords: false,
+			streamingPrompt: true,
 			duration: false,
 			segments: false,
 			language: false
@@ -3002,6 +3000,8 @@ const openaiTranscriptionModelEntries = {
 			transcription: true,
 			streaming: true,
 			streamingDelay: false,
+			streamingKeywords: false,
+			streamingPrompt: true,
 			duration: false,
 			segments: false,
 			language: false
@@ -3013,6 +3013,8 @@ const openaiTranscriptionModelEntries = {
 			transcription: true,
 			streaming: false,
 			streamingDelay: false,
+			streamingKeywords: false,
+			streamingPrompt: false,
 			duration: true,
 			segments: true,
 			language: false
@@ -3028,6 +3030,8 @@ const openaiTranscriptionModelEntries = {
 			transcription: true,
 			streaming: true,
 			streamingDelay: false,
+			streamingKeywords: true,
+			streamingPrompt: true,
 			duration: true,
 			segments: false,
 			language: true
@@ -3039,6 +3043,8 @@ const openaiTranscriptionModelEntries = {
 			transcription: false,
 			streaming: true,
 			streamingDelay: true,
+			streamingKeywords: true,
+			streamingPrompt: true,
 			duration: false,
 			segments: false,
 			language: false
@@ -3050,6 +3056,8 @@ const openaiTranscriptionModelEntries = {
 			transcription: false,
 			streaming: true,
 			streamingDelay: true,
+			streamingKeywords: false,
+			streamingPrompt: false,
 			duration: false,
 			segments: false,
 			language: false
@@ -3075,6 +3083,8 @@ function resolveOpenAITranscriptionModelEntry(modelId) {
 			transcription: "unknown",
 			streaming: "unknown",
 			streamingDelay: "unknown",
+			streamingKeywords: "unknown",
+			streamingPrompt: "unknown",
 			duration: "unknown",
 			segments: "unknown",
 			language: "unknown"
@@ -3133,6 +3143,8 @@ const realtimeModelEntry = {
 };
 const realtimeModelEntries = {
 	"gpt-live-1": liveModelEntry,
+	"gpt-live-1.1": liveModelEntry,
+	"gpt-live-1.2": liveModelEntry,
 	"gpt-realtime": realtimeModelEntry
 };
 /** Keep the existing realtime interface's shape while deriving it from the catalog. */
@@ -3315,8 +3327,7 @@ function getOpenAIRealtimeModelEntry(modelId, api) {
 	};
 	return api === "live" ? liveModelEntry : realtimeModelEntry;
 }
-//#endregion
-//#region src/openai-stream-error.ts
+// src/openai-stream-error.ts
 /**
 * Converts an OpenAI stream error frame into provider-owned metadata that AI
 * SDK Core can normalize without duplicating OpenAI error-code semantics.
@@ -3325,7 +3336,7 @@ function createOpenAIProviderStreamError(frame) {
 	const streamError = parseStreamError(frame);
 	if (streamError == null) return;
 	const statusCode = getStatusCode(streamError);
-	return (0,utils_iWInHWVk.Lt)({
+	return (0,utils_fd1e595d.Lt)({
 		message: streamError.message,
 		type: streamError.type ?? void 0,
 		code: streamError.code ?? void 0,
@@ -3409,17 +3420,17 @@ function createOpenAIStreamError({ frame, url, requestBodyValues, responseHeader
 	});
 }
 function parseStreamError(frame) {
-	if (!(0,utils_iWInHWVk.$)(frame)) return;
+	if (!(0,utils_fd1e595d.$)(frame)) return;
 	if (frame.type === "response.failed") {
-		const response = (0,utils_iWInHWVk.$)(frame.response) ? frame.response : void 0;
-		const responseError = (0,utils_iWInHWVk.$)(response?.error) ? response.error : void 0;
+		const response = (0,utils_fd1e595d.$)(frame.response) ? frame.response : void 0;
+		const responseError = (0,utils_fd1e595d.$)(response?.error) ? response.error : void 0;
 		return typeof responseError?.message === "string" ? {
 			message: responseError.message,
 			code: getStringOrNumber(responseError.code),
 			type: "response.failed"
 		} : void 0;
 	}
-	const nestedError = (0,utils_iWInHWVk.$)(frame.error) ? frame.error : void 0;
+	const nestedError = (0,utils_fd1e595d.$)(frame.error) ? frame.error : void 0;
 	const error = nestedError ?? frame;
 	return typeof error.message === "string" && (nestedError != null || typeof error.type === "string" || "code" in error || "param" in error) ? {
 		message: error.message,
@@ -3461,8 +3472,7 @@ function isRetryableStreamError(error, statusCode) {
 	if (error.code === "insufficient_quota" || error.type === "insufficient_quota") return false;
 	return isRetryableStatusCode(statusCode);
 }
-//#endregion
-//#region src/remove-unsupported-prompt-cache-breakpoints.ts
+// src/remove-unsupported-prompt-cache-breakpoints.ts
 /**
 * Returns the prompt without prompt cache breakpoints when the model does not
 * support them, and adds a warning when it removed one. A model without
@@ -3528,8 +3538,7 @@ function removeUnsupportedPromptCacheBreakpoints({ prompt, providerOptionsNames,
 	});
 	return promptWithoutBreakpoints;
 }
-//#endregion
-//#region src/resolve-openai-reasoning-effort.ts
+// src/resolve-openai-reasoning-effort.ts
 const allOpenAIReasoningEfforts = [
 	"none",
 	"minimal",
@@ -3541,17 +3550,16 @@ const allOpenAIReasoningEfforts = [
 ];
 /** Resolve portable reasoning against the efforts declared by the catalog. */
 function resolveOpenAIReasoningEffort({ providerReasoningEffort, reasoning, supportedReasoningEfforts, warnings }) {
-	return (0,utils_iWInHWVk.q)({
+	return (0,utils_fd1e595d.q)({
 		reasoning,
 		providerOptionsEffort: providerReasoningEffort,
 		effortMap: Object.fromEntries((supportedReasoningEfforts ?? allOpenAIReasoningEfforts).map((effort) => [effort, effort])),
 		warnings
 	});
 }
-//#endregion
-//#region src/chat/convert-openai-chat-usage.ts
+// src/chat/convert-openai-chat-usage.ts
 function convertOpenAIChatUsage(usage) {
-	if (usage == null) return (0,utils_iWInHWVk.Vt)();
+	if (usage == null) return (0,utils_fd1e595d.Vt)();
 	const promptTokens = usage.prompt_tokens ?? 0;
 	const completionTokens = usage.completion_tokens ?? 0;
 	const cachedTokens = usage.prompt_tokens_details?.cached_tokens ?? 0;
@@ -3572,9 +3580,8 @@ function convertOpenAIChatUsage(usage) {
 		raw: usage
 	};
 }
-//#endregion
-//#region src/chat/openai-chat-language-model-options.ts
-const openaiLanguageModelChatOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/chat/openai-chat-language-model-options.ts
+const openaiLanguageModelChatOptions = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	/**
 	* Modify the likelihood of specified tokens appearing in the completion.
 	*
@@ -3721,20 +3728,19 @@ const openaiLanguageModelChatOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_C
 	*/
 	forceReasoning: schemas/* boolean */.zMY().optional()
 })));
-const openaiChatMessageProviderOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ 
+const openaiChatMessageProviderOptions = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ 
 /** The participant name on a system, developer, user, or assistant message. */
 name: schemas/* string */.YjP().optional() })));
-//#endregion
-//#region src/chat/convert-to-openai-chat-messages.ts
+// src/chat/convert-to-openai-chat-messages.ts
 function serializeToolCallArguments$1(input) {
 	if (typeof input === "string") try {
-		const parsed = (0,utils_iWInHWVk.H)(input);
+		const parsed = (0,utils_fd1e595d.H)(input);
 		if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return "{}";
 		return input;
 	} catch {
 		return "{}";
 	}
-	return (0,utils_iWInHWVk.t)(typeof input === "object" && input !== null && !Array.isArray(input) ? input : {});
+	return (0,utils_fd1e595d.t)(typeof input === "object" && input !== null && !Array.isArray(input) ? input : {});
 }
 function getProviderOption(providerOptions, namespaces, key) {
 	let value;
@@ -3748,7 +3754,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 	const messages = [];
 	const warnings = [];
 	for (const { role, content, providerOptions } of prompt) {
-		const name = (await (0,validate_v5KA7GSt.n)({
+		const name = (await (0,validate_5f20661f.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiChatMessageProviderOptions
@@ -3818,7 +3824,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 								switch (part.data.type) {
 									case "reference": return {
 										type: "file",
-										file: { file_id: (0,utils_iWInHWVk.D)({
+										file: { file_id: (0,utils_fd1e595d.D)({
 											reference: part.data.reference,
 											provider: "openai"
 										}) },
@@ -3827,23 +3833,23 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 									case "text": throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "text file parts" });
 									case "url":
 									case "data": {
-										const topLevel = (0,utils_iWInHWVk.Et)(part.mediaType);
+										const topLevel = (0,utils_fd1e595d.Et)(part.mediaType);
 										if (topLevel === "image") return {
 											type: "image_url",
 											image_url: {
-												url: part.data.type === "url" ? part.data.url.toString() : `data:${(0,utils_iWInHWVk.O)({ part })};base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}`,
+												url: part.data.type === "url" ? part.data.url.toString() : `data:${(0,utils_fd1e595d.O)({ part })};base64,${(0,utils_fd1e595d.Jt)(part.data.data)}`,
 												detail: getProviderOption(part.providerOptions, providerOptionsNames, "imageDetail")
 											},
 											...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 										};
 										else if (topLevel === "audio") {
 											if (part.data.type === "url") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "audio file parts with URLs" });
-											const fullMediaType = (0,utils_iWInHWVk.O)({ part });
+											const fullMediaType = (0,utils_fd1e595d.O)({ part });
 											switch (fullMediaType) {
 												case "audio/wav": return {
 													type: "input_audio",
 													input_audio: {
-														data: (0,utils_iWInHWVk.Jt)(part.data.data),
+														data: (0,utils_fd1e595d.Jt)(part.data.data),
 														format: "wav"
 													},
 													...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
@@ -3852,7 +3858,7 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 												case "audio/mpeg": return {
 													type: "input_audio",
 													input_audio: {
-														data: (0,utils_iWInHWVk.Jt)(part.data.data),
+														data: (0,utils_fd1e595d.Jt)(part.data.data),
 														format: "mp3"
 													},
 													...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
@@ -3861,14 +3867,14 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 											}
 										}
 										{
-											const fullMediaType = (0,utils_iWInHWVk.O)({ part });
+											const fullMediaType = (0,utils_fd1e595d.O)({ part });
 											if (fullMediaType !== "application/pdf") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `file part media type ${fullMediaType}` });
 											if (part.data.type === "url") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: "PDF file parts with URLs" });
 											return {
 												type: "file",
 												file: {
 													filename: part.filename ?? `part-${index}.pdf`,
-													file_data: `data:application/pdf;base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}`
+													file_data: `data:application/pdf;base64,${(0,utils_fd1e595d.Jt)(part.data.data)}`
 												},
 												...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 											};
@@ -3930,13 +3936,13 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 							break;
 						case "error-text":
 						case "error-json":
-							contentValue = (0,utils_iWInHWVk.t)({ error: output.value });
+							contentValue = (0,utils_fd1e595d.t)({ error: output.value });
 							break;
 						case "execution-denied":
 							contentValue = output.reason ?? "Tool call execution denied.";
 							break;
 						case "content":
-						case "json": contentValue = (0,utils_iWInHWVk.t)(output.value);
+						case "json": contentValue = (0,utils_fd1e595d.t)(output.value);
 					}
 					messages.push({
 						role: "tool",
@@ -3957,17 +3963,15 @@ async function convertToOpenAIChatMessages({ prompt, systemMessageMode = "system
 		warnings
 	};
 }
-//#endregion
-//#region src/chat/get-response-metadata.ts
+// src/chat/get-response-metadata.ts
 function getResponseMetadata$1({ id, model, created }) {
-	return (0,utils_iWInHWVk.Ht)({
+	return (0,utils_fd1e595d.Ht)({
 		id,
 		model,
 		created: created || void 0
 	});
 }
-//#endregion
-//#region src/chat/map-openai-finish-reason.ts
+// src/chat/map-openai-finish-reason.ts
 function mapOpenAIFinishReason$1({ finishReason, hasRefusal = false }) {
 	switch (finishReason) {
 		case "stop": return hasRefusal ? "content-filter" : "stop";
@@ -3978,9 +3982,8 @@ function mapOpenAIFinishReason$1({ finishReason, hasRefusal = false }) {
 		default: return "other";
 	}
 }
-//#endregion
-//#region src/chat/openai-chat-api.ts
-const openaiChatResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/chat/openai-chat-api.ts
+const openaiChatResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	id: schemas/* string */.YjP().nullish(),
 	created: schemas/* number */.aig().nullish(),
 	model: schemas/* string */.YjP().nullish(),
@@ -4044,7 +4047,7 @@ const openaiChatResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S
 		}).nullish()
 	}).nullish()
 })));
-const openaiChatChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* union */.KCZ([schemas/* object */.Ikc({
+const openaiChatChunkSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* union */.KCZ([schemas/* object */.Ikc({
 	id: schemas/* string */.YjP().nullish(),
 	created: schemas/* number */.aig().nullish(),
 	model: schemas/* string */.YjP().nullish(),
@@ -4108,8 +4111,7 @@ const openaiChatChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l
 		}).nullish()
 	}).nullish()
 }), openaiErrorDataSchema()])));
-//#endregion
-//#region src/normalize-openai-json-schema.ts
+// src/normalize-openai-json-schema.ts
 /**
 * Normalizes JSON Schema for OpenAI structured outputs.
 *
@@ -4240,8 +4242,7 @@ function containsRegexLookaround(pattern) {
 	}
 	return false;
 }
-//#endregion
-//#region src/chat/openai-chat-prepare-tools.ts
+// src/chat/openai-chat-prepare-tools.ts
 function prepareChatTools({ tools, toolChoice }) {
 	tools = tools?.length ? tools : void 0;
 	const toolWarnings = [];
@@ -4296,11 +4297,10 @@ function prepareChatTools({ tools, toolChoice }) {
 		default: throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `tool choice type: ${type}` });
 	}
 }
-//#endregion
-//#region src/chat/openai-chat-language-model.ts
+// src/chat/openai-chat-language-model.ts
 var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -4320,7 +4320,7 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 	async getArgs({ prompt, maxOutputTokens, temperature, topP, topK, frequencyPenalty, presencePenalty, stopSequences, responseFormat, seed, tools, toolChoice, reasoning, providerOptions }) {
 		const warnings = [];
 		const providerOptionsNames = this.config.provider.includes("azure") ? ["openai", "azure"] : ["openai"];
-		const openaiOptions = (await (0,validate_v5KA7GSt.t)({
+		const openaiOptions = (await (0,validate_5f20661f.t)({
 			providerOptions,
 			namespaces: providerOptionsNames,
 			resolution: "merge",
@@ -4329,7 +4329,7 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 		const { capabilities: { language: modelCapabilities }, requestConfig: { language: modelRequestConfig } } = getOpenAILanguageModelEntry(this.modelId);
 		const requiresNoReasoningEffort = !modelCapabilities.endpoints.chat.functionToolsWithReasoning && openaiOptions.reasoningEffort == null && (tools?.some((tool) => tool.type === "function") ?? false);
 		if (requiresNoReasoningEffort && modelCapabilities.reasoning.efforts?.includes("none") === false) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `function tools with ${this.modelId} in the Chat Completions API; use the Responses API instead` });
-		if (requiresNoReasoningEffort && (0,utils_iWInHWVk.G)(reasoning) && reasoning !== "none") warnings.push({
+		if (requiresNoReasoningEffort && (0,utils_fd1e595d.G)(reasoning) && reasoning !== "none") warnings.push({
 			type: "compatibility",
 			feature: "reasoning",
 			details: `${this.modelId} does not support function tools with reasoning in the Chat Completions API. reasoning effort set to "none". Use the Responses API to combine reasoning with function tools.`
@@ -4513,12 +4513,12 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 			path: "/chat/completions",
 			modelId: this.config.requestModelId ?? this.modelId
 		});
-		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
+		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_fd1e595d.z)({
 			url,
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers),
 			body,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiChatResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiChatResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -4541,14 +4541,14 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 		});
 		for (const toolCall of choice.message.tool_calls ?? []) content.push({
 			type: "tool-call",
-			toolCallId: toolCall.id || (0,utils_iWInHWVk.ct)(),
+			toolCallId: toolCall.id || (0,utils_fd1e595d.ct)(),
 			toolName: toolCall.function.name,
 			input: toolCall.function.arguments
 		});
 		for (const annotation of choice.message.annotations ?? []) content.push({
 			type: "source",
 			sourceType: "url",
-			id: (0,utils_iWInHWVk.ct)(),
+			id: (0,utils_fd1e595d.ct)(),
 			url: annotation.url_citation.url,
 			title: annotation.url_citation.title
 		});
@@ -4593,12 +4593,12 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 			path: "/chat/completions",
 			modelId: this.config.requestModelId ?? this.modelId
 		});
-		const { responseHeaders, value: response } = await (0,utils_iWInHWVk.z)({
+		const { responseHeaders, value: response } = await (0,utils_fd1e595d.z)({
 			url,
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers),
 			body,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.r)(openaiChatChunkSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.r)(openaiChatChunkSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -4626,8 +4626,8 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 		return {
 			stream: checkedResponse.pipeThrough(new TransformStream({
 				start(controller) {
-					toolCallTracker = new utils_iWInHWVk.m(controller, {
-						generateId: utils_iWInHWVk.ct,
+					toolCallTracker = new utils_fd1e595d.m(controller, {
+						generateId: utils_fd1e595d.ct,
 						typeValidation: "if-present"
 					});
 					controller.enqueue({
@@ -4717,7 +4717,7 @@ var OpenAIChatLanguageModel = class OpenAIChatLanguageModel {
 					if (delta.annotations != null) for (const annotation of delta.annotations) controller.enqueue({
 						type: "source",
 						sourceType: "url",
-						id: (0,utils_iWInHWVk.ct)(),
+						id: (0,utils_fd1e595d.ct)(),
 						url: annotation.url_citation.url,
 						title: annotation.url_citation.title
 					});
@@ -4759,10 +4759,9 @@ function isOpenAIChatOutputChunk(chunk) {
 		return delta?.content != null && delta.content.length > 0 || delta?.refusal != null && delta.refusal.length > 0 || delta?.tool_calls != null && delta.tool_calls.length > 0 || delta?.annotations != null && delta.annotations.length > 0;
 	});
 }
-//#endregion
-//#region src/completion/convert-openai-completion-usage.ts
+// src/completion/convert-openai-completion-usage.ts
 function convertOpenAICompletionUsage(usage) {
-	if (usage == null) return (0,utils_iWInHWVk.Vt)();
+	if (usage == null) return (0,utils_fd1e595d.Vt)();
 	const promptTokens = usage.prompt_tokens ?? 0;
 	const completionTokens = usage.completion_tokens ?? 0;
 	return {
@@ -4780,8 +4779,7 @@ function convertOpenAICompletionUsage(usage) {
 		raw: usage
 	};
 }
-//#endregion
-//#region src/completion/convert-to-openai-completion-prompt.ts
+// src/completion/convert-to-openai-completion-prompt.ts
 function convertToOpenAICompletionPrompt({ prompt, user = "user", assistant = "assistant" }) {
 	let text = "";
 	if (prompt[0].role === "system") {
@@ -4821,8 +4819,7 @@ function convertToOpenAICompletionPrompt({ prompt, user = "user", assistant = "a
 		stopSequences: [`\n${user}:`]
 	};
 }
-//#endregion
-//#region src/completion/map-openai-finish-reason.ts
+// src/completion/map-openai-finish-reason.ts
 function mapOpenAIFinishReason(finishReason) {
 	switch (finishReason) {
 		case "stop": return "stop";
@@ -4833,9 +4830,8 @@ function mapOpenAIFinishReason(finishReason) {
 		default: return "other";
 	}
 }
-//#endregion
-//#region src/completion/openai-completion-api.ts
-const openaiCompletionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/completion/openai-completion-api.ts
+const openaiCompletionResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	id: schemas/* string */.YjP().nullish(),
 	created: schemas/* number */.aig().nullish(),
 	model: schemas/* string */.YjP().nullish(),
@@ -4854,7 +4850,7 @@ const openaiCompletionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_C
 		total_tokens: schemas/* number */.aig()
 	}).nullish()
 })));
-const openaiCompletionChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* union */.KCZ([schemas/* object */.Ikc({
+const openaiCompletionChunkSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* union */.KCZ([schemas/* object */.Ikc({
 	id: schemas/* string */.YjP().nullish(),
 	created: schemas/* number */.aig().nullish(),
 	model: schemas/* string */.YjP().nullish(),
@@ -4874,9 +4870,8 @@ const openaiCompletionChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_K
 		total_tokens: schemas/* number */.aig()
 	}).nullish()
 }), openaiErrorDataSchema()])));
-//#endregion
-//#region src/completion/openai-completion-language-model-options.ts
-const openaiLanguageModelCompletionOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/completion/openai-completion-language-model-options.ts
+const openaiLanguageModelCompletionOptions = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	/**
 	* Echo back the prompt in addition to the completion.
 	*/
@@ -4916,14 +4911,13 @@ const openaiLanguageModelCompletionOptions = (0,validate_v5KA7GSt.p)(() => (0,sc
 	*/
 	logprobs: schemas/* union */.KCZ([schemas/* boolean */.zMY(), schemas/* number */.aig()]).optional()
 })));
-//#endregion
-//#region src/completion/openai-completion-language-model.ts
+// src/completion/openai-completion-language-model.ts
 var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 	get providerOptionsName() {
 		return this.config.provider.split(".")[0].trim();
 	}
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -4942,7 +4936,7 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 	}
 	async getArgs({ prompt, maxOutputTokens, temperature, topP, topK, frequencyPenalty, presencePenalty, stopSequences: userStopSequences, responseFormat, tools, toolChoice, seed, providerOptions }) {
 		const warnings = [];
-		const openaiOptions = (await (0,validate_v5KA7GSt.t)({
+		const openaiOptions = (await (0,validate_5f20661f.t)({
 			providerOptions,
 			namespaces: ["openai", this.providerOptionsName],
 			resolution: "merge",
@@ -4989,15 +4983,15 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 	}
 	async doGenerate(options) {
 		const { args, warnings } = await this.getArgs(options);
-		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
+		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_fd1e595d.z)({
 			url: this.config.url({
 				path: "/completions",
 				modelId: this.config.requestModelId ?? this.modelId
 			}),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers),
 			body: args,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiCompletionResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiCompletionResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -5016,7 +5010,7 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 			},
 			request: { body: args },
 			response: {
-				...(0,utils_iWInHWVk.Ht)(response),
+				...(0,utils_fd1e595d.Ht)(response),
 				headers: responseHeaders,
 				body: rawResponse
 			},
@@ -5035,12 +5029,12 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 			path: "/completions",
 			modelId: this.config.requestModelId ?? this.modelId
 		});
-		const { responseHeaders, value: response } = await (0,utils_iWInHWVk.z)({
+		const { responseHeaders, value: response } = await (0,utils_fd1e595d.z)({
 			url,
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers),
 			body,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.r)(openaiCompletionChunkSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.r)(openaiCompletionChunkSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -5099,7 +5093,7 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 						isFirstChunk = false;
 						controller.enqueue({
 							type: "response-metadata",
-							...(0,utils_iWInHWVk.Ht)(value)
+							...(0,utils_fd1e595d.Ht)(value)
 						});
 						controller.enqueue({
 							type: "text-start",
@@ -5140,9 +5134,8 @@ var OpenAICompletionLanguageModel = class OpenAICompletionLanguageModel {
 function isOpenAICompletionOutputChunk(chunk) {
 	return !("error" in chunk) && chunk.choices.some((choice) => choice.text.length > 0);
 }
-//#endregion
-//#region src/embedding/openai-embedding-model-options.ts
-const openaiEmbeddingModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/embedding/openai-embedding-model-options.ts
+const openaiEmbeddingModelOptions = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	/**
 	* The number of dimensions the resulting output embeddings should have.
 	* Only supported in text-embedding-3 and later models.
@@ -5154,17 +5147,15 @@ const openaiEmbeddingModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_K
 	*/
 	user: schemas/* string */.YjP().optional()
 })));
-//#endregion
-//#region src/embedding/openai-embedding-api.ts
-const openaiTextEmbeddingResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/embedding/openai-embedding-api.ts
+const openaiTextEmbeddingResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	data: schemas/* array */.YOg(schemas/* object */.Ikc({ embedding: schemas/* array */.YOg(schemas/* number */.aig()) })),
 	usage: schemas/* object */.Ikc({ prompt_tokens: schemas/* number */.aig() }).nullish()
 })));
-//#endregion
-//#region src/embedding/openai-embedding-model.ts
+// src/embedding/openai-embedding-model.ts
 var OpenAIEmbeddingModel = class OpenAIEmbeddingModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -5178,7 +5169,7 @@ var OpenAIEmbeddingModel = class OpenAIEmbeddingModel {
 	constructor(modelId, config) {
 		this.specificationVersion = "v4";
 		this.maxEmbeddingsPerCall = 2048;
-		this[utils_iWInHWVk.ft] = 3e5;
+		this[utils_fd1e595d.ft] = 3e5;
 		this.supportsParallelCalls = true;
 		this.modelId = modelId;
 		this.config = config;
@@ -5190,17 +5181,17 @@ var OpenAIEmbeddingModel = class OpenAIEmbeddingModel {
 			maxEmbeddingsPerCall: this.maxEmbeddingsPerCall,
 			values
 		});
-		const openaiOptions = await (0,validate_v5KA7GSt.n)({
+		const openaiOptions = await (0,validate_5f20661f.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiEmbeddingModelOptions
 		}) ?? {};
-		const { responseHeaders, value: response, rawValue } = await (0,utils_iWInHWVk.z)({
+		const { responseHeaders, value: response, rawValue } = await (0,utils_fd1e595d.z)({
 			url: this.config.url({
 				path: "/embeddings",
 				modelId: this.modelId
 			}),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), headers),
 			body: {
 				model: this.modelId,
 				input: values,
@@ -5209,7 +5200,7 @@ var OpenAIEmbeddingModel = class OpenAIEmbeddingModel {
 				user: openaiOptions.user
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiTextEmbeddingResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiTextEmbeddingResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
@@ -5224,9 +5215,8 @@ var OpenAIEmbeddingModel = class OpenAIEmbeddingModel {
 		};
 	}
 };
-//#endregion
-//#region src/files/openai-files-api.ts
-const openaiFilesResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/files/openai-files-api.ts
+const openaiFilesResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	id: schemas/* string */.YjP(),
 	object: schemas/* string */.YjP().nullish(),
 	bytes: schemas/* number */.aig().nullish(),
@@ -5236,19 +5226,17 @@ const openaiFilesResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4
 	status: schemas/* string */.YjP().nullish(),
 	expires_at: schemas/* number */.aig().nullish()
 })));
-const openaiFileDeleteResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const openaiFileDeleteResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	id: schemas/* string */.YjP(),
 	object: schemas/* string */.YjP().nullish(),
 	deleted: schemas/* boolean */.zMY()
 })));
-//#endregion
-//#region src/files/openai-files-options.ts
-const openaiFilesOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/files/openai-files-options.ts
+const openaiFilesOptionsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	purpose: schemas/* string */.YjP().optional(),
 	expiresAfter: schemas/* number */.aig().optional()
 })));
-//#endregion
-//#region src/files/openai-files.ts
+// src/files/openai-files.ts
 var OpenAIFiles = class {
 	get provider() {
 		return this.config.provider;
@@ -5266,12 +5254,12 @@ var OpenAIFiles = class {
 		return fileId;
 	}
 	async getHeaders(headers) {
-		return (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers);
+		return (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), headers);
 	}
 	async uploadFile({ data, mediaType, filename, abortSignal, headers, providerOptions }) {
 		let openaiOptions;
 		try {
-			openaiOptions = await (0,validate_v5KA7GSt.n)({
+			openaiOptions = await (0,validate_5f20661f.n)({
 				provider: "openai",
 				providerOptions,
 				schema: openaiFilesOptionsSchema
@@ -5306,17 +5294,17 @@ var OpenAIFiles = class {
 				mediaType,
 				content: data.stream
 			});
-			({value: response} = await (0,utils_iWInHWVk.V)({
+			({value: response} = await (0,utils_fd1e595d.V)({
 				url,
 				headers: requestHeaders,
 				parts,
 				failedResponseHandler: openaiFailedResponseHandler,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFilesResponseSchema),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(openaiFilesResponseSchema),
 				abortSignal,
 				fetch: this.config.fetch
 			}));
 		} else {
-			const fileBytes = (0,utils_iWInHWVk.Kt)(data);
+			const fileBytes = (0,utils_fd1e595d.Kt)(data);
 			const blob = new Blob([fileBytes], { type: mediaType });
 			const formData = new FormData();
 			if (filename != null) formData.append("file", blob, filename);
@@ -5326,12 +5314,12 @@ var OpenAIFiles = class {
 				formData.append("expires_after[anchor]", "created_at");
 				formData.append("expires_after[seconds]", String(openaiOptions.expiresAfter));
 			}
-			({value: response} = await (0,utils_iWInHWVk.R)({
+			({value: response} = await (0,utils_fd1e595d.R)({
 				url,
 				headers: requestHeaders,
 				formData,
 				failedResponseHandler: openaiFailedResponseHandler,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFilesResponseSchema),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(openaiFilesResponseSchema),
 				abortSignal,
 				fetch: this.config.fetch
 			}));
@@ -5349,11 +5337,11 @@ var OpenAIFiles = class {
 	}
 	async getFileMetadata({ file, abortSignal, headers }) {
 		const fileId = this.getFileId(file);
-		const { value: response } = await (0,utils_iWInHWVk.at)({
-			url: `${this.config.baseURL}/files/${(0,utils_iWInHWVk.dt)(fileId)}`,
+		const { value: response } = await (0,utils_fd1e595d.at)({
+			url: `${this.config.baseURL}/files/${(0,utils_fd1e595d.dt)(fileId)}`,
 			headers: await this.getHeaders(headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFilesResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiFilesResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch,
 			validateUrl: false
@@ -5370,11 +5358,11 @@ var OpenAIFiles = class {
 	}
 	async downloadFile({ file, abortSignal, headers }) {
 		const fileId = this.getFileId(file);
-		const { value: content, responseHeaders } = await (0,utils_iWInHWVk.at)({
-			url: `${this.config.baseURL}/files/${(0,utils_iWInHWVk.dt)(fileId)}/content`,
+		const { value: content, responseHeaders } = await (0,utils_fd1e595d.at)({
+			url: `${this.config.baseURL}/files/${(0,utils_fd1e595d.dt)(fileId)}/content`,
 			headers: await this.getHeaders(headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.n)(),
+			successfulResponseHandler: (0,schema_ba7249aa.n)(),
 			abortSignal,
 			fetch: this.config.fetch,
 			validateUrl: false
@@ -5388,11 +5376,11 @@ var OpenAIFiles = class {
 	}
 	async deleteFile({ file, abortSignal, headers }) {
 		const fileId = this.getFileId(file);
-		const { value: response } = await (0,utils_iWInHWVk.Ot)({
-			url: `${this.config.baseURL}/files/${(0,utils_iWInHWVk.dt)(fileId)}`,
+		const { value: response } = await (0,utils_fd1e595d.Ot)({
+			url: `${this.config.baseURL}/files/${(0,utils_fd1e595d.dt)(fileId)}`,
 			headers: await this.getHeaders(headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFileDeleteResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiFileDeleteResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
@@ -5413,9 +5401,8 @@ var OpenAIFiles = class {
 		};
 	}
 };
-//#endregion
-//#region src/image/openai-image-api.ts
-const openaiImageResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/image/openai-image-api.ts
+const openaiImageResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	created: schemas/* number */.aig().nullish(),
 	data: schemas/* array */.YOg(schemas/* object */.Ikc({
 		b64_json: schemas/* string */.YjP(),
@@ -5442,8 +5429,7 @@ const openaiImageResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4
 		}).nullish()
 	}).nullish()
 })));
-//#endregion
-//#region src/image/openai-image-model-options.ts
+// src/image/openai-image-model-options.ts
 function hasDefaultResponseFormat(modelId) {
 	return getOpenAIImageModelEntry(modelId).requestConfig.image.responseFormat === "provider-default";
 }
@@ -5545,7 +5531,7 @@ effort: schemas/* enum */.k5n([
 	*/
 	safetyIdentifier: schemas/* string */.YjP().max(128).optional()
 });
-(0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(baseImageModelOptionsObject()));
+(0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(baseImageModelOptionsObject()));
 /**
 * Shape of the OpenAI image generation options. Exported so that routers
 * that also call the OpenAI image API (e.g. Azure) can accept these options
@@ -5587,7 +5573,7 @@ const openaiImageModelGenerationOptionsShape = () => baseImageModelOptionsObject
 	*/
 	moderation: schemas/* enum */.k5n(["auto", "low"]).optional()
 }).shape;
-const openaiImageModelGenerationOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc(openaiImageModelGenerationOptionsShape())));
+const openaiImageModelGenerationOptions = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc(openaiImageModelGenerationOptionsShape())));
 /**
 * Shape of the OpenAI image edit options. Exported so that routers can accept
 * these options under their own providerOptions key.
@@ -5610,12 +5596,11 @@ const openaiImageModelEditOptionsShape = () => baseImageModelOptionsObject().ext
 	*/
 	moderation: schemas/* enum */.k5n(["auto", "low"]).optional()
 }).shape;
-const openaiImageModelEditOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc(openaiImageModelEditOptionsShape())));
-//#endregion
-//#region src/image/openai-image-model.ts
+const openaiImageModelEditOptions = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc(openaiImageModelEditOptionsShape())));
+// src/image/openai-image-model.ts
 var OpenAIImageModel = class OpenAIImageModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -5657,7 +5642,7 @@ var OpenAIImageModel = class OpenAIImageModel {
 		});
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		if (files != null) {
-			const openaiOptions = await (0,validate_v5KA7GSt.n)({
+			const openaiOptions = await (0,validate_5f20661f.n)({
 				provider: "openai",
 				providerOptions,
 				schema: openaiImageModelEditOptions
@@ -5670,16 +5655,16 @@ var OpenAIImageModel = class OpenAIImageModel {
 				argument: "n",
 				message: "OpenAI SVG output only supports `n: 1` per request. Set `maxImagesPerCall: 1` in `generateImage` to generate multiple SVGs."
 			});
-			const { value: response, responseHeaders } = await (0,utils_iWInHWVk.R)({
+			const { value: response, responseHeaders } = await (0,utils_fd1e595d.R)({
 				url: this.config.url({
 					path: "/images/edits",
 					modelId: this.modelId
 				}),
-				headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers),
-				formData: (0,utils_iWInHWVk.Ut)({
+				headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), headers),
+				formData: (0,utils_fd1e595d.Ut)({
 					model: this.modelId,
 					prompt,
-					image: await Promise.all(files.map((file) => file.type === "file" ? new Blob([file.data instanceof Uint8Array ? new Blob([file.data], { type: file.mediaType }) : new Blob([(0,utils_iWInHWVk.qt)(file.data)], { type: file.mediaType })], { type: file.mediaType }) : (0,utils_iWInHWVk.mt)(file.url, {
+					image: await Promise.all(files.map((file) => file.type === "file" ? new Blob([file.data instanceof Uint8Array ? new Blob([file.data], { type: file.mediaType }) : new Blob([(0,utils_fd1e595d.qt)(file.data)], { type: file.mediaType })], { type: file.mediaType }) : (0,utils_fd1e595d.mt)(file.url, {
 						abortSignal,
 						fetch: this.config.downloadFetch ?? this.config.fetch
 					}))),
@@ -5700,7 +5685,7 @@ var OpenAIImageModel = class OpenAIImageModel {
 					safety_identifier: openaiOptions.safetyIdentifier
 				}),
 				failedResponseHandler: openaiFailedResponseHandler,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiImageResponseSchema),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(openaiImageResponseSchema),
 				abortSignal,
 				fetch: this.config.fetch
 			});
@@ -5731,7 +5716,7 @@ var OpenAIImageModel = class OpenAIImageModel {
 				})) } }
 			};
 		}
-		const openaiOptions = await (0,validate_v5KA7GSt.n)({
+		const openaiOptions = await (0,validate_5f20661f.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiImageModelGenerationOptions
@@ -5740,12 +5725,12 @@ var OpenAIImageModel = class OpenAIImageModel {
 			argument: "n",
 			message: "OpenAI SVG output only supports `n: 1` per request. Set `maxImagesPerCall: 1` in `generateImage` to generate multiple SVGs."
 		});
-		const { value: response, responseHeaders } = await (0,utils_iWInHWVk.z)({
+		const { value: response, responseHeaders } = await (0,utils_fd1e595d.z)({
 			url: this.config.url({
 				path: "/images/generations",
 				modelId: this.modelId
 			}),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), headers),
 			body: {
 				model: this.modelId,
 				prompt,
@@ -5766,7 +5751,7 @@ var OpenAIImageModel = class OpenAIImageModel {
 				...!hasDefaultResponseFormat(this.modelId) ? { response_format: "b64_json" } : {}
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiImageResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiImageResponseSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
@@ -5840,7 +5825,7 @@ function distributeTokenDetails(details, index, total) {
 }
 async function markupToBlob(markup, abortSignal, fetch) {
 	const dataUrl = /^data:([^;,]*)(;base64)?,(.*)$/s.exec(markup);
-	if (dataUrl == null) return (0,utils_iWInHWVk.mt)(markup, {
+	if (dataUrl == null) return (0,utils_fd1e595d.mt)(markup, {
 		abortSignal,
 		fetch
 	});
@@ -5848,26 +5833,25 @@ async function markupToBlob(markup, abortSignal, fetch) {
 		argument: "providerOptions.openai.markup",
 		message: "`markup` data URLs must be base64 encoded."
 	});
-	return new Blob([(0,utils_iWInHWVk.qt)(dataUrl[3])], { type: dataUrl[1] || "image/png" });
+	return new Blob([(0,utils_fd1e595d.qt)(dataUrl[3])], { type: dataUrl[1] || "image/png" });
 }
 async function fileToBlob(file, abortSignal, fetch) {
 	if (!file) return void 0;
-	if (file.type === "url") return (0,utils_iWInHWVk.mt)(file.url, {
+	if (file.type === "url") return (0,utils_fd1e595d.mt)(file.url, {
 		abortSignal,
 		fetch
 	});
-	const data = file.data instanceof Uint8Array ? file.data : (0,utils_iWInHWVk.qt)(file.data);
+	const data = file.data instanceof Uint8Array ? file.data : (0,utils_fd1e595d.qt)(file.data);
 	return new Blob([data], { type: file.mediaType });
 }
-//#endregion
-//#region src/tool/apply-patch.ts
+// src/tool/apply-patch.ts
 /**
 * Schema for the apply_patch input - what the model sends.
 *
 * Refer the official spec here: https://platform.openai.com/docs/api-reference/responses/create#responses_create-input-input_item_list-item-apply_patch_tool_call
 *
 */
-const applyPatchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const applyPatchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	callId: schemas/* string */.YjP(),
 	operation: schemas/* discriminatedUnion */.gMt("type", [
 		schemas/* object */.Ikc({
@@ -5889,45 +5873,44 @@ const applyPatchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l
 /**
 * Schema for the apply_patch output - what we send back.
 */
-const applyPatchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const applyPatchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	status: schemas/* enum */.k5n(["completed", "failed"]),
 	output: schemas/* string */.YjP().optional()
 })));
-(0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
+(0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({})));
 /**
 * The apply_patch tool lets GPT-5.1 create, update, and delete files in your
 * codebase using structured diffs. Instead of just suggesting edits, the model
 * emits patch operations that your application applies and then reports back on,
 * enabling iterative, multi-step code editing workflows.
 */
-const applyPatch = (0,utils_iWInHWVk.N)({
+const applyPatch = (0,utils_fd1e595d.N)({
 	id: "openai.apply_patch",
 	inputSchema: applyPatchInputSchema,
 	outputSchema: applyPatchOutputSchema
 });
-//#endregion
-//#region src/redact-openai-tool-credentials.ts
+// src/redact-openai-tool-credentials.ts
 /** OpenAI owns both the SDK configuration paths and their wire equivalents. */
 function redactOpenAIToolArgs(type, args, wireFormat = false) {
 	if (type === "mcp") return {
 		...args,
 		...args.authorization != null ? { authorization: "[redacted]" } : {},
-		...(0,utils_iWInHWVk.$)(args.headers) ? { headers: Object.fromEntries(Object.keys(args.headers).map((name) => [name, "[redacted]"])) } : {}
+		...(0,utils_fd1e595d.$)(args.headers) ? { headers: Object.fromEntries(Object.keys(args.headers).map((name) => [name, "[redacted]"])) } : {}
 	};
 	const key = type === "code_interpreter" ? "container" : type === "shell" ? "environment" : void 0;
-	if (key == null || !(0,utils_iWInHWVk.$)(args[key])) return args;
+	if (key == null || !(0,utils_fd1e595d.$)(args[key])) return args;
 	const container = args[key];
 	const policyKey = wireFormat ? "network_policy" : "networkPolicy";
 	const secretsKey = wireFormat ? "domain_secrets" : "domainSecrets";
 	const policy = container[policyKey];
-	if (!(0,utils_iWInHWVk.$)(policy) || !Array.isArray(policy[secretsKey])) return args;
+	if (!(0,utils_fd1e595d.$)(policy) || !Array.isArray(policy[secretsKey])) return args;
 	return {
 		...args,
 		[key]: {
 			...container,
 			[policyKey]: {
 				...policy,
-				[secretsKey]: policy[secretsKey].map((secret) => (0,utils_iWInHWVk.$)(secret) && "value" in secret ? {
+				[secretsKey]: policy[secretsKey].map((secret) => (0,utils_fd1e595d.$)(secret) && "value" in secret ? {
 					...secret,
 					value: "[redacted]"
 				} : secret)
@@ -5937,26 +5920,25 @@ function redactOpenAIToolArgs(type, args, wireFormat = false) {
 }
 /** Preserve raw request/response bodies while providing a safe telemetry view. */
 function withOpenAIResponseRedaction(value) {
-	if (!(0,utils_iWInHWVk.$)(value) || !Array.isArray(value.tools)) return value;
-	return (0,utils_iWInHWVk.F)(value, (body) => ({
+	if (!(0,utils_fd1e595d.$)(value) || !Array.isArray(value.tools)) return value;
+	return (0,utils_fd1e595d.F)(value, (body) => ({
 		...body,
-		tools: body.tools.map((tool) => (0,utils_iWInHWVk.$)(tool) ? redactOpenAIToolArgs(tool.type, tool, true) : tool)
+		tools: body.tools.map((tool) => (0,utils_fd1e595d.$)(tool) ? redactOpenAIToolArgs(tool.type, tool, true) : tool)
 	}));
 }
-//#endregion
-//#region src/tool/code-interpreter.ts
-const codeInterpreterInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/tool/code-interpreter.ts
+const codeInterpreterInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	code: schemas/* string */.YjP().nullish(),
 	containerId: schemas/* string */.YjP()
 })));
-const codeInterpreterOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ outputs: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+const codeInterpreterOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ outputs: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("logs"),
 	logs: schemas/* string */.YjP()
 }), schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("image"),
 	url: schemas/* string */.YjP()
 })])).nullish() })));
-const codeInterpreterArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ container: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
+const codeInterpreterArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ container: schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* object */.Ikc({
 	fileIds: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	memoryLimit: schemas/* enum */.k5n([
 		"1g",
@@ -5974,7 +5956,7 @@ const codeInterpreterArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4
 		})).optional()
 	})]).optional()
 })]).optional() })));
-const codeInterpreterToolFactory = (0,utils_iWInHWVk.j)({
+const codeInterpreterToolFactory = (0,utils_fd1e595d.j)({
 	id: "openai.code_interpreter",
 	redactArgs: (args) => redactOpenAIToolArgs("code_interpreter", args),
 	inputSchema: codeInterpreterInputSchema,
@@ -5983,8 +5965,7 @@ const codeInterpreterToolFactory = (0,utils_iWInHWVk.j)({
 const codeInterpreter = (args = {}) => {
 	return codeInterpreterToolFactory(args);
 };
-//#endregion
-//#region src/tool/computer.ts
+// src/tool/computer.ts
 const safetyCheckSchema = () => schemas/* object */.Ikc({
 	id: schemas/* string */.YjP(),
 	code: schemas/* string */.YjP().optional(),
@@ -6043,7 +6024,7 @@ const computerActionSchema = () => schemas/* discriminatedUnion */.gMt("type", [
 	}),
 	schemas/* object */.Ikc({ type: schemas/* literal */.euz("wait") })
 ]);
-const computerInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const computerInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	actions: schemas/* array */.YOg(computerActionSchema()),
 	pendingSafetyChecks: schemas/* array */.YOg(safetyCheckSchema()),
 	status: schemas/* enum */.k5n([
@@ -6052,7 +6033,7 @@ const computerInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(
 		"incomplete"
 	])
 })));
-const computerOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const computerOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	output: schemas/* union */.KCZ([schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("computer_screenshot"),
 		imageUrl: schemas/* string */.YjP(),
@@ -6076,15 +6057,14 @@ const computerOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)
 	})]),
 	acknowledgedSafetyChecks: schemas/* array */.YOg(safetyCheckSchema()).optional()
 })));
-const computerToolFactory = (0,utils_iWInHWVk.N)({
+const computerToolFactory = (0,utils_fd1e595d.N)({
 	id: "openai.computer",
 	inputSchema: computerInputSchema,
 	outputSchema: computerOutputSchema
 });
 const computer = (options = {}) => computerToolFactory(options);
-//#endregion
-//#region src/tool/custom.ts
-const customArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/tool/custom.ts
+const customArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	description: schemas/* string */.YjP().optional(),
 	async: schemas/* boolean */.zMY().optional(),
 	format: schemas/* union */.KCZ([schemas/* object */.Ikc({
@@ -6093,14 +6073,13 @@ const customArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(sch
 		definition: schemas/* string */.YjP()
 	}), schemas/* object */.Ikc({ type: schemas/* literal */.euz("text") })]).optional()
 })));
-const customInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* string */.YjP()));
-const customToolFactory = (0,utils_iWInHWVk.M)({
+const customInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* string */.YjP()));
+const customToolFactory = (0,utils_fd1e595d.M)({
 	id: "openai.custom",
 	inputSchema: customInputSchema
 });
 const customTool = (args) => customToolFactory(args);
-//#endregion
-//#region src/tool/file-search.ts
+// src/tool/file-search.ts
 const comparisonFilterSchema = () => schemas/* object */.Ikc({
 	key: schemas/* string */.YjP(),
 	type: schemas/* enum */.k5n([
@@ -6125,7 +6104,7 @@ const compoundFilterSchema = () => cachedCompoundFilterSchema ??= schemas/* obje
 	type: schemas/* enum */.k5n(["and", "or"]),
 	filters: schemas/* array */.YOg(schemas/* union */.KCZ([comparisonFilterSchema(), schemas/* lazy */.RZV(() => compoundFilterSchema())]))
 });
-const fileSearchArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const fileSearchArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	vectorStoreIds: schemas/* array */.YOg(schemas/* string */.YjP()),
 	maxNumResults: schemas/* number */.aig().optional(),
 	ranking: schemas/* object */.Ikc({
@@ -6134,7 +6113,7 @@ const fileSearchArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)
 	}).optional(),
 	filters: schemas/* union */.KCZ([comparisonFilterSchema(), compoundFilterSchema()]).optional()
 })));
-const fileSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const fileSearchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	queries: schemas/* array */.YOg(schemas/* string */.YjP()),
 	results: schemas/* array */.YOg(schemas/* object */.Ikc({
 		attributes: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* unknown */.L5J()),
@@ -6144,14 +6123,13 @@ const fileSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.
 		text: schemas/* string */.YjP()
 	})).nullable()
 })));
-const fileSearch = (0,utils_iWInHWVk.j)({
+const fileSearch = (0,utils_fd1e595d.j)({
 	id: "openai.file_search",
 	inputSchema: schemas/* object */.Ikc({}),
 	outputSchema: fileSearchOutputSchema
 });
-//#endregion
-//#region src/tool/image-generation.ts
-const imageGenerationArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/tool/image-generation.ts
+const imageGenerationArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	action: schemas/* enum */.k5n([
 		"generate",
 		"edit",
@@ -6191,9 +6169,9 @@ const imageGenerationArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4
 		"auto"
 	]), schemas/* string */.YjP().regex(/^\d+x\d+$/)]).optional()
 }).strict()));
-const imageGenerationInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
-const imageGenerationOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ result: schemas/* string */.YjP() })));
-const imageGenerationToolFactory = (0,utils_iWInHWVk.j)({
+const imageGenerationInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({})));
+const imageGenerationOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ result: schemas/* string */.YjP() })));
+const imageGenerationToolFactory = (0,utils_fd1e595d.j)({
 	id: "openai.image_generation",
 	inputSchema: imageGenerationInputSchema,
 	outputSchema: imageGenerationOutputSchema
@@ -6201,9 +6179,8 @@ const imageGenerationToolFactory = (0,utils_iWInHWVk.j)({
 const imageGeneration = (args = {}) => {
 	return imageGenerationToolFactory(args);
 };
-//#endregion
-//#region src/tool/local-shell.ts
-const localShellInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ action: schemas/* object */.Ikc({
+// src/tool/local-shell.ts
+const localShellInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ action: schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("exec"),
 	command: schemas/* array */.YOg(schemas/* string */.YjP()),
 	timeoutMs: schemas/* number */.aig().optional(),
@@ -6211,20 +6188,19 @@ const localShellInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l
 	workingDirectory: schemas/* string */.YjP().optional(),
 	env: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* string */.YjP()).optional()
 }) })));
-const localShellOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ output: schemas/* string */.YjP() })));
-const localShell = (0,utils_iWInHWVk.N)({
+const localShellOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ output: schemas/* string */.YjP() })));
+const localShell = (0,utils_fd1e595d.N)({
 	id: "openai.local_shell",
 	inputSchema: localShellInputSchema,
 	outputSchema: localShellOutputSchema
 });
-//#endregion
-//#region src/tool/shell.ts
-const shellInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ action: schemas/* object */.Ikc({
+// src/tool/shell.ts
+const shellInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ action: schemas/* object */.Ikc({
 	commands: schemas/* array */.YOg(schemas/* string */.YjP()),
 	timeoutMs: schemas/* number */.aig().optional(),
 	maxOutputLength: schemas/* number */.aig().optional()
 }) })));
-const shellOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const shellOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	maxOutputLength: schemas/* number */.aig().optional(),
 	output: schemas/* array */.YOg(schemas/* object */.Ikc({
 		stdout: schemas/* string */.YjP(),
@@ -6249,7 +6225,7 @@ const shellSkillsSchema = () => schemas/* array */.YOg(schemas/* discriminatedUn
 		data: schemas/* string */.YjP()
 	})
 })])).optional();
-const shellArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ environment: schemas/* union */.KCZ([
+const shellArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ environment: schemas/* union */.KCZ([
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("containerAuto"),
 		fileIds: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
@@ -6283,32 +6259,30 @@ const shellArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(sche
 		})).optional()
 	})
 ]).optional() })));
-const shell = (0,utils_iWInHWVk.N)({
+const shell = (0,utils_fd1e595d.N)({
 	id: "openai.shell",
 	redactArgs: (args) => redactOpenAIToolArgs("shell", args),
 	inputSchema: shellInputSchema,
 	outputSchema: shellOutputSchema
 });
-//#endregion
-//#region src/tool/tool-search.ts
-const toolSearchArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/tool/tool-search.ts
+const toolSearchArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	execution: schemas/* enum */.k5n(["server", "client"]).optional(),
 	description: schemas/* string */.YjP().optional(),
 	parameters: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* unknown */.L5J()).optional()
 })));
-const toolSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const toolSearchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	arguments: schemas/* unknown */.L5J().optional(),
 	call_id: schemas/* string */.YjP().nullish()
 })));
-const toolSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ tools: schemas/* array */.YOg(schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* unknown */.L5J())) })));
-const toolSearchToolFactory = (0,utils_iWInHWVk.N)({
+const toolSearchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ tools: schemas/* array */.YOg(schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* unknown */.L5J())) })));
+const toolSearchToolFactory = (0,utils_fd1e595d.N)({
 	id: "openai.tool_search",
 	inputSchema: toolSearchInputSchema,
 	outputSchema: toolSearchOutputSchema
 });
 const toolSearch = (args = {}) => toolSearchToolFactory(args);
-//#endregion
-//#region src/tool/video-read.ts
+// src/tool/video-read.ts
 const videoReadExecutionSchema = () => schemas/* enum */.k5n(["server", "client"]);
 const videoFrameCropSchema = () => schemas/* object */.Ikc({
 	x: schemas/* number */.aig(),
@@ -6325,7 +6299,7 @@ const videoFrameOptionsSchema = () => schemas/* object */.Ikc({
 	crop: videoFrameCropSchema().optional(),
 	size: videoFrameSizeSchema().optional()
 });
-const videoReadArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ 
+const videoReadArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ 
 /**
 * Where to read the video source.
 * - `'server'` (default): OpenAI reads an uploaded Files API video.
@@ -6333,7 +6307,7 @@ const videoReadArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(
 *   tool calls that your `execute` function fulfills locally.
 */
 execution: videoReadExecutionSchema().optional() })));
-const videoReadInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+const videoReadInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("metadata"),
 	execution: videoReadExecutionSchema(),
 	fileId: schemas/* string */.YjP().optional(),
@@ -6357,7 +6331,7 @@ const videoMetadataSchema = () => schemas/* object */.Ikc({
 	sourceFps: schemas/* number */.aig(),
 	hasAudio: schemas/* boolean */.zMY()
 });
-const videoReadOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* union */.KCZ([
+const videoReadOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* union */.KCZ([
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("metadata"),
 		execution: schemas/* literal */.euz("client").optional(),
@@ -6384,20 +6358,24 @@ const videoReadOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l
 		})]).optional()
 	})
 ])));
-const videoReadToolFactory = (0,utils_iWInHWVk.N)({
+const videoReadToolFactory = (0,utils_fd1e595d.N)({
 	id: "openai.video_read",
 	inputSchema: videoReadInputSchema,
 	outputSchema: videoReadOutputSchema
 });
 const videoRead = (args = {}) => videoReadToolFactory(args);
-//#endregion
-//#region src/tool/web-search.ts
-const webSearchArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/tool/web-search.ts
+const webSearchArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	externalWebAccess: schemas/* boolean */.zMY().optional(),
 	filters: schemas/* object */.Ikc({
 		allowedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 		blockedDomains: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	}).optional(),
+	imageSettings: schemas/* object */.Ikc({
+		caption: schemas/* boolean */.zMY().optional(),
+		maxResults: schemas/* number */.aig().int().min(1).optional()
+	}).optional(),
+	searchContentTypes: schemas/* array */.YOg(schemas/* enum */.k5n(["text", "image"])).min(1).optional(),
 	searchContextSize: schemas/* enum */.k5n([
 		"low",
 		"medium",
@@ -6411,8 +6389,8 @@ const webSearchArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(
 		timezone: schemas/* string */.YjP().optional()
 	}).optional()
 })));
-const webSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
-const webSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const webSearchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({})));
+const webSearchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	action: schemas/* discriminatedUnion */.gMt("type", [
 		schemas/* object */.Ikc({
 			type: schemas/* literal */.euz("search"),
@@ -6429,6 +6407,22 @@ const webSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l
 			pattern: schemas/* string */.YjP().nullish()
 		})
 	]).optional(),
+	results: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("imageResult"),
+		imageUrl: schemas/* string */.YjP(),
+		sourceWebsiteUrl: schemas/* string */.YjP(),
+		thumbnailUrl: schemas/* string */.YjP().optional(),
+		caption: schemas/* string */.YjP().optional(),
+		imageWidth: schemas/* number */.aig().optional(),
+		imageHeight: schemas/* number */.aig().optional(),
+		thumbnailWidth: schemas/* number */.aig().optional(),
+		thumbnailHeight: schemas/* number */.aig().optional()
+	}), schemas/* object */.Ikc({
+		type: schemas/* literal */.euz("textResult"),
+		url: schemas/* string */.YjP().optional(),
+		title: schemas/* string */.YjP().optional(),
+		snippet: schemas/* string */.YjP().optional()
+	})])).optional(),
 	sources: schemas/* array */.YOg(schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("url"),
 		url: schemas/* string */.YjP()
@@ -6437,15 +6431,14 @@ const webSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l
 		name: schemas/* string */.YjP()
 	})])).optional()
 })));
-const webSearchToolFactory = (0,utils_iWInHWVk.j)({
+const webSearchToolFactory = (0,utils_fd1e595d.j)({
 	id: "openai.web_search",
 	inputSchema: webSearchInputSchema,
 	outputSchema: webSearchOutputSchema
 });
 const webSearch = (args = {}) => webSearchToolFactory(args);
-//#endregion
-//#region src/tool/web-search-preview.ts
-const webSearchPreviewArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/tool/web-search-preview.ts
+const webSearchPreviewArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	searchContextSize: schemas/* enum */.k5n([
 		"low",
 		"medium",
@@ -6459,8 +6452,8 @@ const webSearchPreviewArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn
 		timezone: schemas/* string */.YjP().optional()
 	}).optional()
 })));
-const webSearchPreviewInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
-const webSearchPreviewOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ action: schemas/* discriminatedUnion */.gMt("type", [
+const webSearchPreviewInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({})));
+const webSearchPreviewOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ action: schemas/* discriminatedUnion */.gMt("type", [
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("search"),
 		query: schemas/* string */.YjP().optional()
@@ -6475,13 +6468,12 @@ const webSearchPreviewOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_
 		pattern: schemas/* string */.YjP().nullish()
 	})
 ]).optional() })));
-const webSearchPreview = (0,utils_iWInHWVk.j)({
+const webSearchPreview = (0,utils_fd1e595d.j)({
 	id: "openai.web_search_preview",
 	inputSchema: webSearchPreviewInputSchema,
 	outputSchema: webSearchPreviewOutputSchema
 });
-//#endregion
-//#region src/tool/mcp.ts
+// src/tool/mcp.ts
 let cachedJsonValueSchema$1;
 const jsonValueSchema$1 = () => cachedJsonValueSchema$1 ??= schemas/* lazy */.RZV(() => schemas/* union */.KCZ([
 	schemas/* string */.YjP(),
@@ -6491,7 +6483,7 @@ const jsonValueSchema$1 = () => cachedJsonValueSchema$1 ??= schemas/* lazy */.RZ
 	schemas/* array */.YOg(jsonValueSchema$1()),
 	schemas/* record */.g1P(schemas/* string */.YjP(), jsonValueSchema$1())
 ]));
-const mcpArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const mcpArgsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	serverLabel: schemas/* string */.YjP(),
 	allowedTools: schemas/* union */.KCZ([schemas/* array */.YOg(schemas/* string */.YjP()), schemas/* object */.Ikc({
 		readOnly: schemas/* boolean */.zMY().optional(),
@@ -6505,8 +6497,8 @@ const mcpArgsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schema
 	serverUrl: schemas/* string */.YjP().optional(),
 	tunnelId: schemas/* string */.YjP().optional()
 }).refine((v) => v.serverUrl != null || v.connectorId != null || v.tunnelId != null, "One of serverUrl, connectorId, or tunnelId must be provided.").refine((v) => v.tunnelId == null || v.serverUrl == null && v.connectorId == null, "tunnelId cannot be combined with serverUrl or connectorId.")));
-const mcpInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({})));
-const mcpOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const mcpInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({})));
+const mcpOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("call"),
 	serverLabel: schemas/* string */.YjP(),
 	name: schemas/* string */.YjP(),
@@ -6514,30 +6506,29 @@ const mcpOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(sche
 	output: schemas/* string */.YjP().nullish(),
 	error: schemas/* union */.KCZ([schemas/* string */.YjP(), jsonValueSchema$1()]).optional()
 })));
-const mcpToolFactory = (0,utils_iWInHWVk.j)({
+const mcpToolFactory = (0,utils_fd1e595d.j)({
 	id: "openai.mcp",
 	redactArgs: (args) => redactOpenAIToolArgs("mcp", args),
 	inputSchema: mcpInputSchema,
 	outputSchema: mcpOutputSchema
 });
 const mcp = (args) => mcpToolFactory(args);
-//#endregion
-//#region src/tool/programmatic-tool-calling.ts
-const programmaticToolCallingInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/tool/programmatic-tool-calling.ts
+const programmaticToolCallingInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	code: schemas/* string */.YjP(),
 	fingerprint: schemas/* string */.YjP()
 })));
-const programmaticToolCallingOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const programmaticToolCallingOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	result: schemas/* string */.YjP(),
 	status: schemas/* enum */.k5n(["completed", "incomplete"])
 })));
-const programmaticToolCallingFactory = (0,utils_iWInHWVk.j)({
+const programmaticToolCallingFactory = (0,utils_fd1e595d.j)({
 	id: "openai.programmatic_tool_calling",
 	inputSchema: programmaticToolCallingInputSchema,
 	outputSchema: programmaticToolCallingOutputSchema,
 	supportsDeferredResults: true
 });
-const programmaticToolCalling = () => (0,utils_iWInHWVk.r)(programmaticToolCallingFactory({}), {
+const programmaticToolCalling = () => (0,utils_fd1e595d.r)(programmaticToolCallingFactory({}), {
 	type: "provider",
 	prepareProviderOptions: (providerOptions) => {
 		const openaiOptions = providerOptions?.openai;
@@ -6550,8 +6541,7 @@ const programmaticToolCalling = () => (0,utils_iWInHWVk.r)(programmaticToolCalli
 		};
 	}
 });
-//#endregion
-//#region src/openai-tools.ts
+// src/openai-tools.ts
 const openaiTools = {
 	/**
 	* The apply_patch tool lets GPT-5.1 create, update, and delete files in your
@@ -6693,10 +6683,9 @@ const openaiTools = {
 	*/
 	videoRead
 };
-//#endregion
-//#region src/responses/convert-openai-responses-usage.ts
+// src/responses/convert-openai-responses-usage.ts
 function convertOpenAIResponsesUsage(usage) {
-	if (usage == null) return (0,utils_iWInHWVk.Vt)();
+	if (usage == null) return (0,utils_fd1e595d.Vt)();
 	const inputTokens = usage.input_tokens;
 	const outputTokens = usage.output_tokens;
 	const cachedTokens = usage.input_tokens_details?.cached_tokens ?? 0;
@@ -6717,8 +6706,7 @@ function convertOpenAIResponsesUsage(usage) {
 		raw: usage
 	};
 }
-//#endregion
-//#region src/responses/map-openai-responses-finish-reason.ts
+// src/responses/map-openai-responses-finish-reason.ts
 function mapOpenAIResponseFinishReason({ finishReason, hasFunctionCall, hasRefusal = false }) {
 	switch (finishReason) {
 		case void 0:
@@ -6730,8 +6718,7 @@ function mapOpenAIResponseFinishReason({ finishReason, hasFunctionCall, hasRefus
 		default: return hasFunctionCall ? "tool-calls" : "other";
 	}
 }
-//#endregion
-//#region src/responses/openai-responses-api.ts
+// src/responses/openai-responses-api.ts
 let cachedJsonValueSchema;
 const jsonValueSchema = () => cachedJsonValueSchema ??= schemas/* lazy */.RZV(() => schemas/* union */.KCZ([
 	schemas/* string */.YjP(),
@@ -6961,6 +6948,22 @@ const openaiResponsesNestedErrorChunkSchema = () => schemas/* object */.Ikc({
 		param: schemas/* string */.YjP().nullish()
 	})
 });
+const openaiResponsesWebSearchResultSchema = () => schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("image_result"),
+	image_url: schemas/* string */.YjP(),
+	source_website_url: schemas/* string */.YjP(),
+	thumbnail_url: schemas/* string */.YjP().nullish(),
+	caption: schemas/* string */.YjP().nullish(),
+	image_width: schemas/* number */.aig().nullish(),
+	image_height: schemas/* number */.aig().nullish(),
+	thumbnail_width: schemas/* number */.aig().nullish(),
+	thumbnail_height: schemas/* number */.aig().nullish()
+}), schemas/* object */.Ikc({
+	type: schemas/* literal */.euz("text_result"),
+	url: schemas/* string */.YjP().nullish(),
+	title: schemas/* string */.YjP().nullish(),
+	snippet: schemas/* string */.YjP().nullish()
+})]);
 const openaiResponsesErrorChunkSchema = () => schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("error"),
 	sequence_number: schemas/* number */.aig(),
@@ -7033,10 +7036,10 @@ const openaiResponsesModeledOutputItemTypes = /* @__PURE__ */ new Set([
 function isModeledOpenAIResponsesChunk(value) {
 	if (typeof value.type !== "string" || !openaiResponsesModeledChunkTypes.has(value.type)) return false;
 	if (value.type !== "response.output_item.added" && value.type !== "response.output_item.done") return true;
-	if (!(0,utils_iWInHWVk.$)(value.item) || typeof value.item.type !== "string") return true;
+	if (!(0,utils_fd1e595d.$)(value.item) || typeof value.item.type !== "string") return true;
 	return openaiResponsesModeledOutputItemTypes.has(value.item.type);
 }
-const openaiResponsesChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* union */.KCZ([
+const openaiResponsesChunkSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* union */.KCZ([
 	schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("response.output_text.delta"),
 		item_id: schemas/* string */.YjP(),
@@ -7362,7 +7365,8 @@ const openaiResponsesChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn
 						url: schemas/* string */.YjP().nullish(),
 						pattern: schemas/* string */.YjP().nullish()
 					})
-				]).nullish()
+				]).nullish(),
+				results: schemas/* array */.YOg(openaiResponsesWebSearchResultSchema()).nullish()
 			}),
 			schemas/* object */.Ikc({
 				type: schemas/* literal */.euz("file_search_call"),
@@ -7618,7 +7622,7 @@ const openaiResponsesChunkSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn
 		message: value.type
 	}))
 ])));
-const openaiResponsesResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const openaiResponsesResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	id: schemas/* string */.YjP().optional(),
 	created_at: schemas/* number */.aig().optional(),
 	error: schemas/* object */.Ikc({
@@ -7704,7 +7708,8 @@ const openaiResponsesResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX
 					url: schemas/* string */.YjP().nullish(),
 					pattern: schemas/* string */.YjP().nullish()
 				})
-			]).nullish()
+			]).nullish(),
+			results: schemas/* array */.YOg(openaiResponsesWebSearchResultSchema()).nullish()
 		}),
 		schemas/* object */.Ikc({
 			type: schemas/* literal */.euz("file_search_call"),
@@ -7907,8 +7912,7 @@ const openaiResponsesResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX
 	incomplete_details: schemas/* object */.Ikc({ reason: schemas/* string */.YjP() }).nullish(),
 	usage: openaiResponsesUsageSchema().nullish()
 })));
-//#endregion
-//#region src/responses/openai-responses-text-format.ts
+// src/responses/openai-responses-text-format.ts
 const openaiResponsesTextFormatSchema = () => schemas/* discriminatedUnion */.gMt("type", [schemas/* object */.Ikc({ type: schemas/* literal */.euz("text") }), schemas/* object */.Ikc({
 	type: schemas/* literal */.euz("json_schema"),
 	name: schemas/* string */.YjP().min(1).max(64).regex(/^[a-zA-Z0-9_-]+$/),
@@ -7925,7 +7929,7 @@ function normalizeOpenAIResponsesTextFormat(format, warnings) {
 		schema: normalized.schema
 	};
 }
-const openaiLanguageModelResponsesOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const openaiLanguageModelResponsesOptionsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	/**
 	* The ID of the OpenAI Conversation to continue.
 	* You must create a conversation first via the OpenAI API.
@@ -8180,7 +8184,7 @@ const openaiLanguageModelResponsesOptionsSchema = (0,validate_v5KA7GSt.p)(() => 
 		mode: schemas/* enum */.k5n(["auto", "required"]).optional()
 	}).optional()
 })));
-const openaiResponsesSystemMessageOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const openaiResponsesSystemMessageOptionsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	/**
 	* Emit a configuration update at this position in Responses history.
 	* Requires empty system message content and the same supported
@@ -8205,7 +8209,7 @@ const openaiResponsesSystemMessageOptionsSchema = (0,validate_v5KA7GSt.p)(() => 
 	/** Tool definitions to load at this position in history. Requires empty system message content. */
 	additionalTools: schemas/* array */.YOg(openaiResponsesAdditionalToolSchema()).optional()
 })));
-const openaiResponsesFilePartOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const openaiResponsesFilePartOptionsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	/**
 	* Video read execution mode for `video/*` file references in the Responses API.
 	* Must match the `execution` mode configured on `openai.tools.videoRead`.
@@ -8239,7 +8243,7 @@ const openaiResponsesFilePartOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,sc
 		ttl: schemas/* enum */.k5n(["30m", "12h"]).optional()
 	}).optional()
 })));
-const openaiResponsesToolResultOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({ 
+const openaiResponsesToolResultOptionsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({ 
 /** Tool definitions to load immediately after this ordinary tool result. */
 additionalTools: schemas/* array */.YOg(openaiResponsesAdditionalToolSchema()).optional() })));
 function openaiResponsesFunctionToolDefinitionSchema() {
@@ -8273,8 +8277,7 @@ function openaiResponsesAdditionalToolSchema() {
 		})
 	]);
 }
-//#endregion
-//#region src/responses/expand-parallel-tool-call.ts
+// src/responses/expand-parallel-tool-call.ts
 const parallelToolName = "parallel";
 const recipientNamePrefix = "functions.";
 function getParallelToolCallMetadata({ providerOptions, providerOptionsName }) {
@@ -8295,7 +8298,7 @@ async function expandParallelToolCall({ toolCall, tools, providerOptionsName, it
 		toolName: toolCall.toolName,
 		tools
 	})) return;
-	const parsedInput = await (0,validate_v5KA7GSt.o)({ text: toolCall.input });
+	const parsedInput = await (0,validate_5f20661f.o)({ text: toolCall.input });
 	if (!parsedInput.success || !(0,dist/* isJSONObject */.k9)(parsedInput.value)) return;
 	const toolUses = parsedInput.value.tool_uses;
 	if (!Array.isArray(toolUses) || toolUses.length === 0) return;
@@ -8325,16 +8328,15 @@ async function expandParallelToolCall({ toolCall, tools, providerOptionsName, it
 	}
 	return expandedToolCalls;
 }
-//#endregion
-//#region src/responses/convert-to-openai-responses-input.ts
+// src/responses/convert-to-openai-responses-input.ts
 function serializeToolCallArguments(input) {
 	if (typeof input === "string") try {
-		(0,utils_iWInHWVk.H)(input);
+		(0,utils_fd1e595d.H)(input);
 		return input;
 	} catch {
-		return (0,utils_iWInHWVk.t)(input);
+		return (0,utils_fd1e595d.t)(input);
 	}
-	return (0,utils_iWInHWVk.t)(input === void 0 ? {} : input);
+	return (0,utils_fd1e595d.t)(input === void 0 ? {} : input);
 }
 function mapToolCaller(caller) {
 	return caller == null ? void 0 : caller.type === "program" ? {
@@ -8342,14 +8344,64 @@ function mapToolCaller(caller) {
 		caller_id: caller.callerId
 	} : caller;
 }
+async function convertCodeInterpreterCall({ call, id, result }) {
+	if (result?.toolName !== call.toolName || result.output.type !== "json") return;
+	const input = typeof call.input === "string" ? await (0,validate_5f20661f.o)({
+		text: call.input,
+		schema: codeInterpreterInputSchema
+	}) : await (0,validate_5f20661f.s)({
+		value: call.input,
+		schema: codeInterpreterInputSchema
+	});
+	const output = await (0,validate_5f20661f.s)({
+		value: result.output.value,
+		schema: codeInterpreterOutputSchema
+	});
+	if (!input.success || !output.success || output.value.outputs === void 0) return;
+	return {
+		type: "code_interpreter_call",
+		id,
+		status: "completed",
+		code: input.value.code ?? null,
+		container_id: input.value.containerId,
+		outputs: output.value.outputs
+	};
+}
 async function convertWebSearchToolResultOutput({ output, id }) {
 	if (output.type !== "json") return;
-	const validation = await (0,validate_v5KA7GSt.s)({
+	const validation = await (0,validate_5f20661f.s)({
 		value: output.value,
 		schema: webSearchOutputSchema
 	});
-	if (!validation.success || validation.value.action == null) return;
-	const { action, sources } = validation.value;
+	if (!validation.success || validation.value.action == null && validation.value.results == null) return;
+	const { action, results, sources } = validation.value;
+	const mappedResults = results?.map((item) => {
+		switch (item.type) {
+			case "imageResult": return {
+				type: "image_result",
+				image_url: item.imageUrl,
+				source_website_url: item.sourceWebsiteUrl,
+				...item.thumbnailUrl != null && { thumbnail_url: item.thumbnailUrl },
+				...item.caption != null && { caption: item.caption },
+				...item.imageWidth != null && { image_width: item.imageWidth },
+				...item.imageHeight != null && { image_height: item.imageHeight },
+				...item.thumbnailWidth != null && { thumbnail_width: item.thumbnailWidth },
+				...item.thumbnailHeight != null && { thumbnail_height: item.thumbnailHeight }
+			};
+			case "textResult": return {
+				type: "text_result",
+				...item.url != null && { url: item.url },
+				...item.title != null && { title: item.title },
+				...item.snippet != null && { snippet: item.snippet }
+			};
+		}
+	});
+	if (action == null) return {
+		type: "web_search_call",
+		id,
+		status: "completed",
+		...mappedResults != null && { results: mappedResults }
+	};
 	switch (action.type) {
 		case "search": return {
 			type: "web_search_call",
@@ -8360,7 +8412,8 @@ async function convertWebSearchToolResultOutput({ output, id }) {
 				...action.query != null && { query: action.query },
 				...action.queries != null && { queries: action.queries },
 				...sources != null && { sources }
-			}
+			},
+			...mappedResults != null && { results: mappedResults }
 		};
 		case "openPage": return {
 			type: "web_search_call",
@@ -8369,7 +8422,8 @@ async function convertWebSearchToolResultOutput({ output, id }) {
 			action: {
 				type: "open_page",
 				url: action.url
-			}
+			},
+			...mappedResults != null && { results: mappedResults }
 		};
 		case "findInPage": return {
 			type: "web_search_call",
@@ -8379,7 +8433,8 @@ async function convertWebSearchToolResultOutput({ output, id }) {
 				type: "find_in_page",
 				url: action.url,
 				pattern: action.pattern
-			}
+			},
+			...mappedResults != null && { results: mappedResults }
 		};
 	}
 }
@@ -8391,14 +8446,14 @@ async function convertFunctionToolResultOutput({ output, toolName, outputSchemaT
 		prompt_cache_breakpoint: promptCacheBreakpoint
 	}];
 	switch (output.type) {
-		case "text": return convertScalarOutput(hasOutputSchema ? (0,utils_iWInHWVk.t)(output.value) : output.value);
+		case "text": return convertScalarOutput(hasOutputSchema ? (0,utils_fd1e595d.t)(output.value) : output.value);
 		case "error-text":
-		case "error-json": return convertScalarOutput((0,utils_iWInHWVk.t)({ error: output.value }));
+		case "error-json": return convertScalarOutput((0,utils_fd1e595d.t)({ error: output.value }));
 		case "execution-denied": {
 			const reason = output.reason ?? "Tool call execution denied.";
-			return convertScalarOutput(hasOutputSchema ? (0,utils_iWInHWVk.t)(reason) : reason);
+			return convertScalarOutput(hasOutputSchema ? (0,utils_fd1e595d.t)(reason) : reason);
 		}
-		case "json": return convertScalarOutput((0,utils_iWInHWVk.t)(output.value));
+		case "json": return convertScalarOutput((0,utils_fd1e595d.t)(output.value));
 		case "content": return output.value.map((item) => {
 			const promptCacheBreakpoint = getPromptCacheBreakpoint(item.providerOptions, providerOptionsName);
 			switch (item.type) {
@@ -8408,10 +8463,10 @@ async function convertFunctionToolResultOutput({ output, toolName, outputSchemaT
 					...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 				};
 				case "file": {
-					const topLevel = (0,utils_iWInHWVk.Et)(item.mediaType);
+					const topLevel = (0,utils_fd1e595d.Et)(item.mediaType);
 					const imageDetail = getImageDetail(item.providerOptions, providerOptionsName);
 					if (item.data.type === "reference") {
-						const fileId = (0,utils_iWInHWVk.D)({
+						const fileId = (0,utils_fd1e595d.D)({
 							reference: item.data.reference,
 							provider: providerOptionsName
 						});
@@ -8428,17 +8483,17 @@ async function convertFunctionToolResultOutput({ output, toolName, outputSchemaT
 						};
 					}
 					if (item.data.type === "data") {
-						const fullMediaType = (0,utils_iWInHWVk.O)({ part: item });
+						const fullMediaType = (0,utils_fd1e595d.O)({ part: item });
 						if (topLevel === "image") return {
 							type: "input_image",
-							image_url: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(item.data.data)}`,
+							image_url: `data:${fullMediaType};base64,${(0,utils_fd1e595d.Jt)(item.data.data)}`,
 							detail: imageDetail,
 							...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 						};
 						return {
 							type: "input_file",
 							filename: item.filename ?? "data",
-							file_data: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(item.data.data)}`,
+							file_data: `data:${fullMediaType};base64,${(0,utils_fd1e595d.Jt)(item.data.data)}`,
 							...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 						};
 					}
@@ -8466,7 +8521,7 @@ async function convertFunctionToolResultOutput({ output, toolName, outputSchemaT
 					message: `unsupported tool content part type: ${item.type}`
 				});
 			}
-		}).filter(utils_iWInHWVk.tt);
+		}).filter(utils_fd1e595d.tt);
 	}
 }
 function hasSameParallelToolCall(first, second) {
@@ -8504,7 +8559,7 @@ function collectCompleteParallelToolResultGroups({ prompt, providerOptionsName }
 	for (const [toolCallId, group] of pendingGroups) {
 		if (group.invalid || group.results.size !== group.metadata.count || group.metadata.input === void 0) continue;
 		const results = Array.from({ length: group.metadata.count }, (_, index) => group.results.get(index));
-		if (results.every(utils_iWInHWVk.tt)) completeGroups.set(toolCallId, {
+		if (results.every(utils_fd1e595d.tt)) completeGroups.set(toolCallId, {
 			metadata: {
 				...group.metadata,
 				input: group.metadata.input
@@ -8515,8 +8570,8 @@ function collectCompleteParallelToolResultGroups({ prompt, providerOptionsName }
 	return completeGroups;
 }
 async function toOpenAIResponsesVideoCallOutput({ value, callKind, callId, itemId, execution }) {
-	const parsedOutput = await (0,validate_v5KA7GSt.c)({
-		value: (0,utils_iWInHWVk.$)(value) ? {
+	const parsedOutput = await (0,validate_5f20661f.c)({
+		value: (0,utils_fd1e595d.$)(value) ? {
 			...value,
 			execution
 		} : value,
@@ -8593,12 +8648,12 @@ function resolveOpenAIResponsesAudioFormat({ mediaType, audioFormat }) {
 	return mappedFormat;
 }
 async function parseFilePartOptions({ providerOptions, providerOptionsName }) {
-	let options = await (0,validate_v5KA7GSt.n)({
+	let options = await (0,validate_5f20661f.n)({
 		provider: providerOptionsName,
 		providerOptions,
 		schema: openaiResponsesFilePartOptionsSchema
 	});
-	if (options == null && providerOptionsName !== "openai") options = await (0,validate_v5KA7GSt.n)({
+	if (options == null && providerOptionsName !== "openai") options = await (0,validate_5f20661f.n)({
 		provider: "openai",
 		providerOptions,
 		schema: openaiResponsesFilePartOptionsSchema
@@ -8640,12 +8695,12 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 	const emittedParallelToolResults = /* @__PURE__ */ new Set();
 	for (const { role, content, providerOptions } of prompt) switch (role) {
 		case "system": {
-			let options = await (0,validate_v5KA7GSt.n)({
+			let options = await (0,validate_5f20661f.n)({
 				provider: providerOptionsName,
 				providerOptions,
 				schema: openaiResponsesSystemMessageOptionsSchema
 			});
-			if (options == null && providerOptionsName !== "openai") options = await (0,validate_v5KA7GSt.n)({
+			if (options == null && providerOptionsName !== "openai") options = await (0,validate_5f20661f.n)({
 				provider: "openai",
 				providerOptions,
 				schema: openaiResponsesSystemMessageOptionsSchema
@@ -8733,7 +8788,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						}
 						case "file": {
 							const promptCacheBreakpoint = getPromptCacheBreakpoint(part.providerOptions, providerOptionsName);
-							const topLevel = (0,utils_iWInHWVk.Et)(part.mediaType);
+							const topLevel = (0,utils_fd1e595d.Et)(part.mediaType);
 							if (topLevel === "video") {
 								if (!supportsVideoUnderstanding) throw new dist/* UnsupportedFunctionalityError */.b8({
 									functionality: "video understanding",
@@ -8755,7 +8810,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 								});
 								switch (part.data.type) {
 									case "reference": {
-										const referenceId = (0,utils_iWInHWVk.D)({
+										const referenceId = (0,utils_fd1e595d.D)({
 											reference: part.data.reference,
 											provider: providerOptionsName
 										});
@@ -8803,12 +8858,12 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 								});
 								switch (part.data.type) {
 									case "reference": {
-										const fileId = (0,utils_iWInHWVk.D)({
+										const fileId = (0,utils_fd1e595d.D)({
 											reference: part.data.reference,
 											provider: providerOptionsName
 										});
-										const normalizedMediaType = (0,utils_iWInHWVk.Dt)(part.mediaType) ? normalizeOpenAIResponsesAudioMediaType(part.mediaType) : void 0;
-										if ((0,utils_iWInHWVk.Dt)(part.mediaType) && normalizedMediaType == null) throw new dist/* UnsupportedFunctionalityError */.b8({
+										const normalizedMediaType = (0,utils_fd1e595d.Dt)(part.mediaType) ? normalizeOpenAIResponsesAudioMediaType(part.mediaType) : void 0;
+										if ((0,utils_fd1e595d.Dt)(part.mediaType) && normalizedMediaType == null) throw new dist/* UnsupportedFunctionalityError */.b8({
 											functionality: `audio file part media type ${part.mediaType}`,
 											message: "OpenAI Responses API audio understanding supports audio/wav, audio/mpeg, audio/mp4, audio/webm, audio/ogg, and audio/pcm."
 										});
@@ -8825,8 +8880,8 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 									}
 									case "data": {
 										if (typeof part.data.data === "string" && isFileId(part.data.data, fileIdPrefixes)) {
-											const normalizedMediaType = (0,utils_iWInHWVk.Dt)(part.mediaType) ? normalizeOpenAIResponsesAudioMediaType(part.mediaType) : void 0;
-											if ((0,utils_iWInHWVk.Dt)(part.mediaType) && normalizedMediaType == null) throw new dist/* UnsupportedFunctionalityError */.b8({
+											const normalizedMediaType = (0,utils_fd1e595d.Dt)(part.mediaType) ? normalizeOpenAIResponsesAudioMediaType(part.mediaType) : void 0;
+											if ((0,utils_fd1e595d.Dt)(part.mediaType) && normalizedMediaType == null) throw new dist/* UnsupportedFunctionalityError */.b8({
 												functionality: `audio file part media type ${part.mediaType}`,
 												message: "OpenAI Responses API audio understanding supports audio/wav, audio/mpeg, audio/mp4, audio/webm, audio/ogg, and audio/pcm."
 											});
@@ -8841,7 +8896,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 												...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 											};
 										}
-										const fullMediaType = !(0,utils_iWInHWVk.Dt)(part.mediaType) && filePartOptions?.audioFormat != null ? filePartOptions.audioFormat.type : (0,utils_iWInHWVk.O)({ part });
+										const fullMediaType = !(0,utils_fd1e595d.Dt)(part.mediaType) && filePartOptions?.audioFormat != null ? filePartOptions.audioFormat.type : (0,utils_fd1e595d.O)({ part });
 										const normalizedMediaType = normalizeOpenAIResponsesAudioMediaType(fullMediaType);
 										if (normalizedMediaType == null) throw new dist/* UnsupportedFunctionalityError */.b8({
 											functionality: `audio file part media type ${fullMediaType}`,
@@ -8853,7 +8908,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 										});
 										return {
 											type: "input_audio",
-											audio_url: `data:${normalizedMediaType};base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}`,
+											audio_url: `data:${normalizedMediaType};base64,${(0,utils_fd1e595d.Jt)(part.data.data)}`,
 											...format != null && { format },
 											...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 										};
@@ -8867,7 +8922,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							}
 							switch (part.data.type) {
 								case "reference": {
-									const fileId = (0,utils_iWInHWVk.D)({
+									const fileId = (0,utils_fd1e595d.D)({
 										reference: part.data.reference,
 										provider: providerOptionsName
 									});
@@ -8887,7 +8942,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 								case "url":
 								case "data": if (topLevel === "image") return {
 									type: "input_image",
-									...part.data.type === "url" ? { image_url: part.data.url.toString() } : typeof part.data.data === "string" && isFileId(part.data.data, fileIdPrefixes) ? { file_id: part.data.data } : { image_url: `data:${(0,utils_iWInHWVk.O)({ part })};base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}` },
+									...part.data.type === "url" ? { image_url: part.data.url.toString() } : typeof part.data.data === "string" && isFileId(part.data.data, fileIdPrefixes) ? { file_id: part.data.data } : { image_url: `data:${(0,utils_fd1e595d.O)({ part })};base64,${(0,utils_fd1e595d.Jt)(part.data.data)}` },
 									detail: getImageDetail(part.providerOptions, providerOptionsName),
 									...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 								};
@@ -8897,13 +8952,13 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 										file_url: part.data.url.toString(),
 										...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 									};
-									const fullMediaType = (0,utils_iWInHWVk.O)({ part });
+									const fullMediaType = (0,utils_fd1e595d.O)({ part });
 									if (fullMediaType !== "application/pdf" && !passThroughUnsupportedFiles) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `file part media type ${fullMediaType}` });
 									return {
 										type: "input_file",
 										...typeof part.data.data === "string" && isFileId(part.data.data, fileIdPrefixes) ? { file_id: part.data.data } : {
 											filename: part.filename ?? (fullMediaType === "application/pdf" ? `part-${index}.pdf` : `part-${index}`),
-											file_data: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(part.data.data)}`
+											file_data: `data:${fullMediaType};base64,${(0,utils_fd1e595d.Jt)(part.data.data)}`
 										},
 										...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 									};
@@ -8917,6 +8972,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 		case "assistant": {
 			const reasoningMessages = {};
 			const emittedTextItemIds = /* @__PURE__ */ new Set();
+			let pendingToolResults;
 			let hasPrecedingReasoning = false;
 			for (const part of content) switch (part.type) {
 				case "text": {
@@ -8975,10 +9031,10 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							});
 							break;
 						}
-						const parsedInput = typeof part.input === "string" ? await (0,validate_v5KA7GSt.a)({
+						const parsedInput = typeof part.input === "string" ? await (0,validate_5f20661f.a)({
 							text: part.input,
 							schema: toolSearchInputSchema
-						}) : await (0,validate_v5KA7GSt.c)({
+						}) : await (0,validate_5f20661f.c)({
 							value: part.input,
 							schema: toolSearchInputSchema
 						});
@@ -8994,10 +9050,10 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (videoReadToolName != null && part.toolName === videoReadToolName) {
-						const parsedInput = typeof part.input === "string" ? await (0,validate_v5KA7GSt.a)({
+						const parsedInput = typeof part.input === "string" ? await (0,validate_5f20661f.a)({
 							text: part.input,
 							schema: videoReadInputSchema
-						}) : await (0,validate_v5KA7GSt.c)({
+						}) : await (0,validate_5f20661f.c)({
 							value: part.input,
 							schema: videoReadInputSchema
 						});
@@ -9046,7 +9102,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							});
 							break;
 						}
-						const parsedInput = await (0,validate_v5KA7GSt.c)({
+						const parsedInput = await (0,validate_5f20661f.c)({
 							value: part.input,
 							schema: programmaticToolCallingInputSchema
 						});
@@ -9060,6 +9116,19 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (part.providerExecuted) {
+						if (!store && !hasConversation && resolvedToolName === "code_interpreter") {
+							pendingToolResults ??= new Map(content.filter((item) => item.type === "tool-result").map((item) => [item.toolCallId, item]));
+							const call = await convertCodeInterpreterCall({
+								call: part,
+								id: id ?? part.toolCallId,
+								result: pendingToolResults.get(part.toolCallId)
+							});
+							if (call != null) {
+								input.push(call);
+								pendingToolResults.delete(part.toolCallId);
+							}
+							break;
+						}
 						if (store && id != null) input.push({
 							type: "item_reference",
 							id
@@ -9076,7 +9145,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (hasLocalShellTool && resolvedToolName === "local_shell") {
-						const parsedInput = await (0,validate_v5KA7GSt.c)({
+						const parsedInput = await (0,validate_5f20661f.c)({
 							value: part.input,
 							schema: localShellInputSchema
 						});
@@ -9096,7 +9165,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (hasShellTool && resolvedToolName === "shell") {
-						const parsedInput = await (0,validate_v5KA7GSt.c)({
+						const parsedInput = await (0,validate_5f20661f.c)({
 							value: part.input,
 							schema: shellInputSchema
 						});
@@ -9114,7 +9183,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (hasApplyPatchTool && resolvedToolName === "apply_patch") {
-						const parsedInput = await (0,validate_v5KA7GSt.c)({
+						const parsedInput = await (0,validate_5f20661f.c)({
 							value: part.input,
 							schema: applyPatchInputSchema
 						});
@@ -9128,7 +9197,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 						break;
 					}
 					if (hasComputerTool && resolvedToolName === "computer") {
-						const parsedInput = await (0,validate_v5KA7GSt.c)({
+						const parsedInput = await (0,validate_5f20661f.c)({
 							value: part.input,
 							schema: computerInputSchema
 						});
@@ -9173,7 +9242,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							type: "custom_tool_call",
 							call_id: part.toolCallId,
 							name: resolvedToolName,
-							input: typeof part.input === "string" ? part.input : (0,utils_iWInHWVk.t)(part.input),
+							input: typeof part.input === "string" ? part.input : (0,utils_fd1e595d.t)(part.input),
 							...isAsync != null && { async: isAsync },
 							id
 						});
@@ -9192,7 +9261,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 				}
 				case "tool-result": {
 					if (part.output.type === "execution-denied" || part.output.type === "json" && typeof part.output.value === "object" && part.output.value != null && "type" in part.output.value && part.output.value.type === "execution-denied") break;
-					if (hasConversation) break;
+					if (hasConversation || pendingToolResults?.has(part.toolCallId) === false) break;
 					const resolvedResultToolName = toolNameMapping.toProviderToolName(part.toolName);
 					if (resolvedResultToolName === "web_search" || resolvedResultToolName === "web_search_preview") {
 						const itemId = (part.providerOptions?.[providerOptionsName])?.itemId ?? part.toolCallId;
@@ -9219,7 +9288,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							id: itemId
 						});
 						else if (part.output.type === "json") {
-							const parsedOutput = await (0,validate_v5KA7GSt.c)({
+							const parsedOutput = await (0,validate_5f20661f.c)({
 								value: part.output.value,
 								schema: toolSearchOutputSchema
 							});
@@ -9256,7 +9325,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							id: itemId
 						});
 						else if (part.output.type === "json") {
-							const parsedOutput = await (0,validate_v5KA7GSt.c)({
+							const parsedOutput = await (0,validate_5f20661f.c)({
 								value: part.output.value,
 								schema: programmaticToolCallingOutputSchema
 							});
@@ -9272,7 +9341,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					}
 					if (hasShellTool && resolvedResultToolName === "shell") {
 						if (part.output.type === "json") {
-							const parsedOutput = await (0,validate_v5KA7GSt.c)({
+							const parsedOutput = await (0,validate_5f20661f.c)({
 								value: part.output.value,
 								schema: shellOutputSchema
 							});
@@ -9306,7 +9375,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 				}
 				case "reasoning": {
 					hasPrecedingReasoning = true;
-					const providerOptions = await (0,validate_v5KA7GSt.n)({
+					const providerOptions = await (0,validate_5f20661f.n)({
 						provider: providerOptionsName,
 						providerOptions: part.providerOptions,
 						schema: openaiResponsesReasoningProviderOptionsSchema
@@ -9335,7 +9404,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							});
 							else if (reasoningMessage !== void 0) warnings.push({
 								type: "other",
-								message: `Cannot append empty reasoning part to existing reasoning sequence. Skipping reasoning part: ${(0,utils_iWInHWVk.t)(part)}.`
+								message: `Cannot append empty reasoning part to existing reasoning sequence. Skipping reasoning part: ${(0,utils_fd1e595d.t)(part)}.`
 							});
 							if (reasoningMessage === void 0) {
 								reasoningMessages[reasoningId] = {
@@ -9365,7 +9434,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							});
 						} else warnings.push({
 							type: "other",
-							message: `Non-OpenAI reasoning parts are not supported. Skipping reasoning part: ${(0,utils_iWInHWVk.t)(part)}.`
+							message: `Non-OpenAI reasoning parts are not supported. Skipping reasoning part: ${(0,utils_fd1e595d.t)(part)}.`
 						});
 					}
 					break;
@@ -9433,7 +9502,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 								promptCacheBreakpoint
 							};
 						}));
-						const serializedToolOutputs = toolOutputs.map(({ output }) => typeof output === "string" ? output : (0,utils_iWInHWVk.t)(output));
+						const serializedToolOutputs = toolOutputs.map(({ output }) => typeof output === "string" ? output : (0,utils_fd1e595d.t)(output));
 						const hasPromptCacheBreakpoint = toolOutputs.some(({ promptCacheBreakpoint }) => promptCacheBreakpoint != null);
 						input.push({
 							type: "function_call_output",
@@ -9468,7 +9537,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 				}
 				const resolvedToolName = toolNameMapping.toProviderToolName(part.toolName);
 				if (part.toolName === toolSearchToolName && output.type === "json") {
-					const parsedOutput = await (0,validate_v5KA7GSt.c)({
+					const parsedOutput = await (0,validate_5f20661f.c)({
 						value: output.value,
 						schema: toolSearchOutputSchema
 					});
@@ -9496,7 +9565,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					continue;
 				}
 				if (hasLocalShellTool && resolvedToolName === "local_shell" && output.type === "json") {
-					const parsedOutput = await (0,validate_v5KA7GSt.c)({
+					const parsedOutput = await (0,validate_5f20661f.c)({
 						value: output.value,
 						schema: localShellOutputSchema
 					});
@@ -9508,7 +9577,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					continue;
 				}
 				if (hasShellTool && resolvedToolName === "shell" && output.type === "json") {
-					const parsedOutput = await (0,validate_v5KA7GSt.c)({
+					const parsedOutput = await (0,validate_5f20661f.c)({
 						value: output.value,
 						schema: shellOutputSchema
 					});
@@ -9528,7 +9597,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					continue;
 				}
 				if (hasApplyPatchTool && part.toolName === "apply_patch" && output.type === "json") {
-					const parsedOutput = await (0,validate_v5KA7GSt.c)({
+					const parsedOutput = await (0,validate_5f20661f.c)({
 						value: output.value,
 						schema: applyPatchOutputSchema
 					});
@@ -9541,7 +9610,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 					continue;
 				}
 				if (hasComputerTool && resolvedToolName === "computer" && output.type === "json") {
-					const parsedOutput = await (0,validate_v5KA7GSt.c)({
+					const parsedOutput = await (0,validate_5f20661f.c)({
 						value: output.value,
 						schema: computerOutputSchema
 					});
@@ -9580,13 +9649,13 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 							break;
 						case "error-text":
 						case "error-json":
-							outputValue = convertScalarOutput((0,utils_iWInHWVk.t)({ error: output.value }));
+							outputValue = convertScalarOutput((0,utils_fd1e595d.t)({ error: output.value }));
 							break;
 						case "execution-denied":
 							outputValue = convertScalarOutput(output.reason ?? "Tool call execution denied.");
 							break;
 						case "json":
-							outputValue = convertScalarOutput((0,utils_iWInHWVk.t)(output.value));
+							outputValue = convertScalarOutput((0,utils_fd1e595d.t)(output.value));
 							break;
 						case "content":
 							outputValue = output.value.map((item) => {
@@ -9598,20 +9667,20 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 										...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 									};
 									case "file": {
-										const topLevel = (0,utils_iWInHWVk.Et)(item.mediaType);
+										const topLevel = (0,utils_fd1e595d.Et)(item.mediaType);
 										const imageDetail = item.providerOptions?.[providerOptionsName]?.imageDetail;
 										if (item.data.type === "data") {
-											const fullMediaType = (0,utils_iWInHWVk.O)({ part: item });
+											const fullMediaType = (0,utils_fd1e595d.O)({ part: item });
 											if (topLevel === "image") return {
 												type: "input_image",
-												image_url: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(item.data.data)}`,
+												image_url: `data:${fullMediaType};base64,${(0,utils_fd1e595d.Jt)(item.data.data)}`,
 												detail: imageDetail,
 												...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 											};
 											return {
 												type: "input_file",
 												filename: item.filename ?? "data",
-												file_data: `data:${fullMediaType};base64,${(0,utils_iWInHWVk.Jt)(item.data.data)}`,
+												file_data: `data:${fullMediaType};base64,${(0,utils_fd1e595d.Jt)(item.data.data)}`,
 												...promptCacheBreakpoint != null && { prompt_cache_breakpoint: promptCacheBreakpoint }
 											};
 										}
@@ -9639,7 +9708,7 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 										message: `unsupported custom tool content part type: ${item.type}`
 									});
 								}
-							}).filter(utils_iWInHWVk.tt);
+							}).filter(utils_fd1e595d.tt);
 							break;
 						default: outputValue = "";
 					}
@@ -9705,18 +9774,18 @@ async function convertToOpenAIResponsesInput({ prompt, toolNameMapping, systemMe
 		warnings
 	};
 }
-const openaiResponsesReasoningProviderOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const openaiResponsesReasoningProviderOptionsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	itemId: schemas/* string */.YjP().nullish(),
 	reasoningEncryptedContent: schemas/* string */.YjP().nullish()
 })));
 async function parseToolResultAdditionalTools({ providerOptions, providerOptionsName }) {
-	const options = await (0,validate_v5KA7GSt.n)({
+	const options = await (0,validate_5f20661f.n)({
 		provider: providerOptionsName,
 		providerOptions,
 		schema: openaiResponsesToolResultOptionsSchema
 	});
 	if (options?.additionalTools != null || providerOptionsName === "openai") return options?.additionalTools;
-	return (await (0,validate_v5KA7GSt.n)({
+	return (await (0,validate_5f20661f.n)({
 		provider: "openai",
 		providerOptions,
 		schema: openaiResponsesToolResultOptionsSchema
@@ -9831,8 +9900,7 @@ function formatDroppedToolNames(names) {
 	const formattedNames = [...names].slice(0, maxNames).map((name) => JSON.stringify(name.length > maxNameLength ? `${name.slice(0, maxNameLength)}...` : name));
 	return names.size > maxNames ? `${formattedNames.join(", ")} and ${names.size - maxNames} more` : formattedNames.join(", ");
 }
-//#endregion
-//#region src/responses/map-openai-responses-annotation.ts
+// src/responses/map-openai-responses-annotation.ts
 function mapOpenAIResponsesAnnotationSource(annotation, providerOptionsName, id) {
 	if (annotation.type === "url_citation") return {
 		type: "source",
@@ -9865,8 +9933,7 @@ function mapOpenAIResponsesCitations(annotations, providerOptionsName) {
 		} : {}
 	}]);
 }
-//#endregion
-//#region src/responses/openai-responses-prepare-tools.ts
+// src/responses/openai-responses-prepare-tools.ts
 async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolNameMapping, customProviderToolNames, outputSchemaToolNames, supportsAsyncToolCalling = true, supportsVideoUnderstanding = false, providerOptionsName = "openai" }) {
 	tools = tools?.length ? tools : void 0;
 	const toolWarnings = [];
@@ -9946,7 +10013,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 			const openaiToolCountBefore = openaiTools.length;
 			switch (tool.id) {
 				case "openai.file_search": {
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: fileSearchArgsSchema
 					});
@@ -9966,7 +10033,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					openaiTools.push({ type: "local_shell" });
 					break;
 				case "openai.shell": {
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: shellArgsSchema
 					});
@@ -9983,7 +10050,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					openaiTools.push({ type: "computer" });
 					break;
 				case "openai.web_search_preview": {
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: webSearchPreviewArgsSchema
 					});
@@ -9995,7 +10062,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					break;
 				}
 				case "openai.web_search": {
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: webSearchArgsSchema
 					});
@@ -10006,13 +10073,18 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 							blocked_domains: args.filters.blockedDomains
 						} : void 0,
 						external_web_access: args.externalWebAccess,
+						image_settings: args.imageSettings != null ? {
+							caption: args.imageSettings.caption,
+							max_results: args.imageSettings.maxResults
+						} : void 0,
+						search_content_types: args.searchContentTypes,
 						search_context_size: args.searchContextSize,
 						user_location: args.userLocation
 					});
 					break;
 				}
 				case "openai.code_interpreter": {
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: codeInterpreterArgsSchema
 					});
@@ -10035,7 +10107,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					break;
 				}
 				case "openai.image_generation": {
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: imageGenerationArgsSchema
 					});
@@ -10059,7 +10131,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					break;
 				}
 				case "openai.mcp": {
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: mcpArgsSchema
 					});
@@ -10084,7 +10156,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					break;
 				}
 				case "openai.custom": {
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: customArgsSchema
 					});
@@ -10107,7 +10179,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 					openaiTools.push({ type: "programmatic_tool_calling" });
 					break;
 				case "openai.tool_search": {
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: toolSearchArgsSchema
 					});
@@ -10128,7 +10200,7 @@ async function prepareResponsesTools({ tools, toolChoice, allowedTools, toolName
 						functionality: "multiple openai.video_read tools",
 						message: "Supply the openai.video_read tool at most once per request."
 					});
-					const args = await (0,validate_v5KA7GSt.c)({
+					const args = await (0,validate_5f20661f.c)({
 						value: tool.args,
 						schema: videoReadArgsSchema
 					});
@@ -10341,7 +10413,7 @@ async function findAdditionalToolDefinition({ tools, additionalTool, providerOpt
 					details: "the tool is not part of allowedTools for this request; the entry is not loaded"
 				}]
 			};
-			const args = await (0,validate_v5KA7GSt.c)({
+			const args = await (0,validate_5f20661f.c)({
 				value: tool.args,
 				schema: customArgsSchema
 			});
@@ -10470,7 +10542,7 @@ function mapShellEnvironment(environment) {
 function mapShellSkills(skills) {
 	return skills?.map((skill) => skill.type === "skillReference" ? {
 		type: "skill_reference",
-		skill_id: (0,utils_iWInHWVk.D)({
+		skill_id: (0,utils_fd1e595d.D)({
 			reference: skill.providerReference ?? {},
 			provider: "openai"
 		}),
@@ -10486,8 +10558,7 @@ function mapShellSkills(skills) {
 		}
 	});
 }
-//#endregion
-//#region src/responses/openai-responses-language-model.ts
+// src/responses/openai-responses-language-model.ts
 /**
 * `response.completed` repeats every output item, including base64 image
 * generation results, so it can be much larger than the default maximum event
@@ -10644,7 +10715,7 @@ function getConfigurationUpdateUnsupportedReason({ modelCapabilities, options })
 }
 var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -10684,8 +10755,8 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			type: "unsupported",
 			feature: "stopSequences"
 		});
-		const providerOptionsName = config.providerOptionsName ?? (config.provider.includes("azure") ? "azure" : "openai");
-		const { options: openaiOptions } = await (0,validate_v5KA7GSt.t)({
+		const providerOptionsName = config.provider.includes("azure") ? "azure" : "openai";
+		const { options: openaiOptions } = await (0,validate_5f20661f.t)({
 			providerOptions,
 			namespaces: [providerOptionsName, "openai"],
 			resolution: "first",
@@ -10704,7 +10775,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			feature: "conversation",
 			details: "conversation and previousResponseId cannot be used together"
 		});
-		const toolNameMapping = (0,utils_iWInHWVk.zt)({
+		const toolNameMapping = (0,utils_fd1e595d.zt)({
 			tools,
 			providerToolNames: {
 				"openai.code_interpreter": "code_interpreter",
@@ -10845,8 +10916,9 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 		if (topLogprobs) addInclude("message.output_text.logprobs");
 		const webSearchToolName = (tools?.find((tool) => tool.type === "provider" && (tool.id === "openai.web_search" || tool.id === "openai.web_search_preview")))?.name;
 		if (webSearchToolName && config.supportsWebSearchSourcesInclude !== false && openaiOptions?.includeWebSearchSources !== false) addInclude("web_search_call.action.sources");
+		if (openaiTools?.some((tool) => tool.type === "web_search" && tool.search_content_types?.includes("image"))) addInclude("web_search_call.results");
 		if (hasOpenAITool("openai.code_interpreter")) addInclude("code_interpreter_call.outputs");
-		if (store === false && isReasoningModel && (config.supportsEncryptedReasoningWithPreviousResponseId !== false || openaiOptions?.previousResponseId == null)) addInclude("reasoning.encrypted_content");
+		if (store === false && isReasoningModel) addInclude("reasoning.encrypted_content");
 		const baseArgs = {
 			model: config.requestModelId ?? modelId,
 			input,
@@ -11002,12 +11074,12 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			modelId: this.config.requestModelId ?? this.modelId
 		});
 		const approvalRequestIdToDummyToolCallIdFromPrompt = extractApprovalRequestIdToToolCallIdMapping(options.prompt);
-		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
+		const { responseHeaders, value: response, rawValue: rawResponse } = await (0,utils_fd1e595d.z)({
 			url,
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers),
 			body,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiResponsesResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiResponsesResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -11076,6 +11148,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 				const toolCallId = part.call_id ?? part.id;
 				const isHosted = part.execution === "server";
 				if (isHosted) hostedToolSearchCallIds.push(toolCallId);
+				else hasFunctionCall = true;
 				content.push({
 					type: "tool-call",
 					toolCallId,
@@ -11215,7 +11288,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 					});
 					for (const annotation of contentPart.annotations) {
 						if (annotation.type === "url_citation" && hasWebSearchActionSources || annotation.type === "file_citation" && hasFileSearchResults) continue;
-						content.push(mapOpenAIResponsesAnnotationSource(annotation, providerOptionsName, this.config.generateId?.() ?? (0,utils_iWInHWVk.ct)()));
+						content.push(mapOpenAIResponsesAnnotationSource(annotation, providerOptionsName, this.config.generateId?.() ?? (0,utils_fd1e595d.ct)()));
 					}
 				}
 				break;
@@ -11310,7 +11383,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 					for (const source of part.action.sources ?? []) if (source.type === "url") content.push({
 						type: "source",
 						sourceType: "url",
-						id: this.config.generateId?.() ?? (0,utils_iWInHWVk.ct)(),
+						id: this.config.generateId?.() ?? (0,utils_fd1e595d.ct)(),
 						url: source.url
 					});
 				}
@@ -11345,7 +11418,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			case "mcp_list_tools": break;
 			case "mcp_approval_request": {
 				const approvalRequestId = part.approval_request_id ?? part.id;
-				const dummyToolCallId = this.config.generateId?.() ?? (0,utils_iWInHWVk.ct)();
+				const dummyToolCallId = this.config.generateId?.() ?? (0,utils_fd1e595d.ct)();
 				const toolName = `mcp.${part.name}`;
 				content.push({
 					type: "tool-call",
@@ -11422,7 +11495,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 					content.push({
 						type: "source",
 						sourceType: "document",
-						id: this.config.generateId?.() ?? (0,utils_iWInHWVk.ct)(),
+						id: this.config.generateId?.() ?? (0,utils_fd1e595d.ct)(),
 						mediaType: "text/plain",
 						title: result.filename,
 						filename: result.filename,
@@ -11513,15 +11586,15 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 			path: "/responses",
 			modelId: this.config.requestModelId ?? this.modelId
 		});
-		const { responseHeaders, value: response } = await (0,utils_iWInHWVk.z)({
+		const { responseHeaders, value: response } = await (0,utils_fd1e595d.z)({
 			url,
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers),
 			body: withOpenAIResponseRedaction({
 				...body,
 				stream: true
 			}),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.r)(openaiResponsesChunkSchema, { maxEventSize: MAX_RESPONSES_EVENT_SIZE }),
+			successfulResponseHandler: (0,schema_ba7249aa.r)(openaiResponsesChunkSchema, { maxEventSize: MAX_RESPONSES_EVENT_SIZE }),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -11929,7 +12002,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 									controller.enqueue({
 										type: "source",
 										sourceType: "url",
-										id: self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)(),
+										id: self.config.generateId?.() ?? (0,utils_fd1e595d.ct)(),
 										url: source.url
 									});
 								}
@@ -12002,7 +12075,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 								controller.enqueue({
 									type: "source",
 									sourceType: "document",
-									id: self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)(),
+									id: self.config.generateId?.() ?? (0,utils_fd1e595d.ct)(),
 									mediaType: "text/plain",
 									title: result.filename,
 									filename: result.filename,
@@ -12032,11 +12105,14 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 							if (toolCall != null) {
 								const toolCallId = isHosted ? toolCall.toolCallId : value.item.call_id ?? value.item.id;
 								if (isHosted) hostedToolSearchCallIds.push(toolCallId);
-								else controller.enqueue({
-									type: "tool-input-start",
-									id: toolCallId,
-									toolName: toolCall.toolName
-								});
+								else {
+									hasFunctionCall = true;
+									controller.enqueue({
+										type: "tool-input-start",
+										id: toolCallId,
+										toolName: toolCall.toolName
+									});
+								}
 								controller.enqueue({
 									type: "tool-input-end",
 									id: toolCallId
@@ -12198,7 +12274,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 							ongoingToolCalls[value.output_index] = void 0;
 						} else if (value.item.type === "mcp_approval_request") {
 							ongoingToolCalls[value.output_index] = void 0;
-							const dummyToolCallId = self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)();
+							const dummyToolCallId = self.config.generateId?.() ?? (0,utils_fd1e595d.ct)();
 							const approvalRequestId = value.item.approval_request_id ?? value.item.id;
 							approvalRequestIdToDummyToolCallIdFromStream.set(approvalRequestId, dummyToolCallId);
 							const toolName = `mcp.${value.item.name}`;
@@ -12506,7 +12582,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 					} else if (isResponseAnnotationAddedChunk(value)) {
 						ongoingAnnotations.push(value.annotation);
 						if (value.annotation.type === "url_citation" || value.annotation.type === "file_citation") fallbackAnnotations.push(value.annotation);
-						else controller.enqueue(mapOpenAIResponsesAnnotationSource(value.annotation, providerOptionsName, self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)()));
+						else controller.enqueue(mapOpenAIResponsesAnnotationSource(value.annotation, providerOptionsName, self.config.generateId?.() ?? (0,utils_fd1e595d.ct)()));
 					} else if (isErrorChunk(value)) {
 						encounteredStreamError = true;
 						finishReason = {
@@ -12522,7 +12598,7 @@ var OpenAIResponsesLanguageModel = class OpenAIResponsesLanguageModel {
 				flush(controller) {
 					for (const annotation of fallbackAnnotations) {
 						if (annotation.type === "url_citation" && hasWebSearchActionSources || annotation.type === "file_citation" && hasFileSearchResults) continue;
-						controller.enqueue(mapOpenAIResponsesAnnotationSource(annotation, providerOptionsName, self.config.generateId?.() ?? (0,utils_iWInHWVk.ct)()));
+						controller.enqueue(mapOpenAIResponsesAnnotationSource(annotation, providerOptionsName, self.config.generateId?.() ?? (0,utils_fd1e595d.ct)()));
 					}
 					for (const toolCall of Object.values(ongoingToolCalls)) {
 						if (!toolCall?.suppressInputStreaming) continue;
@@ -12568,7 +12644,7 @@ function isRefusalDoneChunk(chunk) {
 	return chunk.type === "response.refusal.done";
 }
 function isOpenAIChatCompletionChunk(value) {
-	return (0,utils_iWInHWVk.$)(value) && Array.isArray(value.choices) && typeof value.type !== "string";
+	return (0,utils_fd1e595d.$)(value) && Array.isArray(value.choices) && typeof value.type !== "string";
 }
 function createOpenAIResponsesChatCompletionsMismatchError({ value, cause, url, requestBodyValues, responseHeaders }) {
 	return new dist/* APICallError */.hL({
@@ -12630,14 +12706,35 @@ function isResponseInProgressChunk(chunk) {
 function isResponseOutputChunk(chunk) {
 	return !(chunk.type === "response.created" || chunk.type === "response.in_progress" || chunk.type === "response.failed" || chunk.type === "error" || chunk.type === "unknown_chunk");
 }
-function mapWebSearchResult({ action, status }) {
-	return status === "completed" ? { result: mapWebSearchOutput(action) } : {
+function mapWebSearchResult({ action, results, status }) {
+	return status === "completed" ? { result: mapWebSearchOutput(action, results) } : {
 		isError: true,
 		result: { status }
 	};
 }
-function mapWebSearchOutput(action) {
-	if (action == null) return {};
+function mapWebSearchOutput(action, results) {
+	const mappedResults = results?.map((item) => {
+		switch (item.type) {
+			case "image_result": return {
+				type: "imageResult",
+				imageUrl: item.image_url,
+				sourceWebsiteUrl: item.source_website_url,
+				...item.thumbnail_url != null && { thumbnailUrl: item.thumbnail_url },
+				...item.caption != null && { caption: item.caption },
+				...item.image_width != null && { imageWidth: item.image_width },
+				...item.image_height != null && { imageHeight: item.image_height },
+				...item.thumbnail_width != null && { thumbnailWidth: item.thumbnail_width },
+				...item.thumbnail_height != null && { thumbnailHeight: item.thumbnail_height }
+			};
+			case "text_result": return {
+				type: "textResult",
+				...item.url != null && { url: item.url },
+				...item.title != null && { title: item.title },
+				...item.snippet != null && { snippet: item.snippet }
+			};
+		}
+	});
+	if (action == null) return { ...mappedResults != null && { results: mappedResults } };
 	switch (action.type) {
 		case "search": return {
 			action: {
@@ -12645,27 +12742,33 @@ function mapWebSearchOutput(action) {
 				query: action.query ?? void 0,
 				...action.queries != null && { queries: action.queries }
 			},
+			...mappedResults != null && { results: mappedResults },
 			...action.sources != null && { sources: action.sources }
 		};
-		case "open_page": return { action: {
-			type: "openPage",
-			url: action.url
-		} };
-		case "find_in_page": return { action: {
-			type: "findInPage",
-			url: action.url,
-			pattern: action.pattern
-		} };
+		case "open_page": return {
+			action: {
+				type: "openPage",
+				url: action.url
+			},
+			...mappedResults != null && { results: mappedResults }
+		};
+		case "find_in_page": return {
+			action: {
+				type: "findInPage",
+				url: action.url,
+				pattern: action.pattern
+			},
+			...mappedResults != null && { results: mappedResults }
+		};
 	}
 }
 function escapeJSONDelta(delta) {
 	return JSON.stringify(delta).slice(1, -1);
 }
-//#endregion
-//#region src/openai-batch.ts
+// src/openai-batch.ts
 const openaiBatchEndpoint = "/v1/responses";
 const openaiBatchInputFileDefaultExpiresAfterSeconds = 172800;
-const openaiBatchProviderOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const openaiBatchProviderOptionsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	/**
 	* TTL in seconds for the uploaded batch input file, measured from
 	* upload time. OpenAI accepts integers between 3600 (1 hour) and
@@ -12706,8 +12809,8 @@ const openaiBatchResponseZodSchema = () => schemas/* object */.Ikc({
 		message: schemas/* string */.YjP().nullish()
 	})).nullish() }).nullish()
 });
-const openaiBatchResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(openaiBatchResponseZodSchema()));
-const openaiBatchResultLineSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const openaiBatchResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(openaiBatchResponseZodSchema()));
+const openaiBatchResultLineSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	custom_id: schemas/* string */.YjP(),
 	response: schemas/* object */.Ikc({
 		status_code: schemas/* number */.aig(),
@@ -12719,7 +12822,7 @@ const openaiBatchResultLineSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_K
 		message: schemas/* string */.YjP()
 	}).nullish()
 })));
-const openaiBatchListResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+const openaiBatchListResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	data: schemas/* array */.YOg(openaiBatchResponseZodSchema()),
 	has_more: schemas/* boolean */.zMY(),
 	last_id: schemas/* string */.YjP().nullish()
@@ -12771,9 +12874,9 @@ var OpenAIBatch = class {
 		formData.append("purpose", "batch");
 		formData.append("expires_after[anchor]", "created_at");
 		formData.append("expires_after[seconds]", String(inputFileExpiresAfterSeconds));
-		const { value: uploadedFile } = await (0,utils_iWInHWVk.B)({
+		const { value: uploadedFile } = await (0,utils_fd1e595d.B)({
 			url: this.getUrl("/files"),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.options.config.headers), options.headers),
 			body: {
 				content: formData,
 				values: {
@@ -12788,13 +12891,13 @@ var OpenAIBatch = class {
 				}
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiFilesResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiFilesResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
-		const { value: batch } = await (0,utils_iWInHWVk.z)({
+		const { value: batch } = await (0,utils_fd1e595d.z)({
 			url: this.getUrl("/batches"),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.options.config.headers), options.headers),
 			body: {
 				input_file_id: uploadedFile.id,
 				endpoint: openaiBatchEndpoint,
@@ -12805,7 +12908,7 @@ var OpenAIBatch = class {
 				} } : {}
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiBatchResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiBatchResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
@@ -12822,12 +12925,12 @@ var OpenAIBatch = class {
 	}
 	async parseBatchProviderOptions(providerOptions) {
 		const providerOptionsName = this.options.config.provider.includes("azure") ? "azure" : "openai";
-		let batchOptions = await (0,validate_v5KA7GSt.n)({
+		let batchOptions = await (0,validate_5f20661f.n)({
 			provider: providerOptionsName,
 			providerOptions,
 			schema: openaiBatchProviderOptionsSchema
 		});
-		if (batchOptions == null && providerOptionsName !== "openai") batchOptions = await (0,validate_v5KA7GSt.n)({
+		if (batchOptions == null && providerOptionsName !== "openai") batchOptions = await (0,validate_5f20661f.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiBatchProviderOptionsSchema
@@ -12838,12 +12941,12 @@ var OpenAIBatch = class {
 		return convertOpenAIBatchStatusWithFileMetadata(await this.retrieveBatch(options));
 	}
 	async doCancelBatch(options) {
-		await (0,utils_iWInHWVk.z)({
+		await (0,utils_fd1e595d.z)({
 			url: this.getUrl(`/batches/${encodeURIComponent(options.batchId)}/cancel`),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.options.config.headers), options.headers),
 			body: {},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiBatchResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiBatchResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch
 		});
@@ -12853,11 +12956,11 @@ var OpenAIBatch = class {
 		const url = new URL(this.getUrl("/batches"));
 		if (options.limit != null) url.searchParams.set("limit", String(options.limit));
 		if (options.cursor != null) url.searchParams.set("after", options.cursor);
-		const { value: page } = await (0,utils_iWInHWVk.at)({
+		const { value: page } = await (0,utils_fd1e595d.at)({
 			url: url.toString(),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.options.config.headers), options.headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiBatchListResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiBatchListResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch,
 			validateUrl: false
@@ -12886,14 +12989,14 @@ var OpenAIBatch = class {
 			fileIds,
 			options
 		});
-		return (0,utils_iWInHWVk.Qt)(iterator);
+		return (0,utils_fd1e595d.Qt)(iterator);
 	}
 	async retrieveBatch(options) {
-		const { value: batch } = await (0,utils_iWInHWVk.at)({
+		const { value: batch } = await (0,utils_fd1e595d.at)({
 			url: this.getUrl(`/batches/${encodeURIComponent(options.batchId)}`),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.options.config.headers), options.headers),
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiBatchResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiBatchResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.options.config.fetch,
 			validateUrl: false
@@ -12902,11 +13005,11 @@ var OpenAIBatch = class {
 	}
 	async *iterateBatchResults({ fileIds, options }) {
 		for (const fileId of fileIds) {
-			const { value: lines } = await (0,utils_iWInHWVk.at)({
+			const { value: lines } = await (0,utils_fd1e595d.at)({
 				url: this.getUrl(`/files/${encodeURIComponent(fileId)}/content`),
-				headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.options.config.headers), options.headers),
+				headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.options.config.headers), options.headers),
 				failedResponseHandler: openaiFailedResponseHandler,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.a)(openaiBatchResultLineSchema, { maxLineBytes: this.options.maxLineBytes }),
+				successfulResponseHandler: (0,schema_ba7249aa.a)(openaiBatchResultLineSchema, { maxLineBytes: this.options.maxLineBytes }),
 				abortSignal: options.abortSignal,
 				fetch: this.options.config.fetch,
 				validateUrl: false
@@ -13050,7 +13153,7 @@ function convertOpenAIRequestCounts(counts) {
 	const total = counts?.total;
 	const completed = counts?.completed;
 	const failed = counts?.failed;
-	return (0,utils_iWInHWVk.U)({
+	return (0,utils_fd1e595d.U)({
 		total,
 		pending: total != null && completed != null && failed != null ? total - completed - failed : void 0,
 		completed,
@@ -13063,7 +13166,7 @@ function convertUnixTimestamp(value) {
 	return Number.isNaN(date.getTime()) ? void 0 : date.toISOString();
 }
 async function convertOpenAIErrorResponse({ body, statusCode }) {
-	const result = await (0,validate_v5KA7GSt.s)({
+	const result = await (0,validate_5f20661f.s)({
 		value: body,
 		schema: openaiErrorDataSchemaValidator
 	});
@@ -13079,7 +13182,7 @@ async function convertOpenAIErrorResponse({ body, statusCode }) {
 	};
 }
 async function convertOpenAIBatchResult(body) {
-	const validation = await (0,validate_v5KA7GSt.s)({
+	const validation = await (0,validate_5f20661f.s)({
 		value: body,
 		schema: openaiResponsesResponseSchema
 	});
@@ -13275,8 +13378,7 @@ async function convertOpenAIBatchResult(body) {
 		}
 	};
 }
-//#endregion
-//#region src/live/openai-realtime-model-live-options.ts
+// src/live/openai-realtime-model-live-options.ts
 const serverEventSelectorSchema = schemas/* strictObject */.rej({
 	type: schemas/* string */.YjP(),
 	responseEvent: schemas/* string */.YjP().optional()
@@ -13302,11 +13404,16 @@ const openaiRealtimeModelLiveOptionsSchema = schemas/* strictObject */.rej({
 			text: schemas/* string */.YjP()
 		})])
 	})])).max(128).optional(),
+	/** How readily the model starts a reply during a pause. OpenAI defaults to `medium`. */
+	speechEagerness: schemas/* enum */.k5n([
+		"low",
+		"medium",
+		"high"
+	]).optional(),
 	store: schemas/* boolean */.zMY().optional(),
 	voice: schemas/* strictObject */.rej({ id: schemas/* string */.YjP().min(1) }).optional()
 });
-//#endregion
-//#region src/live/openai-live-session-config.ts
+// src/live/openai-live-session-config.ts
 const audioFormatSchema = schemas/* union */.KCZ([schemas/* strictObject */.rej({
 	type: schemas/* literal */.euz("audio/pcm"),
 	rate: schemas/* union */.KCZ([schemas/* literal */.euz(16e3), schemas/* literal */.euz(24e3)])
@@ -13355,11 +13462,11 @@ function buildOpenAILiveSessionConfig(config, modelId, transport = "websocket") 
 			})) } : {}
 		} } } : {},
 		...options.input !== void 0 ? { input: options.input } : {},
+		...options.speechEagerness !== void 0 ? { speech_eagerness: options.speechEagerness } : {},
 		...options.store !== void 0 ? { store: options.store } : {}
 	};
 }
-//#endregion
-//#region src/live/openai-live-event-mapper.ts
+// src/live/openai-live-event-mapper.ts
 const sessionSchema = schemas/* object */.Ikc({ id: schemas/* string */.YjP().min(1) });
 const startedSessionSchema = sessionSchema.extend({ delegation: schemas/* object */.Ikc({ type: schemas/* enum */.k5n(["client", "responses"]) }).nullish() });
 const usageSchema = schemas/* object */.Ikc({ seconds: schemas/* number */.aig().nonnegative() });
@@ -13591,9 +13698,8 @@ function serializeOpenAILiveClientEvent(event, modelId) {
 		default: throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `OpenAI Live command: ${event.type}; use continuous audio and context-append instead of voice-turn commands` });
 	}
 }
-//#endregion
-//#region src/live/openai-realtime-model-live.ts
-const webRTCSessionSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/live/openai-realtime-model-live.ts
+const webRTCSessionSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	session: schemas/* object */.Ikc({ id: schemas/* string */.YjP().min(1) }),
 	transport: schemas/* object */.Ikc({
 		type: schemas/* literal */.euz("webrtc"),
@@ -13615,7 +13721,7 @@ var OpenAIRealtimeModelLive = class {
 	}
 	getServerWebSocketConfig(options) {
 		this.assertConversationIntent(options);
-		return (0,utils_iWInHWVk.A)(this.config.headers, (configHeaders) => {
+		return (0,utils_fd1e595d.A)(this.config.headers, (configHeaders) => {
 			const url = new URL(`${this.config.baseURL}/live/sessions`);
 			url.protocol = url.protocol === "http:" ? "ws:" : "wss:";
 			const headers = {};
@@ -13628,9 +13734,9 @@ var OpenAIRealtimeModelLive = class {
 	}
 	async doCreateWebRTCSession({ sdp, sessionConfig = {}, abortSignal }) {
 		const session = buildOpenAILiveSessionConfig(sessionConfig, this.modelId, "webrtc");
-		const { value } = await (0,utils_iWInHWVk.z)({
+		const { value } = await (0,utils_fd1e595d.z)({
 			url: `${this.config.baseURL}/live/sessions`,
-			headers: await (0,utils_iWInHWVk.k)(this.config.headers),
+			headers: await (0,utils_fd1e595d.k)(this.config.headers),
 			body: {
 				session,
 				transport: {
@@ -13639,7 +13745,7 @@ var OpenAIRealtimeModelLive = class {
 				}
 			},
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(webRTCSessionSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(webRTCSessionSchema),
 			abortSignal,
 			fetch: this.config.fetch
 		});
@@ -13666,8 +13772,7 @@ var OpenAIRealtimeModelLive = class {
 		return buildOpenAILiveSessionConfig(config, this.modelId);
 	}
 };
-//#endregion
-//#region src/realtime/openai-realtime-event-mapper.ts
+// src/realtime/openai-realtime-event-mapper.ts
 /**
 * Parses a raw OpenAI Realtime API server event into a normalized event.
 */
@@ -14021,8 +14126,11 @@ function buildOpenAISessionConfig(config, modelId, options) {
 function assertSupportedOpenAIIntent(intent) {
 	if (intent != null && intent !== "conversation" && intent !== "transcription") throw new Error(`OpenAI realtime session intent '${intent}' is not supported.`);
 }
-//#endregion
-//#region src/realtime/openai-realtime-model.ts
+// src/realtime/openai-realtime-model.ts
+const openaiClientSecretResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
+	value: schemas/* string */.YjP(),
+	expires_at: schemas/* number */.aig().nullish()
+})));
 var OpenAIRealtimeModel = class {
 	constructor(modelId, config) {
 		this.specificationVersion = "v4";
@@ -14036,35 +14144,29 @@ var OpenAIRealtimeModel = class {
 		this.config = config;
 	}
 	async doCreateClientSecret(options) {
-		const fetchFn = this.config.fetch ?? fetch;
 		const url = `${this.config.baseURL}/realtime/client_secrets`;
 		const session = options.sessionConfig != null ? buildOpenAISessionConfig(options.sessionConfig, this.modelId) : {
 			type: "realtime",
 			model: this.modelId
 		};
-		const response = await fetchFn(url, {
-			method: "POST",
-			headers: {
-				...await (0,utils_iWInHWVk.k)(this.config.headers),
-				"Content-Type": "application/json"
-			},
-			body: JSON.stringify({
+		const { value: data } = await (0,utils_fd1e595d.z)({
+			url,
+			headers: await (0,utils_fd1e595d.k)(this.config.headers),
+			body: {
 				session,
 				...options.expiresAfterSeconds != null ? { expires_after: {
 					anchor: "created_at",
 					seconds: options.expiresAfterSeconds
 				} } : {}
-			})
+			},
+			failedResponseHandler: openaiFailedResponseHandler,
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiClientSecretResponseSchema),
+			fetch: this.config.fetch
 		});
-		if (!response.ok) {
-			const text = await response.text();
-			throw new Error(`OpenAI realtime client secret request failed: ${response.status} ${text}`);
-		}
-		const data = await response.json();
 		return {
 			token: data.value,
 			url: `wss://${new URL(this.config.baseURL).host}/v1/realtime?model=${encodeURIComponent(this.modelId)}`,
-			expiresAt: data.expires_at
+			expiresAt: data.expires_at ?? void 0
 		};
 	}
 	getWebSocketConfig(options) {
@@ -14074,9 +14176,9 @@ var OpenAIRealtimeModel = class {
 		};
 	}
 	getServerWebSocketConfig(options) {
-		return (0,utils_iWInHWVk.A)(this.config.headers, (headers) => ({
+		return (0,utils_fd1e595d.A)(this.config.headers, (headers) => ({
 			url: buildServerUrl(this.config.baseURL, this.modelId, options?.intent ?? "conversation"),
-			headers: (0,utils_iWInHWVk.an)(headers)
+			headers: (0,utils_fd1e595d.an)(headers)
 		}));
 	}
 	parseServerEvent(raw) {
@@ -14103,8 +14205,7 @@ function buildServerUrl(baseURL, modelId, intent) {
 		default: throw new Error(`OpenAI realtime session intent '${intent}' is not supported.`);
 	}
 }
-//#endregion
-//#region src/realtime/openai-realtime-factory.ts
+// src/realtime/openai-realtime-factory.ts
 function resolveRealtimeApi(modelId, { api } = {}) {
 	if (api !== void 0) {
 		if (api !== "live" && api !== "realtime") throw new dist/* InvalidArgumentError */.Di({
@@ -14138,8 +14239,7 @@ function createOpenAIRealtimeFactory(config) {
 		};
 	} });
 }
-//#endregion
-//#region src/speech/openai-speech-model-options.ts
+// src/speech/openai-speech-model-options.ts
 /**
 * Shape of the OpenAI speech model options. Exported so that routers that
 * also call the OpenAI speech API (e.g. Azure) can accept these options under
@@ -14149,12 +14249,11 @@ const openaiSpeechModelOptionsShape = () => ({
 	instructions: schemas/* string */.YjP().nullish(),
 	speed: schemas/* number */.aig().min(.25).max(4).nullish()
 });
-const openaiSpeechModelOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc(openaiSpeechModelOptionsShape())));
-//#endregion
-//#region src/speech/openai-speech-model.ts
+const openaiSpeechModelOptionsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc(openaiSpeechModelOptionsShape())));
+// src/speech/openai-speech-model.ts
 var OpenAISpeechModel = class OpenAISpeechModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -14172,7 +14271,7 @@ var OpenAISpeechModel = class OpenAISpeechModel {
 	}
 	async getArgs({ text, voice = "alloy", outputFormat = "mp3", speed, instructions, language, providerOptions }) {
 		const warnings = [];
-		const openAIOptions = await (0,validate_v5KA7GSt.n)({
+		const openAIOptions = await (0,validate_5f20661f.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openaiSpeechModelOptionsSchema
@@ -14223,15 +14322,15 @@ var OpenAISpeechModel = class OpenAISpeechModel {
 	async doGenerate(options) {
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		const { requestBody, warnings } = await this.getArgs(options);
-		const { value: audio, responseHeaders, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
+		const { value: audio, responseHeaders, rawValue: rawResponse } = await (0,utils_fd1e595d.z)({
 			url: this.config.url({
 				path: "/audio/speech",
 				modelId: this.modelId
 			}),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers),
 			body: requestBody,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.t)(),
+			successfulResponseHandler: (0,schema_ba7249aa.t)(),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -14248,9 +14347,8 @@ var OpenAISpeechModel = class OpenAISpeechModel {
 		};
 	}
 };
-//#endregion
-//#region src/transcription/openai-transcription-api.ts
-const openaiTranscriptionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/transcription/openai-transcription-api.ts
+const openaiTranscriptionResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	text: schemas/* string */.YjP(),
 	language: schemas/* string */.YjP().nullish(),
 	languages: schemas/* array */.YOg(schemas/* object */.Ikc({ code: schemas/* string */.YjP() })).nullish(),
@@ -14281,8 +14379,7 @@ const openaiTranscriptionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schem
 	})])).nullish(),
 	usage: schemas/* record */.g1P(schemas/* string */.YjP(), schemas/* json */.Pq9()).nullish()
 })));
-//#endregion
-//#region src/transcription/openai-transcription-model-options.ts
+// src/transcription/openai-transcription-model-options.ts
 /**
 * Shape of the OpenAI transcription model options. Exported so that routers
 * that also call the OpenAI transcription API (e.g. Azure) can accept these
@@ -14303,12 +14400,13 @@ const openAITranscriptionModelOptionsShape = () => ({
 	*/
 	languages: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	/**
-	* Vocabulary hints for REST transcription, e.g. names or technical terms.
-	* The API validates model support.
+	* Vocabulary hints such as names or technical terms. For streaming, supported
+	* by gpt-live-transcribe and gpt-transcribe.
 	*/
 	keywords: schemas/* array */.YOg(schemas/* string */.YjP()).optional(),
 	/**
-	* An optional text to guide the model's style or continue a previous audio segment.
+	* Context about the audio, the desired style, or a previous segment.
+	* Not supported by gpt-realtime-whisper.
 	*/
 	prompt: schemas/* string */.YjP().optional(),
 	/**
@@ -14358,9 +14456,8 @@ const openAITranscriptionModelOptionsShape = () => ({
 		include: schemas/* array */.YOg(schemas/* string */.YjP()).optional()
 	}).optional()
 });
-const openAITranscriptionModelOptions = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc(openAITranscriptionModelOptionsShape())));
-//#endregion
-//#region src/transcription/openai-transcription-model.ts
+const openAITranscriptionModelOptions = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc(openAITranscriptionModelOptionsShape())));
+// src/transcription/openai-transcription-model.ts
 const languageMap = {
 	afrikaans: "af",
 	arabic: "ar",
@@ -14425,7 +14522,7 @@ function isLanguageCode(language) {
 }
 var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -14443,15 +14540,15 @@ var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 	}
 	async getArgs({ audio, mediaType, providerOptions, timestampGranularities: requestedTimestampGranularities }) {
 		const warnings = [];
-		const openAIOptions = await (0,validate_v5KA7GSt.n)({
+		const openAIOptions = await (0,validate_5f20661f.n)({
 			provider: "openai",
 			providerOptions,
 			schema: openAITranscriptionModelOptions
 		});
 		const formData = new FormData();
-		const blob = audio instanceof Uint8Array ? new Blob([audio]) : new Blob([(0,utils_iWInHWVk.qt)(audio)]);
+		const blob = audio instanceof Uint8Array ? new Blob([audio]) : new Blob([(0,utils_fd1e595d.qt)(audio)]);
 		formData.append("model", this.modelId);
-		const fileExtension = (0,utils_iWInHWVk.W)(mediaType);
+		const fileExtension = (0,utils_fd1e595d.W)(mediaType);
 		formData.append("file", new File([blob], "audio", { type: mediaType }), `audio.${fileExtension}`);
 		const { transcription: requestConfig } = getOpenAITranscriptionModelEntry(this.modelId).requestConfig;
 		const responseFormat = openAIOptions?.responseFormat ?? requestConfig.responseFormat;
@@ -14496,15 +14593,15 @@ var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 		if (getOpenAITranscriptionModelEntry(this.modelId).capabilities.transcription.transcription === false) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `non-streaming transcription with ${this.modelId}` });
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
 		const { formData, warnings } = await this.getArgs(options);
-		const { value: response, responseHeaders, rawValue: rawResponse } = await (0,utils_iWInHWVk.R)({
+		const { value: response, responseHeaders, rawValue: rawResponse } = await (0,utils_fd1e595d.R)({
 			url: this.config.url({
 				path: "/audio/transcriptions",
 				modelId: this.modelId
 			}),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers),
 			formData,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiTranscriptionResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiTranscriptionResponseSchema),
 			abortSignal: options.abortSignal,
 			fetch: this.config.fetch
 		});
@@ -14548,37 +14645,37 @@ var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 		const entry = getOpenAITranscriptionModelEntry(this.modelId);
 		if (entry.capabilities.transcription.streaming !== true) throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `streaming transcription with ${this.modelId}` });
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
-		const openAIOptions = await (0,validate_v5KA7GSt.n)({
+		const openAIOptions = await (0,validate_5f20661f.n)({
 			provider: "openai",
 			providerOptions: options.providerOptions,
 			schema: openAITranscriptionModelOptions
 		});
 		const warnings = [];
 		const rawOpenAIOptions = options.providerOptions?.openai ?? {};
-		for (const option of [
-			"include",
-			"languages",
-			"keywords",
-			"prompt",
-			"temperature",
-			"timestampGranularities"
-		]) if (rawOpenAIOptions[option] != null) warnings.push({
+		const { streamingKeywords, streamingPrompt, streamingDelay } = entry.capabilities.transcription;
+		for (const [option, supported] of [
+			["include", false],
+			["languages", false],
+			["keywords", streamingKeywords],
+			["prompt", streamingPrompt],
+			["temperature", false],
+			["timestampGranularities", false]
+		]) if (supported !== true && rawOpenAIOptions[option] != null) warnings.push({
 			type: "unsupported",
 			feature: `providerOptions.openai.${option}`,
-			details: `OpenAI streaming transcription does not support ${option}.`
+			details: `OpenAI streaming transcription with ${this.modelId} does not support ${option}.`
 		});
-		const supportsDelay = entry.capabilities.transcription.streamingDelay === true;
-		if (!supportsDelay && openAIOptions?.streaming?.delay != null) warnings.push({
+		if (streamingDelay !== true && openAIOptions?.streaming?.delay != null) warnings.push({
 			type: "unsupported",
 			feature: "providerOptions.openai.streaming.delay",
 			details: `OpenAI streaming transcription with ${this.modelId} does not support delay.`
 		});
-		const headers = (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers), options.headers);
+		const headers = (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers), options.headers);
 		const sessionUpdate = buildOpenAIRealtimeTranscriptionSession({
 			modelId: this.modelId,
 			inputAudioFormat: options.inputAudioFormat,
 			providerOptions: openAIOptions,
-			supportsDelay
+			entry
 		});
 		return {
 			request: { body: sessionUpdate },
@@ -14588,7 +14685,7 @@ var OpenAITranscriptionModel = class OpenAITranscriptionModel {
 			},
 			stream: createOpenAIRealtimeTranscriptionStream({
 				webSocket: this.config.webSocket,
-				url: (0,utils_iWInHWVk.nn)(this.config.url({
+				url: (0,utils_fd1e595d.nn)(this.config.url({
 					path: "/realtime?intent=transcription",
 					modelId: this.modelId
 				})),
@@ -14647,9 +14744,9 @@ function createOpenAIRealtimeTranscriptionStream({ webSocket, url, headers, sess
 						if (done || finished) break;
 						socket.send(JSON.stringify({
 							type: "input_audio_buffer.append",
-							audio: (0,utils_iWInHWVk.Jt)(value)
+							audio: (0,utils_fd1e595d.Jt)(value)
 						}));
-						await (0,utils_iWInHWVk.rn)(socket);
+						await (0,utils_fd1e595d.rn)(socket);
 					}
 				} finally {
 					audioReader.releaseLock();
@@ -14657,7 +14754,7 @@ function createOpenAIRealtimeTranscriptionStream({ webSocket, url, headers, sess
 				}
 				if (!finished) socket.send(JSON.stringify({ type: "input_audio_buffer.commit" }));
 			};
-			connection = (0,utils_iWInHWVk.$t)({
+			connection = (0,utils_fd1e595d.$t)({
 				url,
 				protocols: realtimeConnection.protocols,
 				headers: realtimeConnection.headers,
@@ -14674,7 +14771,7 @@ function createOpenAIRealtimeTranscriptionStream({ webSocket, url, headers, sess
 					sendAudio(socket).catch(finishWithError);
 				},
 				onMessageText: async (text) => {
-					const parsed = await (0,validate_v5KA7GSt.o)({ text });
+					const parsed = await (0,validate_5f20661f.o)({ text });
 					if (!parsed.success) return;
 					const raw = parsed.value;
 					if (includeRawChunks) controller.enqueue({
@@ -14713,7 +14810,8 @@ function createOpenAIRealtimeTranscriptionStream({ webSocket, url, headers, sess
 		}
 	});
 }
-function buildOpenAIRealtimeTranscriptionSession({ modelId, inputAudioFormat, providerOptions, supportsDelay }) {
+function buildOpenAIRealtimeTranscriptionSession({ modelId, inputAudioFormat, providerOptions, entry }) {
+	const { streamingKeywords, streamingPrompt, streamingDelay } = entry.capabilities.transcription;
 	return {
 		type: "session.update",
 		session: {
@@ -14725,8 +14823,10 @@ function buildOpenAIRealtimeTranscriptionSession({ modelId, inputAudioFormat, pr
 				},
 				transcription: {
 					model: modelId,
-					...providerOptions?.language != null ? getOpenAITranscriptionModelEntry(modelId).requestConfig.transcription.languageField === "languages" ? { languages: [providerOptions.language] } : { language: providerOptions.language } : {},
-					...supportsDelay && providerOptions?.streaming?.delay != null ? { delay: providerOptions.streaming.delay } : {}
+					...providerOptions?.language != null ? entry.requestConfig.transcription.languageField === "languages" ? { languages: [providerOptions.language] } : { language: providerOptions.language } : {},
+					...streamingKeywords === true && providerOptions?.keywords != null ? { keywords: providerOptions.keywords } : {},
+					...streamingPrompt === true && providerOptions?.prompt != null ? { prompt: providerOptions.prompt } : {},
+					...streamingDelay === true && providerOptions?.streaming?.delay != null ? { delay: providerOptions.streaming.delay } : {}
 				},
 				turn_detection: null
 			} },
@@ -14747,9 +14847,8 @@ function getOpenAIRealtimeConnection(headers) {
 		headers: Object.fromEntries(Object.entries(headers).filter(([key]) => key.toLowerCase() !== "authorization"))
 	};
 }
-//#endregion
-//#region src/skills/openai-skills-api.ts
-const openaiSkillResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+// src/skills/openai-skills-api.ts
+const openaiSkillResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	id: schemas/* string */.YjP(),
 	name: schemas/* string */.YjP().nullish(),
 	description: schemas/* string */.YjP().nullish(),
@@ -14758,14 +14857,13 @@ const openaiSkillResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4
 	created_at: schemas/* number */.aig(),
 	updated_at: schemas/* number */.aig().nullish()
 })));
-(0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(schemas/* object */.Ikc({
+(0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(schemas/* object */.Ikc({
 	id: schemas/* string */.YjP(),
 	version: schemas/* string */.YjP().nullish(),
 	name: schemas/* string */.YjP().nullish(),
 	description: schemas/* string */.YjP().nullish()
 })));
-//#endregion
-//#region src/skills/openai-skills.ts
+// src/skills/openai-skills.ts
 var OpenAISkills = class {
 	get provider() {
 		return this.config.provider;
@@ -14782,15 +14880,15 @@ var OpenAISkills = class {
 		});
 		const formData = new FormData();
 		for (const file of params.files) {
-			const content = (0,utils_iWInHWVk.Kt)(file.data);
+			const content = (0,utils_fd1e595d.Kt)(file.data);
 			formData.append("files[]", new Blob([content]), file.path);
 		}
-		const { value: response } = await (0,utils_iWInHWVk.R)({
+		const { value: response } = await (0,utils_fd1e595d.R)({
 			url: this.config.url({ path: "/skills" }),
-			headers: (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers)),
+			headers: (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers)),
 			formData,
 			failedResponseHandler: openaiFailedResponseHandler,
-			successfulResponseHandler: (0,schema_CX_Kn4S0.o)(openaiSkillResponseSchema),
+			successfulResponseHandler: (0,schema_ba7249aa.o)(openaiSkillResponseSchema),
 			fetch: this.config.fetch
 		});
 		return {
@@ -14807,22 +14905,20 @@ var OpenAISkills = class {
 		};
 	}
 };
-//#endregion
-//#region src/version.ts
-const VERSION = "4.0.141";
-//#endregion
-//#region src/openai-provider.ts
+// src/version.ts
+const VERSION = "4.0.145";
+// src/openai-provider.ts
 /**
 * Create an OpenAI provider instance.
 */
 function createOpenAI(options = {}) {
-	const baseURL = (0,utils_iWInHWVk.o)((0,utils_iWInHWVk.s)((0,utils_iWInHWVk.Y)({
+	const baseURL = (0,utils_fd1e595d.o)((0,utils_fd1e595d.s)((0,utils_fd1e595d.Y)({
 		settingValue: options.baseURL,
 		environmentVariableName: "OPENAI_BASE_URL"
 	}))) ?? "https://api.openai.com/v1";
 	const providerName = options.name ?? "openai";
-	const getHeaders = () => (0,utils_iWInHWVk.A)(options.apiKey, (apiKey) => (0,utils_iWInHWVk.kt)({
-		Authorization: `Bearer ${(0,utils_iWInHWVk.X)({
+	const getHeaders = () => (0,utils_fd1e595d.A)(options.apiKey, (apiKey) => (0,utils_fd1e595d.kt)({
+		Authorization: `Bearer ${(0,utils_fd1e595d.X)({
 			apiKey,
 			environmentVariableName: "OPENAI_API_KEY",
 			description: "OpenAI"
@@ -14962,8 +15058,7 @@ function createOpenAI(options = {}) {
 * Default OpenAI provider instance.
 */
 const openai = createOpenAI();
-//#endregion
-//#region src/index.ts
+// src/index.ts
 /**
 * @deprecated Use `OpenAISpeechTranslationModel` instead.
 */
@@ -14972,7 +15067,6 @@ const Experimental_OpenAISpeechTranslationModel = (/* unused pure expression or 
 * @deprecated Use `OpenAISpeechTranslationModel` instead.
 */
 const Experimental_OpenAITranslationModel = (/* unused pure expression or super */ null && (OpenAISpeechTranslationModel));
-//#endregion
 
 
 //# sourceMappingURL=index.js.map

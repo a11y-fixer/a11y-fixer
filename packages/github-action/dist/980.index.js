@@ -1,8 +1,8 @@
-export const __webpack_esm_id__ = 271;
-export const __webpack_esm_ids__ = [271];
+export const __webpack_esm_id__ = 980;
+export const __webpack_esm_ids__ = [980];
 export const __webpack_esm_modules__ = {
 
-/***/ 10271
+/***/ 63599
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
@@ -10,18 +10,18 @@ export const __webpack_esm_modules__ = {
 __webpack_require__.d(__webpack_exports__, {
   generateObject: () => (/* reexport */ generateObject),
   generateText: () => (/* reexport */ generateText),
-  jsonSchema: () => (/* reexport */ validate_v5KA7GSt.f)
+  jsonSchema: () => (/* reexport */ validate_5f20661f.f)
 });
 
-// UNUSED EXPORTS: AISDKError, AI_SDK_TELEMETRY_TRACING_CHANNEL, APICallError, AbstractChat, DefaultChatTransport, DefaultGeneratedFile, DirectChatTransport, DownloadError, EmptyResponseBodyError, Experimental_AbstractRealtimeSession, Experimental_Agent, Experimental_DecisionRefusalError, Experimental_DecisionUnsupportedQuestionTypeError, Experimental_EvaluationUnsupportedQuestionTypeError, Experimental_ExtractionRefusalError, Experimental_ExtractionUnsupportedFieldTypeError, HttpChatTransport, InvalidArgumentError, InvalidDataContentError, InvalidMessageRoleError, InvalidPromptError, InvalidResponseDataError, InvalidStreamPartError, InvalidToolApprovalError, InvalidToolApprovalSignatureError, InvalidToolInputError, JSONParseError, JsonToSseTransformStream, LoadAPIKeyError, LoadSettingError, MessageConversionError, MissingToolResultsError, NoContentGeneratedError, NoImageGeneratedError, NoObjectGeneratedError, NoOutputGeneratedError, NoSpeechGeneratedError, NoSuchModelError, NoSuchProviderError, NoSuchProviderReferenceError, NoSuchToolError, NoTranscriptGeneratedError, NoTranslationGeneratedError, NoVideoGeneratedError, Output, RetryError, SerialJobExecutor, StreamProviderError, TextStreamChatTransport, TooManyEmbeddingValuesForCallError, ToolCallNotFoundForApprovalError, ToolCallRepairError, ToolChoiceViolationError, ToolLoopAgent, TypeValidationError, UIMessageStreamError, UI_MESSAGE_STREAM_HEADERS, UnsupportedFunctionalityError, UnsupportedModelVersionError, WebSocketChatTransport, addToolInputExamplesMiddleware, asSchema, assistantModelMessageSchema, callCompletionApi, consumeStream, convertDataContentToBase64String, convertFileListToFileUIParts, convertToModelMessages, cosineSimilarity, createAgentUIStream, createAgentUIStreamResponse, createDownload, createGateway, createIdGenerator, createProviderRegistry, createSummaryMessage, createTextStreamResponse, createUIMessageStream, createUIMessageStreamResponse, customProvider, defaultEmbeddingSettingsMiddleware, defaultInstructionsMiddleware, defaultSettingsMiddleware, detectToolDrift, dynamicTool, embed, embedMany, experimental_cancelBatch, experimental_connectRealtime, experimental_createProviderRegistry, experimental_createSteering, experimental_decide, experimental_decodeRealtimeAudio, experimental_encodeRealtimeAudio, experimental_evaluate, experimental_extract, experimental_filterActiveTools, experimental_generateSpeech, experimental_generateVideo, experimental_getBatchResults, experimental_getBatchStatus, experimental_getRealtimeToolDefinitions, experimental_getVideoStatus, experimental_listBatches, experimental_resampleAudio, experimental_startBatch, experimental_startVideo, experimental_streamLanguageModelCall, experimental_streamSpeech, experimental_streamTextLowMemory, experimental_streamTranscribe, experimental_streamTranslate, experimental_toolCaller, experimental_transcribe, extractJsonMiddleware, extractReasoningMiddleware, extractSummary, filterActiveTools, fingerprintTools, gateway, generateId, generateImage, generateSpeech, getChunkTimeoutMs, getFirstChunkTimeoutMs, getStaticToolName, getStepTimeoutMs, getTextFromDataUrl, getToolName, getToolOrDynamicToolName, getToolTimeoutMs, getTotalTimeoutMs, groupMessageExchanges, hasToolCall, isCustomContentUIPart, isDataUIPart, isDeepEqualData, isDynamicToolUIPart, isFileUIPart, isLoopFinished, isReasoningFileUIPart, isReasoningUIPart, isStaticToolUIPart, isStepCount, isSummaryMessage, isTextUIPart, isToolOutputErrorUIPart, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses, lastAssistantMessageIsCompleteWithToolCalls, mapToolResults, markSummaryMessage, modelMessageSchema, parseJsonEventStream, parsePartialJson, pipeAgentUIStreamToResponse, pipeTextStreamToResponse, pipeUIMessageStreamToResponse, pruneMessages, readUIMessageStream, registerTelemetry, rerank, safeValidateUIMessages, safeValidateWebSocketChatTransportRequest, simulateReadableStream, simulateStreamingMiddleware, smoothStream, splitMessages, stepCountIs, streamObject, streamSpeechTranslation, streamText, streamTranscription, systemModelMessageSchema, toTextStream, toUIMessageChunk, toUIMessageStream, tokenUsage, tool, toolModelMessageSchema, toolSearch, transcribe, uiMessageChunkSchema, uploadFile, uploadSkill, userModelMessageSchema, validateModelMessages, validateUIMessages, wrapEmbeddingModel, wrapImageModel, wrapLanguageModel, wrapProvider, zodSchema
+// UNUSED EXPORTS: AISDKError, AI_SDK_TELEMETRY_TRACING_CHANNEL, APICallError, AbstractChat, DefaultChatTransport, DefaultGeneratedFile, DirectChatTransport, DownloadError, EmptyResponseBodyError, Experimental_AbstractRealtimeSession, Experimental_Agent, Experimental_DecisionRefusalError, Experimental_DecisionUnsupportedQuestionTypeError, Experimental_EvaluationUnsupportedQuestionTypeError, Experimental_ExtractionRefusalError, Experimental_ExtractionUnsupportedFieldTypeError, GatewayWebhookVerificationError, HttpChatTransport, InvalidArgumentError, InvalidDataContentError, InvalidMessageRoleError, InvalidPromptError, InvalidResponseDataError, InvalidStreamPartError, InvalidToolApprovalError, InvalidToolApprovalSignatureError, InvalidToolInputError, JSONParseError, JsonToSseTransformStream, LoadAPIKeyError, LoadSettingError, MessageConversionError, MissingToolResultsError, NoContentGeneratedError, NoImageGeneratedError, NoObjectGeneratedError, NoOutputGeneratedError, NoSpeechGeneratedError, NoSuchModelError, NoSuchProviderError, NoSuchProviderReferenceError, NoSuchToolError, NoTranscriptGeneratedError, NoTranslationGeneratedError, NoVideoGeneratedError, Output, RetryError, SerialJobExecutor, StreamProviderError, TextStreamChatTransport, TooManyEmbeddingValuesForCallError, ToolCallNotFoundForApprovalError, ToolCallRepairError, ToolChoiceViolationError, ToolLoopAgent, TypeValidationError, UIMessageStreamError, UI_MESSAGE_STREAM_HEADERS, UnsupportedFunctionalityError, UnsupportedModelVersionError, WebSocketChatTransport, addToolInputExamplesMiddleware, asSchema, assistantModelMessageSchema, callCompletionApi, consumeStream, convertDataContentToBase64String, convertFileListToFileUIParts, convertToModelMessages, cosineSimilarity, createAgentUIStream, createAgentUIStreamResponse, createDownload, createGateway, createIdGenerator, createProviderRegistry, createSummaryMessage, createTextStreamResponse, createUIMessageStream, createUIMessageStreamResponse, customProvider, defaultEmbeddingSettingsMiddleware, defaultInstructionsMiddleware, defaultSettingsMiddleware, detectToolDrift, dynamicTool, embed, embedMany, experimental_cancelBatch, experimental_connectRealtime, experimental_createProviderRegistry, experimental_createSteering, experimental_decide, experimental_decodeRealtimeAudio, experimental_encodeRealtimeAudio, experimental_evaluate, experimental_extract, experimental_filterActiveTools, experimental_generateSpeech, experimental_generateVideo, experimental_getBatchResults, experimental_getBatchStatus, experimental_getRealtimeToolDefinitions, experimental_getVideoStatus, experimental_listBatches, experimental_resampleAudio, experimental_startBatch, experimental_startVideo, experimental_streamLanguageModelCall, experimental_streamSpeech, experimental_streamTextLowMemory, experimental_streamTranscribe, experimental_streamTranslate, experimental_toolCaller, experimental_transcribe, extractJsonMiddleware, extractReasoningMiddleware, extractSummary, filterActiveTools, fingerprintTools, gateway, generateId, generateImage, generateSpeech, getChunkTimeoutMs, getFirstChunkTimeoutMs, getStaticToolName, getStepTimeoutMs, getTextFromDataUrl, getToolName, getToolOrDynamicToolName, getToolTimeoutMs, getTotalTimeoutMs, groupMessageExchanges, hasToolCall, isCustomContentUIPart, isDataUIPart, isDeepEqualData, isDynamicToolUIPart, isFileUIPart, isLoopFinished, isReasoningFileUIPart, isReasoningUIPart, isStaticToolUIPart, isStepCount, isSummaryMessage, isTextUIPart, isToolOutputErrorUIPart, isToolUIPart, lastAssistantMessageIsCompleteWithApprovalResponses, lastAssistantMessageIsCompleteWithToolCalls, mapToolResults, markSummaryMessage, modelMessageSchema, parseJsonEventStream, parsePartialJson, pipeAgentUIStreamToResponse, pipeTextStreamToResponse, pipeUIMessageStreamToResponse, pruneMessages, readUIMessageStream, registerTelemetry, rerank, safeValidateUIMessages, safeValidateWebSocketChatTransportRequest, simulateReadableStream, simulateStreamingMiddleware, smoothStream, splitMessages, stepCountIs, streamObject, streamSpeechTranslation, streamText, streamTranscription, systemModelMessageSchema, toTextStream, toUIMessageChunk, toUIMessageStream, tokenUsage, tool, toolModelMessageSchema, toolSearch, transcribe, uiMessageChunkSchema, uploadFile, uploadSkill, userModelMessageSchema, validateModelMessages, validateUIMessages, verifyGatewayWebhook, wrapEmbeddingModel, wrapImageModel, wrapLanguageModel, wrapProvider, zodSchema
 
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/utils-iWInHWVk.js
-var utils_iWInHWVk = __webpack_require__(1916);
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/validate-v5KA7GSt.js + 2 modules
-var validate_v5KA7GSt = __webpack_require__(66311);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.99_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/validate-5f20661f.js + 2 modules
+var validate_5f20661f = __webpack_require__(62660);
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.99_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/utils-fd1e595d.js
+var utils_fd1e595d = __webpack_require__(44159);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider@4.0.43/node_modules/@ai-sdk/provider/dist/index.js
 var dist = __webpack_require__(67571);
-;// ../../node_modules/.pnpm/ai@7.1.15_zod@4.6.7/node_modules/ai/dist/helpers-CwJ6hhjB.js
+;// ../../node_modules/.pnpm/ai@7.1.21_zod@4.6.7/node_modules/ai/dist/helpers-a8eda3ea.js
 /* unused harmony import specifier */ var isAbortError;
 /* unused harmony import specifier */ var EXPERIMENTAL_EMBEDDING_MODEL_MAX_INPUT_BYTES_PER_CALL;
 /* unused harmony import specifier */ var EXPERIMENTAL_EMBEDDING_MODEL_PROVIDER_OPTIONS_TRANSFORMER;
@@ -29,11 +29,11 @@ var dist = __webpack_require__(67571);
 /* unused harmony import specifier */ var isRecord;
 /* unused harmony import specifier */ var asArray;
 /* unused harmony import specifier */ var safeParseJSON;
-/* unused harmony import specifier */ var Experimental_DecisionUnsupportedQuestionTypeError;
-/* unused harmony import specifier */ var UnsupportedFunctionalityError;
+/* unused harmony import specifier */ var Experimental_DecisionUnsupportedQuestionTypeError$1;
+/* unused harmony import specifier */ var UnsupportedFunctionalityError$1;
 
 
-//#region src/error/invalid-argument-error.ts
+// src/error/invalid-argument-error.ts
 const name$19 = "AI_InvalidArgumentError";
 const marker$19 = `vercel.ai.error.${name$19}`;
 const symbol$19 = Symbol.for(marker$19);
@@ -51,8 +51,7 @@ var InvalidArgumentError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$19);
 	}
 };
-//#endregion
-//#region src/error/invalid-stream-part-error.ts
+// src/error/invalid-stream-part-error.ts
 const name$18 = "AI_InvalidStreamPartError";
 const marker$18 = `vercel.ai.error.${name$18}`;
 const symbol$18 = Symbol.for(marker$18);
@@ -69,8 +68,7 @@ var InvalidStreamPartError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$18);
 	}
 };
-//#endregion
-//#region src/error/invalid-tool-approval-error.ts
+// src/error/invalid-tool-approval-error.ts
 const name$17 = "AI_InvalidToolApprovalError";
 const marker$17 = `vercel.ai.error.${name$17}`;
 const symbol$17 = Symbol.for(marker$17);
@@ -87,8 +85,7 @@ var InvalidToolApprovalError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$17);
 	}
 };
-//#endregion
-//#region src/error/invalid-tool-approval-signature-error.ts
+// src/error/invalid-tool-approval-signature-error.ts
 const name$16 = "AI_InvalidToolApprovalSignatureError";
 const marker$16 = `vercel.ai.error.${name$16}`;
 const symbol$16 = Symbol.for(marker$16);
@@ -106,8 +103,7 @@ var InvalidToolApprovalSignatureError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$16);
 	}
 };
-//#endregion
-//#region src/error/invalid-tool-input-error.ts
+// src/error/invalid-tool-input-error.ts
 const name$15 = "AI_InvalidToolInputError";
 const marker$15 = `vercel.ai.error.${name$15}`;
 const symbol$15 = Symbol.for(marker$15);
@@ -126,8 +122,7 @@ var InvalidToolInputError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$15);
 	}
 };
-//#endregion
-//#region src/error/tool-call-not-found-for-approval-error.ts
+// src/error/tool-call-not-found-for-approval-error.ts
 const name$14 = "AI_ToolCallNotFoundForApprovalError";
 const marker$14 = `vercel.ai.error.${name$14}`;
 const symbol$14 = Symbol.for(marker$14);
@@ -145,8 +140,7 @@ var ToolCallNotFoundForApprovalError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$14);
 	}
 };
-//#endregion
-//#region src/error/missing-tool-result-error.ts
+// src/error/missing-tool-result-error.ts
 const name$13 = "AI_MissingToolResultsError";
 const marker$13 = `vercel.ai.error.${name$13}`;
 const symbol$13 = Symbol.for(marker$13);
@@ -163,8 +157,7 @@ var MissingToolResultsError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$13);
 	}
 };
-//#endregion
-//#region src/error/no-image-generated-error.ts
+// src/error/no-image-generated-error.ts
 const name$12 = "AI_NoImageGeneratedError";
 const marker$12 = `vercel.ai.error.${name$12}`;
 const symbol$12 = Symbol.for(marker$12);
@@ -189,8 +182,7 @@ var NoImageGeneratedError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$12);
 	}
 };
-//#endregion
-//#region src/error/no-object-generated-error.ts
+// src/error/no-object-generated-error.ts
 const name$11 = "AI_NoObjectGeneratedError";
 const marker$11 = `vercel.ai.error.${name$11}`;
 const symbol$11 = Symbol.for(marker$11);
@@ -222,8 +214,7 @@ var NoObjectGeneratedError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$11);
 	}
 };
-//#endregion
-//#region src/error/no-output-generated-error.ts
+// src/error/no-output-generated-error.ts
 const name$10 = "AI_NoOutputGeneratedError";
 const marker$10 = `vercel.ai.error.${name$10}`;
 const symbol$10 = Symbol.for(marker$10);
@@ -243,8 +234,7 @@ var NoOutputGeneratedError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$10);
 	}
 };
-//#endregion
-//#region src/error/no-speech-generated-error.ts
+// src/error/no-speech-generated-error.ts
 const name$9 = "AI_NoSpeechGeneratedError";
 const marker$9 = `vercel.ai.error.${name$9}`;
 const symbol$9 = Symbol.for(marker$9);
@@ -265,8 +255,7 @@ var NoSpeechGeneratedError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$9);
 	}
 };
-//#endregion
-//#region src/error/no-transcript-generated-error.ts
+// src/error/no-transcript-generated-error.ts
 const name$8 = "AI_NoTranscriptGeneratedError";
 const marker$8 = `vercel.ai.error.${name$8}`;
 const symbol$8 = Symbol.for(marker$8);
@@ -287,8 +276,7 @@ var NoTranscriptGeneratedError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$8);
 	}
 };
-//#endregion
-//#region src/error/no-translation-generated-error.ts
+// src/error/no-translation-generated-error.ts
 const name$7 = "AI_NoTranslationGeneratedError";
 const marker$7 = `vercel.ai.error.${name$7}`;
 const symbol$7 = Symbol.for(marker$7);
@@ -309,8 +297,7 @@ var NoTranslationGeneratedError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$7);
 	}
 };
-//#endregion
-//#region src/error/no-video-generated-error.ts
+// src/error/no-video-generated-error.ts
 const name$6 = "AI_NoVideoGeneratedError";
 const marker$6 = `vercel.ai.error.${name$6}`;
 const symbol$6 = Symbol.for(marker$6);
@@ -346,8 +333,7 @@ var NoVideoGeneratedError = class extends dist/* AISDKError */.bD {
 		};
 	}
 };
-//#endregion
-//#region src/error/no-such-tool-error.ts
+// src/error/no-such-tool-error.ts
 const name$5 = "AI_NoSuchToolError";
 const marker$5 = `vercel.ai.error.${name$5}`;
 const symbol$5 = Symbol.for(marker$5);
@@ -365,8 +351,7 @@ var NoSuchToolError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$5);
 	}
 };
-//#endregion
-//#region src/error/stream-provider-error.ts
+// src/error/stream-provider-error.ts
 const name$4 = "AI_StreamProviderError";
 const marker$4 = `vercel.ai.error.${name$4}`;
 const symbol$4 = Symbol.for(marker$4);
@@ -394,8 +379,7 @@ var StreamProviderError = class extends dist/* AISDKError */.bD {
 function isRetryableStatusCode(statusCode) {
 	return statusCode != null && (statusCode === 408 || statusCode === 409 || statusCode === 429 || statusCode >= 500);
 }
-//#endregion
-//#region src/error/tool-call-repair-error.ts
+// src/error/tool-call-repair-error.ts
 const name$3 = "AI_ToolCallRepairError";
 const marker$3 = `vercel.ai.error.${name$3}`;
 const symbol$3 = Symbol.for(marker$3);
@@ -413,8 +397,7 @@ var ToolCallRepairError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$3);
 	}
 };
-//#endregion
-//#region src/error/tool-choice-violation-error.ts
+// src/error/tool-choice-violation-error.ts
 const name$2 = "AI_ToolChoiceViolationError";
 const marker$2 = `vercel.ai.error.${name$2}`;
 const symbol$2 = Symbol.for(marker$2);
@@ -438,8 +421,7 @@ var ToolChoiceViolationError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$2);
 	}
 };
-//#endregion
-//#region src/error/unsupported-model-version-error.ts
+// src/error/unsupported-model-version-error.ts
 /**
 * Error that is thrown when a model with an unsupported version is used.
 */
@@ -454,8 +436,7 @@ var UnsupportedModelVersionError = class extends dist/* AISDKError */.bD {
 		this.modelId = options.modelId;
 	}
 };
-//#endregion
-//#region src/error/ui-message-stream-error.ts
+// src/error/ui-message-stream-error.ts
 const name$1 = "AI_UIMessageStreamError";
 const marker$1 = `vercel.ai.error.${name$1}`;
 const symbol$1 = Symbol.for(marker$1);
@@ -485,15 +466,14 @@ var UIMessageStreamError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker$1);
 	}
 };
-//#endregion
-//#region src/util/retry-error.ts
-const helpers_CwJ6hhjB_name = "AI_RetryError";
-const marker = `vercel.ai.error.${helpers_CwJ6hhjB_name}`;
+// src/util/retry-error.ts
+const helpers_a8eda3ea_name = "AI_RetryError";
+const marker = `vercel.ai.error.${helpers_a8eda3ea_name}`;
 const symbol = Symbol.for(marker);
 var RetryError = class extends dist/* AISDKError */.bD {
 	constructor({ message, reason, errors }) {
 		super({
-			name: helpers_CwJ6hhjB_name,
+			name: helpers_a8eda3ea_name,
 			message
 		});
 		this[symbol] = true;
@@ -505,25 +485,22 @@ var RetryError = class extends dist/* AISDKError */.bD {
 		return dist/* AISDKError */.bD.hasMarker(error, marker);
 	}
 };
-//#endregion
-//#region src/error/index.ts
+// src/error/index.ts
 /** @deprecated Use `Experimental_DecisionUnsupportedQuestionTypeError` instead. */
-const Experimental_EvaluationUnsupportedQuestionTypeError = (/* unused pure expression or super */ null && (Experimental_DecisionUnsupportedQuestionTypeError));
-//#endregion
-//#region src/util/notify.ts
+const Experimental_EvaluationUnsupportedQuestionTypeError = (/* unused pure expression or super */ null && (Experimental_DecisionUnsupportedQuestionTypeError$1));
+// src/util/notify.ts
 /**
 * Notifies all provided callbacks with the given event in parallel.
 * Errors in callbacks do not break the generation flow.
 */
 async function notify(options) {
-	await Promise.all((0,utils_iWInHWVk.sn)(options.callbacks).map(async (callback) => {
+	await Promise.all((0,utils_fd1e595d.cn)(options.callbacks).map(async (callback) => {
 		try {
 			await callback?.(options.event);
 		} catch {}
 	}));
 }
-//#endregion
-//#region src/logger/deprecations.ts
+// src/logger/deprecations.ts
 const deprecationCodes = /* @__PURE__ */ new Map([
 	["generateObject", "AISDK_DEP_GENERATE_OBJECT"],
 	["streamObject", "AISDK_DEP_STREAM_OBJECT"],
@@ -553,8 +530,7 @@ function getDeprecationCode({ setting, provider }) {
 	if (provider == null) return deprecationCodes.get(setting) ?? `AISDK_DEP_SETTING_${encodeCodePart(setting)}`;
 	return `AISDK_DEP_PROVIDER_${encodeCodePart(provider)}__${encodeCodePart(setting)}`;
 }
-//#endregion
-//#region src/logger/log-warnings.ts
+// src/logger/log-warnings.ts
 /**
 * Formats a warning object into a human-readable string with clear AI SDK branding.
 *
@@ -642,8 +618,7 @@ const logWarnings = (options) => {
 		});
 	}
 };
-//#endregion
-//#region src/logger/create-log-warnings.ts
+// src/logger/create-log-warnings.ts
 function createLogWarnings(onWarning) {
 	if (onWarning == null) return logWarnings;
 	return (options) => {
@@ -653,8 +628,7 @@ function createLogWarnings(onWarning) {
 		});
 	};
 }
-//#endregion
-//#region src/util/log-v2-compatibility-warning.ts
+// src/util/log-v2-compatibility-warning.ts
 function logV2CompatibilityWarning({ provider, modelId, onWarning }) {
 	createLogWarnings(onWarning)({
 		warnings: [{
@@ -666,8 +640,7 @@ function logV2CompatibilityWarning({ provider, modelId, onWarning }) {
 		model: modelId
 	});
 }
-//#endregion
-//#region src/model/as-embedding-model-v3.ts
+// src/model/as-embedding-model-v3.ts
 function asEmbeddingModelV3(model) {
 	if (model.specificationVersion === "v3") return model;
 	logV2CompatibilityWarning({
@@ -679,8 +652,7 @@ function asEmbeddingModelV3(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-embedding-model-v4.ts
+// src/model/as-embedding-model-v4.ts
 function asEmbeddingModelV4(model) {
 	if (model.specificationVersion === "v4") return model;
 	const v3Model = model.specificationVersion === "v2" ? asEmbeddingModelV3(model) : model;
@@ -689,8 +661,7 @@ function asEmbeddingModelV4(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-image-model-v3.ts
+// src/model/as-image-model-v3.ts
 function asImageModelV3(model) {
 	if (model.specificationVersion === "v3") return model;
 	logV2CompatibilityWarning({
@@ -702,8 +673,7 @@ function asImageModelV3(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-image-model-v4.ts
+// src/model/as-image-model-v4.ts
 function asImageModelV4(model) {
 	if (model.specificationVersion === "v4") return model;
 	const v3Model = model.specificationVersion === "v2" ? asImageModelV3(model) : model;
@@ -712,8 +682,7 @@ function asImageModelV4(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-language-model-v3.ts
+// src/model/as-language-model-v3.ts
 function asLanguageModelV3(model, onWarning) {
 	if (model.specificationVersion === "v3") return model;
 	logV2CompatibilityWarning({
@@ -779,8 +748,7 @@ function convertV2UsageToV3(usage) {
 		raw: usage.totalTokens == null ? void 0 : { totalTokens: usage.totalTokens }
 	};
 }
-//#endregion
-//#region src/model/as-language-model-v4.ts
+// src/model/as-language-model-v4.ts
 function asLanguageModelV4(model, onWarning) {
 	if (model.specificationVersion === "v4") return model;
 	const v3Model = model.specificationVersion === "v2" ? asLanguageModelV3(model, onWarning) : model;
@@ -849,7 +817,7 @@ function convertV4ToolResultOutputToV3(output) {
 			switch (part.data.type) {
 				case "data": return {
 					type: "file-data",
-					data: typeof part.data.data === "string" ? part.data.data : (0,utils_iWInHWVk.Yt)(part.data.data),
+					data: typeof part.data.data === "string" ? part.data.data : (0,utils_fd1e595d.Yt)(part.data.data),
 					mediaType: part.mediaType,
 					filename: part.filename,
 					providerOptions: part.providerOptions
@@ -889,8 +857,7 @@ function convertV3StreamToV4(stream) {
 		} : chunk);
 	} }));
 }
-//#endregion
-//#region src/model/as-reranking-model-v4.ts
+// src/model/as-reranking-model-v4.ts
 function asRerankingModelV4(model) {
 	if (model.specificationVersion === "v4") return model;
 	return new Proxy(model, { get(target, prop) {
@@ -898,8 +865,7 @@ function asRerankingModelV4(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-speech-model-v3.ts
+// src/model/as-speech-model-v3.ts
 function asSpeechModelV3(model) {
 	if (model.specificationVersion === "v3") return model;
 	logV2CompatibilityWarning({
@@ -911,8 +877,7 @@ function asSpeechModelV3(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-speech-model-v4.ts
+// src/model/as-speech-model-v4.ts
 function asSpeechModelV4(model) {
 	if (model.specificationVersion === "v4") return model;
 	const v3Model = model.specificationVersion === "v2" ? asSpeechModelV3(model) : model;
@@ -921,8 +886,7 @@ function asSpeechModelV4(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-transcription-model-v3.ts
+// src/model/as-transcription-model-v3.ts
 function asTranscriptionModelV3(model) {
 	if (model.specificationVersion === "v3") return model;
 	logV2CompatibilityWarning({
@@ -934,8 +898,7 @@ function asTranscriptionModelV3(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-transcription-model-v4.ts
+// src/model/as-transcription-model-v4.ts
 function asTranscriptionModelV4(model) {
 	if (model.specificationVersion === "v4") return model;
 	const v3Model = model.specificationVersion === "v2" ? asTranscriptionModelV3(model) : model;
@@ -956,8 +919,7 @@ function asTranscriptionModelV4(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-video-model-v4.ts
+// src/model/as-video-model-v4.ts
 function asVideoModelV4(model) {
 	if (model.specificationVersion === "v4") return model;
 	return new Proxy(model, { get(target, prop) {
@@ -965,8 +927,7 @@ function asVideoModelV4(model) {
 		return target[prop];
 	} });
 }
-//#endregion
-//#region src/model/as-provider-v3.ts
+// src/model/as-provider-v3.ts
 function asProviderV3(provider) {
 	if ("specificationVersion" in provider && provider.specificationVersion === "v3") return provider;
 	const v2Provider = provider;
@@ -980,8 +941,7 @@ function asProviderV3(provider) {
 		rerankingModel: void 0
 	};
 }
-//#endregion
-//#region src/model/as-provider-v4.ts
+// src/model/as-provider-v4.ts
 function asProviderV4(provider) {
 	if ("specificationVersion" in provider && provider.specificationVersion === "v4") return provider;
 	const v3Provider = !("specificationVersion" in provider) || provider.specificationVersion !== "v3" ? asProviderV3(provider) : provider;
@@ -995,11 +955,9 @@ function asProviderV4(provider) {
 		rerankingModel: v3Provider.rerankingModel ? (modelId) => asRerankingModelV4(v3Provider.rerankingModel(modelId)) : void 0
 	};
 }
-//#endregion
-//#region src/version.ts
-const VERSION = "7.1.15";
-//#endregion
-//#region src/util/download/download.ts
+// src/version.ts
+const VERSION = "7.1.21";
+// src/util/download/download.ts
 /**
 * Download a file from a URL.
 *
@@ -1014,49 +972,47 @@ const VERSION = "7.1.15";
 const download = async ({ url, maxBytes, abortSignal, fetch }) => {
 	const urlText = url.toString();
 	try {
-		const headers = (0,utils_iWInHWVk.kt)({}, `ai-sdk/${VERSION}`, (0,utils_iWInHWVk.Pt)());
-		const response = await (0,utils_iWInHWVk._t)({
+		const headers = (0,utils_fd1e595d.kt)({}, `ai-sdk/${VERSION}`, (0,utils_fd1e595d.Pt)());
+		const response = await (0,utils_fd1e595d._t)({
 			url: urlText,
 			headers,
 			abortSignal,
 			fetch
 		});
 		if (!response.ok) {
-			await (0,utils_iWInHWVk.wt)(response);
-			throw new utils_iWInHWVk.Ct({
+			await (0,utils_fd1e595d.wt)(response);
+			throw new utils_fd1e595d.Ct({
 				url: urlText,
 				statusCode: response.status,
 				statusText: response.statusText
 			});
 		}
 		return {
-			data: await (0,utils_iWInHWVk.gt)({
+			data: await (0,utils_fd1e595d.gt)({
 				response,
 				url: urlText,
-				maxBytes: maxBytes ?? utils_iWInHWVk.ht
+				maxBytes: maxBytes ?? utils_fd1e595d.ht
 			}),
 			mediaType: response.headers.get("content-type") ?? void 0
 		};
 	} catch (error) {
-		if (utils_iWInHWVk.Ct.isInstance(error)) throw error;
-		throw new utils_iWInHWVk.Ct({
+		if (utils_fd1e595d.Ct.isInstance(error)) throw error;
+		throw new utils_fd1e595d.Ct({
 			url: urlText,
 			cause: error
 		});
 	}
 };
-//#endregion
-//#region src/util/download/download-function.ts
+// src/util/download/download-function.ts
 /**
 * Default download function.
 * Downloads the file if it is not supported by the model.
 */
-const createDefaultDownloadFunction = (download$2 = download, abortSignal) => (requestedDownloads) => Promise.all(requestedDownloads.map(async (requestedDownload) => requestedDownload.isUrlSupportedByModel ? null : await download$2({
+const createDefaultDownloadFunction = (downloadFn = download, abortSignal) => (requestedDownloads) => Promise.all(requestedDownloads.map(async (requestedDownload) => requestedDownload.isUrlSupportedByModel ? null : await downloadFn({
 	...requestedDownload,
 	abortSignal: abortSignal ?? requestedDownload.abortSignal
 })));
-//#endregion
-//#region src/util/merge-objects.ts
+// src/util/merge-objects.ts
 /**
 * Deeply merges two objects together.
 * - Properties from the `overrides` object override those in the `base` object with the same key.
@@ -1089,13 +1045,7 @@ function mergeObjects(base, overrides) {
 	}
 	return result;
 }
-//#endregion
-//#region src/util/is-non-empty-object.ts
-function isNonEmptyObject(object) {
-	return object != null && Object.keys(object).length > 0;
-}
-//#endregion
-//#region src/types/usage.ts
+// src/types/usage.ts
 function asLanguageModelUsage(usage) {
 	return {
 		inputTokens: usage.inputTokens.total,
@@ -1161,8 +1111,7 @@ function addImageModelUsage(usage1, usage2) {
 		totalTokens: addTokenCounts(usage1.totalTokens, usage2.totalTokens)
 	};
 }
-//#endregion
-//#region src/util/get-own.ts
+// src/util/get-own.ts
 /**
 * Reads a property by an untrusted key, ignoring inherited prototype members.
 *
@@ -1176,8 +1125,7 @@ function addImageModelUsage(usage1, usage2) {
 function getOwn(obj, key) {
 	return obj != null && Object.hasOwn(obj, key) ? obj[key] : void 0;
 }
-//#endregion
-//#region src/util/merge-abort-signals.ts
+// src/util/merge-abort-signals.ts
 /**
 * Merges multiple abort sources into a single `AbortSignal`.
 * The returned signal will abort when any input signal aborts or when any
@@ -1189,16 +1137,14 @@ function getOwn(obj, key) {
 * or `undefined` if no valid sources are provided.
 */
 function mergeAbortSignals(...signals) {
-	const validSignals = (0,utils_iWInHWVk.lt)(...signals).map((signal) => typeof signal === "number" ? AbortSignal.timeout(signal) : signal);
+	const validSignals = (0,utils_fd1e595d.lt)(...signals).map((signal) => typeof signal === "number" ? AbortSignal.timeout(signal) : signal);
 	return validSignals.length === 0 ? void 0 : validSignals.length === 1 ? validSignals[0] : AbortSignal.any(validSignals);
 }
-//#endregion
-//#region src/util/now.ts
+// src/util/now.ts
 function now() {
 	return globalThis?.performance?.now() ?? Date.now();
 }
-//#endregion
-//#region src/util/set-abort-timeout.ts
+// src/util/set-abort-timeout.ts
 /**
 * Schedules a timeout that aborts the given controller with a `TimeoutError`
 * `DOMException`, matching the reason produced by `AbortSignal.timeout(ms)`.
@@ -1216,8 +1162,11 @@ function setAbortTimeout({ abortController, label, timeoutMs }) {
 	if (abortController == null || timeoutMs == null) return;
 	return setTimeout(() => abortController.abort(new DOMException(`${label} timeout of ${timeoutMs}ms exceeded`, "TimeoutError")), timeoutMs);
 }
-//#endregion
-//#region src/util/array-output-stream.ts
+// src/util/is-non-empty-object.ts
+function isNonEmptyObject(object) {
+	return object != null && Object.keys(object).length > 0;
+}
+// src/util/array-output-stream.ts
 var ArrayOutputSnapshot = class {
 	constructor(elements, previousCount, done) {
 		this.elements = elements;
@@ -1233,6 +1182,7 @@ var ArrayOutputSnapshot = class {
 		return (this.previousCount == null ? "[" : start > 0 ? "," : "") + this.elements.slice(start, this.length).map((value) => JSON.stringify(value)).join(",") + (this.done ? "]" : "");
 	}
 };
+const arrayRetryStarts = /* @__PURE__ */ (/* unused pure expression or super */ null && (new WeakSet()));
 const arrayOutputSnapshots = /* @__PURE__ */ (/* unused pure expression or super */ null && (new WeakMap()));
 function createArrayOutputChunk(part, snapshot) {
 	const chunk = {
@@ -1269,9 +1219,9 @@ function createArrayOutputStreamParser(schema, skipInvalidElements) {
 	const elements = [];
 	let publishedCount;
 	async function finishElement() {
-		const parsed = await (0,validate_v5KA7GSt.o)({ text: elementText });
+		const parsed = await (0,validate_5f20661f.o)({ text: elementText });
 		if (!parsed.success) return false;
-		const validated = await (0,validate_v5KA7GSt.s)({
+		const validated = await (0,validate_5f20661f.s)({
 			value: parsed.value,
 			schema
 		});
@@ -1331,8 +1281,7 @@ function createArrayOutputStreamParser(schema, skipInvalidElements) {
 		return snapshot;
 	};
 }
-//#endregion
-//#region src/util/fix-json.ts
+// src/util/fix-json.ts
 function fixJson(input) {
 	const stack = ["ROOT"];
 	let lastValidIndex = -1;
@@ -1582,8 +1531,7 @@ function fixJson(input) {
 	}
 	return result;
 }
-//#endregion
-//#region src/util/parse-partial-json.ts
+// src/util/parse-partial-json.ts
 async function parsePartialJson(jsonText) {
 	if (jsonText === void 0) return {
 		value: void 0,
@@ -1604,8 +1552,30 @@ async function parsePartialJson(jsonText) {
 		state: "failed-parse"
 	};
 }
-//#endregion
-//#region src/util/merge-callbacks.ts
+// src/util/canonical-hash.ts
+const encoder = new TextEncoder();
+/**
+* Deterministic JSON serialization: object keys are sorted so that two
+* structurally-equal values always produce the same string regardless of key
+* insertion order. Used as the input to content hashing.
+*/
+function canonicalJSON(value) {
+	if (value === null || value === void 0) return JSON.stringify(value);
+	if (typeof value !== "object") return JSON.stringify(value);
+	if (Array.isArray(value)) return `[${value.map((element) => element === void 0 ? "null" : canonicalJSON(element)).join(",")}]`;
+	return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${canonicalJSON(value[k])}`).join(",")}}`;
+}
+function toBase64url(bytes) {
+	return (0,utils_fd1e595d.Yt)(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+/**
+* Canonical SHA-256 digest (base64url) of an arbitrary JSON-serializable value.
+*/
+async function hashCanonical(value) {
+	const digest = await crypto.subtle.digest("SHA-256", encoder.encode(canonicalJSON(value)));
+	return toBase64url(new Uint8Array(digest));
+}
+// src/util/merge-callbacks.ts
 /**
 * Creates an async callback that invokes the provided callbacks in parallel.
 * Undefined callbacks are skipped, and thrown or rejected callback errors are
@@ -1622,13 +1592,11 @@ function mergeCallbacks(...callbacks) {
 		}));
 	};
 }
-//#endregion
-//#region src/util/is-node-runtime.ts
+// src/util/is-node-runtime.ts
 function isNodeRuntime() {
 	return globalThis.process?.release?.name === "node";
 }
-//#endregion
-//#region src/util/is-deep-equal-data.ts
+// src/util/is-deep-equal-data.ts
 /**
 * Performs a deep-equal comparison of two parsed JSON objects.
 *
@@ -1656,39 +1624,13 @@ function isDeepEqualData(obj1, obj2) {
 	}
 	return true;
 }
-//#endregion
-//#region src/util/canonical-hash.ts
-const encoder = new TextEncoder();
-/**
-* Deterministic JSON serialization: object keys are sorted so that two
-* structurally-equal values always produce the same string regardless of key
-* insertion order. Used as the input to content hashing.
-*/
-function canonicalJSON(value) {
-	if (value === null || value === void 0) return JSON.stringify(value);
-	if (typeof value !== "object") return JSON.stringify(value);
-	if (Array.isArray(value)) return `[${value.map((element) => element === void 0 ? "null" : canonicalJSON(element)).join(",")}]`;
-	return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${canonicalJSON(value[k])}`).join(",")}}`;
-}
-function toBase64url(bytes) {
-	return (0,utils_iWInHWVk.Yt)(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-/**
-* Canonical SHA-256 digest (base64url) of an arbitrary JSON-serializable value.
-*/
-async function hashCanonical(value) {
-	const digest = await crypto.subtle.digest("SHA-256", encoder.encode(canonicalJSON(value)));
-	return toBase64url(new Uint8Array(digest));
-}
-//#endregion
-//#region src/util/prepare-headers.ts
+// src/util/prepare-headers.ts
 function prepareHeaders(headers, defaultHeaders) {
 	const responseHeaders = new Headers(headers ?? {});
 	for (const [key, value] of Object.entries(defaultHeaders)) if (!responseHeaders.has(key)) responseHeaders.set(key, value);
 	return responseHeaders;
 }
-//#endregion
-//#region src/util/write-to-server-response.ts
+// src/util/write-to-server-response.ts
 /**
 * Writes the content of a stream to a server response.
 *
@@ -1736,8 +1678,7 @@ function writeToServerResponse({ response, status, statusText, headers, stream }
 	};
 	return read();
 }
-//#endregion
-//#region src/ui-message-stream/ui-message-stream-headers.ts
+// src/ui-message-stream/ui-message-stream-headers.ts
 const UI_MESSAGE_STREAM_HEADERS = (/* unused pure expression or super */ null && ({
 	"content-type": "text/event-stream",
 	"cache-control": "no-cache",
@@ -1745,8 +1686,7 @@ const UI_MESSAGE_STREAM_HEADERS = (/* unused pure expression or super */ null &&
 	"x-vercel-ai-ui-message-stream": "v1",
 	"x-accel-buffering": "no"
 }));
-//#endregion
-//#region src/util/normalize-json-value.ts
+// src/util/normalize-json-value.ts
 const invalid = Symbol("invalid");
 /**
 * Validates that a value is a JSON value: `null`, a string, a finite number, a
@@ -1868,8 +1808,7 @@ function hasEnumerableSymbolKey(object) {
 	for (let index = 0; index < symbols.length; index++) if (Object.prototype.propertyIsEnumerable.call(object, symbols[index])) return true;
 	return false;
 }
-//#endregion
-//#region src/util/create-id-map.ts
+// src/util/create-id-map.ts
 /**
 * Creates a string-keyed map without an object prototype.
 *
@@ -1881,8 +1820,7 @@ function hasEnumerableSymbolKey(object) {
 function createIdMap() {
 	return Object.create(null);
 }
-//#endregion
-//#region src/ui/ui-messages.ts
+// src/ui/ui-messages.ts
 /**
 * Check if a message part is a data part.
 */
@@ -1974,8 +1912,7 @@ function getToolName(part) {
 * @deprecated Use getToolName instead.
 */
 const getToolOrDynamicToolName = (/* unused pure expression or super */ null && (getToolName));
-//#endregion
-//#region src/util/async-iterable-stream.ts
+// src/util/async-iterable-stream.ts
 /**
 * Wraps a ReadableStream and returns an object that is both a ReadableStream and an AsyncIterable.
 * This enables consumption of the stream using for-await-of, with proper resource cleanup on early exit or error.
@@ -2082,8 +2019,7 @@ function asAsyncIterableStream(stream) {
 	};
 	return stream;
 }
-//#endregion
-//#region src/util/consume-stream.ts
+// src/util/consume-stream.ts
 /**
 * Consumes a ReadableStream until it's fully read.
 *
@@ -2115,8 +2051,7 @@ async function consumeStream({ stream, onError, abortSignal }) {
 		reader.releaseLock();
 	}
 }
-//#endregion
-//#region src/util/create-resolvable-promise.ts
+// src/util/create-resolvable-promise.ts
 /**
 * Creates a Promise with externally accessible resolve and reject functions.
 *
@@ -2138,8 +2073,7 @@ function createResolvablePromise() {
 		reject
 	};
 }
-//#endregion
-//#region src/util/create-stitchable-stream.ts
+// src/util/create-stitchable-stream.ts
 /**
 * Creates a stitchable stream that can pipe one stream at a time.
 *
@@ -2238,8 +2172,7 @@ function createStitchableStream() {
 		terminate
 	};
 }
-//#endregion
-//#region src/util/is-caused-by-abort.ts
+// src/util/is-caused-by-abort.ts
 /**
 * Checks if the error is an abort or timeout error, or is caused by one.
 * Providers can wrap the abort or timeout error, e.g. as the cause of an
@@ -2253,8 +2186,7 @@ function isCausedByAbort(error) {
 	}
 	return false;
 }
-//#endregion
-//#region src/util/set-own.ts
+// src/util/set-own.ts
 /**
 * Writes an enumerable own property without invoking inherited setters such as
 * `Object.prototype.__proto__`. Keeps the target object's prototype unchanged.
@@ -2267,18 +2199,15 @@ function setOwn(object, key, value) {
 		writable: true
 	});
 }
-//#endregion
-//#region src/model/get-embedding-model-max-input-bytes-per-call.ts
+// src/model/get-embedding-model-max-input-bytes-per-call.ts
 function getEmbeddingModelMaxInputBytesPerCall(model) {
 	return model[EXPERIMENTAL_EMBEDDING_MODEL_MAX_INPUT_BYTES_PER_CALL];
 }
-//#endregion
-//#region src/model/get-embedding-model-provider-options-transformer.ts
+// src/model/get-embedding-model-provider-options-transformer.ts
 function getEmbeddingModelProviderOptionsTransformer(model) {
 	return model[EXPERIMENTAL_EMBEDDING_MODEL_PROVIDER_OPTIONS_TRANSFORMER];
 }
-//#endregion
-//#region src/util/split-array.ts
+// src/util/split-array.ts
 /**
 * Splits an array into chunks of a specified size.
 *
@@ -2298,8 +2227,7 @@ function splitArray(array, chunkSize) {
 	for (let i = 0; i < array.length; i += chunkSize) result.push(array.slice(i, i + chunkSize));
 	return result;
 }
-//#endregion
-//#region src/util/cosine-similarity.ts
+// src/util/cosine-similarity.ts
 /**
 * Calculates the cosine similarity between two vectors. This is a useful metric for
 * comparing the similarity of two vectors such as embeddings.
@@ -2334,8 +2262,7 @@ function cosineSimilarity(vector1, vector2) {
 	}
 	return magnitudeSquared1 === 0 || magnitudeSquared2 === 0 ? 0 : dotProduct / (Math.sqrt(magnitudeSquared1) * Math.sqrt(magnitudeSquared2));
 }
-//#endregion
-//#region src/util/download/create-download.ts
+// src/util/download/create-download.ts
 /**
 * Creates a download function with configurable options.
 *
@@ -2355,9 +2282,8 @@ function createDownload(options) {
 	});
 	return ((requests) => Array.isArray(requests) ? Promise.all(requests.map((request) => request.isUrlSupportedByModel ? null : download$1(request))) : download$1(requests));
 }
-//#endregion
-//#region src/util/data-url.ts
-const { atob: helpers_CwJ6hhjB_atob } = globalThis;
+// src/util/data-url.ts
+const { atob: helpers_a8eda3ea_atob } = globalThis;
 /**
 * Converts a base64-encoded data URL of type text/* to a text string.
 *
@@ -2376,7 +2302,7 @@ function getTextFromDataUrl(dataUrl) {
 		message: "Invalid data URL format"
 	});
 	try {
-		const byteString = helpers_CwJ6hhjB_atob(base64Content);
+		const byteString = helpers_a8eda3ea_atob(base64Content);
 		if (charset == null) return byteString;
 		return new TextDecoder(charset).decode(Uint8Array.from(byteString, (byte) => byte.codePointAt(0)));
 	} catch {
@@ -2387,8 +2313,7 @@ function getTextFromDataUrl(dataUrl) {
 		});
 	}
 }
-//#endregion
-//#region src/util/serial-job-executor.ts
+// src/util/serial-job-executor.ts
 var SerialJobExecutor = class {
 	constructor() {
 		this.queue = [];
@@ -2428,8 +2353,7 @@ var SerialJobExecutor = class {
 		});
 	}
 };
-//#endregion
-//#region src/util/simulate-readable-stream.ts
+// src/util/simulate-readable-stream.ts
 /**
 * Creates a ReadableStream that emits the provided values with an optional delay between each value.
 *
@@ -2449,8 +2373,7 @@ function simulateReadableStream({ chunks, initialDelayInMs = 0, chunkDelayInMs =
 		} else controller.close();
 	} });
 }
-//#endregion
-//#region src/messages/summary-message.ts
+// src/messages/summary-message.ts
 /**
 * Marks any model message as a compaction summary by setting `summary: true`
 * on the message.
@@ -2502,8 +2425,7 @@ function extractSummary(messages) {
 		messages: remaining
 	};
 }
-//#endregion
-//#region src/messages/group-message-exchanges.ts
+// src/messages/group-message-exchanges.ts
 /**
 * Returns `true` when `message` is an assistant message containing only
 * provider `custom` parts (such as native compaction checkpoints).
@@ -2699,8 +2621,7 @@ function splitMessages(options) {
 		recent: conversation.slice(recentStart).flatMap((exchange) => exchange.messages)
 	};
 }
-//#endregion
-//#region src/messages/map-tool-results.ts
+// src/messages/map-tool-results.ts
 function hasToolResultPart(message) {
 	return (message.role === "tool" || message.role === "assistant") && Array.isArray(message.content) && message.content.some((part) => part.type === "tool-result");
 }
@@ -2753,8 +2674,7 @@ function mapToolResults(messages, transform) {
 		};
 	});
 }
-//#endregion
-//#region src/messages/token-usage.ts
+// src/messages/token-usage.ts
 /**
 * Creates a composable token usage aggregator that stores actual
 * provider-reported input and output token consumption for each request and
@@ -2827,8 +2747,7 @@ function tokenUsage(options = {}) {
 		toJSON
 	};
 }
-//#endregion
-//#region src/messages/validate-model-messages.ts
+// src/messages/validate-model-messages.ts
 function areValuesEqual(a, b, seen = /* @__PURE__ */ new WeakMap()) {
 	if (a === b || Number.isNaN(a) && Number.isNaN(b)) return true;
 	if (a == null || b == null || typeof a !== "object" || typeof b !== "object") return false;
@@ -3310,8 +3229,7 @@ function validateModelMessages(options) {
 		issues: []
 	};
 }
-//#endregion
-//#region src/middleware/default-embedding-settings-middleware.ts
+// src/middleware/default-embedding-settings-middleware.ts
 /**
 * Applies default settings for an embedding model.
 */
@@ -3323,8 +3241,7 @@ function defaultEmbeddingSettingsMiddleware({ settings }) {
 		}
 	};
 }
-//#endregion
-//#region src/middleware/default-instructions-middleware.ts
+// src/middleware/default-instructions-middleware.ts
 /**
 * Applies default instructions to a language model when a call does not
 * already contain a system message.
@@ -3349,8 +3266,7 @@ function defaultInstructionsMiddleware({ instructions }) {
 		}
 	};
 }
-//#endregion
-//#region src/middleware/default-settings-middleware.ts
+// src/middleware/default-settings-middleware.ts
 /**
 * Applies default settings for a language model.
 */
@@ -3362,8 +3278,7 @@ function defaultSettingsMiddleware({ settings }) {
 		}
 	};
 }
-//#endregion
-//#region src/middleware/extract-json-middleware.ts
+// src/middleware/extract-json-middleware.ts
 /**
 * Default transform function that strips markdown code fences from text.
 */
@@ -3502,8 +3417,7 @@ function extractJsonMiddleware(options) {
 		}
 	};
 }
-//#endregion
-//#region src/util/get-potential-start-index.ts
+// src/util/get-potential-start-index.ts
 /**
 * Finds the potential starting index where searchedText could begin in text.
 *
@@ -3521,14 +3435,14 @@ function getPotentialStartIndex(text, searchedText) {
 	if (searchedText.length === 0) return null;
 	const directIndex = text.indexOf(searchedText);
 	if (directIndex !== -1) return directIndex;
-	for (let i = text.length - 1; i >= 0; i--) {
+	const start = Math.max(0, text.length - searchedText.length + 1);
+	for (let i = start; i < text.length; i++) {
 		const suffix = text.substring(i);
 		if (searchedText.startsWith(suffix)) return i;
 	}
 	return null;
 }
-//#endregion
-//#region src/middleware/extract-reasoning-middleware.ts
+// src/middleware/extract-reasoning-middleware.ts
 /**
 * Extracts a delimited reasoning section from the generated text and exposes it
 * as a `reasoning` property on the result.
@@ -3709,8 +3623,7 @@ function extractReasoningMiddleware({ tagName, separator = "\n", startWithReason
 		}
 	};
 }
-//#endregion
-//#region src/middleware/simulate-streaming-middleware.ts
+// src/middleware/simulate-streaming-middleware.ts
 /**
 * Simulates streaming chunks with the response from a generate call.
 */
@@ -3784,8 +3697,7 @@ function simulateStreamingMiddleware() {
 		}
 	};
 }
-//#endregion
-//#region src/middleware/add-tool-input-examples-middleware.ts
+// src/middleware/add-tool-input-examples-middleware.ts
 function defaultFormatExample(example) {
 	return JSON.stringify(example.input);
 }
@@ -3834,8 +3746,7 @@ function addToolInputExamplesMiddleware({ prefix = "Input Examples:", format = d
 		}
 	};
 }
-//#endregion
-//#region src/middleware/wrap-language-model.ts
+// src/middleware/wrap-language-model.ts
 /**
 * Wraps a LanguageModelV4 instance with middleware functionality.
 * This function allows you to apply middleware to transform parameters,
@@ -3902,8 +3813,7 @@ const doWrap$2 = ({ model, middleware: { transformParams, wrapGenerate, wrapStre
 		}
 	};
 };
-//#endregion
-//#region src/middleware/wrap-embedding-model.ts
+// src/middleware/wrap-embedding-model.ts
 /**
 * Wraps an EmbeddingModelV4 instance with middleware functionality.
 * This function allows you to apply middleware to transform parameters,
@@ -3953,8 +3863,7 @@ const doWrap$1 = ({ model, middleware: { transformParams, wrapEmbed, overridePro
 		}
 	};
 };
-//#endregion
-//#region src/middleware/wrap-image-model.ts
+// src/middleware/wrap-image-model.ts
 /**
 * Wraps an ImageModelV4 instance with middleware functionality.
 * This function allows you to apply middleware to transform parameters
@@ -4007,8 +3916,7 @@ const doWrap = ({ model, middleware: { transformParams, wrapGenerate, overridePr
 		}
 	};
 };
-//#endregion
-//#region src/middleware/wrap-provider.ts
+// src/middleware/wrap-provider.ts
 /**
 * Wraps a ProviderV4 instance with middleware functionality.
 * This function allows you to apply middleware to all language models
@@ -4045,11 +3953,10 @@ function wrapProvider({ provider, languageModelMiddleware, imageModelMiddleware 
 		...providerV4.skills != null ? { skills: providerV4.skills } : {}
 	};
 }
-//#endregion
-//#region src/ui/convert-file-list-to-file-ui-parts.ts
+// src/ui/convert-file-list-to-file-ui-parts.ts
 async function convertFileListToFileUIParts(files) {
 	if (files == null) return [];
-	if (!globalThis.FileList || !(files instanceof globalThis.FileList)) throw new UnsupportedFunctionalityError({
+	if (!globalThis.FileList || !(files instanceof globalThis.FileList)) throw new UnsupportedFunctionalityError$1({
 		functionality: "FileList",
 		message: "FileList is not supported in the current environment"
 	});
@@ -4070,8 +3977,7 @@ async function convertFileListToFileUIParts(files) {
 		};
 	}));
 }
-//#endregion
-//#region src/ui/last-assistant-message-is-complete-with-approval-responses.ts
+// src/ui/last-assistant-message-is-complete-with-approval-responses.ts
 /**
 * Check if the last message is an assistant message with completed tool call approvals.
 * The last step of the message must have at least one tool approval response and
@@ -4087,8 +3993,7 @@ function lastAssistantMessageIsCompleteWithApprovalResponses({ messages }) {
 	const lastStepToolInvocations = message.parts.slice(lastStepStartIndex + 1).filter(isToolUIPart);
 	return lastStepToolInvocations.filter((part) => part.state === "approval-responded").length > 0 && lastStepToolInvocations.every((part) => part.state === "output-available" && part.preliminary !== true || part.state === "output-error" || part.state === "output-denied" || part.state === "approval-responded");
 }
-//#endregion
-//#region src/ui/last-assistant-message-is-complete-with-tool-calls.ts
+// src/ui/last-assistant-message-is-complete-with-tool-calls.ts
 /**
 * Check if the last message is an assistant message with completed tool calls.
 * The last step of the message must have at least one tool invocation and
@@ -4108,128 +4013,11 @@ function lastAssistantMessageIsCompleteWithToolCalls({ messages }) {
 	const lastToolInvocationIndex = lastStepParts.reduce((lastIndex, part, index) => isToolUIPart(part) && !part.providerExecuted ? index : lastIndex, -1);
 	return lastStepToolInvocations.length > 0 && !lastStepParts.slice(lastToolInvocationIndex + 1).some((part) => part.type === "text" && part.state !== "done") && lastStepToolInvocations.every((part) => part.state === "output-available" && part.preliminary !== true || part.state === "output-error");
 }
-//#endregion
 
 
-//# sourceMappingURL=helpers-CwJ6hhjB.js.map
-;// ../../node_modules/.pnpm/@ai-sdk+gateway@4.0.176_zod@4.6.7/node_modules/@ai-sdk/gateway/dist/gateway-realtime-auth.js
-//#region src/gateway-realtime-auth.ts
-/**
-* Shared WebSocket subprotocol contract for AI Gateway realtime, streaming
-* transcription, and streaming speech auth.
-*
-* The browser `WebSocket` API cannot set request headers, so the Gateway auth
-* (bearer) token is carried through the `Sec-WebSocket-Protocol` handshake
-* instead of an `Authorization` header — the same workaround OpenAI uses for
-* `openai-insecure-api-key.<token>`.
-*
-* This module is the single source of truth for that contract so the client and
-* the Gateway server can't drift: the client encodes values with
-* `getGatewayRealtimeProtocols` / `getGatewayTranscriptionProtocols` /
-* `getGatewaySpeechProtocols`, and the
-* Gateway server decodes them with `getGatewayRealtimeAuthToken` /
-* `getGatewayRealtimeTeamIdOrSlug`.
-*
-* WebSocket subprotocol values must fit the RFC token grammar. The auth token is
-* sent as-is, so callers must use tokens that are valid subprotocol tokens; the
-* optional team scope is base64url-encoded by this module. Keep the complete
-* `Sec-WebSocket-Protocol` header compact (target under an 8 KiB safe header
-* budget) because intermediaries may reject large upgrade headers.
-*/
-/**
-* Marker subprotocol offered on every realtime handshake so the Gateway can
-* echo a negotiated subprotocol on the 101 response (some clients require the
-* server to select one of the offered subprotocols).
-*/
-const GATEWAY_REALTIME_SUBPROTOCOL = "ai-gateway-realtime.v1";
-/**
-* Marker subprotocol for streaming transcription handshakes (same negotiation
-* purpose as `GATEWAY_REALTIME_SUBPROTOCOL`).
-*/
-const GATEWAY_TRANSCRIPTION_SUBPROTOCOL = "ai-gateway-transcription.v1";
-/**
-* Marker subprotocol for streaming speech handshakes (same negotiation
-* purpose as `GATEWAY_REALTIME_SUBPROTOCOL`).
-*/
-const GATEWAY_SPEECH_SUBPROTOCOL = "ai-gateway-speech.v1";
-/** Subprotocol prefix that carries the Gateway auth (bearer) token. */
-const GATEWAY_AUTH_SUBPROTOCOL_PREFIX = "ai-gateway-auth.";
-/** Subprotocol prefix that carries optional Vercel team scoping. */
-const GATEWAY_TEAM_SUBPROTOCOL_PREFIX = "ai-gateway-team.";
-/**
-* Client-side: build the WebSocket subprotocols that carry `token` to the
-* Gateway. Pass the result as the second argument to `new WebSocket(url, ...)`.
-*/
-function getGatewayRealtimeProtocols(token, options) {
-	return buildGatewayProtocols(GATEWAY_REALTIME_SUBPROTOCOL, token, options);
-}
-/**
-* Client-side: `getGatewayRealtimeProtocols`, but with the streaming
-* transcription marker subprotocol.
-*/
-function getGatewayTranscriptionProtocols(token, options) {
-	return buildGatewayProtocols(GATEWAY_TRANSCRIPTION_SUBPROTOCOL, token, options);
-}
-/**
-* Client-side: `getGatewayRealtimeProtocols`, but with the streaming speech
-* marker subprotocol.
-*/
-function getGatewaySpeechProtocols(token, options) {
-	return buildGatewayProtocols(GATEWAY_SPEECH_SUBPROTOCOL, token, options);
-}
-function buildGatewayProtocols(marker, token, options) {
-	const protocols = [marker, `${GATEWAY_AUTH_SUBPROTOCOL_PREFIX}${token}`];
-	if (options?.teamIdOrSlug) protocols.push(`${GATEWAY_TEAM_SUBPROTOCOL_PREFIX}${encodeSubprotocolValue(options.teamIdOrSlug)}`);
-	return protocols;
-}
-/**
-* Server-side: extract the Gateway auth (bearer) token from a
-* `Sec-WebSocket-Protocol` header value, or `undefined` when it is absent or
-* empty. The Gateway upgrade handler turns this into an
-* `Authorization: Bearer <token>` before its normal auth path.
-*
-* Accepts the raw header value (subprotocols are comma-separated and may carry
-* surrounding whitespace).
-*/
-function getGatewayRealtimeAuthToken(secWebSocketProtocol) {
-	return findProtocol(secWebSocketProtocol, "ai-gateway-auth.")?.slice(16) || void 0;
-}
-/**
-* Server-side: extract the optional Vercel team ID or slug from the
-* `Sec-WebSocket-Protocol` header value. Team scoping is base64url-encoded so
-* arbitrary team slugs stay within the WebSocket subprotocol token grammar.
-*/
-function getGatewayRealtimeTeamIdOrSlug(secWebSocketProtocol) {
-	const encoded = findProtocol(secWebSocketProtocol, GATEWAY_TEAM_SUBPROTOCOL_PREFIX)?.slice(16);
-	if (!encoded) return void 0;
-	try {
-		return decodeSubprotocolValue(encoded) || void 0;
-	} catch {
-		return;
-	}
-}
-function findProtocol(secWebSocketProtocol, prefix) {
-	return secWebSocketProtocol?.split(",").map((protocol) => protocol.trim()).find((protocol) => protocol.startsWith(prefix));
-}
-function encodeSubprotocolValue(value) {
-	const bytes = new TextEncoder().encode(value);
-	let binary = "";
-	for (const byte of bytes) binary += String.fromCharCode(byte);
-	return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/u, "");
-}
-function decodeSubprotocolValue(value) {
-	const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
-	const padding = "=".repeat((4 - base64.length % 4) % 4);
-	const binary = atob(`${base64}${padding}`);
-	const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-	return new TextDecoder().decode(bytes);
-}
-//#endregion
-
-
-//# sourceMappingURL=gateway-realtime-auth.js.map
-// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.96_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/schema-CX_Kn4S0.js
-var schema_CX_Kn4S0 = __webpack_require__(33467);
+//# sourceMappingURL=helpers-a8eda3ea.js.map
+// EXTERNAL MODULE: ../../node_modules/.pnpm/@ai-sdk+provider-utils@5.0.99_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/schema-ba7249aa.js
+var schema_ba7249aa = __webpack_require__(67489);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/@workflow+serde@4.1.0/node_modules/@workflow/serde/dist/index.js
 var serde_dist = __webpack_require__(97061);
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
@@ -5251,18 +5039,161 @@ function _function(params) {
 
 // EXTERNAL MODULE: ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js
 var registries = __webpack_require__(40724);
-;// ../../node_modules/.pnpm/@ai-sdk+gateway@4.0.176_zod@4.6.7/node_modules/@ai-sdk/gateway/dist/gateway-provider-Dc0LYINn.js
+;// ../../node_modules/.pnpm/@ai-sdk+gateway@4.0.181_zod@4.6.7/node_modules/@ai-sdk/gateway/dist/gateway-error-f6798891.js
+// src/errors/gateway-error.ts
+const gateway_error_f6798891_symbol = Symbol.for("vercel.ai.gateway.error");
+var GatewayError = class GatewayError extends Error {
+	constructor({ message, statusCode = 500, cause, generationId, isRetryable = statusCode != null && (statusCode === 408 || statusCode === 409 || statusCode === 429 || statusCode >= 500) }) {
+		super(generationId ? `${message} [${generationId}]` : message);
+		this[gateway_error_f6798891_symbol] = true;
+		this.statusCode = statusCode;
+		this.cause = cause;
+		this.generationId = generationId;
+		this.isRetryable = isRetryable;
+	}
+	/**
+	* Checks if the given error is a Gateway Error.
+	* @param {unknown} error - The error to check.
+	* @returns {boolean} True if the error is a Gateway Error, false otherwise.
+	*/
+	static isInstance(error) {
+		return GatewayError.hasMarker(error);
+	}
+	static hasMarker(error) {
+		return typeof error === "object" && error !== null && gateway_error_f6798891_symbol in error && error[gateway_error_f6798891_symbol] === true;
+	}
+};
+
+
+//# sourceMappingURL=gateway-error-f6798891.js.map
+;// ../../node_modules/.pnpm/@ai-sdk+gateway@4.0.181_zod@4.6.7/node_modules/@ai-sdk/gateway/dist/gateway-realtime-auth.js
+// src/gateway-realtime-auth.ts
+/**
+* Shared WebSocket subprotocol contract for AI Gateway realtime, streaming
+* transcription, and streaming speech auth.
+*
+* The browser `WebSocket` API cannot set request headers, so the Gateway auth
+* (bearer) token is carried through the `Sec-WebSocket-Protocol` handshake
+* instead of an `Authorization` header — the same workaround OpenAI uses for
+* `openai-insecure-api-key.<token>`.
+*
+* This module is the single source of truth for that contract so the client and
+* the Gateway server can't drift: the client encodes values with
+* `getGatewayRealtimeProtocols` / `getGatewayTranscriptionProtocols` /
+* `getGatewaySpeechProtocols`, and the
+* Gateway server decodes them with `getGatewayRealtimeAuthToken` /
+* `getGatewayRealtimeTeamIdOrSlug`.
+*
+* WebSocket subprotocol values must fit the RFC token grammar. The auth token is
+* sent as-is, so callers must use tokens that are valid subprotocol tokens; the
+* optional team scope is base64url-encoded by this module. Keep the complete
+* `Sec-WebSocket-Protocol` header compact (target under an 8 KiB safe header
+* budget) because intermediaries may reject large upgrade headers.
+*/
+/**
+* Marker subprotocol offered on every realtime handshake so the Gateway can
+* echo a negotiated subprotocol on the 101 response (some clients require the
+* server to select one of the offered subprotocols).
+*/
+const GATEWAY_REALTIME_SUBPROTOCOL = "ai-gateway-realtime.v1";
+/**
+* Marker subprotocol for streaming transcription handshakes (same negotiation
+* purpose as `GATEWAY_REALTIME_SUBPROTOCOL`).
+*/
+const GATEWAY_TRANSCRIPTION_SUBPROTOCOL = "ai-gateway-transcription.v1";
+/**
+* Marker subprotocol for streaming speech handshakes (same negotiation
+* purpose as `GATEWAY_REALTIME_SUBPROTOCOL`).
+*/
+const GATEWAY_SPEECH_SUBPROTOCOL = "ai-gateway-speech.v1";
+/** Subprotocol prefix that carries the Gateway auth (bearer) token. */
+const GATEWAY_AUTH_SUBPROTOCOL_PREFIX = "ai-gateway-auth.";
+/** Subprotocol prefix that carries optional Vercel team scoping. */
+const GATEWAY_TEAM_SUBPROTOCOL_PREFIX = "ai-gateway-team.";
+/**
+* Client-side: build the WebSocket subprotocols that carry `token` to the
+* Gateway. Pass the result as the second argument to `new WebSocket(url, ...)`.
+*/
+function getGatewayRealtimeProtocols(token, options) {
+	return buildGatewayProtocols(GATEWAY_REALTIME_SUBPROTOCOL, token, options);
+}
+/**
+* Client-side: `getGatewayRealtimeProtocols`, but with the streaming
+* transcription marker subprotocol.
+*/
+function getGatewayTranscriptionProtocols(token, options) {
+	return buildGatewayProtocols(GATEWAY_TRANSCRIPTION_SUBPROTOCOL, token, options);
+}
+/**
+* Client-side: `getGatewayRealtimeProtocols`, but with the streaming speech
+* marker subprotocol.
+*/
+function getGatewaySpeechProtocols(token, options) {
+	return buildGatewayProtocols(GATEWAY_SPEECH_SUBPROTOCOL, token, options);
+}
+function buildGatewayProtocols(marker, token, options) {
+	const protocols = [marker, `${GATEWAY_AUTH_SUBPROTOCOL_PREFIX}${token}`];
+	if (options?.teamIdOrSlug) protocols.push(`${GATEWAY_TEAM_SUBPROTOCOL_PREFIX}${encodeSubprotocolValue(options.teamIdOrSlug)}`);
+	return protocols;
+}
+/**
+* Server-side: extract the Gateway auth (bearer) token from a
+* `Sec-WebSocket-Protocol` header value, or `undefined` when it is absent or
+* empty. The Gateway upgrade handler turns this into an
+* `Authorization: Bearer <token>` before its normal auth path.
+*
+* Accepts the raw header value (subprotocols are comma-separated and may carry
+* surrounding whitespace).
+*/
+function getGatewayRealtimeAuthToken(secWebSocketProtocol) {
+	return findProtocol(secWebSocketProtocol, "ai-gateway-auth.")?.slice(16) || void 0;
+}
+/**
+* Server-side: extract the optional Vercel team ID or slug from the
+* `Sec-WebSocket-Protocol` header value. Team scoping is base64url-encoded so
+* arbitrary team slugs stay within the WebSocket subprotocol token grammar.
+*/
+function getGatewayRealtimeTeamIdOrSlug(secWebSocketProtocol) {
+	const encoded = findProtocol(secWebSocketProtocol, GATEWAY_TEAM_SUBPROTOCOL_PREFIX)?.slice(16);
+	if (!encoded) return void 0;
+	try {
+		return decodeSubprotocolValue(encoded) || void 0;
+	} catch {
+		return;
+	}
+}
+function findProtocol(secWebSocketProtocol, prefix) {
+	return secWebSocketProtocol?.split(",").map((protocol) => protocol.trim()).find((protocol) => protocol.startsWith(prefix));
+}
+function encodeSubprotocolValue(value) {
+	const bytes = new TextEncoder().encode(value);
+	let binary = "";
+	for (const byte of bytes) binary += String.fromCharCode(byte);
+	return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/u, "");
+}
+function decodeSubprotocolValue(value) {
+	const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+	const padding = "=".repeat((4 - base64.length % 4) % 4);
+	const binary = atob(`${base64}${padding}`);
+	const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+	return new TextDecoder().decode(bytes);
+}
+
+
+//# sourceMappingURL=gateway-realtime-auth.js.map
+;// ../../node_modules/.pnpm/@ai-sdk+gateway@4.0.181_zod@4.6.7/node_modules/@ai-sdk/gateway/dist/gateway-provider-5d9cc7c5.js
 
 
 
 
-//#region src/zod.ts
+
+// src/zod.ts
 const z = {
 	any: any,
 	array: array,
 	boolean: schemas_boolean,
 	catchall: catchall,
-	describe: gateway_provider_Dc0LYINn_describe,
+	describe: gateway_provider_5d9cc7c5_describe,
 	discriminatedUnion: discriminatedUnion,
 	enum: _enum,
 	extend: extend,
@@ -5290,40 +5221,14 @@ const z = {
 	unknown: unknown,
 	url: url
 };
-function gateway_provider_Dc0LYINn_describe(schema, description) {
+function gateway_provider_5d9cc7c5_describe(schema, description) {
 	const clone = schema.clone();
 	registries/* globalRegistry */.fd.add(clone, { description });
 	return clone;
 }
-//#endregion
-//#region src/errors/gateway-error.ts
-const gateway_provider_Dc0LYINn_symbol$11 = Symbol.for("vercel.ai.gateway.error");
-var GatewayError = class GatewayError extends Error {
-	constructor({ message, statusCode = 500, cause, generationId, isRetryable = statusCode != null && (statusCode === 408 || statusCode === 409 || statusCode === 429 || statusCode >= 500) }) {
-		super(generationId ? `${message} [${generationId}]` : message);
-		this[gateway_provider_Dc0LYINn_symbol$11] = true;
-		this.statusCode = statusCode;
-		this.cause = cause;
-		this.generationId = generationId;
-		this.isRetryable = isRetryable;
-	}
-	/**
-	* Checks if the given error is a Gateway Error.
-	* @param {unknown} error - The error to check.
-	* @returns {boolean} True if the error is a Gateway Error, false otherwise.
-	*/
-	static isInstance(error) {
-		return GatewayError.hasMarker(error);
-	}
-	static hasMarker(error) {
-		return typeof error === "object" && error !== null && gateway_provider_Dc0LYINn_symbol$11 in error && error[gateway_provider_Dc0LYINn_symbol$11] === true;
-	}
-};
-//#endregion
-//#region src/errors/gateway-authentication-error.ts
-const gateway_provider_Dc0LYINn_name$10 = "GatewayAuthenticationError";
-const gateway_provider_Dc0LYINn_marker$10 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$10}`;
-const gateway_provider_Dc0LYINn_symbol$10 = Symbol.for(gateway_provider_Dc0LYINn_marker$10);
+// src/errors/gateway-authentication-error.ts
+const gateway_provider_5d9cc7c5_name$10 = "GatewayAuthenticationError";
+const gateway_provider_5d9cc7c5_symbol$10 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$10}`);
 /**
 * Authentication failed - invalid API key or OIDC token
 */
@@ -5335,12 +5240,12 @@ var GatewayAuthenticationError = class GatewayAuthenticationError extends Gatewa
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol$10] = true;
-		this.name = gateway_provider_Dc0LYINn_name$10;
+		this[gateway_provider_5d9cc7c5_symbol$10] = true;
+		this.name = gateway_provider_5d9cc7c5_name$10;
 		this.type = "authentication_error";
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$10 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$10 in error;
 	}
 	/**
 	* Creates a contextual error message when authentication fails
@@ -5377,11 +5282,9 @@ Run 'npx vercel link' to link your project, then 'vc env pull' to fetch the toke
 		});
 	}
 };
-//#endregion
-//#region src/errors/gateway-invalid-request-error.ts
-const gateway_provider_Dc0LYINn_name$9 = "GatewayInvalidRequestError";
-const gateway_provider_Dc0LYINn_marker$9 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$9}`;
-const gateway_provider_Dc0LYINn_symbol$9 = Symbol.for(gateway_provider_Dc0LYINn_marker$9);
+// src/errors/gateway-invalid-request-error.ts
+const gateway_provider_5d9cc7c5_name$9 = "GatewayInvalidRequestError";
+const gateway_provider_5d9cc7c5_symbol$9 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$9}`);
 /**
 * Invalid request - missing headers, malformed data, etc.
 */
@@ -5393,19 +5296,17 @@ var GatewayInvalidRequestError = class extends GatewayError {
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol$9] = true;
-		this.name = gateway_provider_Dc0LYINn_name$9;
+		this[gateway_provider_5d9cc7c5_symbol$9] = true;
+		this.name = gateway_provider_5d9cc7c5_name$9;
 		this.type = "invalid_request_error";
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$9 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$9 in error;
 	}
 };
-//#endregion
-//#region src/errors/gateway-rate-limit-error.ts
-const gateway_provider_Dc0LYINn_name$8 = "GatewayRateLimitError";
-const gateway_provider_Dc0LYINn_marker$8 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$8}`;
-const gateway_provider_Dc0LYINn_symbol$8 = Symbol.for(gateway_provider_Dc0LYINn_marker$8);
+// src/errors/gateway-rate-limit-error.ts
+const gateway_provider_5d9cc7c5_name$8 = "GatewayRateLimitError";
+const gateway_provider_5d9cc7c5_symbol$8 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$8}`);
 /**
 * Rate limit exceeded.
 */
@@ -5417,20 +5318,18 @@ var GatewayRateLimitError = class extends GatewayError {
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol$8] = true;
-		this.name = gateway_provider_Dc0LYINn_name$8;
+		this[gateway_provider_5d9cc7c5_symbol$8] = true;
+		this.name = gateway_provider_5d9cc7c5_name$8;
 		this.type = "rate_limit_exceeded";
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$8 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$8 in error;
 	}
 };
-//#endregion
-//#region src/errors/gateway-model-not-found-error.ts
-const gateway_provider_Dc0LYINn_name$7 = "GatewayModelNotFoundError";
-const gateway_provider_Dc0LYINn_marker$7 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$7}`;
-const gateway_provider_Dc0LYINn_symbol$7 = Symbol.for(gateway_provider_Dc0LYINn_marker$7);
-const modelNotFoundParamSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({ modelId: z.string() })));
+// src/errors/gateway-model-not-found-error.ts
+const gateway_provider_5d9cc7c5_name$7 = "GatewayModelNotFoundError";
+const gateway_provider_5d9cc7c5_symbol$7 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$7}`);
+const modelNotFoundParamSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({ modelId: z.string() })));
 /**
 * Model not found or not available
 */
@@ -5442,20 +5341,18 @@ var GatewayModelNotFoundError = class extends GatewayError {
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol$7] = true;
-		this.name = gateway_provider_Dc0LYINn_name$7;
+		this[gateway_provider_5d9cc7c5_symbol$7] = true;
+		this.name = gateway_provider_5d9cc7c5_name$7;
 		this.type = "model_not_found";
 		this.modelId = modelId;
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$7 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$7 in error;
 	}
 };
-//#endregion
-//#region src/errors/gateway-not-found-error.ts
-const gateway_provider_Dc0LYINn_name$6 = "GatewayNotFoundError";
-const gateway_provider_Dc0LYINn_marker$6 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$6}`;
-const gateway_provider_Dc0LYINn_symbol$6 = Symbol.for(gateway_provider_Dc0LYINn_marker$6);
+// src/errors/gateway-not-found-error.ts
+const gateway_provider_5d9cc7c5_name$6 = "GatewayNotFoundError";
+const gateway_provider_5d9cc7c5_symbol$6 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$6}`);
 /**
 * Not found - the requested Gateway resource does not exist or is not
 * visible to the caller (e.g. an unknown async batch/video job id).
@@ -5469,19 +5366,17 @@ var GatewayNotFoundError = class extends GatewayError {
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol$6] = true;
-		this.name = gateway_provider_Dc0LYINn_name$6;
+		this[gateway_provider_5d9cc7c5_symbol$6] = true;
+		this.name = gateway_provider_5d9cc7c5_name$6;
 		this.type = "not_found";
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$6 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$6 in error;
 	}
 };
-//#endregion
-//#region src/errors/gateway-internal-server-error.ts
-const gateway_provider_Dc0LYINn_name$5 = "GatewayInternalServerError";
-const gateway_provider_Dc0LYINn_marker$5 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$5}`;
-const gateway_provider_Dc0LYINn_symbol$5 = Symbol.for(gateway_provider_Dc0LYINn_marker$5);
+// src/errors/gateway-internal-server-error.ts
+const gateway_provider_5d9cc7c5_name$5 = "GatewayInternalServerError";
+const gateway_provider_5d9cc7c5_symbol$5 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$5}`);
 /**
 * Internal server error from the Gateway
 */
@@ -5493,19 +5388,17 @@ var GatewayInternalServerError = class extends GatewayError {
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol$5] = true;
-		this.name = gateway_provider_Dc0LYINn_name$5;
+		this[gateway_provider_5d9cc7c5_symbol$5] = true;
+		this.name = gateway_provider_5d9cc7c5_name$5;
 		this.type = "internal_server_error";
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$5 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$5 in error;
 	}
 };
-//#endregion
-//#region src/errors/gateway-failed-dependency-error.ts
-const gateway_provider_Dc0LYINn_name$4 = "GatewayFailedDependencyError";
-const gateway_provider_Dc0LYINn_marker$4 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$4}`;
-const gateway_provider_Dc0LYINn_symbol$4 = Symbol.for(gateway_provider_Dc0LYINn_marker$4);
+// src/errors/gateway-failed-dependency-error.ts
+const gateway_provider_5d9cc7c5_name$4 = "GatewayFailedDependencyError";
+const gateway_provider_5d9cc7c5_symbol$4 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$4}`);
 /**
 * The request could not be fulfilled because a dependency it relied on was not
 * available on the credentials or provider used to serve it (HTTP 424). Not
@@ -5519,20 +5412,18 @@ var GatewayFailedDependencyError = class extends GatewayError {
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol$4] = true;
-		this.name = gateway_provider_Dc0LYINn_name$4;
+		this[gateway_provider_5d9cc7c5_symbol$4] = true;
+		this.name = gateway_provider_5d9cc7c5_name$4;
 		this.type = "failed_dependency";
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$4 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$4 in error;
 	}
 };
-//#endregion
-//#region src/errors/gateway-forbidden-error.ts
-const gateway_provider_Dc0LYINn_name$3 = "GatewayForbiddenError";
-const gateway_provider_Dc0LYINn_marker$3 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$3}`;
-const gateway_provider_Dc0LYINn_symbol$3 = Symbol.for(gateway_provider_Dc0LYINn_marker$3);
-const forbiddenParamSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({ ruleId: z.string() })));
+// src/errors/gateway-forbidden-error.ts
+const gateway_provider_5d9cc7c5_name$3 = "GatewayForbiddenError";
+const gateway_provider_5d9cc7c5_symbol$3 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$3}`);
+const forbiddenParamSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({ ruleId: z.string() })));
 /**
 * Forbidden - the request was rejected by policy (e.g. a routing rule),
 * not an authentication failure.
@@ -5545,21 +5436,19 @@ var GatewayForbiddenError = class extends GatewayError {
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol$3] = true;
-		this.name = gateway_provider_Dc0LYINn_name$3;
+		this[gateway_provider_5d9cc7c5_symbol$3] = true;
+		this.name = gateway_provider_5d9cc7c5_name$3;
 		this.type = "forbidden";
 		this.ruleId = ruleId;
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$3 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$3 in error;
 	}
 };
-//#endregion
-//#region src/errors/gateway-access-policy-denied-error.ts
-const gateway_provider_Dc0LYINn_name$2 = "GatewayAccessPolicyDeniedError";
-const gateway_provider_Dc0LYINn_marker$2 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$2}`;
-const gateway_provider_Dc0LYINn_symbol$2 = Symbol.for(gateway_provider_Dc0LYINn_marker$2);
-const accessPolicyDeniedParamSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+// src/errors/gateway-access-policy-denied-error.ts
+const gateway_provider_5d9cc7c5_name$2 = "GatewayAccessPolicyDeniedError";
+const gateway_provider_5d9cc7c5_symbol$2 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$2}`);
+const accessPolicyDeniedParamSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	policyIds: z.optional(z.array(z.string())),
 	removedModels: z.optional(z.array(z.string())),
 	removedProviders: z.optional(z.array(z.string()))
@@ -5576,22 +5465,20 @@ var GatewayAccessPolicyDeniedError = class extends GatewayError {
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol$2] = true;
-		this.name = gateway_provider_Dc0LYINn_name$2;
+		this[gateway_provider_5d9cc7c5_symbol$2] = true;
+		this.name = gateway_provider_5d9cc7c5_name$2;
 		this.type = "access_policy_denied";
 		this.policyIds = policyIds;
 		this.removedModels = removedModels;
 		this.removedProviders = removedProviders;
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$2 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$2 in error;
 	}
 };
-//#endregion
-//#region src/errors/gateway-response-error.ts
-const gateway_provider_Dc0LYINn_name$1 = "GatewayResponseError";
-const gateway_provider_Dc0LYINn_marker$1 = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name$1}`;
-const gateway_provider_Dc0LYINn_symbol$1 = Symbol.for(gateway_provider_Dc0LYINn_marker$1);
+// src/errors/gateway-response-error.ts
+const gateway_provider_5d9cc7c5_name$1 = "GatewayResponseError";
+const gateway_provider_5d9cc7c5_symbol$1 = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name$1}`);
 /**
 * Gateway response parsing error
 */
@@ -5604,20 +5491,19 @@ var GatewayResponseError = class extends GatewayError {
 			generationId,
 			isRetryable
 		});
-		this[gateway_provider_Dc0LYINn_symbol$1] = true;
-		this.name = gateway_provider_Dc0LYINn_name$1;
+		this[gateway_provider_5d9cc7c5_symbol$1] = true;
+		this.name = gateway_provider_5d9cc7c5_name$1;
 		this.type = "response_error";
 		this.response = response;
 		this.validationError = validationError;
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol$1 in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol$1 in error;
 	}
 };
-//#endregion
-//#region src/errors/create-gateway-error.ts
+// src/errors/create-gateway-error.ts
 async function createGatewayErrorFromResponse({ response, statusCode, defaultMessage = "Gateway request failed", cause, authMethod, isRetryable }) {
-	const parseResult = await (0,validate_v5KA7GSt.s)({
+	const parseResult = await (0,validate_5f20661f.s)({
 		value: response,
 		schema: gatewayErrorResponseSchema
 	});
@@ -5658,7 +5544,7 @@ async function createGatewayErrorFromResponse({ response, statusCode, defaultMes
 			generationId
 		});
 		case "model_not_found": {
-			const modelResult = await (0,validate_v5KA7GSt.s)({
+			const modelResult = await (0,validate_5f20661f.s)({
 				value: validatedResponse.error.param,
 				schema: modelNotFoundParamSchema
 			});
@@ -5689,7 +5575,7 @@ async function createGatewayErrorFromResponse({ response, statusCode, defaultMes
 			generationId
 		});
 		case "forbidden": {
-			const ruleResult = await (0,validate_v5KA7GSt.s)({
+			const ruleResult = await (0,validate_5f20661f.s)({
 				value: validatedResponse.error.param,
 				schema: forbiddenParamSchema
 			});
@@ -5702,7 +5588,7 @@ async function createGatewayErrorFromResponse({ response, statusCode, defaultMes
 			});
 		}
 		case "access_policy_denied": {
-			const paramResult = await (0,validate_v5KA7GSt.s)({
+			const paramResult = await (0,validate_5f20661f.s)({
 				value: validatedResponse.error.param,
 				schema: accessPolicyDeniedParamSchema
 			});
@@ -5725,7 +5611,7 @@ async function createGatewayErrorFromResponse({ response, statusCode, defaultMes
 		});
 	}
 }
-const gatewayErrorResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewayErrorResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	error: z.object({
 		message: z.string(),
 		type: z.nullish(z.string()),
@@ -5734,22 +5620,19 @@ const gatewayErrorResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn
 	}),
 	generationId: z.nullish(z.string())
 })));
-//#endregion
-//#region src/errors/extract-api-call-response.ts
+// src/errors/extract-api-call-response.ts
 function extractApiCallResponse(error) {
 	if (error.data !== void 0) return error.data;
 	if (error.responseBody != null) try {
-		return (0,utils_iWInHWVk.H)(error.responseBody);
+		return (0,utils_fd1e595d.H)(error.responseBody);
 	} catch {
 		return error.responseBody;
 	}
 	return {};
 }
-//#endregion
-//#region src/errors/gateway-timeout-error.ts
-const gateway_provider_Dc0LYINn_name = "GatewayTimeoutError";
-const gateway_provider_Dc0LYINn_marker = `vercel.ai.gateway.error.${gateway_provider_Dc0LYINn_name}`;
-const gateway_provider_Dc0LYINn_symbol = Symbol.for(gateway_provider_Dc0LYINn_marker);
+// src/errors/gateway-timeout-error.ts
+const gateway_provider_5d9cc7c5_name = "GatewayTimeoutError";
+const gateway_provider_5d9cc7c5_symbol = Symbol.for(`vercel.ai.gateway.error.${gateway_provider_5d9cc7c5_name}`);
 /**
 * Client request timed out before receiving a response.
 */
@@ -5761,12 +5644,12 @@ var GatewayTimeoutError = class GatewayTimeoutError extends GatewayError {
 			cause,
 			generationId
 		});
-		this[gateway_provider_Dc0LYINn_symbol] = true;
-		this.name = gateway_provider_Dc0LYINn_name;
+		this[gateway_provider_5d9cc7c5_symbol] = true;
+		this.name = gateway_provider_5d9cc7c5_name;
 		this.type = "timeout_error";
 	}
 	static isInstance(error) {
-		return GatewayError.hasMarker(error) && gateway_provider_Dc0LYINn_symbol in error;
+		return GatewayError.hasMarker(error) && gateway_provider_5d9cc7c5_symbol in error;
 	}
 	/**
 	* Creates a helpful timeout error message with troubleshooting guidance
@@ -5783,8 +5666,7 @@ var GatewayTimeoutError = class GatewayTimeoutError extends GatewayError {
 		});
 	}
 };
-//#endregion
-//#region src/errors/as-gateway-error.ts
+// src/errors/as-gateway-error.ts
 /**
 * Checks if an error is a timeout error from undici.
 * Only checks undici-specific error codes to avoid false positives.
@@ -5828,23 +5710,25 @@ async function asGatewayError(error, authMethod) {
 		authMethod
 	});
 }
-//#endregion
-//#region src/gateway-headers.ts
+// src/gateway-headers.ts
 const GATEWAY_AUTH_METHOD_HEADER = "ai-gateway-auth-method";
 const VERCEL_AI_GATEWAY_TEAM_HEADER = "x-vercel-ai-gateway-team";
 const VERCEL_OIDC_TOKEN_HEADER = "x-vercel-oidc-token";
-//#endregion
-//#region src/errors/parse-auth-method.ts
+// src/errors/parse-auth-method.ts
 async function parseAuthMethod(headers) {
-	const result = await (0,validate_v5KA7GSt.s)({
+	const result = await (0,validate_5f20661f.s)({
 		value: headers[GATEWAY_AUTH_METHOD_HEADER],
 		schema: gatewayAuthMethodSchema
 	});
 	return result.success ? result.value : void 0;
 }
-const gatewayAuthMethodSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.literal("api-key"), z.literal("oidc")])));
-//#endregion
-//#region src/gateway-model-entry.ts
+const gatewayAuthMethodSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.literal("api-key"), z.literal("oidc")])));
+// src/gateway-failed-response-handler.ts
+const gatewayFailedResponseHandler = (0,schema_ba7249aa.i)({
+	errorSchema: (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.any())),
+	errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
+});
+// src/gateway-model-entry.ts
 const KNOWN_MODEL_TYPES = [
 	"embedding",
 	"decision",
@@ -5858,23 +5742,19 @@ const KNOWN_MODEL_TYPES = [
 	"transcription",
 	"video"
 ];
-//#endregion
-//#region src/gateway-fetch-metadata.ts
+// src/gateway-fetch-metadata.ts
 var GatewayFetchMetadata = class {
 	constructor(config) {
 		this.config = config;
 	}
 	async getAvailableModels() {
 		try {
-			const { value } = await (0,utils_iWInHWVk.at)({
+			const { value } = await (0,utils_fd1e595d.at)({
 				url: `${this.config.baseURL}/config`,
 				validateUrl: false,
-				headers: this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayAvailableModelsResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				headers: this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0,
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayAvailableModelsResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				fetch: this.config.fetch
 			});
 			return value;
@@ -5885,19 +5765,16 @@ var GatewayFetchMetadata = class {
 	async getCredits() {
 		try {
 			const baseUrl = new URL(this.config.baseURL);
-			const headers = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+			const headers = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 			const url = new URL("/v1/credits", baseUrl.origin);
 			const teamIdOrSlug = getTeamIdOrSlug(headers);
 			if (teamIdOrSlug) url.searchParams.set(teamIdOrSlug.startsWith("team_") ? "teamId" : "slug", teamIdOrSlug);
-			const { value } = await (0,utils_iWInHWVk.at)({
+			const { value } = await (0,utils_fd1e595d.at)({
 				url: url.toString(),
 				validateUrl: false,
 				headers,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayCreditsResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayCreditsResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				fetch: this.config.fetch
 			});
 			return value;
@@ -5910,7 +5787,7 @@ function getTeamIdOrSlug(headers) {
 	if (!headers) return void 0;
 	for (const [name, value] of Object.entries(headers)) if (name.toLowerCase() === "x-vercel-ai-gateway-team") return value?.trim() || void 0;
 }
-const gatewayAvailableModelsResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({ models: z.pipe(z.array(z.object({
+const gatewayAvailableModelsResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({ models: z.pipe(z.array(z.object({
 	id: z.string(),
 	name: z.string(),
 	description: z.nullish(z.string()),
@@ -5932,15 +5809,14 @@ const gatewayAvailableModelsResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,sc
 	}),
 	modelType: z.nullish(z.string())
 })), z.transform((models) => models.filter((m) => m.modelType == null || KNOWN_MODEL_TYPES.includes(m.modelType)))) })));
-const gatewayCreditsResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.pipe(z.object({
+const gatewayCreditsResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.pipe(z.object({
 	balance: z.string(),
 	total_used: z.string()
 }), z.transform(({ balance, total_used }) => ({
 	balance,
 	totalUsed: total_used
 })))));
-//#endregion
-//#region src/gateway-spend-report.ts
+// src/gateway-spend-report.ts
 var GatewaySpendReport = class {
 	constructor(config) {
 		this.config = config;
@@ -5958,15 +5834,12 @@ var GatewaySpendReport = class {
 			if (params.provider) searchParams.set("provider", params.provider);
 			if (params.credentialType) searchParams.set("credential_type", params.credentialType);
 			if (params.tags && params.tags.length > 0) searchParams.set("tags", params.tags.join(","));
-			const { value } = await (0,utils_iWInHWVk.at)({
+			const { value } = await (0,utils_fd1e595d.at)({
 				url: `${baseUrl.origin}/v1/report?${searchParams.toString()}`,
 				validateUrl: false,
-				headers: this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewaySpendReportResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				headers: this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0,
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewaySpendReportResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				fetch: this.config.fetch
 			});
 			return value;
@@ -5975,7 +5848,7 @@ var GatewaySpendReport = class {
 		}
 	}
 };
-const gatewaySpendReportResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({ results: z.array(z.pipe(z.object({
+const gatewaySpendReportResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({ results: z.array(z.pipe(z.object({
 	day: z.optional(z.string()),
 	hour: z.optional(z.string()),
 	user: z.optional(z.string()),
@@ -6003,8 +5876,7 @@ const gatewaySpendReportResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema
 	...reasoning_tokens !== void 0 ? { reasoningTokens: reasoning_tokens } : {},
 	...request_count !== void 0 ? { requestCount: request_count } : {}
 })))) })));
-//#endregion
-//#region src/gateway-generation-info.ts
+// src/gateway-generation-info.ts
 var GatewayGenerationInfoFetcher = class {
 	constructor(config) {
 		this.config = config;
@@ -6012,15 +5884,12 @@ var GatewayGenerationInfoFetcher = class {
 	async getGenerationInfo(params) {
 		try {
 			const baseUrl = new URL(this.config.baseURL);
-			const { value } = await (0,utils_iWInHWVk.at)({
+			const { value } = await (0,utils_fd1e595d.at)({
 				url: `${baseUrl.origin}/v1/generation?id=${encodeURIComponent(params.id)}`,
 				validateUrl: false,
-				headers: this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayGenerationInfoResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				headers: this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0,
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayGenerationInfoResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				fetch: this.config.fetch
 			});
 			return value;
@@ -6029,7 +5898,7 @@ var GatewayGenerationInfoFetcher = class {
 		}
 	}
 };
-const gatewayGenerationInfoResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.pipe(z.object({ data: z.pipe(z.object({
+const gatewayGenerationInfoResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.pipe(z.object({ data: z.pipe(z.object({
 	id: z.string(),
 	total_cost: z.number(),
 	market_cost: z.nullish(z.number()),
@@ -6070,8 +5939,7 @@ const gatewayGenerationInfoResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,sch
 	cacheCreationTokens: native_tokens_cache_creation,
 	billableWebSearchCalls: billable_web_search_calls
 }))) }), z.transform(({ data }) => data))));
-//#endregion
-//#region src/redact-gateway-request-credentials.ts
+// src/redact-gateway-request-credentials.ts
 const REDACTED = "[redacted]";
 /**
 * Gateway request bodies can carry request-scoped credentials in
@@ -6081,10 +5949,10 @@ const REDACTED = "[redacted]";
 * telemetry-only copies must not expose them.
 */
 function withGatewayRequestTelemetryRedaction(value) {
-	if (!(0,utils_iWInHWVk.$)(value)) return value;
+	if (!(0,utils_fd1e595d.$)(value)) return value;
 	const body = value;
 	if (!hasSensitiveProviderOptions(body.providerOptions) && !hasRequestSensitiveProviderOptions(body.requests)) return value;
-	return (0,utils_iWInHWVk.F)(body, (redacted) => ({
+	return (0,utils_fd1e595d.F)(body, (redacted) => ({
 		...redacted,
 		...hasSensitiveProviderOptions(redacted.providerOptions) && { providerOptions: redactProviderOptions(redacted.providerOptions) },
 		...Array.isArray(redacted.requests) && { requests: redacted.requests.map(redactRequestProviderOptions) }
@@ -6092,7 +5960,7 @@ function withGatewayRequestTelemetryRedaction(value) {
 }
 /** Batch bodies nest the same provider options in every request's options. */
 function redactRequestProviderOptions(request) {
-	if (!(0,utils_iWInHWVk.$)(request) || !(0,utils_iWInHWVk.$)(request.options)) return request;
+	if (!(0,utils_fd1e595d.$)(request) || !(0,utils_fd1e595d.$)(request.options)) return request;
 	const options = request.options;
 	if (!hasSensitiveProviderOptions(options.providerOptions)) return request;
 	return {
@@ -6104,16 +5972,16 @@ function redactRequestProviderOptions(request) {
 	};
 }
 function redactProviderOptions(value) {
-	if (!(0,utils_iWInHWVk.$)(value)) return value;
+	if (!(0,utils_fd1e595d.$)(value)) return value;
 	const gateway = value.gateway;
 	const anthropic = value.anthropic;
 	return {
 		...value,
-		...(0,utils_iWInHWVk.$)(gateway) && gateway.byok !== void 0 && { gateway: {
+		...(0,utils_fd1e595d.$)(gateway) && gateway.byok !== void 0 && { gateway: {
 			...gateway,
 			byok: redactByok(gateway.byok)
 		} },
-		...(0,utils_iWInHWVk.$)(anthropic) && hasAnthropicMcpTokenInServers(anthropic.mcpServers) && { anthropic: {
+		...(0,utils_fd1e595d.$)(anthropic) && hasAnthropicMcpTokenInServers(anthropic.mcpServers) && { anthropic: {
 			...anthropic,
 			mcpServers: redactAnthropicMcpServers(anthropic.mcpServers)
 		} }
@@ -6121,7 +5989,7 @@ function redactProviderOptions(value) {
 }
 function redactAnthropicMcpServers(mcpServers) {
 	if (!Array.isArray(mcpServers)) return mcpServers;
-	return mcpServers.map((server) => (0,utils_iWInHWVk.$)(server) && server.authorizationToken != null ? {
+	return mcpServers.map((server) => (0,utils_fd1e595d.$)(server) && server.authorizationToken != null ? {
 		...server,
 		authorizationToken: REDACTED
 	} : server);
@@ -6129,29 +5997,28 @@ function redactAnthropicMcpServers(mcpServers) {
 /** Keep provider names and credential shapes; replace every BYOK value. */
 function redactByok(value) {
 	if (Array.isArray(value)) return value.map(redactByok);
-	if ((0,utils_iWInHWVk.$)(value)) return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, redactByok(entry)]));
+	if ((0,utils_fd1e595d.$)(value)) return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, redactByok(entry)]));
 	return REDACTED;
 }
 function hasByok(providerOptions) {
-	return (0,utils_iWInHWVk.$)(providerOptions) && (0,utils_iWInHWVk.$)(providerOptions.gateway) && providerOptions.gateway.byok !== void 0;
+	return (0,utils_fd1e595d.$)(providerOptions) && (0,utils_fd1e595d.$)(providerOptions.gateway) && providerOptions.gateway.byok !== void 0;
 }
 function hasAnthropicMcpTokenInServers(mcpServers) {
-	return Array.isArray(mcpServers) && mcpServers.some((server) => (0,utils_iWInHWVk.$)(server) && server.authorizationToken != null);
+	return Array.isArray(mcpServers) && mcpServers.some((server) => (0,utils_fd1e595d.$)(server) && server.authorizationToken != null);
 }
 function hasAnthropicMcpToken(providerOptions) {
-	return (0,utils_iWInHWVk.$)(providerOptions) && (0,utils_iWInHWVk.$)(providerOptions.anthropic) && hasAnthropicMcpTokenInServers(providerOptions.anthropic.mcpServers);
+	return (0,utils_fd1e595d.$)(providerOptions) && (0,utils_fd1e595d.$)(providerOptions.anthropic) && hasAnthropicMcpTokenInServers(providerOptions.anthropic.mcpServers);
 }
 function hasSensitiveProviderOptions(providerOptions) {
 	return hasByok(providerOptions) || hasAnthropicMcpToken(providerOptions);
 }
 function hasRequestSensitiveProviderOptions(requests) {
 	return Array.isArray(requests) && requests.some((request) => {
-		if (!(0,utils_iWInHWVk.$)(request) || !(0,utils_iWInHWVk.$)(request.options)) return false;
+		if (!(0,utils_fd1e595d.$)(request) || !(0,utils_fd1e595d.$)(request.options)) return false;
 		return hasSensitiveProviderOptions(request.options.providerOptions);
 	});
 }
-//#endregion
-//#region src/gateway-batch.ts
+// src/gateway-batch.ts
 var GatewayBatch = class {
 	constructor(config) {
 		this.config = config;
@@ -6169,13 +6036,13 @@ var GatewayBatch = class {
 	async doStartBatch({ requests, providerOptions, headers, abortSignal, webhookUrl }) {
 		assertTextBatchRequests(requests);
 		const modelId = validateSingleModel(requests);
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		const idempotencyKey = getGatewayBatchIdempotencyKey(providerOptions);
 		const forwardedProviderOptions = omitGatewayIdempotencyKey(providerOptions);
 		try {
-			const { value: responseBody } = await (0,utils_iWInHWVk.z)({
+			const { value: responseBody } = await (0,utils_fd1e595d.z)({
 				url: this.getBatchUrl("start"),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers, { "ai-model-id": modelId }, await (0,utils_iWInHWVk.k)(this.config.o11yHeaders), idempotencyKey != null ? { "idempotency-key": idempotencyKey } : void 0),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers, { "ai-model-id": modelId }, await (0,utils_fd1e595d.k)(this.config.o11yHeaders), idempotencyKey != null ? { "idempotency-key": idempotencyKey } : void 0),
 				body: withGatewayRequestTelemetryRedaction({
 					...webhookUrl != null && { callbackUrl: webhookUrl },
 					requests: requests.map((request) => ({
@@ -6186,11 +6053,8 @@ var GatewayBatch = class {
 					})),
 					...forwardedProviderOptions != null && { providerOptions: forwardedProviderOptions }
 				}),
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayBatchStartResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayBatchStartResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -6209,17 +6073,14 @@ var GatewayBatch = class {
 	* (`POST {baseURL}/batch/status`).
 	*/
 	async doGetBatchStatus({ batchId, headers, abortSignal }) {
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { value: responseBody } = await (0,utils_iWInHWVk.z)({
+			const { value: responseBody } = await (0,utils_fd1e595d.z)({
 				url: this.getBatchUrl("status"),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers, await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers, await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: { batchId },
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayBatchStatusResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayBatchStatusResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -6237,21 +6098,18 @@ var GatewayBatch = class {
 	* server-side. The route responds 400 while the batch is non-terminal.
 	*/
 	async doGetBatchResults({ batchId, headers, abortSignal }) {
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { value: lines } = await (0,utils_iWInHWVk.z)({
+			const { value: lines } = await (0,utils_fd1e595d.z)({
 				url: this.getBatchUrl("results"),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers, await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers, await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: { batchId },
-				successfulResponseHandler: (0,schema_CX_Kn4S0.a)(gatewayBatchItemResultLineSchema, { maxLineBytes: this.config.maxLineBytes }),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.a)(gatewayBatchItemResultLineSchema, { maxLineBytes: this.config.maxLineBytes }),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
-			return (0,utils_iWInHWVk.Qt)(convertGatewayBatchResultLines(lines));
+			return (0,utils_fd1e595d.Qt)(convertGatewayBatchResultLines(lines));
 		} catch (error) {
 			if (isAbortOrTimeoutError(error)) throw error;
 			throw await asGatewayError(error, await parseAuthMethod(resolvedHeaders ?? {}));
@@ -6259,17 +6117,14 @@ var GatewayBatch = class {
 	}
 	/** Requests cancellation; status and partial results remain separate reads. */
 	async doCancelBatch({ batchId, headers, abortSignal }) {
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { value: responseBody } = await (0,utils_iWInHWVk.z)({
+			const { value: responseBody } = await (0,utils_fd1e595d.z)({
 				url: this.getBatchUrl("cancel"),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers, await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers, await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: { batchId },
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayBatchStatusResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayBatchStatusResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -6365,7 +6220,7 @@ function isAbortOrTimeoutError(error) {
 	return error.name === "AbortError" || error.name === "TimeoutError";
 }
 function convertGatewayBatchStatus(body) {
-	const requestCounts = (0,utils_iWInHWVk.U)({
+	const requestCounts = (0,utils_fd1e595d.U)({
 		total: body.requestCounts?.total,
 		pending: body.requestCounts?.pending,
 		completed: body.requestCounts?.completed,
@@ -6402,7 +6257,7 @@ async function* convertGatewayBatchResultLines(lines) {
 		yield item;
 	}
 }
-const gatewayBatchItemResultLineSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.catchall(z.object({
+const gatewayBatchItemResultLineSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.catchall(z.object({
 	type: z.literal("text"),
 	id: z.string(),
 	status: z.enum([
@@ -6438,19 +6293,18 @@ const gatewayBatchStatusFieldsSchema = () => z.object({
 	expiresAt: z.nullish(z.string()),
 	providerMetadata: z.nullish(gatewayBatchProviderMetadataSchema())
 });
-const gatewayBatchStartResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.extend(gatewayBatchStatusFieldsSchema(), {
+const gatewayBatchStartResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.extend(gatewayBatchStatusFieldsSchema(), {
 	batchId: z.string(),
 	warnings: z.nullish(z.array(z.catchall(z.object({
 		requestId: z.nullish(z.string()),
 		warning: z.unknown()
 	}), z.unknown())))
 })));
-const gatewayBatchStatusResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(gatewayBatchStatusFieldsSchema()));
-//#endregion
-//#region src/gateway-language-model.ts
+const gatewayBatchStatusResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(gatewayBatchStatusFieldsSchema()));
+// src/gateway-language-model.ts
 var GatewayLanguageModel = class GatewayLanguageModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -6477,17 +6331,14 @@ var GatewayLanguageModel = class GatewayLanguageModel {
 	async doGenerate(options) {
 		const { args, warnings } = await this.getArgs(options);
 		const { abortSignal } = options;
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody, rawValue: rawResponse } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody, rawValue: rawResponse } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, options.headers, this.getModelConfigHeaders(this.modelId, false), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, options.headers, this.getModelConfigHeaders(this.modelId, false), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: args,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(z.any()),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(z.any()),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -6507,17 +6358,14 @@ var GatewayLanguageModel = class GatewayLanguageModel {
 	async doStream(options) {
 		const { args, warnings } = await this.getArgs(options);
 		const { abortSignal } = options;
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { value: response, responseHeaders } = await (0,utils_iWInHWVk.z)({
+			const { value: response, responseHeaders } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, options.headers, this.getModelConfigHeaders(this.modelId, true), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, options.headers, this.getModelConfigHeaders(this.modelId, true), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: args,
-				successfulResponseHandler: (0,schema_CX_Kn4S0.r)(z.any()),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.r)(z.any()),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -6581,11 +6429,32 @@ function maybeBase64EncodeFileData(data) {
 	}
 	return data;
 }
-//#endregion
-//#region src/gateway-embedding-model.ts
+// src/gateway-warning-schema.ts
+const gatewayWarningSchema = () => z.discriminatedUnion("type", [
+	z.object({
+		type: z.literal("unsupported"),
+		feature: z.string(),
+		details: z.optional(z.string())
+	}),
+	z.object({
+		type: z.literal("compatibility"),
+		feature: z.string(),
+		details: z.optional(z.string())
+	}),
+	z.object({
+		type: z.literal("deprecated"),
+		setting: z.string(),
+		message: z.string()
+	}),
+	z.object({
+		type: z.literal("other"),
+		message: z.string()
+	})
+]);
+// src/gateway-embedding-model.ts
 var GatewayEmbeddingModel = class GatewayEmbeddingModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -6604,21 +6473,18 @@ var GatewayEmbeddingModel = class GatewayEmbeddingModel {
 		return this.config.provider;
 	}
 	async doEmbed({ values, dimensions, headers, abortSignal, providerOptions }) {
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: withGatewayRequestTelemetryRedaction({
 					values,
 					dimensions,
 					...providerOptions ? { providerOptions } : {}
 				}),
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayEmbeddingResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayEmbeddingResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -6646,38 +6512,16 @@ var GatewayEmbeddingModel = class GatewayEmbeddingModel {
 		};
 	}
 };
-const gatewayEmbeddingWarningSchema = () => z.discriminatedUnion("type", [
-	z.object({
-		type: z.literal("unsupported"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("compatibility"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("deprecated"),
-		setting: z.string(),
-		message: z.string()
-	}),
-	z.object({
-		type: z.literal("other"),
-		message: z.string()
-	})
-]);
-const gatewayEmbeddingResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewayEmbeddingResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	embeddings: z.array(z.array(z.number())),
 	usage: z.nullish(z.object({ tokens: z.number() })),
-	warnings: z.optional(z.array(gatewayEmbeddingWarningSchema())),
+	warnings: z.optional(z.array(gatewayWarningSchema())),
 	providerMetadata: z.optional(z.record(z.string(), z.record(z.string(), z.unknown())))
 })));
-//#endregion
-//#region src/gateway-image-model.ts
+// src/gateway-image-model.ts
 var GatewayImageModel = class GatewayImageModel {
 	static [serde_dist/* WORKFLOW_SERIALIZE */.V](model) {
-		return (0,utils_iWInHWVk.w)({
+		return (0,utils_fd1e595d.w)({
 			modelId: model.modelId,
 			config: model.config
 		});
@@ -6705,11 +6549,11 @@ var GatewayImageModel = class GatewayImageModel {
 			else delete requestProviderOptions.gateway;
 			if (Object.keys(requestProviderOptions).length === 0) requestProviderOptions = void 0;
 		}
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: withGatewayRequestTelemetryRedaction({
 					prompt,
 					n,
@@ -6720,11 +6564,8 @@ var GatewayImageModel = class GatewayImageModel {
 					...files && { files: files.map((file) => maybeEncodeImageFile(file)) },
 					...mask && { mask: maybeEncodeImageFile(mask) }
 				}),
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayImageResponseSchema, streamingImageDecoding ? { experimental_binaryFields: ["images[*]"] } : void 0),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayImageResponseSchema, streamingImageDecoding ? { experimental_binaryFields: ["images[*]"] } : void 0),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -6762,51 +6603,29 @@ var GatewayImageModel = class GatewayImageModel {
 function maybeEncodeImageFile(file) {
 	if (file.type === "file" && file.data instanceof Uint8Array) return {
 		...file,
-		data: (0,utils_iWInHWVk.Yt)(file.data)
+		data: (0,utils_fd1e595d.Yt)(file.data)
 	};
 	return file;
 }
 function toImageModelImages(images) {
 	if (images.every((image) => typeof image === "string")) return images;
-	return images.map((image) => typeof image === "string" ? (0,utils_iWInHWVk.qt)(image) : image);
+	return images.map((image) => typeof image === "string" ? (0,utils_fd1e595d.qt)(image) : image);
 }
 const providerMetadataEntrySchema$3 = () => z.catchall(z.object({ images: z.optional(z.array(z.unknown())) }), z.unknown());
-const gatewayImageWarningSchema = () => z.discriminatedUnion("type", [
-	z.object({
-		type: z.literal("unsupported"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("compatibility"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("deprecated"),
-		setting: z.string(),
-		message: z.string()
-	}),
-	z.object({
-		type: z.literal("other"),
-		message: z.string()
-	})
-]);
 const gatewayImageUsageSchema = () => z.object({
 	inputTokens: z.nullish(z.number()),
 	outputTokens: z.nullish(z.number()),
 	totalTokens: z.nullish(z.number())
 });
-const gatewayImageResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewayImageResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	images: z.array(z.union([z.string(), z.instanceof(Uint8Array)])),
 	mediaTypes: z.optional(z.array(z.nullish(z.string()))),
 	isRetryable: z.optional(z.boolean()),
-	warnings: z.optional(z.array(gatewayImageWarningSchema())),
+	warnings: z.optional(z.array(gatewayWarningSchema())),
 	providerMetadata: z.optional(z.record(z.string(), providerMetadataEntrySchema$3())),
 	usage: z.optional(gatewayImageUsageSchema())
 })));
-//#endregion
-//#region src/gateway-video-model.ts
+// src/gateway-video-model.ts
 /**
 * Maximum size of the result event: 512 * 1024 * 1024 characters.
 *
@@ -6827,11 +6646,11 @@ var GatewayVideoModel = class {
 	}
 	async doGenerate(options) {
 		const { headers, abortSignal } = options;
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders), { accept: "text/event-stream" }),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders), { accept: "text/event-stream" }),
 				body: withGatewayRequestTelemetryRedaction(this.buildRequestBody(options)),
 				successfulResponseHandler: async ({ response, url, requestBodyValues }) => {
 					if (response.body == null) throw new dist/* APICallError */.hL({
@@ -6840,7 +6659,7 @@ var GatewayVideoModel = class {
 						requestBodyValues,
 						statusCode: response.status
 					});
-					const reader = (0,validate_v5KA7GSt.r)({
+					const reader = (0,validate_5f20661f.r)({
 						stream: response.body,
 						schema: gatewayVideoEventSchema,
 						maxEventSize: MAX_RESULT_EVENT_SIZE
@@ -6883,10 +6702,7 @@ var GatewayVideoModel = class {
 						responseHeaders: Object.fromEntries([...response.headers])
 					};
 				},
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -6913,20 +6729,17 @@ var GatewayVideoModel = class {
 	}
 	async doStart(options) {
 		const { headers, abortSignal, webhookUrl } = options;
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody } = await (0,utils_fd1e595d.z)({
 				url: this.getStartUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: withGatewayRequestTelemetryRedaction({
 					...this.buildRequestBody(options),
 					...webhookUrl && { callbackUrl: webhookUrl }
 				}),
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayVideoStartResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayVideoStartResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -6945,17 +6758,14 @@ var GatewayVideoModel = class {
 		}
 	}
 	async doStatus({ operation, abortSignal, headers }) {
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody } = await (0,utils_fd1e595d.z)({
 				url: this.getStatusUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: { operation },
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayVideoStatusResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayVideoStatusResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -7031,7 +6841,7 @@ var GatewayVideoModel = class {
 function maybeEncodeVideoFile(file) {
 	if (file.type === "file" && file.data instanceof Uint8Array) return {
 		...file,
-		data: (0,utils_iWInHWVk.Yt)(file.data)
+		data: (0,utils_fd1e595d.Yt)(file.data)
 	};
 	return file;
 }
@@ -7052,31 +6862,10 @@ const gatewayVideoDataSchema = () => z.union([
 		mediaType: z.string()
 	})
 ]);
-const gatewayVideoWarningSchema = () => z.discriminatedUnion("type", [
-	z.object({
-		type: z.literal("unsupported"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("compatibility"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("deprecated"),
-		setting: z.string(),
-		message: z.string()
-	}),
-	z.object({
-		type: z.literal("other"),
-		message: z.string()
-	})
-]);
-const gatewayVideoEventSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.discriminatedUnion("type", [z.object({
+const gatewayVideoEventSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.discriminatedUnion("type", [z.object({
 	type: z.literal("result"),
 	videos: z.array(gatewayVideoDataSchema()),
-	warnings: z.optional(z.array(gatewayVideoWarningSchema())),
+	warnings: z.optional(z.array(gatewayWarningSchema())),
 	providerMetadata: z.optional(z.record(z.string(), providerMetadataEntrySchema$2()))
 }), z.object({
 	type: z.literal("error"),
@@ -7085,21 +6874,21 @@ const gatewayVideoEventSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0
 	statusCode: z.number(),
 	param: z.nullable(z.unknown())
 })])));
-const gatewayVideoStartResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewayVideoStartResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	operation: z.unknown(),
-	warnings: z.nullish(z.array(gatewayVideoWarningSchema())),
+	warnings: z.nullish(z.array(gatewayWarningSchema())),
 	providerMetadata: z.nullish(z.record(z.string(), providerMetadataEntrySchema$2()))
 })));
-const gatewayVideoStatusResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.discriminatedUnion("status", [
+const gatewayVideoStatusResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.discriminatedUnion("status", [
 	z.object({
 		status: z.literal("pending"),
-		warnings: z.nullish(z.array(gatewayVideoWarningSchema())),
+		warnings: z.nullish(z.array(gatewayWarningSchema())),
 		providerMetadata: z.nullish(z.record(z.string(), providerMetadataEntrySchema$2()))
 	}),
 	z.object({
 		status: z.literal("completed"),
 		videos: z.array(gatewayVideoDataSchema()),
-		warnings: z.nullish(z.array(gatewayVideoWarningSchema())),
+		warnings: z.nullish(z.array(gatewayWarningSchema())),
 		providerMetadata: z.nullish(z.record(z.string(), providerMetadataEntrySchema$2()))
 	}),
 	z.object({
@@ -7112,7 +6901,7 @@ const gatewayVideoStatusResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema
 		providerMetadata: z.nullish(z.record(z.string(), providerMetadataEntrySchema$2()))
 	})
 ])));
-const gatewayDecisionProviderOptionsSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.catchall(z.object({ models: z.optional(gatewayModelFallbacksSchema()) }), z.unknown())));
+const gatewayDecisionProviderOptionsSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.catchall(z.object({ models: z.optional(gatewayModelFallbacksSchema()) }), z.unknown())));
 const probabilitySchema = () => z.number().check(z.minimum(0)).check(z.maximum(1));
 const questionSchema = () => z.string().check(z.minLength(1)).check(z.maxLength(256));
 const directConditionSchema = () => z.union([z.catchall(z.object({
@@ -7171,31 +6960,7 @@ function conditionSchema(depth) {
 		})) }), z.never())
 	]);
 }
-//#endregion
-//#region src/gateway-warning-schema.ts
-const gatewayWarningSchema = () => z.discriminatedUnion("type", [
-	z.object({
-		type: z.literal("unsupported"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("compatibility"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("deprecated"),
-		setting: z.string(),
-		message: z.string()
-	}),
-	z.object({
-		type: z.literal("other"),
-		message: z.string()
-	})
-]);
-//#endregion
-//#region src/to-gateway-state-parts.ts
+// src/to-gateway-state-parts.ts
 /** Converts inline file bytes to base64 and rejects file data that cannot be sent. */
 function toGatewayStateParts({ state, modelType, allowReferences = false }) {
 	return state.map((part) => {
@@ -7207,13 +6972,12 @@ function toGatewayStateParts({ state, modelType, allowReferences = false }) {
 			...part,
 			data: {
 				type: "data",
-				data: typeof data === "string" ? data : (0,utils_iWInHWVk.Yt)(data)
+				data: typeof data === "string" ? data : (0,utils_fd1e595d.Yt)(data)
 			}
 		};
 	});
 }
-//#endregion
-//#region src/gateway-decision-model.ts
+// src/gateway-decision-model.ts
 var GatewayDecisionModel = class {
 	constructor(modelId, config) {
 		this.modelId = modelId;
@@ -7237,7 +7001,7 @@ var GatewayDecisionModel = class {
 			state,
 			modelType: "decision"
 		});
-		const gatewayOptions = await (0,validate_v5KA7GSt.n)({
+		const gatewayOptions = await (0,validate_5f20661f.n)({
 			provider: "gateway",
 			providerOptions,
 			schema: gatewayDecisionProviderOptionsSchema
@@ -7246,11 +7010,11 @@ var GatewayDecisionModel = class {
 			...providerOptions,
 			gateway: gatewayOptions
 		};
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: withGatewayRequestTelemetryRedaction({
 					stateParts,
 					questions,
@@ -7258,11 +7022,8 @@ var GatewayDecisionModel = class {
 					reasoning,
 					...validatedProviderOptions ? { providerOptions: validatedProviderOptions } : {}
 				}),
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayDecisionResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayDecisionResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -7309,7 +7070,7 @@ const gatewayDecisionAnswerSchema = () => z.discriminatedUnion("type", [
 	}),
 	z.object({ type: z.literal("refusal") })
 ]);
-const gatewayDecisionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewayDecisionResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	answers: z.record(z.string(), gatewayDecisionAnswerSchema()),
 	model: z.optional(z.string()),
 	rounding: z.optional(z.object({
@@ -7323,8 +7084,7 @@ const gatewayDecisionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX
 	warnings: z.optional(z.array(gatewayWarningSchema())),
 	providerMetadata: z.optional(z.record(z.string(), z.record(z.string(), z.unknown())))
 })));
-//#endregion
-//#region src/gateway-extraction-model.ts
+// src/gateway-extraction-model.ts
 var GatewayExtractionModel = class {
 	constructor(modelId, config) {
 		this.modelId = modelId;
@@ -7349,11 +7109,11 @@ var GatewayExtractionModel = class {
 			modelType: "extraction",
 			allowReferences: true
 		});
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: withGatewayRequestTelemetryRedaction({
 					stateParts,
 					fields,
@@ -7362,11 +7122,8 @@ var GatewayExtractionModel = class {
 					reasoning,
 					...providerOptions ? { providerOptions } : {}
 				}),
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayExtractionResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayExtractionResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -7452,7 +7209,7 @@ const gatewayExtractionWarningSchema = () => z.union([gatewayWarningSchema(), z.
 	type: "other",
 	message: `Unknown warning: ${JSON.stringify(warning)}`
 })))]);
-const gatewayExtractionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewayExtractionResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	answers: z.record(z.string(), gatewayExtractionAnswerSchema()),
 	model: z.nullish(z.string()),
 	usage: z.nullish(z.object({
@@ -7462,7 +7219,7 @@ const gatewayExtractionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_
 	warnings: z.nullish(z.array(gatewayExtractionWarningSchema())),
 	providerMetadata: z.nullish(z.record(z.string(), z.record(z.string(), z.unknown())))
 })));
-const gatewayUnsupportedFieldErrorSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({ error: z.object({
+const gatewayUnsupportedFieldErrorSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({ error: z.object({
 	type: z.literal("invalid_request_error"),
 	param: z.object({
 		name: z.literal("AI_ExtractionUnsupportedFieldTypeError"),
@@ -7473,7 +7230,7 @@ const gatewayUnsupportedFieldErrorSchema = (0,validate_v5KA7GSt.p)(() => (0,sche
 /** Reads the field from the gateway's unsupported field type response. */
 async function getUnsupportedField(error) {
 	if (!dist/* APICallError */.hL.isInstance(error)) return void 0;
-	const result = await (0,validate_v5KA7GSt.s)({
+	const result = await (0,validate_5f20661f.s)({
 		value: extractApiCallResponse(error),
 		schema: gatewayUnsupportedFieldErrorSchema
 	});
@@ -7490,8 +7247,7 @@ function omitNulls(value) {
 	if (value == null || typeof value !== "object") return value;
 	return Object.fromEntries(Object.entries(value).filter(([key, entry]) => entry !== null || key === "value").map(([key, entry]) => [key, omitNulls(entry)]));
 }
-//#endregion
-//#region src/gateway-reranking-model.ts
+// src/gateway-reranking-model.ts
 var GatewayRerankingModel = class {
 	constructor(modelId, config) {
 		this.modelId = modelId;
@@ -7502,22 +7258,19 @@ var GatewayRerankingModel = class {
 		return this.config.provider;
 	}
 	async doRerank({ documents, query, topN, headers, abortSignal, providerOptions }) {
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: withGatewayRequestTelemetryRedaction({
 					documents,
 					query,
 					...topN != null ? { topN } : {},
 					...providerOptions ? { providerOptions } : {}
 				}),
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayRerankingResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayRerankingResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -7544,37 +7297,15 @@ var GatewayRerankingModel = class {
 		};
 	}
 };
-const gatewayRerankingWarningSchema = () => z.discriminatedUnion("type", [
-	z.object({
-		type: z.literal("unsupported"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("compatibility"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("deprecated"),
-		setting: z.string(),
-		message: z.string()
-	}),
-	z.object({
-		type: z.literal("other"),
-		message: z.string()
-	})
-]);
-const gatewayRerankingResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewayRerankingResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	ranking: z.array(z.object({
 		index: z.number(),
 		relevanceScore: z.number()
 	})),
-	warnings: z.optional(z.array(gatewayRerankingWarningSchema())),
+	warnings: z.optional(z.array(gatewayWarningSchema())),
 	providerMetadata: z.optional(z.record(z.string(), z.record(z.string(), z.unknown())))
 })));
-//#endregion
-//#region src/gateway-stream-errors.ts
+// src/gateway-stream-errors.ts
 /**
 * `asGatewayError` is async while the WebSocket event handlers are
 * synchronous, hence this helper.
@@ -7615,8 +7346,7 @@ async function createErrorFromServerErrorPart(error, authMethod, streamLabel = "
 	});
 	return /* @__PURE__ */ new Error(`AI Gateway ${streamLabel} stream failed: ${getServerErrorMessage(error)}`);
 }
-//#endregion
-//#region src/gateway-transcription-model.ts
+// src/gateway-transcription-model.ts
 var GatewayTranscriptionModel = class {
 	constructor(modelId, config) {
 		this.modelId = modelId;
@@ -7627,21 +7357,18 @@ var GatewayTranscriptionModel = class {
 		return this.config.provider;
 	}
 	async doGenerate({ audio, mediaType, providerOptions, timestampGranularities, headers, abortSignal }) {
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: withGatewayRequestTelemetryRedaction({
-					audio: audio instanceof Uint8Array ? (0,utils_iWInHWVk.Yt)(audio) : audio,
+					audio: audio instanceof Uint8Array ? (0,utils_fd1e595d.Yt)(audio) : audio,
 					mediaType,
 					...providerOptions && { providerOptions }
 				}),
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayTranscriptionResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayTranscriptionResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -7678,10 +7405,10 @@ var GatewayTranscriptionModel = class {
 	}
 	async doStream(options) {
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
-		const headers = (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers ?? {}), options.headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders));
+		const headers = (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers ?? {}), options.headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders));
 		const authMethod = await parseAuthMethod(headers);
 		const startFrame = withGatewayRequestTelemetryRedaction({
-			type: utils_iWInHWVk.l,
+			type: utils_fd1e595d.l,
 			inputAudioFormat: options.inputAudioFormat,
 			...options.providerOptions != null && { providerOptions: options.providerOptions },
 			...options.includeRawChunks != null && { includeRawChunks: options.includeRawChunks }
@@ -7743,7 +7470,7 @@ function toGatewayTranscriptionUrl(baseURL, modelId) {
 * callers can pass arbitrary casing via the `headers` option.
 */
 function getProtocolsFromHeaders(headers, { marker = GATEWAY_TRANSCRIPTION_SUBPROTOCOL, getProtocols = getGatewayTranscriptionProtocols } = {}) {
-	const normalizedHeaders = (0,utils_iWInHWVk.At)(headers);
+	const normalizedHeaders = (0,utils_fd1e595d.At)(headers);
 	const authorization = normalizedHeaders.authorization;
 	const token = authorization?.startsWith("Bearer ") ? authorization.slice(7) : void 0;
 	return token == null ? [marker] : getProtocols(token, { teamIdOrSlug: normalizedHeaders[VERCEL_AI_GATEWAY_TEAM_HEADER] });
@@ -7785,20 +7512,20 @@ function createGatewayTranscriptionStream({ webSocket, url, protocols, headers, 
 					while (true) {
 						const { done, value } = await reader.read();
 						if (done || finished) break;
-						const bytes = typeof value === "string" ? (0,utils_iWInHWVk.qt)(value) : value;
+						const bytes = typeof value === "string" ? (0,utils_fd1e595d.qt)(value) : value;
 						for (let offset = 0; offset < bytes.length; offset += MAX_AUDIO_FRAME_BYTES) {
 							if (finished) break;
 							socket.send(bytes.subarray(offset, offset + MAX_AUDIO_FRAME_BYTES));
-							await (0,utils_iWInHWVk.rn)(socket);
+							await (0,utils_fd1e595d.rn)(socket);
 						}
 					}
 				} finally {
 					reader.releaseLock();
 					if (audioReader === reader) audioReader = void 0;
 				}
-				if (!finished && !audioStopped) socket.send(JSON.stringify({ type: utils_iWInHWVk.c }));
+				if (!finished && !audioStopped) socket.send(JSON.stringify({ type: utils_fd1e595d.c }));
 			};
-			connection = (0,utils_iWInHWVk.$t)({
+			connection = (0,utils_fd1e595d.$t)({
 				url,
 				protocols,
 				headers,
@@ -7817,7 +7544,7 @@ function createGatewayTranscriptionStream({ webSocket, url, protocols, headers, 
 				},
 				onMessageText: (text) => {
 					if (finished) return;
-					const part = (0,utils_iWInHWVk.d)(text);
+					const part = (0,utils_fd1e595d.d)(text);
 					if (part == null) return;
 					if (part.type === "finish") {
 						finished = true;
@@ -7854,28 +7581,7 @@ function createGatewayTranscriptionStream({ webSocket, url, protocols, headers, 
 	});
 }
 const providerMetadataEntrySchema$1 = () => z.catchall(z.object({}), z.unknown());
-const gatewayTranscriptionWarningSchema = () => z.discriminatedUnion("type", [
-	z.object({
-		type: z.literal("unsupported"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("compatibility"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("deprecated"),
-		setting: z.string(),
-		message: z.string()
-	}),
-	z.object({
-		type: z.literal("other"),
-		message: z.string()
-	})
-]);
-const gatewayTranscriptionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewayTranscriptionResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	text: z.string(),
 	segments: z.optional(z.array(z.object({
 		text: z.string(),
@@ -7889,12 +7595,11 @@ const gatewayTranscriptionResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,sche
 	}))),
 	language: z.nullish(z.string()),
 	durationInSeconds: z.nullish(z.number()),
-	warnings: z.optional(z.array(gatewayTranscriptionWarningSchema())),
+	warnings: z.optional(z.array(gatewayWarningSchema())),
 	usage: z.optional(z.record(z.string(), z.json())),
 	providerMetadata: z.optional(z.record(z.string(), providerMetadataEntrySchema$1()))
 })));
-//#endregion
-//#region src/gateway-speech-model.ts
+// src/gateway-speech-model.ts
 var GatewaySpeechModel = class {
 	constructor(modelId, config) {
 		this.modelId = modelId;
@@ -7905,11 +7610,11 @@ var GatewaySpeechModel = class {
 		return this.config.provider;
 	}
 	async doGenerate({ text, voice, outputFormat, instructions, speed, language, providerOptions, headers, abortSignal }) {
-		const resolvedHeaders = this.config.headers ? await (0,utils_iWInHWVk.k)(this.config.headers) : void 0;
+		const resolvedHeaders = this.config.headers ? await (0,utils_fd1e595d.k)(this.config.headers) : void 0;
 		try {
-			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_iWInHWVk.z)({
+			const { responseHeaders, value: responseBody, rawValue } = await (0,utils_fd1e595d.z)({
 				url: this.getUrl(),
-				headers: (0,utils_iWInHWVk.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders)),
+				headers: (0,utils_fd1e595d.on)(resolvedHeaders, headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders)),
 				body: withGatewayRequestTelemetryRedaction({
 					text,
 					...voice && { voice },
@@ -7919,11 +7624,8 @@ var GatewaySpeechModel = class {
 					...language && { language },
 					...providerOptions && { providerOptions }
 				}),
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewaySpeechResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewaySpeechResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				...abortSignal && { abortSignal },
 				fetch: this.config.fetch
 			});
@@ -7945,10 +7647,10 @@ var GatewaySpeechModel = class {
 	}
 	async doStream(options) {
 		const currentDate = this.config._internal?.currentDate?.() ?? /* @__PURE__ */ new Date();
-		const headers = (0,utils_iWInHWVk.on)(await (0,utils_iWInHWVk.k)(this.config.headers ?? {}), options.headers ?? {}, this.getModelConfigHeaders(), await (0,utils_iWInHWVk.k)(this.config.o11yHeaders));
+		const headers = (0,utils_fd1e595d.on)(await (0,utils_fd1e595d.k)(this.config.headers ?? {}), options.headers ?? {}, this.getModelConfigHeaders(), await (0,utils_fd1e595d.k)(this.config.o11yHeaders));
 		const authMethod = await parseAuthMethod(headers);
 		const startFrame = withGatewayRequestTelemetryRedaction({
-			type: utils_iWInHWVk.h,
+			type: utils_fd1e595d.h,
 			...options.voice != null && { voice: options.voice },
 			...options.outputFormat != null && { outputFormat: options.outputFormat },
 			...options.instructions != null && { instructions: options.instructions },
@@ -8057,23 +7759,23 @@ function createGatewaySpeechStream({ webSocket, url, protocols, headers, startFr
 						for (const delta of pieces) {
 							if (finished || textStopped) break;
 							const frame = {
-								type: utils_iWInHWVk.g,
+								type: utils_fd1e595d.g,
 								delta,
 								...value.voice != null && { voice: value.voice },
 								...first && value.providerOptions != null && { providerOptions: value.providerOptions }
 							};
 							first = false;
 							socket.send(JSON.stringify(frame));
-							await (0,utils_iWInHWVk.rn)(socket);
+							await (0,utils_fd1e595d.rn)(socket);
 						}
 					}
 				} finally {
 					reader.releaseLock();
 					if (textReader === reader) textReader = void 0;
 				}
-				if (!finished && !textStopped) socket.send(JSON.stringify({ type: utils_iWInHWVk._ }));
+				if (!finished && !textStopped) socket.send(JSON.stringify({ type: utils_fd1e595d._ }));
 			};
-			connection = (0,utils_iWInHWVk.$t)({
+			connection = (0,utils_fd1e595d.$t)({
 				url,
 				protocols,
 				headers,
@@ -8092,7 +7794,7 @@ function createGatewaySpeechStream({ webSocket, url, protocols, headers, startFr
 				},
 				onMessageText: async (messageText) => {
 					if (finished) return;
-					const part = (0,utils_iWInHWVk.y)(messageText);
+					const part = (0,utils_fd1e595d.y)(messageText);
 					if (part == null) return;
 					if (part.type === "finish") {
 						finished = true;
@@ -8132,35 +7834,13 @@ function createGatewaySpeechStream({ webSocket, url, protocols, headers, startFr
 	});
 }
 const providerMetadataEntrySchema = () => z.catchall(z.object({}), z.unknown());
-const gatewaySpeechWarningSchema = () => z.discriminatedUnion("type", [
-	z.object({
-		type: z.literal("unsupported"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("compatibility"),
-		feature: z.string(),
-		details: z.optional(z.string())
-	}),
-	z.object({
-		type: z.literal("deprecated"),
-		setting: z.string(),
-		message: z.string()
-	}),
-	z.object({
-		type: z.literal("other"),
-		message: z.string()
-	})
-]);
-const gatewaySpeechResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewaySpeechResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	audio: z.string(),
-	warnings: z.optional(z.array(gatewaySpeechWarningSchema())),
+	warnings: z.optional(z.array(gatewayWarningSchema())),
 	usage: z.optional(z.record(z.string(), z.json())),
 	providerMetadata: z.optional(z.record(z.string(), providerMetadataEntrySchema()))
 })));
-//#endregion
-//#region src/gateway-realtime-model-live.ts
+// src/gateway-realtime-model-live.ts
 const supportedSessionSettings = /* @__PURE__ */ new Set([
 	"instructions",
 	"voice",
@@ -8218,11 +7898,11 @@ var GatewayRealtimeModelLive = class {
 		this.assertConversationIntent(options);
 		return {
 			url: toGatewayLiveUrl(this.config.baseURL, this.modelId),
-			headers: (0,utils_iWInHWVk.an)(await this.config.getHeaders())
+			headers: (0,utils_fd1e595d.an)(await this.config.getHeaders())
 		};
 	}
 	parseServerEvent(frame) {
-		if (!(0,utils_iWInHWVk.$)(frame) || typeof frame.type !== "string") return {
+		if (!(0,utils_fd1e595d.$)(frame) || typeof frame.type !== "string") return {
 			type: "error",
 			code: "invalid_server_event",
 			message: "Invalid AI Gateway Live server event.",
@@ -8278,7 +7958,7 @@ var GatewayRealtimeModelLive = class {
 			argument: "outputAudioFormat",
 			message: "AI Gateway Live requires the same input and output audio format."
 		});
-		return (0,utils_iWInHWVk.an)(config);
+		return (0,utils_fd1e595d.an)(config);
 	}
 	assertConversationIntent(options) {
 		if (options?.intent != null && options.intent !== "conversation") throw new Error(`AI Gateway Live does not support the '${options.intent}' session intent.`);
@@ -8309,6 +7989,11 @@ function createLiveSchemas() {
 		openaiOptions: {
 			delegation: z.nullable(closedObject({ type: z.literal("client") })),
 			input: z.array(inputMessageSchema).check(z.maxLength(128)),
+			speechEagerness: z.enum([
+				"low",
+				"medium",
+				"high"
+			]),
 			store: z.boolean(),
 			voice: closedObject({ id: z.string().check(z.minLength(1)) })
 		},
@@ -8321,26 +8006,27 @@ function createLiveSchemas() {
 }
 const openaiLiveOptionMessages = {
 	input: "input must be at most 128 messages, each { type: \"message\", role, content: [{ type, text }] }.",
+	speechEagerness: "speechEagerness must be \"low\", \"medium\", or \"high\".",
 	store: "store must be a boolean.",
 	voice: "voice must be { id: string } with a nonempty id."
 };
 /** Gateway options stay service-owned; OpenAI Live options are WebSocket-only. */
 function validateSessionProviderOptions(providerOptions) {
 	if (providerOptions == null) return;
-	if (!(0,utils_iWInHWVk.$)(providerOptions)) throw new dist/* InvalidArgumentError */.Di({
+	if (!(0,utils_fd1e595d.$)(providerOptions)) throw new dist/* InvalidArgumentError */.Di({
 		argument: "providerOptions",
 		message: "providerOptions must be an object."
 	});
 	for (const [namespace, options] of Object.entries(providerOptions)) {
 		if (options === void 0) continue;
 		if (namespace !== "gateway" && namespace !== "openai") throw new dist/* UnsupportedFunctionalityError */.b8({ functionality: `AI Gateway Live provider options namespace: ${namespace}` });
-		if (!(0,utils_iWInHWVk.$)(options)) throw new dist/* InvalidArgumentError */.Di({
+		if (!(0,utils_fd1e595d.$)(options)) throw new dist/* InvalidArgumentError */.Di({
 			argument: `providerOptions.${namespace}`,
 			message: `providerOptions.${namespace} must be an object.`
 		});
 	}
 	const openai = providerOptions.openai;
-	if (!(0,utils_iWInHWVk.$)(openai)) return;
+	if (!(0,utils_fd1e595d.$)(openai)) return;
 	const { openaiOptions } = getLiveSchemas();
 	for (const [key, value] of Object.entries(openai)) {
 		if (value === void 0) continue;
@@ -8368,8 +8054,7 @@ function toGatewayLiveUrl(baseURL, modelId) {
 	url.searchParams.set("ai-model-id", modelId);
 	return url.toString();
 }
-//#endregion
-//#region src/gateway-realtime-model.ts
+// src/gateway-realtime-model.ts
 /**
 * Realtime model backed by the AI Gateway.
 *
@@ -8422,7 +8107,7 @@ var GatewayRealtimeModel = class {
 		this.assertConversationIntent(options);
 		return {
 			url: toGatewayRealtimeUrl(this.config.baseURL, this.modelId),
-			headers: (0,utils_iWInHWVk.an)(await this.config.getHeaders())
+			headers: (0,utils_fd1e595d.an)(await this.config.getHeaders())
 		};
 	}
 	assertConversationIntent(options) {
@@ -8454,17 +8139,22 @@ function toGatewayRealtimeUrl(baseURL, modelId) {
 	url.searchParams.set("ai-model-id", modelId);
 	return url.toString();
 }
-//#endregion
-//#region src/gateway-realtime-model-settings.ts
+// src/gateway-realtime-model-settings.ts
 /**
 * Realtime model IDs that use the continuous Live API by default. Other IDs use
 * the realtime API unless `{ api: 'live' }` is passed.
+*
+* Not typed against the generated catalog IDs, so a retired model does not
+* break type-checking.
 */
-const gatewayLiveModelIds = ["openai/gpt-live-1", "openai/gpt-live-1.1"];
-//#endregion
-//#region src/tool/browserbase-fetch.ts
+const gatewayLiveModelIds = [
+	"openai/gpt-live-1",
+	"openai/gpt-live-1.1",
+	"openai/gpt-live-1.2"
+];
+// src/tool/browserbase-fetch.ts
 const jsonObjectSchema = () => z.record(z.string(), z.unknown());
-const browserbaseFetchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const browserbaseFetchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	url: z.describe(z.url(), "URL of the page to fetch."),
 	allow_redirects: z.describe(z.optional(z.boolean()), "Whether to follow HTTP redirects (default: false)."),
 	allow_insecure_ssl: z.describe(z.optional(z.boolean()), "Whether to bypass TLS certificate verification (default: false). Only use for trusted hosts."),
@@ -8476,7 +8166,7 @@ const browserbaseFetchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_K
 	])), "Output format. raw returns the response body unchanged, markdown returns page content as Markdown, and json returns structured content using schema."),
 	schema: z.describe(z.optional(jsonObjectSchema()), "JSON Schema for structured extraction. Only use with format set to json.")
 })));
-const browserbaseFetchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.object({
+const browserbaseFetchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.object({
 	id: z.string(),
 	content: z.union([z.string(), jsonObjectSchema()]),
 	contentType: z.string(),
@@ -8496,19 +8186,18 @@ const browserbaseFetchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_
 	statusCode: z.optional(z.number()),
 	message: z.string()
 })])));
-const browserbaseFetchToolFactory = (0,utils_iWInHWVk.j)({
+const browserbaseFetchToolFactory = (0,utils_fd1e595d.j)({
 	id: "gateway.browserbase_fetch",
 	inputSchema: browserbaseFetchInputSchema,
 	outputSchema: browserbaseFetchOutputSchema
 });
 const browserbaseFetch = (config = {}) => browserbaseFetchToolFactory(config);
-//#endregion
-//#region src/tool/browserbase-search.ts
-const browserbaseSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+// src/tool/browserbase-search.ts
+const browserbaseSearchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	query: z.describe(z.string().check(z.minLength(1)).check(z.maxLength(200)), "Web search query. Must be between 1 and 200 characters."),
 	num_results: z.describe(z.optional(z.number().check(z.int()).check(z.minimum(1)).check(z.maximum(25))), "Maximum number of results to return (1-25, default: 10).")
 })));
-const browserbaseSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.object({
+const browserbaseSearchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.object({
 	query: z.string(),
 	requestId: z.string(),
 	results: z.array(z.object({
@@ -8533,14 +8222,13 @@ const browserbaseSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX
 	statusCode: z.optional(z.number()),
 	message: z.string()
 })])));
-const browserbaseSearchToolFactory = (0,utils_iWInHWVk.j)({
+const browserbaseSearchToolFactory = (0,utils_fd1e595d.j)({
 	id: "gateway.browserbase_search",
 	inputSchema: browserbaseSearchInputSchema,
 	outputSchema: browserbaseSearchOutputSchema
 });
 const browserbaseSearch = (config = {}) => browserbaseSearchToolFactory(config);
-//#endregion
-//#region src/tool/gateway-tool-error.ts
+// src/tool/gateway-tool-error.ts
 const gatewayToolErrorSchema = () => z.catchall(z.object({
 	error: z.enum([
 		"api_error",
@@ -8558,28 +8246,26 @@ const gatewayToolErrorSchema = () => z.catchall(z.object({
 	retryAfter: z.optional(z.string()),
 	statusText: z.optional(z.string())
 }), z.unknown());
-//#endregion
-//#region src/tool/deepseek-fetch.ts
-const deepseekFetchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({ url: z.describe(z.string(), "URL to fetch, at most 8192 characters; HTTP(S) only, without a username or password.") })));
-const deepseekFetchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.catchall(z.object({
+// src/tool/deepseek-fetch.ts
+const deepseekFetchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({ url: z.describe(z.string(), "URL to fetch, at most 8192 characters; HTTP(S) only, without a username or password.") })));
+const deepseekFetchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.catchall(z.object({
 	title: z.nullish(z.string()),
 	content: z.string()
 }), z.unknown()), gatewayToolErrorSchema()])));
-const deepseekFetchToolFactory = (0,utils_iWInHWVk.j)({
+const deepseekFetchToolFactory = (0,utils_fd1e595d.j)({
 	id: "gateway.deepseek_fetch",
 	inputSchema: deepseekFetchInputSchema,
 	outputSchema: deepseekFetchOutputSchema
 });
 const deepseekFetch = (config = {}) => deepseekFetchToolFactory(config);
-//#endregion
-//#region src/tool/deepseek-search.ts
-const deepseekSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+// src/tool/deepseek-search.ts
+const deepseekSearchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	query: z.describe(z.string(), "Web search query, 1 to 128 Unicode characters. Supports site:, -site:, lang:, after:, before:, and quoted phrases."),
 	count: z.describe(z.optional(z.number().check(z.int())), "Number of results, 1 to 50 (default: 10)."),
 	need_content: z.describe(z.optional(z.boolean()), "Include available page content (default: false)."),
 	ori_question: z.describe(z.optional(z.nullable(z.string())), "Original user question, 1 to 128 Unicode characters.")
 })));
-const deepseekSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.catchall(z.object({ results: z.array(z.catchall(z.object({
+const deepseekSearchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.catchall(z.object({ results: z.array(z.catchall(z.object({
 	authority: z.nullish(z.number()),
 	content: z.nullish(z.string()),
 	date: z.nullish(z.string()),
@@ -8591,15 +8277,14 @@ const deepseekSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn
 	title: z.nullish(z.string()),
 	url: z.nullish(z.string())
 }), z.unknown())) }), z.unknown()), gatewayToolErrorSchema()])));
-const deepseekSearchToolFactory = (0,utils_iWInHWVk.j)({
+const deepseekSearchToolFactory = (0,utils_fd1e595d.j)({
 	id: "gateway.deepseek_search",
 	inputSchema: deepseekSearchInputSchema,
 	outputSchema: deepseekSearchOutputSchema
 });
 const deepseekSearch = (config = {}) => deepseekSearchToolFactory(config);
-//#endregion
-//#region src/tool/exa-search.ts
-const exaSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+// src/tool/exa-search.ts
+const exaSearchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	query: z.describe(z.string(), "Natural-language web search query. This is required."),
 	type: z.describe(z.optional(z.enum([
 		"auto",
@@ -8662,7 +8347,7 @@ const exaSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)
 		}))
 	})), "Controls extracted page content and freshness.")
 })));
-const exaSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.object({
+const exaSearchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.object({
 	requestId: z.string(),
 	searchType: z.optional(z.string()),
 	resolvedSearchType: z.optional(z.string()),
@@ -8701,14 +8386,13 @@ const exaSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l
 	statusCode: z.optional(z.number()),
 	message: z.string()
 })])));
-const exaSearchToolFactory = (0,utils_iWInHWVk.j)({
+const exaSearchToolFactory = (0,utils_fd1e595d.j)({
 	id: "gateway.exa_search",
 	inputSchema: exaSearchInputSchema,
 	outputSchema: exaSearchOutputSchema
 });
 const exaSearch = (config = {}) => exaSearchToolFactory(config);
-//#endregion
-//#region src/tool/parallel-search.ts
+// src/tool/parallel-search.ts
 const parallelSearchModes = [
 	"turbo",
 	"fast",
@@ -8717,7 +8401,7 @@ const parallelSearchModes = [
 	"one-shot",
 	"agentic"
 ];
-const parallelSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const parallelSearchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	objective: z.describe(z.string(), "Natural-language description of the web research goal, including source or freshness guidance and broader context from the task. Maximum 5000 characters."),
 	search_queries: z.describe(z.optional(z.array(z.string())), "Provide 2-3 concise keyword queries, 3-6 words each (max 5, 200 chars each). Strongly recommended; the search runs on these queries."),
 	mode: z.describe(z.optional(z.enum(parallelSearchModes)), "Search mode: \"turbo\" and \"fast\" return quickly with shorter excerpts, \"basic\" is balanced (default), \"advanced\" is the most thorough. \"turbo\" supports English and Japanese only. \"one-shot\" and \"agentic\" are deprecated aliases of \"basic\" and \"advanced\"."),
@@ -8739,7 +8423,7 @@ const parallelSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4
 	})), "Fetch policy for controlling content freshness."),
 	location: z.describe(z.optional(z.string()), "ISO 3166-1 alpha-2 country code to localize results, e.g. \"us\".")
 })));
-const parallelSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.object({
+const parallelSearchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.object({
 	search_id: z.string(),
 	results: z.array(z.object({
 		url: z.string(),
@@ -8758,15 +8442,14 @@ const parallelSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn
 	})))),
 	session_id: z.optional(z.string())
 }), gatewayToolErrorSchema()])));
-const parallelSearchToolFactory = (0,utils_iWInHWVk.j)({
+const parallelSearchToolFactory = (0,utils_fd1e595d.j)({
 	id: "gateway.parallel_search",
 	inputSchema: parallelSearchInputSchema,
 	outputSchema: parallelSearchOutputSchema
 });
 const parallelSearch = (config = {}) => parallelSearchToolFactory(config);
-//#endregion
-//#region src/tool/perplexity-search.ts
-const perplexitySearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+// src/tool/perplexity-search.ts
+const perplexitySearchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	query: z.describe(z.union([z.string(), z.array(z.string())]), "Search query (string) or multiple queries (array of up to 5 strings). Multi-query searches return combined results from all queries."),
 	max_results: z.describe(z.optional(z.number()), "Maximum number of search results to return (1-20, default: 10)"),
 	max_tokens_per_page: z.describe(z.optional(z.number()), "Maximum number of tokens to extract per search result page (256-2048, default: 2048)"),
@@ -8785,7 +8468,7 @@ const perplexitySearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_K
 		"year"
 	])), "Filter results by relative time period. Cannot be used with search_after_date or search_before_date.")
 })));
-const perplexitySearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.object({
+const perplexitySearchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.object({
 	results: z.array(z.object({
 		title: z.string(),
 		url: z.string(),
@@ -8805,14 +8488,13 @@ const perplexitySearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_
 	statusCode: z.optional(z.number()),
 	message: z.string()
 })])));
-const perplexitySearchToolFactory = (0,utils_iWInHWVk.j)({
+const perplexitySearchToolFactory = (0,utils_fd1e595d.j)({
 	id: "gateway.perplexity_search",
 	inputSchema: perplexitySearchInputSchema,
 	outputSchema: perplexitySearchOutputSchema
 });
 const perplexitySearch = (config = {}) => perplexitySearchToolFactory(config);
-//#endregion
-//#region src/tool/tako-search.ts
+// src/tool/tako-search.ts
 const takoDataSourceInputSchema = () => z.object({
 	count: z.describe(z.optional(z.number()), "Maximum number of data results to return (1-20). When include_contents is true, each additional result adds its own data surcharge."),
 	include_contents: z.describe(z.optional(z.boolean()), "Inline rows for each data result. This adds a data surcharge based on row count and dataset source. To estimate cost, search with include_contents disabled and inspect cards.content.export_pricing. This applies to every returned card; limit sources.data.count and sources.data.max_rows to control cost."),
@@ -8843,7 +8525,7 @@ const takoWebSourceInputSchema = () => z.object({
 	published_after: z.describe(z.optional(z.string()), "Keep results published on or after this ISO date (YYYY-MM-DD)."),
 	published_before: z.describe(z.optional(z.string()), "Keep results published on or before this ISO date (YYYY-MM-DD).")
 });
-const takoSearchInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const takoSearchInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	query: z.describe(z.string(), "Natural-language search query. Include the entity, metric, and time period. Quote a phrase to force it to one entity, for example \"Tesla\":PRODUCT price."),
 	effort: z.describe(z.optional(z.enum([
 		"deep",
@@ -8992,7 +8674,7 @@ const takoWebResultSchema = () => z.catchall(z.object({
 	publish_date: z.nullish(z.string()),
 	content: z.nullish(takoResultContentSchema())
 }), z.unknown());
-const takoSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.catchall(z.object({
+const takoSearchOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.catchall(z.object({
 	request_id: z.string(),
 	cards: z.optional(z.array(takoCardSchema())),
 	web_results: z.optional(z.array(takoWebResultSchema())),
@@ -9008,15 +8690,14 @@ const takoSearchOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.
 	}), z.unknown())),
 	related: z.nullish(z.array(z.catchall(z.object({}), z.unknown())))
 }), z.unknown()), gatewayToolErrorSchema()])));
-const takoSearchToolFactory = (0,utils_iWInHWVk.j)({
+const takoSearchToolFactory = (0,utils_fd1e595d.j)({
 	id: "gateway.tako_search",
 	inputSchema: takoSearchInputSchema,
 	outputSchema: takoSearchOutputSchema
 });
 const takoSearch = (config = {}) => takoSearchToolFactory(config);
-//#endregion
-//#region src/tool/tako-contents.ts
-const takoContentsInputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+// src/tool/tako-contents.ts
+const takoContentsInputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	url: z.describe(z.string(), "The result to fetch: a Tako card's webpage_url or a web result's url, usually from Tako Search. A card URL returns the card's data, and any other URL returns the page's extracted text."),
 	mode: z.describe(z.optional(z.enum(["inline", "url"])), "Delivery mode. inline, the default, returns the content in the result. url returns a signed download link that expires after a few minutes; use it only when the application saves the content to a file. A url export without max_rows exports and bills the whole card, up to 100,000 rows."),
 	content_format: z.describe(z.optional(z.enum([
@@ -9073,7 +8754,7 @@ const takoContentItemSchema = () => z.extend(takoResultContentSchema(), {
 	offset: z.nullish(z.number()),
 	premium: z.optional(z.boolean())
 });
-const takoContentsOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.union([z.catchall(z.object({
+const takoContentsOutputSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.union([z.catchall(z.object({
 	request_id: z.string(),
 	contents: z.optional(z.array(takoContentItemSchema())),
 	usage: z.nullish(z.catchall(z.object({
@@ -9087,14 +8768,13 @@ const takoContentsOutputSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S
 		variable_cost: z.nullish(z.catchall(z.object({ cost_usd: z.number() }), z.unknown()))
 	}), z.unknown()))
 }), z.unknown()), gatewayToolErrorSchema()])));
-const takoContentsToolFactory = (0,utils_iWInHWVk.j)({
+const takoContentsToolFactory = (0,utils_fd1e595d.j)({
 	id: "gateway.tako_contents",
 	inputSchema: takoContentsInputSchema,
 	outputSchema: takoContentsOutputSchema
 });
 const takoContents = (config = {}) => takoContentsToolFactory(config);
-//#endregion
-//#region src/gateway-tools.ts
+// src/gateway-tools.ts
 /**
 * Gateway-specific provider-defined tools.
 */
@@ -9169,8 +8849,7 @@ const gatewayTools = {
 	*/
 	takoSearch
 };
-//#endregion
-//#region src/vercel-environment.ts
+// src/vercel-environment.ts
 const SYMBOL_FOR_REQ_CONTEXT = Symbol.for("@vercel/request-context");
 function getVercelRequestContextHeaders() {
 	return globalThis[SYMBOL_FOR_REQ_CONTEXT]?.get?.()?.headers;
@@ -9184,19 +8863,17 @@ async function getVercelRequestId() {
 function getVercelRuntimeOidcToken() {
 	const requestToken = getVercelRequestContextHeaders()?.[VERCEL_OIDC_TOKEN_HEADER]?.trim();
 	if (requestToken) return requestToken;
-	if ((0,utils_iWInHWVk.Y)({
+	if ((0,utils_fd1e595d.Y)({
 		settingValue: void 0,
 		environmentVariableName: "VERCEL"
-	})) return (0,utils_iWInHWVk.Y)({
+	})) return (0,utils_fd1e595d.Y)({
 		settingValue: void 0,
 		environmentVariableName: "VERCEL_OIDC_TOKEN"
 	})?.trim() || void 0;
 }
-//#endregion
-//#region src/version.ts
-const gateway_provider_Dc0LYINn_VERSION = "4.0.176";
-//#endregion
-//#region src/gateway-provider.ts
+// src/version.ts
+const gateway_provider_5d9cc7c5_VERSION = "4.0.181";
+// src/gateway-provider.ts
 const AI_GATEWAY_PROTOCOL_VERSION = "0.0.1";
 const DEFAULT_GATEWAY_ORIGIN = "https://ai-gateway.vercel.sh";
 const DEFAULT_GATEWAY_BASE_URL = `${DEFAULT_GATEWAY_ORIGIN}/v4/ai`;
@@ -9208,7 +8885,7 @@ function isDefaultGatewayOrigin(baseURL) {
 	}
 }
 /** Response shape of `POST /v1/realtime/client-secrets`. `expiresAt` is epoch seconds. */
-const gatewayClientSecretResponseSchema = (0,validate_v5KA7GSt.p)(() => (0,schema_CX_Kn4S0.l)(z.object({
+const gatewayClientSecretResponseSchema = (0,validate_5f20661f.p)(() => (0,schema_ba7249aa.l)(z.object({
 	token: z.string(),
 	expiresAt: z.nullish(z.number())
 })));
@@ -9220,18 +8897,18 @@ function createGateway(options = {}) {
 	let metadataCache = null;
 	const cacheRefreshMillis = options.metadataCacheRefreshMillis ?? 3e5;
 	let lastFetchTime = 0;
-	const baseURL = (0,utils_iWInHWVk.o)(options.baseURL) ?? DEFAULT_GATEWAY_BASE_URL;
+	const baseURL = (0,utils_fd1e595d.o)(options.baseURL) ?? DEFAULT_GATEWAY_BASE_URL;
 	const attachVercelOidcHeader = isDefaultGatewayOrigin(baseURL);
 	const createAuthHeaders = (auth) => {
 		const oidcToken = attachVercelOidcHeader ? auth.authMethod === "oidc" ? auth.token : getVercelRuntimeOidcToken() : void 0;
-		return (0,utils_iWInHWVk.kt)({
+		return (0,utils_fd1e595d.kt)({
 			Authorization: `Bearer ${auth.token}`,
 			"ai-gateway-protocol-version": AI_GATEWAY_PROTOCOL_VERSION,
 			[GATEWAY_AUTH_METHOD_HEADER]: auth.authMethod,
 			...oidcToken != null ? { [VERCEL_OIDC_TOKEN_HEADER]: oidcToken } : {},
 			...options.teamIdOrSlug != null ? { [VERCEL_AI_GATEWAY_TEAM_HEADER]: options.teamIdOrSlug } : {},
 			...options.headers
-		}, `ai-sdk-gateway/${gateway_provider_Dc0LYINn_VERSION}`);
+		}, `ai-sdk-gateway/${gateway_provider_5d9cc7c5_VERSION}`);
 	};
 	const getHeaders = async (onResolved) => {
 		try {
@@ -9265,7 +8942,7 @@ function createGateway(options = {}) {
 		const headers = createAuthHeaders(auth);
 		const url = new URL("/v1/realtime/client-secrets", baseURL).toString();
 		try {
-			const { value } = await (0,utils_iWInHWVk.z)({
+			const { value } = await (0,utils_fd1e595d.z)({
 				url,
 				headers,
 				body: {
@@ -9273,11 +8950,8 @@ function createGateway(options = {}) {
 					...params.routeKind != null && { routeKind: params.routeKind },
 					...params.expiresAfterSeconds != null && { expiresIn: params.expiresAfterSeconds }
 				},
-				successfulResponseHandler: (0,schema_CX_Kn4S0.o)(gatewayClientSecretResponseSchema),
-				failedResponseHandler: (0,schema_CX_Kn4S0.i)({
-					errorSchema: z.any(),
-					errorToMessage: (data) => (0,dist/* getErrorMessage */.u1)(data) ?? "unknown error"
-				}),
+				successfulResponseHandler: (0,schema_ba7249aa.o)(gatewayClientSecretResponseSchema),
+				failedResponseHandler: gatewayFailedResponseHandler,
 				fetch: options.fetch
 			});
 			return {
@@ -9289,19 +8963,19 @@ function createGateway(options = {}) {
 		}
 	};
 	const createO11yHeaders = () => {
-		const deploymentId = (0,utils_iWInHWVk.Y)({
+		const deploymentId = (0,utils_fd1e595d.Y)({
 			settingValue: void 0,
 			environmentVariableName: "VERCEL_DEPLOYMENT_ID"
 		});
-		const environment = (0,utils_iWInHWVk.Y)({
+		const environment = (0,utils_fd1e595d.Y)({
 			settingValue: void 0,
 			environmentVariableName: "VERCEL_ENV"
 		});
-		const region = (0,utils_iWInHWVk.Y)({
+		const region = (0,utils_fd1e595d.Y)({
 			settingValue: void 0,
 			environmentVariableName: "VERCEL_REGION"
 		});
-		const projectId = (0,utils_iWInHWVk.Y)({
+		const projectId = (0,utils_fd1e595d.Y)({
 			settingValue: void 0,
 			environmentVariableName: "VERCEL_PROJECT_ID"
 		});
@@ -9557,9 +9231,9 @@ const gateway = createGateway();
 * `GatewayAuthenticationError` ("No authentication provided").
 */
 async function getGatewayAuthToken(options) {
-	const resolvedApiKey = typeof options.apiKey === "string" || options.apiKey == null ? options.apiKey : await (0,utils_iWInHWVk.k)(options.apiKey);
+	const resolvedApiKey = typeof options.apiKey === "string" || options.apiKey == null ? options.apiKey : await (0,utils_fd1e595d.k)(options.apiKey);
 	if (options.apiKey != null && typeof options.apiKey !== "string" && (typeof resolvedApiKey !== "string" || !resolvedApiKey.trim())) throw new dist/* LoadAPIKeyError */.Kq({ message: "AI Gateway API key must be a non-empty string." });
-	const apiKey = (0,utils_iWInHWVk.Y)({
+	const apiKey = (0,utils_fd1e595d.Y)({
 		settingValue: resolvedApiKey,
 		environmentVariableName: "AI_GATEWAY_API_KEY"
 	});
@@ -9586,74 +9260,74 @@ function resolveGatewayRealtimeApi(modelId, options) {
 function assertGatewayClientSecretServerEnvironment() {
 	if (typeof globalThis.window !== "undefined") throw new Error("AI Gateway client secrets must be minted server-side: minting needs your Gateway credential, which must never reach the browser. Call gateway.experimental_realtime.getToken(), gateway.experimental_transcription.getToken(), or gateway.experimental_speech.getToken() from your server and pass the returned token to the client.");
 }
-//#endregion
 
 
-//# sourceMappingURL=gateway-provider-Dc0LYINn.js.map
-;// ../../node_modules/.pnpm/ai@7.1.15_zod@4.6.7/node_modules/ai/dist/core-gLOrfnLF.js
+//# sourceMappingURL=gateway-provider-5d9cc7c5.js.map
+;// ../../node_modules/.pnpm/ai@7.1.21_zod@4.6.7/node_modules/ai/dist/core-5e1972c3.js
 /* unused harmony import specifier */ var __exportAll;
-/* unused harmony import specifier */ var core_gLOrfnLF_UnsupportedModelVersionError;
-/* unused harmony import specifier */ var core_gLOrfnLF_asEmbeddingModelV4;
-/* unused harmony import specifier */ var core_gLOrfnLF_asTranscriptionModelV4;
-/* unused harmony import specifier */ var core_gLOrfnLF_asSpeechModelV4;
-/* unused harmony import specifier */ var core_gLOrfnLF_asImageModelV4;
-/* unused harmony import specifier */ var core_gLOrfnLF_asVideoModelV4;
-/* unused harmony import specifier */ var core_gLOrfnLF_asRerankingModelV4;
-/* unused harmony import specifier */ var core_gLOrfnLF_asProviderV4;
-/* unused harmony import specifier */ var core_gLOrfnLF_InvalidArgumentError;
-/* unused harmony import specifier */ var core_gLOrfnLF_NoObjectGeneratedError;
-/* unused harmony import specifier */ var core_gLOrfnLF_parsePartialJson;
-/* unused harmony import specifier */ var core_gLOrfnLF_getArrayOutputSnapshot;
-/* unused harmony import specifier */ var core_gLOrfnLF_arrayStreamParserFactories;
-/* unused harmony import specifier */ var core_gLOrfnLF_createArrayOutputStreamParser;
-/* unused harmony import specifier */ var core_gLOrfnLF_isDeepEqualData;
-/* unused harmony import specifier */ var core_gLOrfnLF_logWarnings;
-/* unused harmony import specifier */ var core_gLOrfnLF_getOwn;
-/* unused harmony import specifier */ var core_gLOrfnLF_createIdMap;
-/* unused harmony import specifier */ var core_gLOrfnLF_StreamProviderError;
-/* unused harmony import specifier */ var core_gLOrfnLF_now;
-/* unused harmony import specifier */ var core_gLOrfnLF_notify;
-/* unused harmony import specifier */ var core_gLOrfnLF_createAsyncIterableStream;
-/* unused harmony import specifier */ var core_gLOrfnLF_asLanguageModelUsage;
-/* unused harmony import specifier */ var core_gLOrfnLF_ToolChoiceViolationError;
-/* unused harmony import specifier */ var core_gLOrfnLF_ToolCallNotFoundForApprovalError;
-/* unused harmony import specifier */ var core_gLOrfnLF_mergeAbortSignals;
-/* unused harmony import specifier */ var core_gLOrfnLF_createArrayStreamParser;
-/* unused harmony import specifier */ var core_gLOrfnLF_createArrayOutputChunk;
-/* unused harmony import specifier */ var core_gLOrfnLF_createLogWarnings;
-/* unused harmony import specifier */ var core_gLOrfnLF_NoOutputGeneratedError;
-/* unused harmony import specifier */ var core_gLOrfnLF_createNullLanguageModelUsage;
-/* unused harmony import specifier */ var core_gLOrfnLF_createStitchableStream;
-/* unused harmony import specifier */ var core_gLOrfnLF_setAbortTimeout;
-/* unused harmony import specifier */ var core_gLOrfnLF_mergeObjects;
-/* unused harmony import specifier */ var core_gLOrfnLF_addLanguageModelUsage;
-/* unused harmony import specifier */ var core_gLOrfnLF_asAsyncIterableStream;
-/* unused harmony import specifier */ var core_gLOrfnLF_consumeStream;
-/* unused harmony import specifier */ var core_gLOrfnLF_mergeCallbacks;
-/* unused harmony import specifier */ var core_gLOrfnLF_isCausedByAbort;
-/* unused harmony import specifier */ var core_gLOrfnLF_isToolUIPart;
-/* unused harmony import specifier */ var core_gLOrfnLF_isTextUIPart;
-/* unused harmony import specifier */ var core_gLOrfnLF_isFileUIPart;
-/* unused harmony import specifier */ var core_gLOrfnLF_isDataUIPart;
-/* unused harmony import specifier */ var core_gLOrfnLF_isCustomContentUIPart;
-/* unused harmony import specifier */ var core_gLOrfnLF_isReasoningFileUIPart;
-/* unused harmony import specifier */ var core_gLOrfnLF_isReasoningUIPart;
-/* unused harmony import specifier */ var core_gLOrfnLF_getToolName;
-/* unused harmony import specifier */ var core_gLOrfnLF_VERSION;
-/* unused harmony import specifier */ var core_gLOrfnLF_RetryError;
-/* unused harmony import specifier */ var core_gLOrfnLF_addImageModelUsage;
-/* unused harmony import specifier */ var core_gLOrfnLF_setOwn;
-/* unused harmony import specifier */ var core_gLOrfnLF_NoImageGeneratedError;
-/* unused harmony import specifier */ var core_gLOrfnLF_getEmbeddingModelMaxInputBytesPerCall;
-/* unused harmony import specifier */ var core_gLOrfnLF_getEmbeddingModelProviderOptionsTransformer;
-/* unused harmony import specifier */ var core_gLOrfnLF_splitArray;
-/* unused harmony import specifier */ var core_gLOrfnLF_NoSpeechGeneratedError;
-/* unused harmony import specifier */ var core_gLOrfnLF_hashCanonical;
-/* unused harmony import specifier */ var core_gLOrfnLF_NoVideoGeneratedError;
-/* unused harmony import specifier */ var core_gLOrfnLF_wrapLanguageModel;
-/* unused harmony import specifier */ var core_gLOrfnLF_wrapImageModel;
-/* unused harmony import specifier */ var core_gLOrfnLF_NoTranscriptGeneratedError;
-/* unused harmony import specifier */ var core_gLOrfnLF_NoTranslationGeneratedError;
+/* unused harmony import specifier */ var core_5e1972c3_UnsupportedModelVersionError;
+/* unused harmony import specifier */ var core_5e1972c3_asEmbeddingModelV4;
+/* unused harmony import specifier */ var core_5e1972c3_asTranscriptionModelV4;
+/* unused harmony import specifier */ var core_5e1972c3_asSpeechModelV4;
+/* unused harmony import specifier */ var core_5e1972c3_asImageModelV4;
+/* unused harmony import specifier */ var core_5e1972c3_asVideoModelV4;
+/* unused harmony import specifier */ var core_5e1972c3_asRerankingModelV4;
+/* unused harmony import specifier */ var core_5e1972c3_asProviderV4;
+/* unused harmony import specifier */ var core_5e1972c3_InvalidArgumentError;
+/* unused harmony import specifier */ var core_5e1972c3_NoObjectGeneratedError;
+/* unused harmony import specifier */ var core_5e1972c3_parsePartialJson;
+/* unused harmony import specifier */ var core_5e1972c3_arrayRetryStarts;
+/* unused harmony import specifier */ var core_5e1972c3_getArrayOutputSnapshot;
+/* unused harmony import specifier */ var core_5e1972c3_arrayStreamParserFactories;
+/* unused harmony import specifier */ var core_5e1972c3_createArrayOutputStreamParser;
+/* unused harmony import specifier */ var core_5e1972c3_isDeepEqualData;
+/* unused harmony import specifier */ var core_5e1972c3_logWarnings;
+/* unused harmony import specifier */ var core_5e1972c3_getOwn;
+/* unused harmony import specifier */ var core_5e1972c3_createIdMap;
+/* unused harmony import specifier */ var core_5e1972c3_StreamProviderError;
+/* unused harmony import specifier */ var core_5e1972c3_now;
+/* unused harmony import specifier */ var core_5e1972c3_notify;
+/* unused harmony import specifier */ var core_5e1972c3_createAsyncIterableStream;
+/* unused harmony import specifier */ var core_5e1972c3_asLanguageModelUsage;
+/* unused harmony import specifier */ var core_5e1972c3_ToolChoiceViolationError;
+/* unused harmony import specifier */ var core_5e1972c3_ToolCallNotFoundForApprovalError;
+/* unused harmony import specifier */ var core_5e1972c3_mergeAbortSignals;
+/* unused harmony import specifier */ var core_5e1972c3_createArrayStreamParser;
+/* unused harmony import specifier */ var core_5e1972c3_createArrayOutputChunk;
+/* unused harmony import specifier */ var core_5e1972c3_createLogWarnings;
+/* unused harmony import specifier */ var core_5e1972c3_NoOutputGeneratedError;
+/* unused harmony import specifier */ var core_5e1972c3_createNullLanguageModelUsage;
+/* unused harmony import specifier */ var core_5e1972c3_createStitchableStream;
+/* unused harmony import specifier */ var core_5e1972c3_setAbortTimeout;
+/* unused harmony import specifier */ var core_5e1972c3_mergeObjects;
+/* unused harmony import specifier */ var core_5e1972c3_addLanguageModelUsage;
+/* unused harmony import specifier */ var core_5e1972c3_asAsyncIterableStream;
+/* unused harmony import specifier */ var core_5e1972c3_consumeStream;
+/* unused harmony import specifier */ var core_5e1972c3_mergeCallbacks;
+/* unused harmony import specifier */ var core_5e1972c3_isCausedByAbort;
+/* unused harmony import specifier */ var core_5e1972c3_isToolUIPart;
+/* unused harmony import specifier */ var core_5e1972c3_isTextUIPart;
+/* unused harmony import specifier */ var core_5e1972c3_isFileUIPart;
+/* unused harmony import specifier */ var core_5e1972c3_isDataUIPart;
+/* unused harmony import specifier */ var core_5e1972c3_isCustomContentUIPart;
+/* unused harmony import specifier */ var core_5e1972c3_isReasoningFileUIPart;
+/* unused harmony import specifier */ var core_5e1972c3_isReasoningUIPart;
+/* unused harmony import specifier */ var core_5e1972c3_getToolName;
+/* unused harmony import specifier */ var core_5e1972c3_VERSION;
+/* unused harmony import specifier */ var core_5e1972c3_RetryError;
+/* unused harmony import specifier */ var core_5e1972c3_addImageModelUsage;
+/* unused harmony import specifier */ var core_5e1972c3_setOwn;
+/* unused harmony import specifier */ var core_5e1972c3_NoImageGeneratedError;
+/* unused harmony import specifier */ var core_5e1972c3_getEmbeddingModelMaxInputBytesPerCall;
+/* unused harmony import specifier */ var core_5e1972c3_getEmbeddingModelProviderOptionsTransformer;
+/* unused harmony import specifier */ var core_5e1972c3_splitArray;
+/* unused harmony import specifier */ var core_5e1972c3_NoSpeechGeneratedError;
+/* unused harmony import specifier */ var core_5e1972c3_hashCanonical;
+/* unused harmony import specifier */ var core_5e1972c3_NoVideoGeneratedError;
+/* unused harmony import specifier */ var core_5e1972c3_wrapLanguageModel;
+/* unused harmony import specifier */ var core_5e1972c3_wrapImageModel;
+/* unused harmony import specifier */ var core_5e1972c3_NoTranscriptGeneratedError;
+/* unused harmony import specifier */ var core_5e1972c3_NoTranslationGeneratedError;
 /* unused harmony import specifier */ var InvalidResponseDataError$1;
 /* unused harmony import specifier */ var getModelToolErrorText;
 /* unused harmony import specifier */ var getResponseUIMessageId;
@@ -9666,17 +9340,17 @@ function assertGatewayClientSecretServerEnvironment() {
 /* unused harmony import specifier */ var warnIfUIMessageHasDeprecatedRawInput;
 /* unused harmony import specifier */ var isToolPartFromUnavailableTool;
 /* unused harmony import specifier */ var validateUIMessagesForAgent;
-/* unused harmony import specifier */ var core_gLOrfnLF_gateway;
+/* unused harmony import specifier */ var core_5e1972c3_gateway;
 /* unused harmony import specifier */ var convertUint8ArrayToBase64;
 /* unused harmony import specifier */ var tool;
 /* unused harmony import specifier */ var resolve;
-/* unused harmony import specifier */ var core_gLOrfnLF_isRecord;
+/* unused harmony import specifier */ var core_5e1972c3_isRecord;
 /* unused harmony import specifier */ var isProviderStreamError;
-/* unused harmony import specifier */ var core_gLOrfnLF_asArray;
+/* unused harmony import specifier */ var core_5e1972c3_asArray;
 /* unused harmony import specifier */ var DelayedPromise;
-/* unused harmony import specifier */ var core_gLOrfnLF_isAbortError;
+/* unused harmony import specifier */ var core_5e1972c3_isAbortError;
 /* unused harmony import specifier */ var filterNullable;
-/* unused harmony import specifier */ var core_gLOrfnLF_delay;
+/* unused harmony import specifier */ var core_5e1972c3_delay;
 /* unused harmony import specifier */ var withUserAgentSuffix;
 /* unused harmony import specifier */ var isNonNullable;
 /* unused harmony import specifier */ var detectMediaType;
@@ -9688,7 +9362,7 @@ function assertGatewayClientSecretServerEnvironment() {
 /* unused harmony import specifier */ var getTopLevelMediaType;
 /* unused harmony import specifier */ var isFullMediaType;
 /* unused harmony import specifier */ var jsonSchema;
-/* unused harmony import specifier */ var core_gLOrfnLF_safeParseJSON;
+/* unused harmony import specifier */ var core_5e1972c3_safeParseJSON;
 /* unused harmony import specifier */ var safeValidateTypes;
 /* unused harmony import specifier */ var validateTypes;
 /* unused harmony import specifier */ var asSchema;
@@ -9696,10 +9370,10 @@ function assertGatewayClientSecretServerEnvironment() {
 /* unused harmony import specifier */ var TypeValidationError;
 /* unused harmony import specifier */ var AISDKError;
 /* unused harmony import specifier */ var getErrorMessage$1;
-/* unused harmony import specifier */ var core_gLOrfnLF_UnsupportedFunctionalityError;
+/* unused harmony import specifier */ var UnsupportedFunctionalityError;
 /* unused harmony import specifier */ var isJSONObject;
 /* unused harmony import specifier */ var InvalidResponseDataError;
-/* unused harmony import specifier */ var core_gLOrfnLF_Experimental_DecisionUnsupportedQuestionTypeError;
+/* unused harmony import specifier */ var Experimental_DecisionUnsupportedQuestionTypeError;
 /* unused harmony import specifier */ var Experimental_DecisionRefusalError;
 /* unused harmony import specifier */ var Experimental_ExtractionUnsupportedFieldTypeError;
 /* unused harmony import specifier */ var Experimental_ExtractionRefusalError;
@@ -9710,7 +9384,7 @@ function assertGatewayClientSecretServerEnvironment() {
 
 
 
-//#region src/telemetry/get-request-origin.ts
+// src/telemetry/get-request-origin.ts
 /** Remove credentials, paths, queries, and fragments before emitting telemetry. */
 function getRequestOrigin(url) {
 	if (url == null) return void 0;
@@ -9731,63 +9405,59 @@ function sanitizeRequestMetadata(request) {
 		...origin != null ? { url: origin } : {}
 	};
 }
-//#endregion
-//#region src/prompt/invalid-data-content-error.ts
-const core_gLOrfnLF_name$3 = "AI_InvalidDataContentError";
-const core_gLOrfnLF_marker$3 = `vercel.ai.error.${core_gLOrfnLF_name$3}`;
-const core_gLOrfnLF_symbol$3 = Symbol.for(core_gLOrfnLF_marker$3);
+// src/prompt/invalid-data-content-error.ts
+const core_5e1972c3_name$3 = "AI_InvalidDataContentError";
+const core_5e1972c3_marker$3 = `vercel.ai.error.${core_5e1972c3_name$3}`;
+const core_5e1972c3_symbol$3 = Symbol.for(core_5e1972c3_marker$3);
 var InvalidDataContentError = class extends dist/* AISDKError */.bD {
 	constructor({ content, cause, message = `Invalid data content. Expected a base64 string, Uint8Array, ArrayBuffer, or Buffer, but got ${typeof content}.` }) {
 		super({
-			name: core_gLOrfnLF_name$3,
+			name: core_5e1972c3_name$3,
 			message,
 			cause
 		});
-		this[core_gLOrfnLF_symbol$3] = true;
+		this[core_5e1972c3_symbol$3] = true;
 		this.content = content;
 	}
 	static isInstance(error) {
-		return dist/* AISDKError */.bD.hasMarker(error, core_gLOrfnLF_marker$3);
+		return dist/* AISDKError */.bD.hasMarker(error, core_5e1972c3_marker$3);
 	}
 };
-//#endregion
-//#region src/prompt/invalid-message-role-error.ts
-const core_gLOrfnLF_name$2 = "AI_InvalidMessageRoleError";
-const core_gLOrfnLF_marker$2 = `vercel.ai.error.${core_gLOrfnLF_name$2}`;
-const core_gLOrfnLF_symbol$2 = Symbol.for(core_gLOrfnLF_marker$2);
+// src/prompt/invalid-message-role-error.ts
+const core_5e1972c3_name$2 = "AI_InvalidMessageRoleError";
+const core_5e1972c3_marker$2 = `vercel.ai.error.${core_5e1972c3_name$2}`;
+const core_5e1972c3_symbol$2 = Symbol.for(core_5e1972c3_marker$2);
 var InvalidMessageRoleError = class extends dist/* AISDKError */.bD {
 	constructor({ role, message = `Invalid message role: '${role}'. Must be one of: "system", "user", "assistant", "tool".` }) {
 		super({
-			name: core_gLOrfnLF_name$2,
+			name: core_5e1972c3_name$2,
 			message
 		});
-		this[core_gLOrfnLF_symbol$2] = true;
+		this[core_5e1972c3_symbol$2] = true;
 		this.role = role;
 	}
 	static isInstance(error) {
-		return dist/* AISDKError */.bD.hasMarker(error, core_gLOrfnLF_marker$2);
+		return dist/* AISDKError */.bD.hasMarker(error, core_5e1972c3_marker$2);
 	}
 };
-//#endregion
-//#region src/prompt/message-conversion-error.ts
-const core_gLOrfnLF_name$1 = "AI_MessageConversionError";
-const core_gLOrfnLF_marker$1 = `vercel.ai.error.${core_gLOrfnLF_name$1}`;
-const core_gLOrfnLF_symbol$1 = Symbol.for(core_gLOrfnLF_marker$1);
+// src/prompt/message-conversion-error.ts
+const core_5e1972c3_name$1 = "AI_MessageConversionError";
+const core_5e1972c3_marker$1 = `vercel.ai.error.${core_5e1972c3_name$1}`;
+const core_5e1972c3_symbol$1 = Symbol.for(core_5e1972c3_marker$1);
 var MessageConversionError = class extends dist/* AISDKError */.bD {
 	constructor({ originalMessage, message }) {
 		super({
-			name: core_gLOrfnLF_name$1,
+			name: core_5e1972c3_name$1,
 			message
 		});
-		this[core_gLOrfnLF_symbol$1] = true;
+		this[core_5e1972c3_symbol$1] = true;
 		this.originalMessage = originalMessage;
 	}
 	static isInstance(error) {
-		return dist/* AISDKError */.bD.hasMarker(error, core_gLOrfnLF_marker$1);
+		return dist/* AISDKError */.bD.hasMarker(error, core_5e1972c3_marker$1);
 	}
 };
-//#endregion
-//#region src/model/resolve-model.ts
+// src/model/resolve-model.ts
 function resolveLanguageModel(model, onWarning) {
 	if (typeof model === "string") {
 		const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? gateway;
@@ -9815,13 +9485,13 @@ function resolveEmbeddingModel(model) {
 		"v2"
 	].includes(model.specificationVersion)) {
 		const unsupportedModel = model;
-		throw new core_gLOrfnLF_UnsupportedModelVersionError({
+		throw new core_5e1972c3_UnsupportedModelVersionError({
 			version: unsupportedModel.specificationVersion,
 			provider: unsupportedModel.provider,
 			modelId: unsupportedModel.modelId
 		});
 	}
-	return core_gLOrfnLF_asEmbeddingModelV4(model);
+	return core_5e1972c3_asEmbeddingModelV4(model);
 }
 function resolveTranscriptionModel(model) {
 	if (typeof model === "string") return getGlobalProvider().transcriptionModel?.(model);
@@ -9831,24 +9501,24 @@ function resolveTranscriptionModel(model) {
 		"v2"
 	].includes(model.specificationVersion)) {
 		const unsupportedModel = model;
-		throw new core_gLOrfnLF_UnsupportedModelVersionError({
+		throw new core_5e1972c3_UnsupportedModelVersionError({
 			version: unsupportedModel.specificationVersion,
 			provider: unsupportedModel.provider,
 			modelId: unsupportedModel.modelId
 		});
 	}
-	return core_gLOrfnLF_asTranscriptionModelV4(model);
+	return core_5e1972c3_asTranscriptionModelV4(model);
 }
 function resolveSpeechTranslationModel(model) {
 	if (typeof model === "string") {
-		const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_gLOrfnLF_gateway;
+		const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_5e1972c3_gateway;
 		const speechTranslationModel = provider.speechTranslationModel;
 		if (!speechTranslationModel) throw new Error("The default provider does not support speech translation models. Please pass a provider model instance that implements the experimental speech translation model specification.");
 		return speechTranslationModel.call(provider, model);
 	}
 	if (model.specificationVersion !== "v4") {
 		const unsupportedModel = model;
-		throw new core_gLOrfnLF_UnsupportedModelVersionError({
+		throw new core_5e1972c3_UnsupportedModelVersionError({
 			version: unsupportedModel.specificationVersion,
 			provider: unsupportedModel.provider,
 			modelId: unsupportedModel.modelId
@@ -9864,13 +9534,13 @@ function resolveSpeechModel(model) {
 		"v2"
 	].includes(model.specificationVersion)) {
 		const unsupportedModel = model;
-		throw new core_gLOrfnLF_UnsupportedModelVersionError({
+		throw new core_5e1972c3_UnsupportedModelVersionError({
 			version: unsupportedModel.specificationVersion,
 			provider: unsupportedModel.provider,
 			modelId: unsupportedModel.modelId
 		});
 	}
-	return core_gLOrfnLF_asSpeechModelV4(model);
+	return core_5e1972c3_asSpeechModelV4(model);
 }
 function resolveImageModel(model) {
 	if (typeof model === "string") return getGlobalProvider().imageModel(model);
@@ -9880,30 +9550,30 @@ function resolveImageModel(model) {
 		"v2"
 	].includes(model.specificationVersion)) {
 		const unsupportedModel = model;
-		throw new core_gLOrfnLF_UnsupportedModelVersionError({
+		throw new core_5e1972c3_UnsupportedModelVersionError({
 			version: unsupportedModel.specificationVersion,
 			provider: unsupportedModel.provider,
 			modelId: unsupportedModel.modelId
 		});
 	}
-	return core_gLOrfnLF_asImageModelV4(model);
+	return core_5e1972c3_asImageModelV4(model);
 }
 function resolveVideoModel(model) {
 	if (typeof model === "string") {
-		const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_gLOrfnLF_gateway;
+		const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_5e1972c3_gateway;
 		const videoModel = provider.videoModel;
 		if (!videoModel) throw new Error("The default provider does not support video models. Please use a Experimental_VideoModelV4 object from a provider (e.g., vertex.video(\"model-id\")).");
 		return videoModel.call(provider, model);
 	}
 	if (!["v4", "v3"].includes(model.specificationVersion)) {
 		const unsupportedModel = model;
-		throw new core_gLOrfnLF_UnsupportedModelVersionError({
+		throw new core_5e1972c3_UnsupportedModelVersionError({
 			version: unsupportedModel.specificationVersion,
 			provider: unsupportedModel.provider,
 			modelId: unsupportedModel.modelId
 		});
 	}
-	return core_gLOrfnLF_asVideoModelV4(model);
+	return core_5e1972c3_asVideoModelV4(model);
 }
 function resolveRerankingModel(model) {
 	if (typeof model === "string") {
@@ -9914,17 +9584,17 @@ function resolveRerankingModel(model) {
 	}
 	if (model.specificationVersion !== "v4" && model.specificationVersion !== "v3") {
 		const unsupportedModel = model;
-		throw new core_gLOrfnLF_UnsupportedModelVersionError({
+		throw new core_5e1972c3_UnsupportedModelVersionError({
 			version: unsupportedModel.specificationVersion,
 			provider: unsupportedModel.provider,
 			modelId: unsupportedModel.modelId
 		});
 	}
-	return core_gLOrfnLF_asRerankingModelV4(model);
+	return core_5e1972c3_asRerankingModelV4(model);
 }
 function resolveDecisionModel(model) {
 	if (typeof model === "string") {
-		const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_gLOrfnLF_gateway;
+		const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_5e1972c3_gateway;
 		const factory = provider.decisionModel ?? provider.evaluationModel;
 		if (typeof factory !== "function") throw new NoSuchModelError({
 			modelId: model,
@@ -9938,7 +9608,7 @@ function resolveDecisionModel(model) {
 		});
 		model = resolvedModel;
 	}
-	if (model.specificationVersion !== "v4") throw new core_gLOrfnLF_UnsupportedModelVersionError({
+	if (model.specificationVersion !== "v4") throw new core_5e1972c3_UnsupportedModelVersionError({
 		version: model.specificationVersion,
 		provider: model.provider,
 		modelId: model.modelId
@@ -9955,7 +9625,7 @@ function resolveDecisionModel(model) {
 }
 function resolveExtractionModel(model) {
 	if (typeof model === "string") {
-		const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_gLOrfnLF_gateway;
+		const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_5e1972c3_gateway;
 		if (typeof provider.extractionModel !== "function") throw new NoSuchModelError({
 			modelId: model,
 			modelType: "extractionModel",
@@ -9969,7 +9639,7 @@ function resolveExtractionModel(model) {
 		model = resolvedModel;
 	}
 	const version = model.specificationVersion;
-	if (version !== "v4") throw new core_gLOrfnLF_UnsupportedModelVersionError({
+	if (version !== "v4") throw new core_5e1972c3_UnsupportedModelVersionError({
 		version,
 		provider: model.provider,
 		modelId: model.modelId
@@ -9977,8 +9647,8 @@ function resolveExtractionModel(model) {
 	return model;
 }
 function getGlobalProvider() {
-	const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_gLOrfnLF_gateway;
-	return core_gLOrfnLF_asProviderV4(provider);
+	const provider = globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_5e1972c3_gateway;
+	return core_5e1972c3_asProviderV4(provider);
 }
 /** Internal adapter for deprecated provider factories. */
 function asEvaluationModel(model) {
@@ -9992,8 +9662,7 @@ function asEvaluationModel(model) {
 		doEvaluate: (options) => model.doDecide(options)
 	};
 }
-//#endregion
-//#region src/prompt/clone-model-message.ts
+// src/prompt/clone-model-message.ts
 /**
 * Clone model messages while preserving URL instances. Node's structuredClone
 * currently rejects URL objects, which are valid file/image prompt payloads.
@@ -10017,12 +9686,12 @@ function cloneValue(value, seen) {
 		});
 		return copy;
 	}
-	if ((0,utils_iWInHWVk.Zt)(value)) {
+	if ((0,utils_fd1e595d.Zt)(value)) {
 		const copy = new Uint8Array(value);
 		seen.set(value, copy);
 		return copy;
 	}
-	if ((0,utils_iWInHWVk.Xt)(value)) {
+	if ((0,utils_fd1e595d.Xt)(value)) {
 		const copy = new Uint8Array(value).slice().buffer;
 		seen.set(value, copy);
 		return copy;
@@ -10042,8 +9711,7 @@ function cloneValue(value, seen) {
 	});
 	return copy;
 }
-//#endregion
-//#region src/prompt/data-content.ts
+// src/prompt/data-content.ts
 /**
 * Converts data content to a base64-encoded string.
 *
@@ -10061,13 +9729,13 @@ function convertDataContentToBase64String(content) {
 * @returns Uint8Array.
 */
 function convertDataContentToUint8Array(content) {
-	if ((0,utils_iWInHWVk.Zt)(content)) {
+	if ((0,utils_fd1e595d.Zt)(content)) {
 		if (content instanceof Uint8Array) return content;
 		const { buffer, byteOffset, byteLength } = content;
 		return new Uint8Array(buffer, byteOffset, byteLength);
 	}
 	if (typeof content === "string") try {
-		return (0,utils_iWInHWVk.qt)(content);
+		return (0,utils_fd1e595d.qt)(content);
 	} catch (error) {
 		throw new InvalidDataContentError({
 			message: "Invalid data content. Content string is not a base64-encoded media.",
@@ -10075,11 +9743,10 @@ function convertDataContentToUint8Array(content) {
 			cause: error
 		});
 	}
-	if ((0,utils_iWInHWVk.Xt)(content)) return new Uint8Array(content);
+	if ((0,utils_fd1e595d.Xt)(content)) return new Uint8Array(content);
 	throw new InvalidDataContentError({ content });
 }
-//#endregion
-//#region src/prompt/split-data-url.ts
+// src/prompt/split-data-url.ts
 function splitDataUrl(dataUrl) {
 	try {
 		const [header, base64Content] = dataUrl.split(",");
@@ -10094,8 +9761,7 @@ function splitDataUrl(dataUrl) {
 		};
 	}
 }
-//#endregion
-//#region src/prompt/file-part-data.ts
+// src/prompt/file-part-data.ts
 function isTaggedFileData(value) {
 	if (typeof value !== "object" || value === null) return false;
 	const type = value.type;
@@ -10131,14 +9797,14 @@ function convertUrlStringToFilePartData(content) {
 	return result;
 }
 function convertInlineDataToFilePartData(content) {
-	if ((0,utils_iWInHWVk.Zt)(content) || (0,utils_iWInHWVk.Xt)(content)) return {
+	if ((0,utils_fd1e595d.Zt)(content) || (0,utils_fd1e595d.Xt)(content)) return {
 		data: {
 			type: "data",
 			data: convertDataContentToUint8Array(content)
 		},
 		mediaType: void 0
 	};
-	if ((0,utils_iWInHWVk.nt)(content)) return {
+	if ((0,utils_fd1e595d.nt)(content)) return {
 		data: {
 			type: "data",
 			data: new Uint8Array(content)
@@ -10190,8 +9856,8 @@ function convertToLanguageModelV4FilePart(content) {
 	} catch {
 		return convertInlineDataToFilePartData(content);
 	}
-	if ((0,utils_iWInHWVk.Zt)(content) || (0,utils_iWInHWVk.Xt)(content)) return convertInlineDataToFilePartData(content);
-	if ((0,utils_iWInHWVk.et)(content)) return {
+	if ((0,utils_fd1e595d.Zt)(content) || (0,utils_fd1e595d.Xt)(content)) return convertInlineDataToFilePartData(content);
+	if ((0,utils_fd1e595d.et)(content)) return {
 		data: {
 			type: "reference",
 			reference: content
@@ -10200,14 +9866,13 @@ function convertToLanguageModelV4FilePart(content) {
 	};
 	return convertInlineDataToFilePartData(content);
 }
-//#endregion
-//#region src/prompt/convert-to-language-model-prompt.ts
+// src/prompt/convert-to-language-model-prompt.ts
 async function convertToLanguageModelPrompt({ prompt, supportedUrls, download, abortSignal, provider, warnings }) {
 	const downloadedAssets = await downloadAssets(prompt.messages, download ?? createDefaultDownloadFunction(void 0, abortSignal), supportedUrls, abortSignal);
 	const messages = [...prompt.instructions != null ? typeof prompt.instructions === "string" ? [{
 		role: "system",
 		content: prompt.instructions
-	}] : (0,utils_iWInHWVk.sn)(prompt.instructions).map((message) => ({
+	}] : (0,utils_fd1e595d.cn)(prompt.instructions).map((message) => ({
 		role: "system",
 		content: message.content,
 		providerOptions: message.providerOptions
@@ -10440,7 +10105,7 @@ async function downloadAssets(messages, download, supportedUrls, abortSignal) {
 	}).filter((part) => part.data.type === "url").map((part) => ({
 		url: part.data.url,
 		abortSignal,
-		isUrlSupportedByModel: part.mediaType != null && (0,utils_iWInHWVk.Q)({
+		isUrlSupportedByModel: part.mediaType != null && (0,utils_fd1e595d.Q)({
 			url: part.data.url.toString(),
 			mediaType: part.mediaType,
 			supportedUrls
@@ -10527,11 +10192,11 @@ function convertPartToLanguageModelPart(part, downloadedAssets) {
 				type: "data",
 				data: downloadedFile.data
 			};
-			if (downloadedFile.mediaType != null && (mediaType == null || !(0,utils_iWInHWVk.Dt)(mediaType))) mediaType = downloadedFile.mediaType;
+			if (downloadedFile.mediaType != null && (mediaType == null || !(0,utils_fd1e595d.Dt)(mediaType))) mediaType = downloadedFile.mediaType;
 		}
 	}
 	if (data.type === "data" && (data.data instanceof Uint8Array || typeof data.data === "string")) {
-		const imageMediaType = (0,utils_iWInHWVk.Tt)({
+		const imageMediaType = (0,utils_fd1e595d.Tt)({
 			data: data.data,
 			topLevelType: "image"
 		});
@@ -10729,8 +10394,7 @@ function getMediaTypeFromUrl(url, fallbackMediaType = "application/octet-stream"
 	} catch {}
 	return fallbackMediaType;
 }
-//#endregion
-//#region src/prompt/create-tool-model-output.ts
+// src/prompt/create-tool-model-output.ts
 async function createToolModelOutput({ toolCallId, input, output, tool, errorMode }) {
 	if (errorMode === "text") return {
 		type: "error-text",
@@ -10773,8 +10437,7 @@ function toJSONValue(value) {
 	const serialized = JSON.stringify(value);
 	return serialized === void 0 ? null : JSON.parse(serialized);
 }
-//#endregion
-//#region src/prompt/prepare-language-model-call-options.ts
+// src/prompt/prepare-language-model-call-options.ts
 /**
 * Validates model call options and returns a new object with normalized values.
 */
@@ -10810,76 +10473,7 @@ function prepareLanguageModelCallOptions({ maxOutputTokens, temperature, topP, t
 		reasoning
 	};
 }
-//#endregion
-//#region src/prompt/prepare-tool-choice.ts
-function prepareToolChoice({ toolChoice }) {
-	return toolChoice == null ? { type: "auto" } : typeof toolChoice === "string" ? { type: toolChoice } : {
-		type: "tool",
-		toolName: toolChoice.toolName
-	};
-}
-//#endregion
-//#region src/prompt/prepare-tools.ts
-async function prepareTools({ tools, toolOrder, toolsContext = {}, experimental_sandbox: sandbox }) {
-	if (!isNonEmptyObject(tools)) return;
-	const languageModelTools = [];
-	for (const [name, tool] of orderToolEntries({
-		tools,
-		toolOrder
-	})) {
-		const toolType = tool.type;
-		switch (toolType) {
-			case void 0:
-			case "dynamic":
-			case "function": {
-				const description = resolveToolDescription({
-					tool,
-					toolName: name,
-					toolsContext,
-					experimental_sandbox: sandbox
-				});
-				const providerOptions = tool.providerOptions;
-				const inputExamples = tool.inputExamples;
-				const strict = tool.strict;
-				languageModelTools.push({
-					type: "function",
-					name,
-					inputSchema: await (0,schema_CX_Kn4S0.c)(tool.inputSchema).jsonSchema,
-					...description != null ? { description } : {},
-					...inputExamples != null ? { inputExamples } : {},
-					...providerOptions != null ? { providerOptions } : {},
-					...strict != null ? { strict } : {}
-				});
-				break;
-			}
-			case "provider":
-				languageModelTools.push({
-					type: "provider",
-					name,
-					id: tool.id,
-					args: tool.args
-				});
-				break;
-			default: throw new Error(`Unsupported tool type: ${toolType}`);
-		}
-	}
-	return languageModelTools;
-}
-function orderToolEntries({ tools, toolOrder }) {
-	if (toolOrder == null) return Object.entries(tools);
-	const toolEntries = Object.entries(tools);
-	const orderedTools = toolEntries.filter(([name]) => toolOrder.includes(name)).sort(([nameA], [nameB]) => toolOrder.indexOf(nameA) - toolOrder.indexOf(nameB));
-	const unorderedTools = toolEntries.filter(([name]) => !toolOrder.includes(name)).sort(([nameA], [nameB]) => nameA < nameB ? -1 : nameA > nameB ? 1 : 0);
-	return [...orderedTools, ...unorderedTools];
-}
-function resolveToolDescription({ tool, toolName, toolsContext, experimental_sandbox: sandbox }) {
-	return tool.description === void 0 ? void 0 : typeof tool.description === "string" ? tool.description : tool.description({
-		context: toolsContext[toolName],
-		experimental_sandbox: sandbox
-	});
-}
-//#endregion
-//#region src/prompt/request-options.ts
+// src/prompt/request-options.ts
 /**
 * Extracts the total timeout value in milliseconds from a TimeoutConfiguration.
 *
@@ -10927,8 +10521,7 @@ function getToolTimeoutMs(timeout, toolName) {
 	if (timeout == null || typeof timeout === "number") return;
 	return timeout.tools?.[`${toolName}Ms`] ?? timeout.toolMs;
 }
-//#endregion
-//#region src/prompt/standardize-prompt.ts
+// src/prompt/standardize-prompt.ts
 /**
 * Converts a prompt input into a standardized prompt with model messages.
 *
@@ -10957,8 +10550,7 @@ async function standardizePrompt({ allowSystemInMessages = false, system, instru
 		instructions
 	};
 }
-//#endregion
-//#region src/prompt/wrap-gateway-error.ts
+// src/prompt/wrap-gateway-error.ts
 function wrapGatewayError(error) {
 	if (!GatewayAuthenticationError.isInstance(error)) return error;
 	const isProductionEnv = process?.env.NODE_ENV === "production";
@@ -10977,8 +10569,7 @@ Learn more: \u001b[34m${moreInfoURL}\u001b[0m
 
 `), { name: "GatewayAuthenticationError" });
 }
-//#endregion
-//#region src/util/retry-with-exponential-backoff.ts
+// src/util/retry-with-exponential-backoff.ts
 const DEFAULT_INITIAL_RETRY_DELAY_IN_MS = 2e3;
 function getRetryDelayInMs({ error, responseHeaders, exponentialBackoffDelay }) {
 	const headers = dist/* APICallError */.hL.isInstance(error) ? error.responseHeaders ?? responseHeaders : GatewayError.isInstance(error) && dist/* APICallError */.hL.isInstance(error.cause) ? error.cause.responseHeaders ?? responseHeaders : responseHeaders;
@@ -11012,7 +10603,7 @@ function isRetryableError(error) {
 * while respecting rate limit headers (retry-after-ms and retry-after) if they are provided and reasonable (0-60 seconds).
 * You can configure the maximum number of retries, the initial delay, and the backoff factor.
 */
-const retryWithExponentialBackoffRespectingRetryHeaders = ({ maxRetries = 2, initialDelayInMs = DEFAULT_INITIAL_RETRY_DELAY_IN_MS, backoffFactor = 2, abortSignal, additionalRetryableError } = {}) => (0,utils_iWInHWVk.E)({
+const retryWithExponentialBackoffRespectingRetryHeaders = ({ maxRetries = 2, initialDelayInMs = DEFAULT_INITIAL_RETRY_DELAY_IN_MS, backoffFactor = 2, abortSignal, additionalRetryableError } = {}) => (0,utils_fd1e595d.E)({
 	maxRetries,
 	initialDelayInMs,
 	backoffFactor,
@@ -11028,8 +10619,7 @@ const retryWithExponentialBackoffRespectingRetryHeaders = ({ maxRetries = 2, ini
 		errors
 	})
 });
-//#endregion
-//#region src/util/prepare-retries.ts
+// src/util/prepare-retries.ts
 /**
 * Validate and prepare retries.
 */
@@ -11057,8 +10647,7 @@ function prepareRetries({ maxRetries, initialDelayInMs, abortSignal, additionalR
 		})
 	};
 }
-//#endregion
-//#region src/generate-text/calculate-tokens-per-second.ts
+// src/generate-text/calculate-tokens-per-second.ts
 /**
 * Calculates a token rate in tokens per second.
 *
@@ -11069,8 +10658,7 @@ function calculateTokensPerSecond({ tokens, durationMs }) {
 	const tokenRate = 1e3 * (tokens ?? 0) / (durationMs ?? 0);
 	return Number.isFinite(tokenRate) ? tokenRate : 0;
 }
-//#endregion
-//#region src/generate-text/collect-tool-approvals.ts
+// src/generate-text/collect-tool-approvals.ts
 /**
 * If the last message is a tool message, this function collects all tool approvals
 * from that message.
@@ -11129,8 +10717,7 @@ function collectToolApprovals({ messages }) {
 		deniedToolApprovals
 	};
 }
-//#endregion
-//#region src/generate-text/generated-file.ts
+// src/generate-text/generated-file.ts
 const utf8Decoder = new TextDecoder();
 var DefaultGeneratedFile = class {
 	constructor({ data, mediaType, providerMetadata }) {
@@ -11140,11 +10727,11 @@ var DefaultGeneratedFile = class {
 		this.providerMetadata = providerMetadata;
 	}
 	get base64() {
-		if (this.base64Data == null) this.base64Data = (0,utils_iWInHWVk.Yt)(this.uint8ArrayData);
+		if (this.base64Data == null) this.base64Data = (0,utils_fd1e595d.Yt)(this.uint8ArrayData);
 		return this.base64Data;
 	}
 	get uint8Array() {
-		if (this.uint8ArrayData == null) this.uint8ArrayData = (0,utils_iWInHWVk.qt)(this.base64Data);
+		if (this.uint8ArrayData == null) this.uint8ArrayData = (0,utils_fd1e595d.qt)(this.base64Data);
 		return this.uint8ArrayData;
 	}
 	get text() {
@@ -11158,8 +10745,7 @@ var DefaultGeneratedFileWithType = class extends DefaultGeneratedFile {
 		this.type = "file";
 	}
 };
-//#endregion
-//#region src/generate-text/resolve-generated-file-data.ts
+// src/generate-text/resolve-generated-file-data.ts
 async function resolveGeneratedFileData({ data, download: download$1, abortSignal, cache }) {
 	if (data.type === "data") return data.data;
 	const cachedData = cache?.get(data);
@@ -11181,14 +10767,13 @@ async function downloadGeneratedFile({ url, download, abortSignal }) {
 		isUrlSupportedByModel: false,
 		abortSignal
 	}]);
-	if (result == null) throw new utils_iWInHWVk.Ct({
+	if (result == null) throw new utils_fd1e595d.Ct({
 		url: url.toString(),
 		message: `Generated file URL ${url} must be downloaded, but the download function returned null`
 	});
 	return result.data;
 }
-//#endregion
-//#region src/generate-text/convert-language-model-content.ts
+// src/generate-text/convert-language-model-content.ts
 async function convertLanguageModelContent({ content, toolCalls, toolOutputs, toolApprovalRequests, toolApprovalResponses, tools, download, abortSignal, generatedFileDataCache }) {
 	const contentParts = [];
 	const toolOutputsWithApprovalResponses = [];
@@ -11300,224 +10885,175 @@ async function convertLanguageModelContent({ content, toolCalls, toolOutputs, to
 		...toolOutputsWithApprovalResponses
 	];
 }
-function resolveToolCallerConfiguration({ tools, toolCallers }) {
-	if (tools == null || toolCallers == null) return;
-	const resolved = {};
-	for (const [toolName, callers] of Object.entries(toolCallers)) {
-		if (!Object.prototype.hasOwnProperty.call(tools, toolName)) throw new InvalidArgumentError({
-			parameter: "experimental_toolCallers",
-			value: toolCallers,
-			message: `unknown tool "${toolName}".`
-		});
-		if (callers != null) resolved[toolName] = callers;
-	}
-	return resolved;
+// src/generate-text/async-tool-execution.ts
+function getAsyncToolExecutionProtocol(tool) {
+	if (tool.type === "provider" && !tool.isProviderExecuted) return tool[utils_fd1e595d.sn];
 }
-function prepareToolsForToolCallers({ tools, toolCallers }) {
-	if (tools == null || toolCallers == null) return {
-		executionTools: tools,
-		modelTools: tools,
-		toolCallerMessages: []
-	};
-	const executionTools = { ...tools };
-	const modelTools = { ...tools };
-	const localToolsByCaller = /* @__PURE__ */ new Map();
-	const toolCallerMessages = [];
-	for (const [toolName, callerNames] of Object.entries(toolCallers)) {
-		const tool = executionTools[toolName];
-		if (tool == null) continue;
-		let availableDirectly = false;
-		let availableToProvider = false;
-		let preparedTool = tool;
-		let clonedTool;
-		for (const callerName of callerNames) {
-			if (callerName === "AI_SDK_DIRECT_TOOL_CALL") {
-				availableDirectly = true;
-				continue;
-			}
-			const caller = (0,utils_iWInHWVk.n)(executionTools[callerName]);
-			if (caller == null) continue;
-			if (caller.type === "provider") {
-				availableToProvider = true;
-				clonedTool ??= { ...tool };
-				clonedTool.providerOptions = caller.prepareProviderOptions(clonedTool.providerOptions);
-				preparedTool = clonedTool;
-			} else {
-				const localTools = localToolsByCaller.get(callerName) ?? {};
-				localTools[toolName] = preparedTool;
-				localToolsByCaller.set(callerName, localTools);
-			}
-		}
-		executionTools[toolName] = preparedTool;
-		if (availableDirectly || availableToProvider) modelTools[toolName] = preparedTool;
-		else delete modelTools[toolName];
+function findWaitTool(tools) {
+	for (const [name, tool] of Object.entries(tools)) {
+		const protocol = getAsyncToolExecutionProtocol(tool);
+		if (protocol) return {
+			name,
+			tool,
+			protocol
+		};
 	}
-	for (const [callerName, callerTool] of Object.entries(executionTools)) {
-		const caller = (0,utils_iWInHWVk.n)(callerTool);
-		if (caller?.type !== "local") continue;
-		const callerTools = localToolsByCaller.get(callerName) ?? {};
-		const boundCaller = caller.bind(callerTools);
-		executionTools[callerName] = boundCaller;
-		if (Object.prototype.hasOwnProperty.call(modelTools, callerName)) {
-			if (caller.prepareModelMessage == null) modelTools[callerName] = boundCaller;
-			else {
-				const content = caller.prepareModelMessage(callerTools);
-				if (content != null) toolCallerMessages.push({
-					role: "user",
-					content
+}
+/** One queue per generation. Only results from previous steps can be delivered. */
+var AsyncToolExecution = class {
+	constructor(steering) {
+		this.steering = steering;
+		this.pending = 0;
+		this.ready = [];
+		this.controller = new AbortController();
+		this.active = 0;
+		this.waiting = [];
+	}
+	get signal() {
+		return this.controller.signal;
+	}
+	stop() {
+		this.controller.abort();
+		this.wake?.();
+	}
+	async runWithSlot(limit, execute, abortSignal) {
+		if (this.active < limit) this.active++;
+		else {
+			const signal = abortSignal ? AbortSignal.any([this.signal, abortSignal]) : this.signal;
+			signal.throwIfAborted();
+			await new Promise((resolve, reject) => {
+				const acquire = () => {
+					signal.removeEventListener("abort", cancel);
+					resolve();
+				};
+				const cancel = () => {
+					this.waiting.splice(this.waiting.indexOf(acquire), 1);
+					reject(signal.reason);
+				};
+				this.waiting.push(acquire);
+				signal.addEventListener("abort", cancel, { once: true });
+			});
+		}
+		try {
+			this.signal.throwIfAborted();
+			abortSignal?.throwIfAborted();
+			return await execute();
+		} catch (error) {
+			this.controller.abort(error);
+			throw error;
+		} finally {
+			const next = this.waiting.shift();
+			if (next) next();
+			else this.active--;
+		}
+	}
+	async start(execution) {
+		this.pending++;
+		try {
+			const result = await execution;
+			if (result != null) this.ready.push(result);
+		} catch (error) {
+			this.controller.abort(error);
+		} finally {
+			this.pending--;
+			this.wake?.();
+		}
+	}
+	async prepareStep({ tools, toolCalls, allToolCalls, abortSignal, rawFinishReason, lastStep }) {
+		const running = [];
+		const waitTool = findWaitTool(tools);
+		if (waitTool) this.protocol = waitTool.protocol;
+		if (!this.protocol) return {
+			tools,
+			running,
+			late: []
+		};
+		const startedAt = Date.now();
+		const canSend = this.protocol.canSendResults(rawFinishReason);
+		const pausing = lastStep || !waitTool || allToolCalls.some((call) => !call.providerExecuted && !call.invalid && (!toolCalls.includes(call) || call.toolName !== waitTool.name && !getOwn(tools, call.toolName)?.execute));
+		if (pausing && canSend) while (this.pending > 0) await this.waitForResult(1e400, abortSignal, false);
+		if (waitTool && canSend && this.pending > 0 && this.ready.length === 0 && allToolCalls.every((call) => call.toolName === waitTool.name) && allToolCalls.length === toolCalls.length) {
+			const timeout = Math.min(...toolCalls.map((call) => waitTool.protocol.getWaitTimeoutMs(call.input) ?? 1e400));
+			await this.waitForResult(timeout, abortSignal);
+		}
+		this.signal.throwIfAborted();
+		const late = canSend ? this.ready.splice(0) : [];
+		if (!waitTool) return {
+			tools,
+			running,
+			late
+		};
+		const { name: waitName, tool: wait, protocol } = waitTool;
+		for (const call of pausing ? [] : toolCalls) {
+			const tool = getOwn(tools, call.toolName);
+			if (tool == null || tool.type === "provider" || tool.execute == null) continue;
+			const result = protocol.getRunningResult({
+				toolName: call.toolName,
+				toolCallId: call.toolCallId,
+				providerOptions: tool.providerOptions,
+				providerMetadata: call.providerMetadata
+			});
+			if (result != null) {
+				this.historyTools ??= { [waitName]: wait };
+				this.historyTools[call.toolName] = tool;
+				running.push({
+					type: "tool-result",
+					toolCallId: call.toolCallId,
+					toolName: call.toolName,
+					output: {
+						type: "text",
+						value: result.text
+					},
+					providerOptions: result.providerOptions
 				});
 			}
 		}
+		if (!toolCalls.some((call) => call.toolName === waitName)) return {
+			tools,
+			running,
+			late
+		};
+		const answer = protocol.getWaitResult({
+			hasResults: late.length > 0,
+			hasRunningCalls: this.pending > 0 || running.length > 0,
+			elapsedMs: Date.now() - startedAt
+		});
+		return {
+			waitName,
+			tools: {
+				...tools,
+				[waitName]: {
+					...wait,
+					execute: () => answer
+				}
+			},
+			running,
+			late
+		};
 	}
-	return {
-		executionTools,
-		modelTools,
-		toolCallerMessages
-	};
-}
-function appendToolCallerMessages({ messages, toolCallerMessages }) {
-	if (toolCallerMessages.length === 0) return messages;
-	const latestUserText = messages.findLast((message) => message.role === "user" && typeof message.content === "string")?.content;
-	const existingUserText = new Set(latestUserText == null ? [] : [latestUserText]);
-	const additions = toolCallerMessages.filter((message) => {
-		if (typeof message.content !== "string" || existingUserText.has(message.content)) return false;
-		existingUserText.add(message.content);
-		return true;
-	});
-	return additions.length === 0 ? messages : [...messages, ...additions];
-}
-//#endregion
-//#region src/tool-search/tool-search.ts
-const toolSearchSymbol = Symbol.for("vercel.ai.toolSearch");
-const toolSearchFunctionSymbol = Symbol.for("vercel.ai.toolSearch.search");
-const toolSearchMaxResultsSymbol = Symbol.for("vercel.ai.toolSearch.maxResults");
-/**
-* Search deferred tools by name and description. The surrounding generation
-* binds the search registry and makes matches available on the next step.
-* Use directly or through code mode with `toolDiscovery: 'conversation'`.
-*/
-function toolSearch({ search, maxResults = 5 } = {}) {
-	if (!Number.isSafeInteger(maxResults) || maxResults < 1) throw new core_gLOrfnLF_InvalidArgumentError({
-		parameter: "maxResults",
-		value: maxResults,
-		message: "maxResults must be a positive safe integer."
-	});
-	return Object.assign(tool({
-		description: `${search == null ? "Search for tools by keywords in their names and descriptions." : "Search for tools matching a query."} Returns up to ${maxResults === 5 ? "five" : maxResults} matching tools. Matches become available on the next model step, after this execution finishes. Wait for their tool definitions before calling the discovered tools. If no tools match, try different keywords.`,
-		inputSchema: jsonSchema({
-			type: "object",
-			properties: { query: {
-				type: "string",
-				minLength: 1
-			} },
-			required: ["query"],
-			additionalProperties: false
-		}),
-		outputSchema: jsonSchema({
-			type: "object",
-			properties: { tools: {
-				type: "array",
-				items: {
-					type: "object",
-					properties: {
-						name: { type: "string" },
-						description: { type: "string" }
-					},
-					required: ["name"],
-					additionalProperties: false
-				}
-			} },
-			required: ["tools"],
-			additionalProperties: false
-		}),
-		execute: () => {
-			throw new Error("toolSearch must be bound by an AI SDK generation.");
+	async waitForResult(timeout, abortSignal, allowSteering = true) {
+		this.signal.throwIfAborted();
+		abortSignal?.throwIfAborted();
+		if (allowSteering && this.steering?.hasPendingMessages()) return;
+		let timer;
+		let unsubscribe;
+		try {
+			await new Promise((resolve) => {
+				this.wake = () => resolve();
+				if (Number.isFinite(timeout)) timer = setTimeout(resolve, timeout);
+				abortSignal?.addEventListener("abort", this.wake, { once: true });
+				if (allowSteering) unsubscribe = this.steering?.watchMessage(resolve);
+			});
+			abortSignal?.throwIfAborted();
+		} finally {
+			if (this.wake) abortSignal?.removeEventListener("abort", this.wake);
+			this.wake = void 0;
+			clearTimeout(timer);
+			unsubscribe?.();
 		}
-	}), {
-		type: "function",
-		[toolSearchSymbol]: true,
-		[toolSearchFunctionSymbol]: search,
-		[toolSearchMaxResultsSymbol]: maxResults
-	});
-}
-function getToolSearchMaxResults(tool) {
-	return tool[toolSearchMaxResultsSymbol] ?? 5;
-}
-function getToolSearchFunction(tool) {
-	return tool[toolSearchFunctionSymbol];
-}
-function isToolSearch(tool) {
-	return tool[toolSearchSymbol] === true;
-}
-//#endregion
-//#region src/tool-search/prepare-tool-search.ts
-/** Create discovery state for one generation, never for a shared tool instance. */
-function createToolSearchState({ tools, toolCallers }) {
-	const searchTools = Object.entries(tools ?? {}).filter(([, tool]) => tool.deferLoading || isToolSearch(tool));
-	if (searchTools.length === 0) return (activeTools) => activeTools;
-	const discovered = /* @__PURE__ */ new Set();
-	const getCallers = (name) => getOwn(toolCallers, name) ?? ["AI_SDK_DIRECT_TOOL_CALL"];
-	for (const [name, tool] of searchTools) if (getCallers(name).some((name) => {
-		if (name === "AI_SDK_DIRECT_TOOL_CALL") return false;
-		const caller = (0,utils_iWInHWVk.n)(tools?.[name]);
-		return caller?.type !== "local" || caller.prepareModelMessage == null;
-	}) || isToolSearch(tool) && tool.deferLoading) throw new InvalidArgumentError({
-		parameter: "tools",
-		value: name,
-		message: `tool "${name}" must be callable directly or through code mode with toolDiscovery: 'conversation'. The search tool itself must not defer loading.`
-	});
-	return (activeTools, { toolsContext = {}, experimental_sandbox } = {}) => {
-		if (activeTools == null) return;
-		const entries = Object.entries(activeTools);
-		return Object.fromEntries(entries.filter(([name, tool]) => !tool.deferLoading || discovered.has(name)).map(([searchName, tool]) => {
-			if (!isToolSearch(tool)) return [searchName, tool];
-			const callers = getCallers(searchName).filter((name) => name === "AI_SDK_DIRECT_TOOL_CALL" || Object.hasOwn(activeTools, name));
-			const candidates = entries.filter(([name, candidate]) => candidate.deferLoading && !isToolSearch(candidate) && callers.some((caller) => getCallers(name).includes(caller)));
-			return [searchName, {
-				...tool,
-				execute: async ({ query }) => {
-					const availableTools = candidates.map(([name, candidate]) => {
-						const description = resolveToolDescription({
-							tool: candidate,
-							toolName: name,
-							toolsContext,
-							experimental_sandbox
-						});
-						return {
-							name,
-							...description == null ? {} : { description }
-						};
-					});
-					const toolsByName = new Map(availableTools.map((tool) => [tool.name, tool]));
-					const customSearch = getToolSearchFunction(tool);
-					const terms = [...new Set(tokenize(query))];
-					const rankedNames = customSearch ? await customSearch({
-						query,
-						tools: availableTools.map((tool) => ({ ...tool }))
-					}) : availableTools.map(({ name, description }) => {
-						const nameTerms = tokenize(name);
-						const descriptionTerms = tokenize(description ?? "");
-						return {
-							name,
-							score: terms.reduce((score, term) => score + (nameTerms.includes(term) ? 2 : 0) + (descriptionTerms.includes(term) ? 1 : 0), 0)
-						};
-					}).filter((match) => match.score > 0).sort((a, b) => b.score - a.score).map((match) => match.name);
-					const matches = [...new Set(rankedNames)].flatMap((name) => {
-						const match = toolsByName.get(name);
-						return match == null ? [] : [match];
-					}).slice(0, getToolSearchMaxResults(tool));
-					for (const { name } of matches) discovered.add(name);
-					return { tools: matches };
-				}
-			}];
-		}));
-	};
-}
-function tokenize(text) {
-	return text.replace(/([a-z\d])([A-Z])/g, "$1 $2").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-}
-//#endregion
-//#region src/generate-text/validate-tool-context.ts
+	}
+};
+// src/generate-text/validate-tool-context.ts
 /**
 * Validates a tool context value against the tool's optional context schema.
 *
@@ -11530,7 +11066,7 @@ function tokenize(text) {
 */
 async function validateToolContext({ toolName, context, contextSchema }) {
 	if (contextSchema == null) return context;
-	return await (0,validate_v5KA7GSt.c)({
+	return await (0,validate_5f20661f.c)({
 		value: context,
 		schema: contextSchema,
 		context: {
@@ -11539,8 +11075,7 @@ async function validateToolContext({ toolName, context, contextSchema }) {
 		}
 	});
 }
-//#endregion
-//#region src/generate-text/execute-tool-call.ts
+// src/generate-text/execute-tool-call.ts
 /**
 * Executes a single tool call and manages its lifecycle callbacks.
 *
@@ -11555,7 +11090,7 @@ async function validateToolContext({ toolName, context, contextSchema }) {
 async function executeToolCall({ toolCall, tools, toolsContext, callId, messages, abortSignal, timeout, experimental_sandbox: sandbox, onPreliminaryToolResult, onToolExecutionStart, onToolExecutionEnd, executeToolInTelemetryContext = async ({ execute }) => await execute(), runInTracingChannelSpan = async ({ execute }) => await execute() }) {
 	const { toolName, toolCallId, input } = toolCall;
 	const tool = getOwn(tools, toolName);
-	if (!(0,utils_iWInHWVk.a)(tool)) return;
+	if (!(0,utils_fd1e595d.a)(tool)) return;
 	const context = await validateToolContext({
 		toolName,
 		context: getOwn(toolsContext, toolName),
@@ -11590,7 +11125,7 @@ async function executeToolCall({ toolCall, tools, toolsContext, callId, messages
 					execute: async () => {
 						const startTime = now();
 						try {
-							const stream = (0,utils_iWInHWVk.i)({
+							const stream = (0,utils_fd1e595d.i)({
 								tool,
 								input,
 								options: {
@@ -11662,8 +11197,422 @@ async function executeToolCall({ toolCall, tools, toolsContext, callId, messages
 		}
 	});
 }
-//#endregion
-//#region src/generate-text/filter-active-tools.ts
+// src/generate-text/tool-call-concurrency.ts
+/**
+* Validates the maximum number of tool calls that may execute concurrently.
+*/
+function prepareToolCallConcurrency(toolCallConcurrency) {
+	if (toolCallConcurrency == null) return;
+	if (!Number.isInteger(toolCallConcurrency)) throw new InvalidArgumentError({
+		parameter: "toolCallConcurrency",
+		value: toolCallConcurrency,
+		message: "toolCallConcurrency must be an integer"
+	});
+	if (toolCallConcurrency < 1) throw new InvalidArgumentError({
+		parameter: "toolCallConcurrency",
+		value: toolCallConcurrency,
+		message: "toolCallConcurrency must be >= 1"
+	});
+	return toolCallConcurrency;
+}
+/**
+* Maps items with an optional concurrency limit while preserving result order.
+*
+* Workers claim items in input order. When the signal is aborted or an
+* execution rejects, no additional queued items are started.
+*/
+async function mapWithConcurrency({ items, concurrency, abortSignal, execute }) {
+	if (concurrency == null || concurrency >= items.length) return Promise.all(items.map(execute));
+	const results = new Array(items.length);
+	let nextIndex = 0;
+	let stopped = false;
+	const worker = async () => {
+		while (!stopped) {
+			abortSignal?.throwIfAborted();
+			const index = nextIndex++;
+			if (index >= items.length) return;
+			try {
+				results[index] = await execute(items[index], index);
+			} catch (error) {
+				stopped = true;
+				throw error;
+			}
+		}
+	};
+	await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
+	return results;
+}
+// src/generate-text/execute-tools.ts
+function hasUnansweredToolCalls({ calls, outputs, running, denied }) {
+	if (calls.length === 0) return false;
+	const answered = new Set([...outputs, ...running].map((result) => result.toolCallId));
+	for (const response of denied) answered.add(response.toolCall.toolCallId);
+	return calls.some((call) => !answered.has(call.toolCallId));
+}
+function updatePendingDeferredToolCalls(pendingDeferredToolCalls, toolCalls, tools, parts) {
+	const isResultPart = (part) => (part.type === "tool-result" || part.type === "tool-error") && part.toolCallId != null;
+	for (const toolCall of toolCalls) {
+		if (!toolCall.providerExecuted) continue;
+		const tool = getOwn(tools, toolCall.toolName);
+		if (tool?.type === "provider" && tool.supportsDeferredResults && !parts.some((part) => isResultPart(part) && part.toolCallId === toolCall.toolCallId)) pendingDeferredToolCalls.set(toolCall.toolCallId, { toolName: toolCall.toolName });
+	}
+	for (const part of parts) if (isResultPart(part)) pendingDeferredToolCalls.delete(part.toolCallId);
+}
+/** Execute approved calls and collect results that are ready for this step. */
+async function executeTools({ toolCalls, allToolCalls = toolCalls, tools, asyncTools, rawFinishReason, lastStep, toolCallConcurrency, onResult, onError, ...options }) {
+	const step = await asyncTools?.prepareStep({
+		tools,
+		toolCalls,
+		allToolCalls,
+		rawFinishReason,
+		lastStep,
+		abortSignal: options.abortSignal
+	});
+	const running = step?.running ?? [];
+	const late = step?.late ?? [];
+	const results = await mapWithConcurrency({
+		items: toolCalls,
+		concurrency: toolCallConcurrency,
+		abortSignal: options.abortSignal,
+		execute: async (toolCall) => {
+			const background = asyncTools && running.some((part) => part.toolCallId === toolCall.toolCallId);
+			const execute = () => {
+				const execution = executeToolCall({
+					...options,
+					toolCall,
+					tools: step?.tools ?? tools,
+					...background && {
+						abortSignal: mergeAbortSignals(options.abortSignal, asyncTools.signal),
+						onPreliminaryToolResult: void 0
+					}
+				});
+				return !background && onError ? execution.catch((error) => {
+					onError(error);
+				}) : execution;
+			};
+			const execution = asyncTools && toolCallConcurrency != null && toolCall.toolName !== step?.waitName ? asyncTools.runWithSlot(toolCallConcurrency, execute, options.abortSignal) : execute();
+			if (background) {
+				asyncTools.start(execution);
+				return;
+			}
+			const result = await execution;
+			if (result) onResult?.(result);
+			return result;
+		}
+	});
+	for (const result of late) onResult?.(result);
+	return {
+		running,
+		results: [...results.filter((result) => result != null), ...late]
+	};
+}
+// src/prompt/prepare-tool-choice.ts
+function prepareToolChoice({ toolChoice }) {
+	return toolChoice == null ? { type: "auto" } : typeof toolChoice === "string" ? { type: toolChoice } : {
+		type: "tool",
+		toolName: toolChoice.toolName
+	};
+}
+// src/prompt/prepare-tools.ts
+async function prepareTools({ tools, toolOrder, toolsContext = {}, experimental_sandbox: sandbox }) {
+	if (!isNonEmptyObject(tools)) return;
+	const languageModelTools = [];
+	for (const [name, tool] of orderToolEntries({
+		tools,
+		toolOrder
+	})) {
+		const toolType = tool.type;
+		switch (toolType) {
+			case void 0:
+			case "dynamic":
+			case "function": {
+				const description = resolveToolDescription({
+					tool,
+					toolName: name,
+					toolsContext,
+					experimental_sandbox: sandbox
+				});
+				const providerOptions = tool.providerOptions;
+				const inputExamples = tool.inputExamples;
+				const strict = tool.strict;
+				languageModelTools.push({
+					type: "function",
+					name,
+					inputSchema: await (0,schema_ba7249aa.c)(tool.inputSchema).jsonSchema,
+					...description != null ? { description } : {},
+					...inputExamples != null ? { inputExamples } : {},
+					...providerOptions != null ? { providerOptions } : {},
+					...strict != null ? { strict } : {}
+				});
+				break;
+			}
+			case "provider":
+				languageModelTools.push({
+					type: "provider",
+					name,
+					id: tool.id,
+					args: tool.args
+				});
+				break;
+			default: throw new Error(`Unsupported tool type: ${toolType}`);
+		}
+	}
+	return languageModelTools;
+}
+function orderToolEntries({ tools, toolOrder }) {
+	if (toolOrder == null) return Object.entries(tools);
+	const toolEntries = Object.entries(tools);
+	const orderedTools = toolEntries.filter(([name]) => toolOrder.includes(name)).sort(([nameA], [nameB]) => toolOrder.indexOf(nameA) - toolOrder.indexOf(nameB));
+	const unorderedTools = toolEntries.filter(([name]) => !toolOrder.includes(name)).sort(([nameA], [nameB]) => nameA < nameB ? -1 : nameA > nameB ? 1 : 0);
+	return [...orderedTools, ...unorderedTools];
+}
+function resolveToolDescription({ tool, toolName, toolsContext, experimental_sandbox: sandbox }) {
+	return tool.description === void 0 ? void 0 : typeof tool.description === "string" ? tool.description : tool.description({
+		context: toolsContext[toolName],
+		experimental_sandbox: sandbox
+	});
+}
+function resolveToolCallerConfiguration({ tools, toolCallers }) {
+	if (tools == null || toolCallers == null) return;
+	const resolved = {};
+	for (const [toolName, callers] of Object.entries(toolCallers)) {
+		if (!Object.prototype.hasOwnProperty.call(tools, toolName)) throw new InvalidArgumentError({
+			parameter: "experimental_toolCallers",
+			value: toolCallers,
+			message: `unknown tool "${toolName}".`
+		});
+		if (callers != null) resolved[toolName] = callers;
+	}
+	return resolved;
+}
+function prepareToolsForToolCallers({ tools, toolCallers }) {
+	if (tools == null || toolCallers == null) return {
+		executionTools: tools,
+		modelTools: tools,
+		toolCallerMessages: []
+	};
+	const executionTools = { ...tools };
+	const modelTools = { ...tools };
+	const localToolsByCaller = /* @__PURE__ */ new Map();
+	const toolCallerMessages = [];
+	for (const [toolName, callerNames] of Object.entries(toolCallers)) {
+		const tool = executionTools[toolName];
+		if (tool == null) continue;
+		let availableDirectly = false;
+		let availableToProvider = false;
+		let preparedTool = tool;
+		let clonedTool;
+		for (const callerName of callerNames) {
+			if (callerName === "AI_SDK_DIRECT_TOOL_CALL") {
+				availableDirectly = true;
+				continue;
+			}
+			const caller = (0,utils_fd1e595d.n)(executionTools[callerName]);
+			if (caller == null) continue;
+			if (caller.type === "provider") {
+				availableToProvider = true;
+				clonedTool ??= { ...tool };
+				clonedTool.providerOptions = caller.prepareProviderOptions(clonedTool.providerOptions);
+				preparedTool = clonedTool;
+			} else {
+				const localTools = localToolsByCaller.get(callerName) ?? {};
+				localTools[toolName] = preparedTool;
+				localToolsByCaller.set(callerName, localTools);
+			}
+		}
+		executionTools[toolName] = preparedTool;
+		if (availableDirectly || availableToProvider) modelTools[toolName] = preparedTool;
+		else delete modelTools[toolName];
+	}
+	for (const [callerName, callerTool] of Object.entries(executionTools)) {
+		const caller = (0,utils_fd1e595d.n)(callerTool);
+		if (caller?.type !== "local") continue;
+		const callerTools = localToolsByCaller.get(callerName) ?? {};
+		const boundCaller = caller.bind(callerTools);
+		executionTools[callerName] = boundCaller;
+		if (Object.prototype.hasOwnProperty.call(modelTools, callerName)) {
+			if (caller.prepareModelMessage == null) modelTools[callerName] = boundCaller;
+			else {
+				const content = caller.prepareModelMessage(callerTools);
+				if (content != null) toolCallerMessages.push({
+					role: "user",
+					content
+				});
+			}
+		}
+	}
+	return {
+		executionTools,
+		modelTools,
+		toolCallerMessages
+	};
+}
+function appendToolCallerMessages({ messages, toolCallerMessages }) {
+	if (toolCallerMessages.length === 0) return messages;
+	const latestUserText = messages.findLast((message) => message.role === "user" && typeof message.content === "string")?.content;
+	const existingUserText = new Set(latestUserText == null ? [] : [latestUserText]);
+	const additions = toolCallerMessages.filter((message) => {
+		if (typeof message.content !== "string" || existingUserText.has(message.content)) return false;
+		existingUserText.add(message.content);
+		return true;
+	});
+	return additions.length === 0 ? messages : [...messages, ...additions];
+}
+// src/tool-search/tool-search.ts
+const toolSearchSymbol = Symbol.for("vercel.ai.toolSearch");
+const toolSearchFunctionSymbol = Symbol.for("vercel.ai.toolSearch.search");
+const toolSearchMaxResultsSymbol = Symbol.for("vercel.ai.toolSearch.maxResults");
+/**
+* Search deferred tools by name and description. The surrounding generation
+* binds the search registry and makes matches available on the next step.
+* Use directly or through code mode with `toolDiscovery: 'conversation'`.
+*/
+function toolSearch({ search, maxResults = 5 } = {}) {
+	if (!Number.isSafeInteger(maxResults) || maxResults < 1) throw new core_5e1972c3_InvalidArgumentError({
+		parameter: "maxResults",
+		value: maxResults,
+		message: "maxResults must be a positive safe integer."
+	});
+	return Object.assign(tool({
+		description: `${search == null ? "Search for tools by keywords in their names and descriptions." : "Search for tools matching a query."} Returns up to ${maxResults === 5 ? "five" : maxResults} matching tools. Matches become available on the next model step, after this execution finishes. Wait for their tool definitions before calling the discovered tools. If no tools match, try different keywords.`,
+		inputSchema: jsonSchema({
+			type: "object",
+			properties: { query: {
+				type: "string",
+				minLength: 1
+			} },
+			required: ["query"],
+			additionalProperties: false
+		}),
+		outputSchema: jsonSchema({
+			type: "object",
+			properties: { tools: {
+				type: "array",
+				items: {
+					type: "object",
+					properties: {
+						name: { type: "string" },
+						description: { type: "string" }
+					},
+					required: ["name"],
+					additionalProperties: false
+				}
+			} },
+			required: ["tools"],
+			additionalProperties: false
+		}),
+		execute: () => {
+			throw new Error("toolSearch must be bound by an AI SDK generation.");
+		}
+	}), {
+		type: "function",
+		[toolSearchSymbol]: true,
+		[toolSearchFunctionSymbol]: search,
+		[toolSearchMaxResultsSymbol]: maxResults
+	});
+}
+function getToolSearchMaxResults(tool) {
+	return tool[toolSearchMaxResultsSymbol] ?? 5;
+}
+function getToolSearchFunction(tool) {
+	return tool[toolSearchFunctionSymbol];
+}
+function isToolSearch(tool) {
+	return tool[toolSearchSymbol] === true;
+}
+// src/tool-search/prepare-tool-search.ts
+/** Create discovery state for one generation, never for a shared tool instance. */
+function createToolSearchState({ tools, toolCallers }) {
+	const searchTools = Object.entries(tools ?? {}).filter(([, tool]) => tool.deferLoading || isToolSearch(tool));
+	if (searchTools.length === 0) return (activeTools) => activeTools;
+	const discovered = /* @__PURE__ */ new Set();
+	const getCallers = (name) => getOwn(toolCallers, name) ?? ["AI_SDK_DIRECT_TOOL_CALL"];
+	for (const [name, tool] of searchTools) if (getCallers(name).some((name) => {
+		if (name === "AI_SDK_DIRECT_TOOL_CALL") return false;
+		const caller = (0,utils_fd1e595d.n)(tools?.[name]);
+		return caller?.type !== "local" || caller.prepareModelMessage == null;
+	}) || isToolSearch(tool) && tool.deferLoading) throw new InvalidArgumentError({
+		parameter: "tools",
+		value: name,
+		message: `tool "${name}" must be callable directly or through code mode with toolDiscovery: 'conversation'. The search tool itself must not defer loading.`
+	});
+	return (activeTools, { toolsContext = {}, experimental_sandbox, messages = [] } = {}) => {
+		if (activeTools == null) return;
+		for (const name of findLoadedToolNames(messages, tools)) discovered.add(name);
+		const entries = Object.entries(activeTools);
+		return Object.fromEntries(entries.filter(([name, tool]) => !tool.deferLoading || discovered.has(name)).map(([searchName, tool]) => {
+			if (!isToolSearch(tool)) return [searchName, tool];
+			const callers = getCallers(searchName).filter((name) => name === "AI_SDK_DIRECT_TOOL_CALL" || Object.hasOwn(activeTools, name));
+			const candidates = entries.filter(([name, candidate]) => candidate.deferLoading && !isToolSearch(candidate) && callers.some((caller) => getCallers(name).includes(caller)));
+			return [searchName, {
+				...tool,
+				execute: async ({ query }) => {
+					const availableTools = candidates.map(([name, candidate]) => {
+						const description = resolveToolDescription({
+							tool: candidate,
+							toolName: name,
+							toolsContext,
+							experimental_sandbox
+						});
+						return {
+							name,
+							...description == null ? {} : { description }
+						};
+					});
+					const toolsByName = new Map(availableTools.map((tool) => [tool.name, tool]));
+					const customSearch = getToolSearchFunction(tool);
+					const terms = [...new Set(tokenize(query))];
+					const rankedNames = customSearch ? await customSearch({
+						query,
+						tools: availableTools.map((tool) => ({ ...tool }))
+					}) : availableTools.map(({ name, description }) => {
+						const nameTerms = tokenize(name);
+						const descriptionTerms = tokenize(description ?? "");
+						return {
+							name,
+							score: terms.reduce((score, term) => score + (nameTerms.includes(term) ? 2 : 0) + (descriptionTerms.includes(term) ? 1 : 0), 0)
+						};
+					}).filter((match) => match.score > 0).sort((a, b) => b.score - a.score).map((match) => match.name);
+					const matches = [...new Set(rankedNames)].flatMap((name) => {
+						const match = toolsByName.get(name);
+						return match == null ? [] : [match];
+					}).slice(0, getToolSearchMaxResults(tool));
+					for (const { name } of matches) discovered.add(name);
+					return { tools: matches };
+				}
+			}];
+		}));
+	};
+}
+function findLoadedToolNames(messages, tools) {
+	const names = [];
+	const calls = /* @__PURE__ */ new Map();
+	for (const message of messages) {
+		if (typeof message.content === "string") continue;
+		for (const part of message.content) {
+			if (part.type === "tool-call") {
+				calls.set(part.toolCallId, part.toolName);
+				continue;
+			}
+			if (part.type !== "tool-result") continue;
+			if (calls.get(part.toolCallId) === part.toolName && (part.output.type === "text" || part.output.type === "json" || part.output.type === "content")) names.push(part.toolName);
+			if (part.output.type === "json" && isSearchTool(getOwn(tools, part.toolName))) {
+				const found = part.output.value?.tools;
+				if (Array.isArray(found)) {
+					for (const tool of found) if (typeof tool?.name === "string") names.push(tool.name);
+				}
+			}
+		}
+	}
+	return names.filter((name) => getOwn(tools, name)?.deferLoading === true);
+}
+function isSearchTool(tool) {
+	return tool != null && isToolSearch(tool);
+}
+function tokenize(text) {
+	return text.replace(/([a-z\d])([A-Z])/g, "$1 $2").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+}
+// src/generate-text/filter-active-tools.ts
 /**
 * Filters the tools to only include the active tools.
 * When activeTools is provided, we only include the tools that are in the list.
@@ -11672,12 +11621,49 @@ async function executeToolCall({ toolCall, tools, toolsContext, callId, messages
 * @param activeTools - The active tools to include.
 * @returns The filtered tools.
 */
-function filterActiveTools({ tools, activeTools }) {
+function filterActiveTools({ tools, activeTools, historyTools }) {
 	if (tools == null || activeTools == null) return tools;
-	return Object.fromEntries(Object.entries(tools).filter(([name]) => activeTools.includes(name)));
+	return Object.fromEntries(Object.entries(tools).filter(([name, tool]) => activeTools.includes(name) || activeTools.length > 0 && historyTools?.[name] === tool && tool.type === "provider"));
 }
-//#endregion
-//#region src/generate-text/reasoning-output.ts
+// src/generate-text/prepare-step-tools.ts
+function createStepToolPreparer({ tools, toolCallers }) {
+	const callers = resolveToolCallerConfiguration({
+		tools,
+		toolCallers
+	});
+	const search = createToolSearchState({
+		tools,
+		toolCallers: callers
+	});
+	return async function prepareStepTools({ activeTools, historyTools, toolChoice, toolOrder, ...context }) {
+		const active = filterActiveTools({
+			tools,
+			activeTools,
+			historyTools
+		});
+		const { executionTools, modelTools, toolCallerMessages } = prepareToolsForToolCallers({
+			tools: search(active, context),
+			toolCallers: callers
+		});
+		const choice = historyTools && activeTools?.length === 0 ? "none" : toolChoice;
+		return {
+			tools: await prepareTools({
+				tools: activeTools && historyTools ? {
+					...historyTools,
+					...modelTools
+				} : modelTools,
+				toolOrder,
+				...context
+			}),
+			choice,
+			stepToolChoice: prepareToolChoice({ toolChoice: choice }),
+			modelTools,
+			executionTools: choice === "none" ? {} : executionTools,
+			toolCallerMessages
+		};
+	};
+}
+// src/generate-text/reasoning-output.ts
 function unwrapReasoningFileData(data) {
 	if (typeof data === "object" && data !== null && "type" in data) return data.type === "data" ? data.data : data.url;
 	return data;
@@ -11715,8 +11701,7 @@ function convertToReasoningOutputs(parts) {
 		};
 	});
 }
-//#endregion
-//#region src/generate-text/default-generate-text-result.ts
+// src/generate-text/default-generate-text-result.ts
 var DefaultGenerateTextResult = class {
 	constructor(options) {
 		this.initialResponseMessages = options.initialResponseMessages;
@@ -11793,19 +11778,17 @@ var DefaultGenerateTextResult = class {
 		return this._output;
 	}
 };
-//#endregion
-//#region src/generate-text/is-tool-execution-allowed-finish-reason.ts
+// src/generate-text/is-tool-execution-allowed-finish-reason.ts
 function isToolExecutionAllowedFinishReason(finishReason) {
 	return finishReason === "stop" || finishReason === "tool-calls";
 }
-//#endregion
-//#region src/generate-text/output.ts
+// src/generate-text/output.ts
 var output_exports = /* @__PURE__ */ (/* unused pure expression or super */ null && (__exportAll({
-	array: () => core_gLOrfnLF_array,
+	array: () => core_5e1972c3_array,
 	choice: () => choice,
-	json: () => core_gLOrfnLF_json,
-	object: () => core_gLOrfnLF_object,
-	text: () => core_gLOrfnLF_text
+	json: () => core_5e1972c3_json,
+	object: () => core_5e1972c3_object,
+	text: () => core_5e1972c3_text
 })));
 /**
 * Output specification for text generation.
@@ -11813,7 +11796,7 @@ var output_exports = /* @__PURE__ */ (/* unused pure expression or super */ null
 *
 * @returns An output specification for generating text.
 */
-const core_gLOrfnLF_text = () => ({
+const core_5e1972c3_text = () => ({
 	name: "text",
 	responseFormat: Promise.resolve({ type: "text" }),
 	async parseCompleteOutput({ text }) {
@@ -11824,7 +11807,7 @@ const core_gLOrfnLF_text = () => ({
 	},
 	createElementStreamTransform() {}
 });
-function core_gLOrfnLF_object({ schema: inputSchema, name, description }) {
+function core_5e1972c3_object({ schema: inputSchema, name, description }) {
 	const schema = asSchema(inputSchema);
 	return {
 		name: "object",
@@ -11835,8 +11818,8 @@ function core_gLOrfnLF_object({ schema: inputSchema, name, description }) {
 			...description != null && { description }
 		})),
 		async parseCompleteOutput({ text }, context) {
-			const parseResult = await core_gLOrfnLF_safeParseJSON({ text });
-			if (!parseResult.success) throw new core_gLOrfnLF_NoObjectGeneratedError({
+			const parseResult = await core_5e1972c3_safeParseJSON({ text });
+			if (!parseResult.success) throw new core_5e1972c3_NoObjectGeneratedError({
 				...context,
 				message: "No object generated: could not parse the response.",
 				cause: parseResult.error,
@@ -11846,7 +11829,7 @@ function core_gLOrfnLF_object({ schema: inputSchema, name, description }) {
 				value: parseResult.value,
 				schema
 			});
-			if (!validationResult.success) throw new core_gLOrfnLF_NoObjectGeneratedError({
+			if (!validationResult.success) throw new core_5e1972c3_NoObjectGeneratedError({
 				...context,
 				message: "No object generated: response did not match schema.",
 				cause: validationResult.error,
@@ -11855,7 +11838,7 @@ function core_gLOrfnLF_object({ schema: inputSchema, name, description }) {
 			return validationResult.value;
 		},
 		async parsePartialOutput({ text }) {
-			const result = await core_gLOrfnLF_parsePartialJson(text);
+			const result = await core_5e1972c3_parsePartialJson(text);
 			switch (result.state) {
 				case "failed-parse":
 				case "undefined-input": return;
@@ -11866,7 +11849,7 @@ function core_gLOrfnLF_object({ schema: inputSchema, name, description }) {
 		createElementStreamTransform() {}
 	};
 }
-function core_gLOrfnLF_array({ element: inputElementSchema, minItems, maxItems, name, description }) {
+function core_5e1972c3_array({ element: inputElementSchema, minItems, maxItems, name, description }) {
 	validateArrayBound({
 		name: "minItems",
 		value: minItems
@@ -11875,7 +11858,7 @@ function core_gLOrfnLF_array({ element: inputElementSchema, minItems, maxItems, 
 		name: "maxItems",
 		value: maxItems
 	});
-	if (minItems != null && maxItems != null && minItems > maxItems) throw new core_gLOrfnLF_InvalidArgumentError({
+	if (minItems != null && maxItems != null && minItems > maxItems) throw new core_5e1972c3_InvalidArgumentError({
 		parameter: "minItems",
 		value: minItems,
 		message: "minItems must be less than or equal to maxItems"
@@ -11906,15 +11889,15 @@ function core_gLOrfnLF_array({ element: inputElementSchema, minItems, maxItems, 
 			};
 		}),
 		async parseCompleteOutput({ text }, context) {
-			const parseResult = await core_gLOrfnLF_safeParseJSON({ text });
-			if (!parseResult.success) throw new core_gLOrfnLF_NoObjectGeneratedError({
+			const parseResult = await core_5e1972c3_safeParseJSON({ text });
+			if (!parseResult.success) throw new core_5e1972c3_NoObjectGeneratedError({
 				...context,
 				message: "No object generated: could not parse the response.",
 				cause: parseResult.error,
 				text
 			});
 			const outerValue = parseResult.value;
-			if (outerValue == null || typeof outerValue !== "object" || !("elements" in outerValue) || !Array.isArray(outerValue.elements)) throw new core_gLOrfnLF_NoObjectGeneratedError({
+			if (outerValue == null || typeof outerValue !== "object" || !("elements" in outerValue) || !Array.isArray(outerValue.elements)) throw new core_5e1972c3_NoObjectGeneratedError({
 				...context,
 				message: "No object generated: response did not match schema.",
 				cause: new TypeValidationError({
@@ -11928,7 +11911,7 @@ function core_gLOrfnLF_array({ element: inputElementSchema, minItems, maxItems, 
 				minItems,
 				maxItems
 			});
-			if (lengthValidationError != null) throw new core_gLOrfnLF_NoObjectGeneratedError({
+			if (lengthValidationError != null) throw new core_5e1972c3_NoObjectGeneratedError({
 				...context,
 				message: "No object generated: response did not match schema.",
 				cause: lengthValidationError,
@@ -11940,7 +11923,7 @@ function core_gLOrfnLF_array({ element: inputElementSchema, minItems, maxItems, 
 					value: element,
 					schema: elementSchema
 				});
-				if (!validationResult.success) throw new core_gLOrfnLF_NoObjectGeneratedError({
+				if (!validationResult.success) throw new core_5e1972c3_NoObjectGeneratedError({
 					...context,
 					message: "No object generated: response did not match schema.",
 					cause: validationResult.error,
@@ -11951,7 +11934,7 @@ function core_gLOrfnLF_array({ element: inputElementSchema, minItems, maxItems, 
 			return validatedElements;
 		},
 		async parsePartialOutput({ text }) {
-			const result = await core_gLOrfnLF_parsePartialJson(text);
+			const result = await core_5e1972c3_parsePartialJson(text);
 			switch (result.state) {
 				case "failed-parse":
 				case "undefined-input": return;
@@ -11975,7 +11958,8 @@ function core_gLOrfnLF_array({ element: inputElementSchema, minItems, maxItems, 
 		createElementStreamTransform() {
 			let publishedElements = 0;
 			return new TransformStream({ transform(chunk, controller) {
-				const snapshot = core_gLOrfnLF_getArrayOutputSnapshot(chunk);
+				if (chunk.part.type === "start-step" || chunk.part.type === "reset-step" || core_5e1972c3_arrayRetryStarts.has(chunk)) publishedElements = 0;
+				const snapshot = core_5e1972c3_getArrayOutputSnapshot(chunk);
 				const elements = snapshot?.elements ?? chunk.partialOutput;
 				if (elements == null) return;
 				const length = snapshot?.length ?? elements.length;
@@ -11993,17 +11977,17 @@ function core_gLOrfnLF_array({ element: inputElementSchema, minItems, maxItems, 
 		}
 	};
 	const parsePartialOutput = output.parsePartialOutput;
-	core_gLOrfnLF_arrayStreamParserFactories.set(output, () => output.parsePartialOutput === parsePartialOutput ? core_gLOrfnLF_createArrayOutputStreamParser(elementSchema, true) : void 0);
+	core_5e1972c3_arrayStreamParserFactories.set(output, () => output.parsePartialOutput === parsePartialOutput ? core_5e1972c3_createArrayOutputStreamParser(elementSchema, true) : void 0);
 	return output;
 }
 function validateArrayBound({ name, value }) {
 	if (value == null) return;
-	if (!Number.isInteger(value)) throw new core_gLOrfnLF_InvalidArgumentError({
+	if (!Number.isInteger(value)) throw new core_5e1972c3_InvalidArgumentError({
 		parameter: name,
 		value,
 		message: `${name} must be an integer`
 	});
-	if (value < 0) throw new core_gLOrfnLF_InvalidArgumentError({
+	if (value < 0) throw new core_5e1972c3_InvalidArgumentError({
 		parameter: name,
 		value,
 		message: `${name} must be greater than or equal to 0`
@@ -12048,15 +12032,15 @@ const choice = ({ options: choiceOptions, name, description }) => {
 			...description != null && { description }
 		}),
 		async parseCompleteOutput({ text }, context) {
-			const parseResult = await core_gLOrfnLF_safeParseJSON({ text });
-			if (!parseResult.success) throw new core_gLOrfnLF_NoObjectGeneratedError({
+			const parseResult = await core_5e1972c3_safeParseJSON({ text });
+			if (!parseResult.success) throw new core_5e1972c3_NoObjectGeneratedError({
 				...context,
 				message: "No object generated: could not parse the response.",
 				cause: parseResult.error,
 				text
 			});
 			const outerValue = parseResult.value;
-			if (outerValue == null || typeof outerValue !== "object" || !("result" in outerValue) || typeof outerValue.result !== "string" || !choiceOptions.includes(outerValue.result)) throw new core_gLOrfnLF_NoObjectGeneratedError({
+			if (outerValue == null || typeof outerValue !== "object" || !("result" in outerValue) || typeof outerValue.result !== "string" || !choiceOptions.includes(outerValue.result)) throw new core_5e1972c3_NoObjectGeneratedError({
 				...context,
 				message: "No object generated: response did not match schema.",
 				cause: new TypeValidationError({
@@ -12068,7 +12052,7 @@ const choice = ({ options: choiceOptions, name, description }) => {
 			return outerValue.result;
 		},
 		async parsePartialOutput({ text }) {
-			const result = await core_gLOrfnLF_parsePartialJson(text);
+			const result = await core_5e1972c3_parsePartialJson(text);
 			switch (result.state) {
 				case "failed-parse":
 				case "undefined-input": return;
@@ -12094,7 +12078,7 @@ const choice = ({ options: choiceOptions, name, description }) => {
 *
 * @returns An output specification for generating JSON.
 */
-const core_gLOrfnLF_json = ({ name, description } = {}) => {
+const core_5e1972c3_json = ({ name, description } = {}) => {
 	return {
 		name: "json",
 		responseFormat: Promise.resolve({
@@ -12103,8 +12087,8 @@ const core_gLOrfnLF_json = ({ name, description } = {}) => {
 			...description != null && { description }
 		}),
 		async parseCompleteOutput({ text }, context) {
-			const parseResult = await core_gLOrfnLF_safeParseJSON({ text });
-			if (!parseResult.success) throw new core_gLOrfnLF_NoObjectGeneratedError({
+			const parseResult = await core_5e1972c3_safeParseJSON({ text });
+			if (!parseResult.success) throw new core_5e1972c3_NoObjectGeneratedError({
 				...context,
 				message: "No object generated: could not parse the response.",
 				cause: parseResult.error,
@@ -12113,7 +12097,7 @@ const core_gLOrfnLF_json = ({ name, description } = {}) => {
 			return parseResult.value;
 		},
 		async parsePartialOutput({ text }) {
-			const result = await core_gLOrfnLF_parsePartialJson(text);
+			const result = await core_5e1972c3_parsePartialJson(text);
 			switch (result.state) {
 				case "failed-parse":
 				case "undefined-input": return;
@@ -12124,8 +12108,7 @@ const core_gLOrfnLF_json = ({ name, description } = {}) => {
 		createElementStreamTransform() {}
 	};
 };
-//#endregion
-//#region src/generate-text/tool-call.ts
+// src/generate-text/tool-call.ts
 const inputSchemaInputSymbol = Symbol("ai-sdk-tool-call-input-schema-input");
 function setToolCallInputSchemaInput(toolCall, inputSchemaInput) {
 	Object.defineProperty(toolCall, inputSchemaInputSymbol, { value: inputSchemaInput });
@@ -12134,8 +12117,7 @@ function setToolCallInputSchemaInput(toolCall, inputSchemaInput) {
 function getToolCallInputSchemaInput(toolCall) {
 	return inputSchemaInputSymbol in toolCall ? { value: toolCall[inputSchemaInputSymbol] } : void 0;
 }
-//#endregion
-//#region src/generate-text/parse-tool-call.ts
+// src/generate-text/parse-tool-call.ts
 async function parseToolCall({ toolCall, tools, repairToolCall, refineToolInput, messages, instructions, abortSignal }) {
 	try {
 		if (tools == null) {
@@ -12164,7 +12146,7 @@ async function parseToolCall({ toolCall, tools, repairToolCall, refineToolInput,
 						tools,
 						inputSchema: async ({ toolName }) => {
 							const inputSchema = getOwn(tools, toolName)?.inputSchema;
-							return await (0,schema_CX_Kn4S0.c)(inputSchema).jsonSchema;
+							return await (0,schema_ba7249aa.c)(inputSchema).jsonSchema;
 						},
 						instructions,
 						system: instructions,
@@ -12194,7 +12176,7 @@ async function parseToolCall({ toolCall, tools, repairToolCall, refineToolInput,
 		}
 	} catch (error) {
 		abortSignal?.throwIfAborted();
-		const parsedInput = await (0,validate_v5KA7GSt.o)({ text: toolCall.input });
+		const parsedInput = await (0,validate_5f20661f.o)({ text: toolCall.input });
 		const input = parsedInput.success ? parsedInput.value : toolCall.input;
 		const tool = getOwn(tools, toolCall.toolName);
 		return {
@@ -12247,7 +12229,7 @@ async function parseProviderExecutedDynamicToolCall(toolCall) {
 	const parseResult = toolCall.input.trim() === "" ? {
 		success: true,
 		value: {}
-	} : await (0,validate_v5KA7GSt.o)({ text: toolCall.input });
+	} : await (0,validate_5f20661f.o)({ text: toolCall.input });
 	if (parseResult.success === false) throw new InvalidToolInputError({
 		toolName: toolCall.toolName,
 		toolInput: toolCall.input,
@@ -12273,11 +12255,11 @@ async function doParseToolCall({ toolCall, tools }) {
 			availableTools: Object.keys(tools)
 		});
 	}
-	const schema = (0,schema_CX_Kn4S0.c)(tool.inputSchema);
-	const parseResult = toolCall.input.trim() === "" ? await (0,validate_v5KA7GSt.s)({
+	const schema = (0,schema_ba7249aa.c)(tool.inputSchema);
+	const parseResult = toolCall.input.trim() === "" ? await (0,validate_5f20661f.s)({
 		value: {},
 		schema
-	}) : await (0,validate_v5KA7GSt.o)({
+	}) : await (0,validate_5f20661f.o)({
 		text: toolCall.input,
 		schema
 	});
@@ -12307,8 +12289,7 @@ async function doParseToolCall({ toolCall, tools }) {
 		title: tool.title
 	}, parseResult.rawValue);
 }
-//#endregion
-//#region src/generate-text/prepare-step-call-settings.ts
+// src/generate-text/prepare-step-call-settings.ts
 /**
 * Resolves model call settings for a single step.
 *
@@ -12328,8 +12309,59 @@ function prepareStepCallSettings({ callSettings, stepSettings }) {
 		reasoning: stepSettings?.reasoning ?? callSettings.reasoning
 	});
 }
-//#endregion
-//#region src/generate-text/resolve-tool-approval.ts
+// src/generate-text/tool-approval-signature.ts
+const core_5e1972c3_encoder = new TextEncoder();
+function fromBase64url(str) {
+	return (0,utils_fd1e595d.qt)(str);
+}
+async function importKey(secret) {
+	const keyData = typeof secret === "string" ? core_5e1972c3_encoder.encode(secret) : secret;
+	return crypto.subtle.importKey("raw", keyData, {
+		name: "HMAC",
+		hash: "SHA-256"
+	}, false, ["sign", "verify"]);
+}
+function buildPayload(approvalId, toolCallId, toolName, inputDigest) {
+	return core_5e1972c3_encoder.encode(JSON.stringify([
+		"ai-sdk-tool-approval-v1",
+		approvalId,
+		toolCallId,
+		toolName,
+		inputDigest
+	]));
+}
+function buildLegacyPayload(approvalId, toolCallId, toolName, inputDigest) {
+	return core_5e1972c3_encoder.encode(`${approvalId}\n${toolCallId}\n${toolName}\n${inputDigest}`);
+}
+async function signToolApproval({ secret, approvalId, toolCallId, toolName, input }) {
+	const key = await importKey(secret);
+	const payload = buildPayload(approvalId, toolCallId, toolName, await hashCanonical(input));
+	const sig = await crypto.subtle.sign("HMAC", key, payload);
+	return toBase64url(new Uint8Array(sig));
+}
+async function verifyToolApprovalSignature({ secret, signature, approvalId, toolCallId, toolName, input }) {
+	const key = await importKey(secret);
+	const inputDigest = await hashCanonical(input);
+	const sigBytes = fromBase64url(signature);
+	const payload = buildPayload(approvalId, toolCallId, toolName, inputDigest);
+	if (await crypto.subtle.verify("HMAC", key, sigBytes, payload)) return true;
+	if (!approvalId.includes("\n") && !toolCallId.includes("\n") && !toolName.includes("\n")) {
+		const legacyPayload = buildLegacyPayload(approvalId, toolCallId, toolName, inputDigest);
+		return crypto.subtle.verify("HMAC", key, sigBytes, legacyPayload);
+	}
+	return false;
+}
+async function maybeSignApproval({ secret, approvalId, toolCallId, toolName, input }) {
+	if (secret == null) return void 0;
+	return signToolApproval({
+		secret,
+		approvalId,
+		toolCallId,
+		toolName,
+		input
+	});
+}
+// src/generate-text/resolve-tool-approval.ts
 /**
 * Resolves the approval state for a tool call by checking user-supplied and tool-defined
 * approval settings, and normalizes the result to the object status shape.
@@ -12372,8 +12404,44 @@ async function resolveToolApproval({ tools, toolCall, toolApproval, messages, to
 function normalizeToolApprovalStatus(status) {
 	return status === void 0 ? { type: "not-applicable" } : typeof status === "string" ? { type: status } : status;
 }
-//#endregion
-//#region src/telemetry/filter-included-context.ts
+async function evaluateToolApproval(options, generateId, toolApprovalSecret) {
+	const status = await resolveToolApproval(options);
+	if (status.type === "not-applicable") return status;
+	const { toolCall } = options;
+	const approvalId = generateId();
+	const signature = status.type === "denied" ? void 0 : await maybeSignApproval({
+		secret: toolApprovalSecret,
+		approvalId,
+		toolCallId: toolCall.toolCallId,
+		toolName: toolCall.toolName,
+		input: toolCall.input
+	});
+	const isUserApproval = status.type === "user-approval";
+	const request = {
+		type: "tool-approval-request",
+		approvalId,
+		toolCall,
+		...isUserApproval ? status.reason != null ? { reason: status.reason } : {} : { isAutomatic: true },
+		...signature != null ? { signature } : {}
+	};
+	if (isUserApproval) return {
+		type: "user-approval",
+		request
+	};
+	return {
+		type: status.type,
+		request,
+		response: {
+			type: "tool-approval-response",
+			approvalId,
+			toolCall,
+			approved: status.type === "approved",
+			reason: status.reason,
+			providerExecuted: toolCall.providerExecuted
+		}
+	};
+}
+// src/telemetry/filter-included-context.ts
 /**
 * Returns a shallow copy of the runtime context with only top-level
 * properties marked for telemetry inclusion.
@@ -12391,25 +12459,22 @@ function filterToolsContext({ toolsContext, includeToolsContext }) {
 	})]));
 }
 function filterToolContext({ toolName, toolContext, includeToolsContext }) {
-	const includeToolContext = includeToolsContext?.[toolName];
 	return filterIncludedContext({
 		context: toolContext,
-		includeContext: includeToolContext
+		includeContext: includeToolsContext?.[toolName]
 	});
 }
-//#endregion
-//#region src/telemetry/tracing-channel.ts
+// src/telemetry/tracing-channel.ts
 const AI_SDK_TELEMETRY_TRACING_CHANNEL = "ai:telemetry";
-//#endregion
-//#region src/telemetry/redact-telemetry-credentials.ts
+// src/telemetry/redact-telemetry-credentials.ts
 /**
 * Apply provider-owned credential redaction on telemetry-only copies. Only visit SDK
 * metadata containers, never arbitrary prompts, tool outputs, or user context.
 */
 function redactTelemetryCredentials(value) {
-	if (utils_iWInHWVk.Ct.isInstance(value)) return redactDownloadError(value);
+	if (utils_fd1e595d.Ct.isInstance(value)) return redactDownloadError(value);
 	return replaceProperties(value, {
-		args: utils_iWInHWVk.P,
+		args: utils_fd1e595d.P,
 		tools: redactTools,
 		stepTools: redactTools,
 		request: redactMetadata,
@@ -12424,7 +12489,7 @@ function redactTelemetryCredentials(value) {
 	});
 }
 function redactDownloadError(error) {
-	return new utils_iWInHWVk.Ct({
+	return new utils_fd1e595d.Ct({
 		url: "[redacted]",
 		statusCode: error.statusCode,
 		statusText: error.statusText,
@@ -12435,11 +12500,11 @@ function redactMetadata(value) {
 	return Array.isArray(value) ? mapArray(value, redactMetadata) : replaceProperties(value, { body: redactBody });
 }
 function redactBody(value) {
-	return replaceProperties((0,utils_iWInHWVk.P)(value), { tools: redactTools });
+	return replaceProperties((0,utils_fd1e595d.P)(value), { tools: redactTools });
 }
 function redactTools(value) {
 	if (Array.isArray(value)) return mapArray(value, redactTelemetryCredentials);
-	if (!(0,utils_iWInHWVk.$)(value)) return value;
+	if (!(0,utils_fd1e595d.$)(value)) return value;
 	return replaceProperties(value, Object.fromEntries(Object.keys(value).map((key) => [key, redactTelemetryCredentials])));
 }
 function mapArray(value, redact) {
@@ -12449,7 +12514,7 @@ function mapArray(value, redact) {
 }
 /** Preserve result getters and property descriptors without mutation. */
 function replaceProperties(value, redactors) {
-	if (!(0,utils_iWInHWVk.$)(value)) return value;
+	if (!(0,utils_fd1e595d.$)(value)) return value;
 	let descriptors;
 	for (const [key, redact] of Object.entries(redactors)) {
 		const descriptor = Object.getOwnPropertyDescriptor(value, key);
@@ -12478,8 +12543,7 @@ function replaceProperties(value, redactors) {
 	}
 	return Object.create(Object.getPrototypeOf(value), descriptors);
 }
-//#endregion
-//#region src/telemetry/tracing-channel-publisher.ts
+// src/telemetry/tracing-channel-publisher.ts
 let diagnosticsChannelPromise;
 /**
 * Loads Node's diagnostics channel module only when the current runtime supports
@@ -12591,8 +12655,7 @@ function openTelemetryChannelSpanContext({ message, completion, recordResult = t
 	Promise.resolve(completion).then((result) => publishAsyncEnd({ result }), (error) => publishAsyncEnd({ error }));
 	return { run: (execute) => asyncResource == null ? execute() : asyncResource.runInAsyncScope(execute) };
 }
-//#endregion
-//#region src/telemetry/telemetry-registry.ts
+// src/telemetry/telemetry-registry.ts
 /**
 * Registers one or more telemetry integrations globally.
 */
@@ -12603,8 +12666,7 @@ function registerTelemetry(...integrations) {
 function getGlobalTelemetryIntegrations() {
 	return globalThis.AI_SDK_TELEMETRY_INTEGRATIONS ?? [];
 }
-//#endregion
-//#region src/telemetry/filter-telemetry-event.ts
+// src/telemetry/filter-telemetry-event.ts
 /**
 * Filters SDK-owned content fields on a copy. Only descend into SDK event
 * containers; user context has its own inclusion policy.
@@ -12716,8 +12778,7 @@ function filterTelemetryEvent(event, telemetry) {
 	if (Object.hasOwn(event, "finalStep")) filtered.finalStep = filterTelemetryEvent(filtered.finalStep, telemetry);
 	return filtered;
 }
-//#endregion
-//#region src/telemetry/create-telemetry-dispatcher.ts
+// src/telemetry/create-telemetry-dispatcher.ts
 function augmentEvent(event, telemetry, filterContext = false) {
 	const augmentedEvent = Object.assign(Object.create(Object.getPrototypeOf(event)), event, {
 		recordInputs: telemetry.recordInputs,
@@ -12758,7 +12819,7 @@ function augmentEvent(event, telemetry, filterContext = false) {
 function createTelemetryDispatcher({ telemetry }) {
 	if (telemetry?.isEnabled === false) return {};
 	const localIntegrations = telemetry?.integrations;
-	const integrations = localIntegrations != null ? (0,utils_iWInHWVk.sn)(localIntegrations) : getGlobalTelemetryIntegrations();
+	const integrations = localIntegrations != null ? (0,utils_fd1e595d.cn)(localIntegrations) : getGlobalTelemetryIntegrations();
 	const telemetryMetadata = {
 		recordInputs: telemetry?.recordInputs,
 		recordOutputs: telemetry?.recordOutputs,
@@ -12880,14 +12941,12 @@ function createTelemetryDispatcher({ telemetry }) {
 		}
 	};
 }
-//#endregion
-//#region src/generate-text/reasoning.ts
+// src/generate-text/reasoning.ts
 function asReasoningText(reasoningParts) {
 	const reasoningText = reasoningParts.map((part) => "text" in part ? part.text : "").join("");
 	return reasoningText.length > 0 ? reasoningText : void 0;
 }
-//#endregion
-//#region src/generate-text/step-result.ts
+// src/generate-text/step-result.ts
 var DefaultStepResult = class {
 	constructor({ callId, stepNumber, provider, modelId, runtimeContext, toolsContext, content, finishReason, rawFinishReason, usage, performance, warnings, request, response, providerMetadata, steeringMessages }) {
 		this.callId = callId;
@@ -12943,8 +13002,7 @@ var DefaultStepResult = class {
 		return this.toolResults.filter((toolResult) => toolResult.dynamic === true);
 	}
 };
-//#endregion
-//#region src/generate-text/restricted-telemetry-dispatcher.ts
+// src/generate-text/restricted-telemetry-dispatcher.ts
 /**
 * Creates a copy of a step result whose runtime context only contains
 * top-level properties marked for telemetry inclusion.
@@ -13022,8 +13080,14 @@ function createRestrictedTelemetryDispatcher$4({ telemetry, includeRuntimeContex
 			includeToolsContext
 		})),
 		onStepError: (event) => telemetryDispatcher.onStepError?.(restrictStepStartEvent(event)),
-		onEnd: (event) => telemetryDispatcher.onEnd?.(((restrictedSteps) => {
-			return {
+		onEnd: (event) => {
+			if (telemetryDispatcher.onEnd == null) return;
+			const restrictedSteps = event.steps.map((step) => restrictStepResult({
+				step,
+				includeRuntimeContext,
+				includeToolsContext
+			}));
+			return telemetryDispatcher.onEnd({
 				...event,
 				runtimeContext: filterIncludedContext({
 					context: event.runtimeContext,
@@ -13035,12 +13099,8 @@ function createRestrictedTelemetryDispatcher$4({ telemetry, includeRuntimeContex
 					toolsContext: event.toolsContext,
 					includeToolsContext
 				})
-			};
-		})(event.steps.map((step) => restrictStepResult({
-			step,
-			includeRuntimeContext,
-			includeToolsContext
-		})))),
+			});
+		},
 		onAbort: (event) => telemetryDispatcher.onAbort?.({
 			...event,
 			steps: event.steps.map((step) => restrictStepResult({
@@ -13067,9 +13127,8 @@ function createRestrictedTelemetryDispatcher$4({ telemetry, includeRuntimeContex
 		})
 	};
 }
-//#endregion
-//#region src/generate-text/steering.ts
-const generateSteeringId = (0,utils_iWInHWVk.st)({
+// src/generate-text/steering.ts
+const generateSteeringId = (0,utils_fd1e595d.st)({
 	prefix: "steer",
 	size: 24
 });
@@ -13091,6 +13150,7 @@ var DefaultSteering = class {
 			id: options?.id,
 			target: this.pending
 		});
+		if (isNew) this.onMessage?.();
 		if (options?.interrupt === true && isNew) this.requestInterrupt();
 		return outcome;
 	}
@@ -13133,7 +13193,7 @@ var DefaultSteering = class {
 		return outcome;
 	}
 	[steeringRunStarter]() {
-		if (this.state !== "idle") throw new core_gLOrfnLF_InvalidArgumentError({
+		if (this.state !== "idle") throw new core_5e1972c3_InvalidArgumentError({
 			parameter: "experimental_steering",
 			value: this,
 			message: "The steering object was already used by a generation. Create a new one with experimental_createSteering() for each call."
@@ -13153,6 +13213,12 @@ var DefaultSteering = class {
 				this.pending = [];
 				this.interruptRequested = false;
 				return this.taken.map(({ message }) => message);
+			},
+			watchMessage: (onMessage) => {
+				this.onMessage = onMessage;
+				return () => {
+					this.onMessage = void 0;
+				};
 			},
 			watchInterrupt: (onInterrupt) => {
 				if (this.state !== "running") return () => {};
@@ -13259,20 +13325,7 @@ function startSteeringRun(steering) {
 	});
 	return start.call(steering);
 }
-//#endregion
-//#region src/generate-text/stopped-by.ts
-function getPendingToolCallStoppedBy(step) {
-	if (!isToolExecutionAllowedFinishReason(step.finishReason)) return "model";
-	return hasPendingApproval(step) ? "approval" : "tool-without-execute";
-}
-function getModelStoppedBy(step) {
-	return hasPendingApproval(step) ? "approval" : "model";
-}
-function hasPendingApproval({ content }) {
-	return content.some((part) => part.type === "tool-approval-request" && part.isAutomatic !== true);
-}
-//#endregion
-//#region src/generate-text/stop-condition.ts
+// src/generate-text/stop-condition.ts
 /**
 * Creates a stop condition that returns `true` when the number of completed
 * steps equals `stepCount`.
@@ -13280,7 +13333,15 @@ function hasPendingApproval({ content }) {
 * @param stepCount - The number of steps to allow before stopping.
 */
 function isStepCount(stepCount) {
-	return ({ steps }) => steps.length === stepCount;
+	return withStepLimit(stepCount, ({ steps }) => steps.length === stepCount);
+}
+const stepLimits = /* @__PURE__ */ new WeakMap();
+function withStepLimit(count, condition) {
+	stepLimits.set(condition, count);
+	return condition;
+}
+function mayStopAfterStep(conditions, stepNumber) {
+	return conditions.some((condition) => (stepLimits.get(condition) ?? 0) <= stepNumber + 1);
 }
 /**
 * Creates a stop condition that never returns `true`.
@@ -13289,7 +13350,7 @@ function isStepCount(stepCount) {
 * natural termination conditions.
 */
 function isLoopFinished() {
-	return () => false;
+	return isStepCount(1e400);
 }
 /**
 * Creates a stop condition that returns `true` when the most recent step
@@ -13311,8 +13372,38 @@ function hasToolCall(...toolName) {
 async function isStopConditionMet({ stopConditions, steps }) {
 	return (await Promise.all(stopConditions.map((condition) => condition({ steps })))).some((result) => result);
 }
-//#endregion
-//#region src/generate-text/sum-token-counts.ts
+// src/generate-text/stopped-by.ts
+function getPendingToolCallStoppedBy(step) {
+	if (!isToolExecutionAllowedFinishReason(step.finishReason)) return "model";
+	return hasPendingApproval(step) ? "approval" : "tool-without-execute";
+}
+function getModelStoppedBy(step) {
+	return hasPendingApproval(step) ? "approval" : "model";
+}
+function hasPendingApproval({ content }) {
+	return content.some((part) => part.type === "tool-approval-request" && part.isAutomatic !== true);
+}
+async function decideNextStep(steps, clientToolCalls, clientToolOutputs, runningToolResults, deniedToolApprovalResponses, pendingDeferredToolCalls, steeringRun, stopConditions) {
+	const lastStep = steps[steps.length - 1];
+	const { finishReason } = lastStep;
+	if (finishReason === "interrupted") return ["model", "finished"];
+	if (hasUnansweredToolCalls({
+		calls: clientToolCalls,
+		outputs: clientToolOutputs,
+		running: runningToolResults,
+		denied: deniedToolApprovalResponses
+	})) return [getPendingToolCallStoppedBy(lastStep), "waiting-for-tool-results"];
+	if (clientToolCalls.length === 0 && clientToolOutputs.length === 0 && pendingDeferredToolCalls.size === 0) {
+		const isTruncated = finishReason === "length" || finishReason === "content-filter";
+		if (!steeringRun?.hasPendingMessages() && (isTruncated || !steeringRun?.promoteQueuedMessage())) return [getModelStoppedBy(lastStep), "finished"];
+		if (finishReason === "error") return ["model", "error"];
+	}
+	if (await isStopConditionMet({
+		stopConditions,
+		steps
+	})) return ["stop-condition", "stop-condition"];
+}
+// src/generate-text/sum-token-counts.ts
 /**
 * Adds token counts while preserving an unknown total when both counts are
 * unknown.
@@ -13320,12 +13411,11 @@ async function isStopConditionMet({ stopConditions, steps }) {
 function sumTokenCounts(tokenCount1, tokenCount2) {
 	return tokenCount1 == null && tokenCount2 == null ? void 0 : (tokenCount1 ?? 0) + (tokenCount2 ?? 0);
 }
-//#endregion
-//#region src/generate-text/to-response-messages.ts
+// src/generate-text/to-response-messages.ts
 /**
 * Converts the result of a `generateText` or `streamText` call to a list of response messages.
 */
-async function toResponseMessages({ content: inputContent, tools }) {
+async function toResponseMessages({ content: inputContent, runningToolResults = [], tools }) {
 	const responseMessages = [];
 	const toolCallOrder = /* @__PURE__ */ new Map();
 	const content = [];
@@ -13433,7 +13523,7 @@ async function toResponseMessages({ content: inputContent, tools }) {
 		role: "assistant",
 		content
 	});
-	const toolResultContent = [];
+	const toolResultContent = [...runningToolResults];
 	for (const part of inputContent) {
 		if (part.type !== "tool-approval-response" && part.type !== "tool-result" && part.type !== "tool-error") continue;
 		if (part.type === "tool-approval-response") {
@@ -13495,71 +13585,18 @@ function sortToolResultContentByToolCallOrder({ toolResultContent, toolCallOrder
 	let toolResultIndex = 0;
 	return toolResultContent.map((part) => part.type === "tool-result" ? sortedToolResults[toolResultIndex++] : part);
 }
-//#endregion
-//#region src/generate-text/tool-approval-signature.ts
-const core_gLOrfnLF_encoder = new TextEncoder();
-function fromBase64url(str) {
-	return (0,utils_iWInHWVk.qt)(str);
-}
-async function importKey(secret) {
-	const keyData = typeof secret === "string" ? core_gLOrfnLF_encoder.encode(secret) : secret;
-	return crypto.subtle.importKey("raw", keyData, {
-		name: "HMAC",
-		hash: "SHA-256"
-	}, false, ["sign", "verify"]);
-}
-function buildPayload(approvalId, toolCallId, toolName, inputDigest) {
-	return core_gLOrfnLF_encoder.encode(JSON.stringify([
-		"ai-sdk-tool-approval-v1",
-		approvalId,
-		toolCallId,
-		toolName,
-		inputDigest
-	]));
-}
-function buildLegacyPayload(approvalId, toolCallId, toolName, inputDigest) {
-	return core_gLOrfnLF_encoder.encode(`${approvalId}\n${toolCallId}\n${toolName}\n${inputDigest}`);
-}
-async function signToolApproval({ secret, approvalId, toolCallId, toolName, input }) {
-	const key = await importKey(secret);
-	const payload = buildPayload(approvalId, toolCallId, toolName, await hashCanonical(input));
-	const sig = await crypto.subtle.sign("HMAC", key, payload);
-	return toBase64url(new Uint8Array(sig));
-}
-async function verifyToolApprovalSignature({ secret, signature, approvalId, toolCallId, toolName, input }) {
-	const key = await importKey(secret);
-	const inputDigest = await hashCanonical(input);
-	const sigBytes = fromBase64url(signature);
-	const payload = buildPayload(approvalId, toolCallId, toolName, inputDigest);
-	if (await crypto.subtle.verify("HMAC", key, sigBytes, payload)) return true;
-	if (!approvalId.includes("\n") && !toolCallId.includes("\n") && !toolName.includes("\n")) {
-		const legacyPayload = buildLegacyPayload(approvalId, toolCallId, toolName, inputDigest);
-		return crypto.subtle.verify("HMAC", key, sigBytes, legacyPayload);
-	}
-	return false;
-}
-async function maybeSignApproval({ secret, approvalId, toolCallId, toolName, input }) {
-	if (secret == null) return void 0;
-	return signToolApproval({
-		secret,
-		approvalId,
-		toolCallId,
-		toolName,
-		input
-	});
-}
-//#endregion
-//#region src/generate-text/validate-tool-approvals.ts
+// src/generate-text/validate-tool-approvals.ts
 /**
 * Re-validates approved tool approvals reconstructed from client-supplied
 * message history before they are executed. Checks HMAC signature (when
 * configured), input schema, and approval policy.
 */
-async function validateApprovedToolApprovals({ approvedToolApprovals, tools, toolApproval, messages, toolsContext, runtimeContext, toolApprovalSecret, refineToolInput }) {
+async function validateApprovedToolApprovals({ approvedToolApprovals, tools, toolApproval, messages, toolsContext, runtimeContext, toolApprovalSecret, refineToolInput, abortSignal }) {
 	const approved = [];
 	const denied = [];
 	const invalid = [];
 	for (const collectedApproval of approvedToolApprovals) {
+		if (abortSignal?.aborted) break;
 		const tool = getOwn(tools, collectedApproval.toolCall.toolName);
 		const { toolMetadata: _toolMetadata, dynamic: _dynamic, ...toolCallFromHistory } = collectedApproval.toolCall;
 		const approval = {
@@ -13591,15 +13628,17 @@ async function validateApprovedToolApprovals({ approvedToolApprovals, tools, too
 				reason: "invalid signature"
 			});
 		}
-		if ((0,utils_iWInHWVk.a)(tool) && tool.inputSchema != null) {
+		if (abortSignal?.aborted) break;
+		if ((0,utils_fd1e595d.a)(tool) && tool.inputSchema != null) {
 			let validationError;
 			try {
 				const approvedInput = structuredClone(toolCall.input);
 				const hasInputSchemaInput = Object.prototype.hasOwnProperty.call(approvalRequest, "inputSchemaInput");
-				const validation = await (0,validate_v5KA7GSt.s)({
+				const validation = await (0,validate_5f20661f.s)({
 					value: structuredClone(hasInputSchemaInput ? approvalRequest.inputSchemaInput : toolCall.input),
-					schema: (0,schema_CX_Kn4S0.c)(tool.inputSchema)
+					schema: (0,schema_ba7249aa.c)(tool.inputSchema)
 				});
+				if (abortSignal?.aborted) break;
 				if (!validation.success) validationError = validation.error;
 				else {
 					const revalidatedToolCall = await refineParsedToolCallInput({
@@ -13627,6 +13666,7 @@ async function validateApprovedToolApprovals({ approvedToolApprovals, tools, too
 				continue;
 			}
 		}
+		if (abortSignal?.aborted) break;
 		const approvalStatus = await resolveToolApproval({
 			tools,
 			toolApproval,
@@ -13635,6 +13675,7 @@ async function validateApprovedToolApprovals({ approvedToolApprovals, tools, too
 			toolsContext,
 			runtimeContext
 		});
+		if (abortSignal?.aborted) break;
 		if (approvalStatus.type === "denied") denied.push({
 			...approval,
 			approvalResponse: {
@@ -13651,59 +13692,12 @@ async function validateApprovedToolApprovals({ approvedToolApprovals, tools, too
 		invalidToolApprovals: invalid
 	};
 }
-//#endregion
-//#region src/generate-text/tool-call-concurrency.ts
-/**
-* Validates the maximum number of tool calls that may execute concurrently.
-*/
-function prepareToolCallConcurrency(toolCallConcurrency) {
-	if (toolCallConcurrency == null) return;
-	if (!Number.isInteger(toolCallConcurrency)) throw new InvalidArgumentError({
-		parameter: "toolCallConcurrency",
-		value: toolCallConcurrency,
-		message: "toolCallConcurrency must be an integer"
-	});
-	if (toolCallConcurrency < 1) throw new InvalidArgumentError({
-		parameter: "toolCallConcurrency",
-		value: toolCallConcurrency,
-		message: "toolCallConcurrency must be >= 1"
-	});
-	return toolCallConcurrency;
-}
-/**
-* Maps items with an optional concurrency limit while preserving result order.
-*
-* Workers claim items in input order. When the signal is aborted or an
-* execution rejects, no additional queued items are started.
-*/
-async function mapWithConcurrency({ items, concurrency, abortSignal, execute }) {
-	if (concurrency == null || concurrency >= items.length) return Promise.all(items.map(execute));
-	const results = new Array(items.length);
-	let nextIndex = 0;
-	let stopped = false;
-	const worker = async () => {
-		while (!stopped) {
-			abortSignal?.throwIfAborted();
-			const index = nextIndex++;
-			if (index >= items.length) return;
-			try {
-				results[index] = await execute(items[index], index);
-			} catch (error) {
-				stopped = true;
-				throw error;
-			}
-		}
-	};
-	await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
-	return results;
-}
-//#endregion
-//#region src/generate-text/generate-text.ts
-const originalGenerateId$4 = (0,utils_iWInHWVk.st)({
+// src/generate-text/generate-text.ts
+const originalGenerateId$4 = (0,utils_fd1e595d.st)({
 	prefix: "aitxt",
 	size: 24
 });
-const originalGenerateCallId$10 = (0,utils_iWInHWVk.st)({
+const originalGenerateCallId$10 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -13796,15 +13790,11 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 	};
 	const resolvedToolCallConcurrency = prepareToolCallConcurrency(toolCallConcurrency);
 	const model = resolveLanguageModel(modelArg, onWarning);
-	const resolvedToolCallers = resolveToolCallerConfiguration({
+	const prepareStepTools = createStepToolPreparer({
 		tools,
 		toolCallers: experimental_toolCallers
 	});
-	const prepareToolSearch = createToolSearchState({
-		tools,
-		toolCallers: resolvedToolCallers
-	});
-	const stopConditions = (0,utils_iWInHWVk.sn)(stopWhen);
+	const stopConditions = (0,utils_fd1e595d.cn)(stopWhen);
 	const resolvedOnStart = onStart ?? experimental_onStart;
 	const resolvedOnStepStart = onStepStart ?? experimental_onStepStart;
 	const resolvedOnLanguageModelCallStart = onLanguageModelCallStart ?? experimental_onLanguageModelCallStart;
@@ -13838,7 +13828,7 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 		abortSignal: mergedAbortSignal
 	});
 	const callSettings = prepareLanguageModelCallOptions(settings);
-	const headersWithUserAgent = (0,utils_iWInHWVk.kt)(headers ?? {}, `ai/${VERSION}`);
+	const headersWithUserAgent = (0,utils_fd1e595d.kt)(headers ?? {}, `ai/${VERSION}`);
 	const initialPrompt = await standardizePrompt({
 		instructions,
 		system,
@@ -13887,10 +13877,13 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 			callbacks: [resolvedOnStart, telemetryDispatcher.onStart]
 		});
 		let openStep;
+		const asyncTools = new AsyncToolExecution(steeringRun);
 		try {
 			const initialMessages = initialPrompt.messages;
 			const initialResponseMessages = [];
 			const { approvedToolApprovals, deniedToolApprovals: collectedDeniedToolApprovals } = collectToolApprovals({ messages: initialMessages });
+			const hasPreStepApprovals = collectedDeniedToolApprovals.length > 0 || approvedToolApprovals.length > 0;
+			if (hasPreStepApprovals) mergedAbortSignal?.throwIfAborted();
 			const { approvedToolApprovals: localApprovedToolApprovals, deniedToolApprovals: revalidationDeniedToolApprovals, invalidToolApprovals } = await validateApprovedToolApprovals({
 				approvedToolApprovals: approvedToolApprovals.filter((toolApproval) => !toolApproval.toolCall.providerExecuted),
 				tools,
@@ -13899,11 +13892,13 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 				toolsContext,
 				runtimeContext,
 				toolApprovalSecret: experimental_toolApprovalSecret,
-				refineToolInput
+				refineToolInput,
+				abortSignal: mergedAbortSignal
 			});
+			if (hasPreStepApprovals) mergedAbortSignal?.throwIfAborted();
 			const deniedToolApprovalsWithoutResults = [...collectedDeniedToolApprovals, ...revalidationDeniedToolApprovals].filter((toolApproval) => toolApproval.existingToolResult == null);
 			if (deniedToolApprovalsWithoutResults.length > 0 || localApprovedToolApprovals.length > 0 || invalidToolApprovals.length > 0) {
-				const toolResults = await executeTools({
+				const { results: toolResults } = await executeTools({
 					toolCalls: localApprovedToolApprovals.map((toolApproval) => toolApproval.toolCall),
 					tools,
 					callId,
@@ -13967,10 +13962,12 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 					role: "tool",
 					content: toolContent
 				});
+				mergedAbortSignal?.throwIfAborted();
 			}
 			const callSettings = prepareLanguageModelCallOptions(settings);
 			let currentModelResponse;
 			let clientToolCalls = [];
+			let runningToolResults = [];
 			let clientToolOutputs = [];
 			let toolApprovalResponses = [];
 			let deniedToolApprovalResponses = [];
@@ -13981,29 +13978,9 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 			let steeringEndReason = "finished";
 			let stoppedBy = "model";
 			const shouldStartNextStep = async () => {
-				if (steps[steps.length - 1].finishReason === "interrupted") return false;
-				if (clientToolOutputs.length + deniedToolApprovalResponses.length !== clientToolCalls.length) {
-					steeringEndReason = "waiting-for-tool-results";
-					stoppedBy = getPendingToolCallStoppedBy(steps[steps.length - 1]);
-					return false;
-				}
-				if (clientToolCalls.length === 0 && pendingDeferredToolCalls.size === 0) {
-					const isTruncated = steps[steps.length - 1].finishReason === "length" || steps[steps.length - 1].finishReason === "content-filter";
-					if (!steeringRun?.hasPendingMessages() && (isTruncated || !steeringRun?.promoteQueuedMessage())) {
-						stoppedBy = getModelStoppedBy(steps[steps.length - 1]);
-						return false;
-					}
-					if (steps[steps.length - 1].finishReason === "error") {
-						steeringEndReason = "error";
-						return false;
-					}
-				}
-				if (await isStopConditionMet({
-					stopConditions,
-					steps
-				})) {
-					steeringEndReason = "stop-condition";
-					stoppedBy = "stop-condition";
+				const stop = await decideNextStep(steps, clientToolCalls, clientToolOutputs, runningToolResults, deniedToolApprovalResponses, pendingDeferredToolCalls, steeringRun, stopConditions);
+				if (stop != null) {
+					[stoppedBy, steeringEndReason] = stop;
 					return false;
 				}
 				return true;
@@ -14059,26 +14036,17 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 								const stepInstructions = prepareStepResult?.instructions ?? prepareStepResult?.system ?? instructionsForNextStep;
 								runtimeContext = prepareStepResult?.runtimeContext ?? runtimeContext;
 								toolsContext = prepareStepResult?.toolsContext ?? toolsContext;
-								const stepActiveTools = filterActiveTools({
-									tools,
-									activeTools: prepareStepResult?.activeTools ?? activeTools
-								});
-								const { executionTools, modelTools: stepModelTools, toolCallerMessages } = prepareToolsForToolCallers({
-									tools: prepareToolSearch(stepActiveTools, {
-										toolsContext,
-										experimental_sandbox: stepSandbox
-									}),
-									toolCallers: resolvedToolCallers
-								});
+								const stepActiveTools = prepareStepResult?.activeTools ?? activeTools;
 								const stepToolOrder = prepareStepResult?.toolOrder ?? toolOrder;
-								const stepTools = await prepareTools({
-									tools: stepModelTools,
+								const { tools: stepTools, modelTools: stepModelTools, executionTools: stepExecutionTools, choice, stepToolChoice, toolCallerMessages } = await prepareStepTools({
+									activeTools: stepActiveTools,
+									historyTools: asyncTools.historyTools,
+									messages: prepareStepResult?.messages ?? stepInputMessages,
+									toolChoice: prepareStepResult?.toolChoice ?? toolChoice,
 									toolOrder: stepToolOrder,
 									toolsContext,
 									experimental_sandbox: stepSandbox
 								});
-								const stepToolChoice = prepareToolChoice({ toolChoice: prepareStepResult?.toolChoice ?? toolChoice });
-								const stepExecutionTools = stepToolChoice.type === "none" ? void 0 : executionTools;
 								const stepMessages = appendToolCallerMessages({
 									messages: prepareStepResult?.messages != null ? [...prepareStepResult.messages] : stepInputMessages,
 									toolCallerMessages
@@ -14113,8 +14081,8 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 									instructions: stepInstructions,
 									messages: stepMessages,
 									tools,
-									toolChoice: prepareStepResult?.toolChoice ?? toolChoice,
-									activeTools: prepareStepResult?.activeTools ?? activeTools,
+									toolChoice: choice,
+									activeTools: stepActiveTools,
 									toolOrder: stepToolOrder,
 									steps: [...steps],
 									providerOptions: stepProviderOptions,
@@ -14200,8 +14168,8 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 								const stepToolCalls = await Promise.all(currentModelResponse.content.filter((part) => part.type === "tool-call").map((toolCall) => parseToolCall({
 									toolCall,
 									tools: stepModelTools,
-									repairToolCall: stepToolChoice.type === "none" ? void 0 : repairToolCall,
-									refineToolInput: stepToolChoice.type === "none" ? void 0 : refineToolInput,
+									repairToolCall: choice === "none" ? void 0 : repairToolCall,
+									refineToolInput: choice === "none" ? void 0 : refineToolInput,
 									instructions: stepInstructions,
 									messages: stepMessages,
 									abortSignal: mergedAbortSignal
@@ -14281,70 +14249,21 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 											context
 										});
 									}
-									const toolApprovalStatus = await resolveToolApproval({
+									const approval = await evaluateToolApproval({
 										tools: stepExecutionTools,
 										toolApproval,
 										toolCall,
 										messages: stepMessages,
 										toolsContext,
 										runtimeContext
-									});
-									if (toolApprovalStatus.type === "not-applicable") continue;
-									const approvalId = generateId();
-									const signature = toolApprovalStatus.type === "denied" ? void 0 : await maybeSignApproval({
-										secret: experimental_toolApprovalSecret,
-										approvalId,
-										toolCallId: toolCall.toolCallId,
-										toolName: toolCall.toolName,
-										input: toolCall.input
-									});
-									switch (toolApprovalStatus.type) {
-										case "user-approval":
-											toolApprovalRequests[toolCall.toolCallId] = {
-												type: "tool-approval-request",
-												approvalId,
-												toolCall,
-												...toolApprovalStatus.reason != null ? { reason: toolApprovalStatus.reason } : {},
-												...signature != null ? { signature } : {}
-											};
-											blockedToolCallIds.add(toolCall.toolCallId);
-											break;
-										case "approved":
-											toolApprovalRequests[toolCall.toolCallId] = {
-												type: "tool-approval-request",
-												approvalId,
-												toolCall,
-												isAutomatic: true,
-												...signature != null ? { signature } : {}
-											};
-											stepToolApprovalResponses[toolCall.toolCallId] = {
-												type: "tool-approval-response",
-												approvalId,
-												toolCall,
-												approved: true,
-												reason: toolApprovalStatus.reason,
-												providerExecuted: toolCall.providerExecuted
-											};
-											break;
-										case "denied":
-											toolApprovalRequests[toolCall.toolCallId] = {
-												type: "tool-approval-request",
-												approvalId,
-												toolCall,
-												isAutomatic: true
-											};
-											stepToolApprovalResponses[toolCall.toolCallId] = {
-												type: "tool-approval-response",
-												approvalId,
-												toolCall,
-												approved: false,
-												reason: toolApprovalStatus.reason,
-												providerExecuted: toolCall.providerExecuted
-											};
-											blockedToolCallIds.add(toolCall.toolCallId);
-									}
+									}, generateId, experimental_toolApprovalSecret);
+									if (approval.type === "not-applicable") continue;
+									toolApprovalRequests[toolCall.toolCallId] = approval.request;
+									if (approval.type !== "user-approval") stepToolApprovalResponses[toolCall.toolCallId] = approval.response;
+									if (approval.type !== "approved") blockedToolCallIds.add(toolCall.toolCallId);
 								}
 								const invalidToolCalls = stepToolCalls.filter((toolCall) => toolCall.invalid && toolCall.dynamic && !toolCall.providerExecuted);
+								runningToolResults = [];
 								clientToolOutputs = [];
 								for (const toolCall of invalidToolCalls) clientToolOutputs.push({
 									type: "tool-error",
@@ -14359,7 +14278,11 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 								deniedToolApprovalResponses = toolApprovalResponses.filter((toolApprovalResponse) => toolApprovalResponse.approved === false);
 								const toolExecutionMs = {};
 								if (stepExecutionTools != null && isToolExecutionAllowedFinishReason(currentModelResponse.finishReason.unified)) {
-									const toolExecutionResults = await executeTools({
+									const execution = await executeTools({
+										asyncTools,
+										lastStep: mayStopAfterStep(stopConditions, stepNumber),
+										allToolCalls: stepToolCalls,
+										rawFinishReason: currentModelResponse.finishReason.raw,
 										toolCalls: clientToolCalls.filter((toolCall) => !toolCall.invalid && !blockedToolCallIds.has(toolCall.toolCallId)),
 										tools: stepExecutionTools,
 										callId,
@@ -14380,7 +14303,8 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 										runInTracingChannelSpan,
 										toolCallConcurrency: resolvedToolCallConcurrency
 									});
-									for (const result of toolExecutionResults) {
+									runningToolResults = execution.running;
+									for (const result of execution.results) {
 										toolExecutionMs[result.output.toolCallId] = result.toolExecutionMs;
 										clientToolOutputs.push(result.output);
 									}
@@ -14402,14 +14326,7 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 									toolExecutionMs,
 									timeToFirstOutputMs: void 0
 								};
-								for (const toolCall of stepToolCalls) {
-									if (!toolCall.providerExecuted) continue;
-									const tool = getOwn(stepExecutionTools, toolCall.toolName);
-									if (tool?.type === "provider" && tool.supportsDeferredResults) {
-										if (!currentModelResponse.content.some((part) => part.type === "tool-result" && part.toolCallId === toolCall.toolCallId)) pendingDeferredToolCalls.set(toolCall.toolCallId, { toolName: toolCall.toolName });
-									}
-								}
-								for (const part of currentModelResponse.content) if (part.type === "tool-result") pendingDeferredToolCalls.delete(part.toolCallId);
+								updatePendingDeferredToolCalls(pendingDeferredToolCalls, stepToolCalls, stepExecutionTools, currentModelResponse.content);
 								const stepContent = await convertLanguageModelContent({
 									content: currentModelResponse.content,
 									toolCalls: stepToolCalls,
@@ -14423,6 +14340,7 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 								});
 								const stepResponseMessages = await toResponseMessages({
 									content: stepContent,
+									runningToolResults,
 									tools
 								});
 								const stepRequest = {
@@ -14476,22 +14394,7 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 			} while (await shouldStartNextStep());
 			steeringRun?.end(steeringEndReason);
 			const lastStep = steps[steps.length - 1];
-			const totalUsage = steps.reduce((totalUsage, step) => {
-				return addLanguageModelUsage(totalUsage, step.usage);
-			}, {
-				inputTokens: void 0,
-				inputTokenDetails: {
-					noCacheTokens: void 0,
-					cacheReadTokens: void 0,
-					cacheWriteTokens: void 0
-				},
-				outputTokens: void 0,
-				outputTokenDetails: {
-					textTokens: void 0,
-					reasoningTokens: void 0
-				},
-				totalTokens: void 0
-			});
+			const totalUsage = steps.reduce((totalUsage, step) => addLanguageModelUsage(totalUsage, step.usage), createNullLanguageModelUsage());
 			const files = steps.flatMap((step) => step.files);
 			const sources = steps.flatMap((step) => step.sources);
 			const toolCalls = steps.flatMap((step) => step.toolCalls);
@@ -14538,7 +14441,7 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 			});
 			let resolvedOutput;
 			if (lastStep.finishReason === "stop" || lastStep.finishReason !== "tool-calls" && lastStep.text.length > 0) {
-				const outputSpecification = output ?? core_gLOrfnLF_text();
+				const outputSpecification = output ?? core_5e1972c3_text();
 				const textForOutput = (await outputSpecification.responseFormat)?.type === "json" ? currentModelResponse.structuredOutputText ?? lastStep.text : lastStep.text;
 				resolvedOutput = await outputSpecification.parseCompleteOutput({ text: textForOutput }, {
 					response: lastStep.response,
@@ -14568,6 +14471,8 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 				error
 			});
 			throw wrappedError;
+		} finally {
+			asyncTools.stop();
 		}
 	};
 	return await runInTracingChannelSpan({
@@ -14575,27 +14480,6 @@ async function generateTextInternal({ model: modelArg, tools, toolChoice, instru
 		event: generateTextStartEvent,
 		execute: executeGenerateText
 	});
-}
-async function executeTools({ toolCalls, tools, callId, messages, abortSignal, timeout, experimental_sandbox: sandbox, toolsContext, onToolExecutionStart, onToolExecutionEnd, executeToolInTelemetryContext, runInTracingChannelSpan, toolCallConcurrency }) {
-	return (await mapWithConcurrency({
-		items: toolCalls,
-		concurrency: toolCallConcurrency,
-		abortSignal,
-		execute: async (toolCall) => await executeToolCall({
-			toolCall,
-			tools,
-			callId,
-			messages,
-			abortSignal,
-			timeout,
-			experimental_sandbox: sandbox,
-			toolsContext,
-			onToolExecutionStart,
-			onToolExecutionEnd,
-			executeToolInTelemetryContext,
-			runInTracingChannelSpan
-		})
-	})).filter((result) => result != null);
 }
 /**
 * Thrown inside a step attempt when a steering interrupt cancelled its model
@@ -14615,8 +14499,7 @@ async function redoInterruptedStepAttempts({ attempt, onInterrupt }) {
 		onInterrupt();
 	}
 }
-//#endregion
-//#region src/ui-message-stream/to-ui-message-chunk.ts
+// src/ui-message-stream/to-ui-message-chunk.ts
 /**
 * Converts a single `TextStreamPart` (as emitted by `streamText`'s
 * `stream`) into a `UIMessageChunk`.
@@ -14743,7 +14626,7 @@ function toUIMessageChunk(part, { tools, sendReasoning = true, sendSources = fal
 				type: "tool-approval-request",
 				approvalId: part.approvalId,
 				toolCallId: part.toolCall.toolCallId,
-				...inputSchemaInput != null && !core_gLOrfnLF_isDeepEqualData(inputSchemaInput.value, part.toolCall.input) ? { inputSchemaInput: inputSchemaInput.value } : {},
+				...inputSchemaInput != null && !core_5e1972c3_isDeepEqualData(inputSchemaInput.value, part.toolCall.input) ? { inputSchemaInput: inputSchemaInput.value } : {},
 				...part.reason != null ? { reason: part.reason } : {},
 				...part.isAutomatic != null ? { isAutomatic: part.isAutomatic } : {},
 				...part.signature != null ? { signature: part.signature } : {}
@@ -14791,7 +14674,15 @@ function toUIMessageChunk(part, { tools, sendReasoning = true, sendSources = fal
 			parts: convertUserMessageToUIParts(part.message)
 		};
 		case "start-step": return { type: "start-step" };
-		case "finish-step": return { type: "finish-step" };
+		case "reset-step": return { type: "reset-step" };
+		case "finish-step": {
+			const { runningToolResults, lateToolCallIds } = part;
+			return {
+				type: "finish-step",
+				...runningToolResults && { runningToolResults },
+				...lateToolCallIds && { lateToolCallIds }
+			};
+		}
 		case "start":
 			if (!sendStart) return;
 			return {
@@ -14866,8 +14757,7 @@ function convertUserMessageToUIParts(message) {
 		}
 	});
 }
-//#endregion
-//#region src/ui-message-stream/to-ui-message-stream.ts
+// src/ui-message-stream/to-ui-message-stream.ts
 /**
 * Converts a stream of `TextStreamPart<TOOLS>` chunks (as emitted by
 * `streamText`'s `stream`) into a stream of `UIMessageChunk`s suitable for
@@ -14948,13 +14838,14 @@ function toUIMessageStream({ stream, tools, sendReasoning = true, sendSources = 
 			if (part.type === "start-step") {
 				mismatchedToolCallIdInEarlierStep ??= mismatchedToolCallIdInCurrentStep;
 				mismatchedToolCallIdInCurrentStep = void 0;
-			} else if ((part.type === "tool-error" || part.type === "tool-call") && !part.providerExecuted && (uiMessageChunk?.type === "tool-output-error" || uiMessageChunk?.type === "tool-input-error")) {
+			} else if (part.type === "reset-step") mismatchedToolCallIdInCurrentStep = void 0;
+			else if ((part.type === "tool-error" || part.type === "tool-call") && !part.providerExecuted && (uiMessageChunk?.type === "tool-output-error" || uiMessageChunk?.type === "tool-input-error")) {
 				const { errorText } = uiMessageChunk;
 				const modelErrorText = getModelToolErrorText(part.error);
 				if (modelErrorText != null && errorText !== modelErrorText) mismatchedToolCallIdInCurrentStep ??= part.toolCallId;
 			} else if (uiMessageChunk?.type === "reasoning-start" && mismatchedToolCallIdInEarlierStep != null && !hasWarnedAboutToolErrorMismatch) {
 				hasWarnedAboutToolErrorMismatch = true;
-				core_gLOrfnLF_logWarnings({ warnings: [{
+				core_5e1972c3_logWarnings({ warnings: [{
 					type: "other",
 					message: `The error text sent to the UI for tool call "${mismatchedToolCallIdInEarlierStep}" differs from the error text the model received, and reasoning from a later step was sent to the UI. Converting these UI messages back to model messages changes the tool result. Models that bind reasoning to the preceding messages (for example Anthropic models with preserved thinking) reject that history. See https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage#tool-error-text-and-message-history`
 				}] });
@@ -14986,8 +14877,7 @@ function toUIMessageStream({ stream, tools, sendReasoning = true, sendSources = 
 		getOutcome: () => outcome
 	});
 }
-//#endregion
-//#region src/generate-text/stream-retry-attempt-boundary.ts
+// src/generate-text/stream-retry-attempt-boundary.ts
 const streamRetryAttemptBoundarySymbol = Symbol("streamRetryAttemptBoundary");
 function createStreamRetryAttemptBoundaryPart({ warnings }) {
 	return {
@@ -14998,138 +14888,89 @@ function createStreamRetryAttemptBoundaryPart({ warnings }) {
 function isStreamRetryAttemptBoundaryPart(part) {
 	return typeof part === "object" && part != null && streamRetryAttemptBoundarySymbol in part;
 }
-//#endregion
-//#region src/generate-text/execute-tools-from-stream.ts
-function executeToolsFromStream({ stream, tools, callId, messages, abortSignal, timeout, experimental_sandbox: sandbox, toolsContext, toolApproval, runtimeContext, toolApprovalSecret, generateId, onToolExecutionStart, onToolExecutionEnd, executeToolInTelemetryContext, runInTracingChannelSpan, toolCallConcurrency }) {
+// src/generate-text/execute-tools-from-stream.ts
+function executeToolsFromStream({ stream, tools, asyncTools, lastStep, onRunningToolResults, callId, messages, abortSignal, timeout, experimental_sandbox: sandbox, toolsContext, toolApproval, runtimeContext, toolApprovalSecret, generateId, onToolExecutionStart, onToolExecutionEnd, executeToolInTelemetryContext, runInTracingChannelSpan, toolCallConcurrency }) {
+	const allToolCalls = [];
 	const toolCallsToExecute = [];
 	return stream.pipeThrough(new TransformStream({ async transform(chunk, controller) {
 		controller.enqueue(chunk);
 		if (isStreamRetryAttemptBoundaryPart(chunk)) {
+			allToolCalls.length = 0;
 			toolCallsToExecute.length = 0;
 			return;
 		}
 		switch (chunk.type) {
 			case "tool-call": {
+				allToolCalls.push(chunk);
 				if (chunk.invalid) return;
-				const tool = core_gLOrfnLF_getOwn(tools, chunk.toolName);
+				const tool = core_5e1972c3_getOwn(tools, chunk.toolName);
 				if (tool == null) return;
-				const toolApprovalStatus = await resolveToolApproval({
+				const canExecute = !chunk.providerExecuted && (tool.execute != null || getAsyncToolExecutionProtocol(tool) != null);
+				const approval = await evaluateToolApproval({
 					tools,
 					toolCall: chunk,
 					toolApproval,
 					messages,
 					toolsContext,
 					runtimeContext
-				});
-				if (toolApprovalStatus.type === "not-applicable") {
-					if (tool.execute != null && chunk.providerExecuted !== true) toolCallsToExecute.push(chunk);
-					return;
-				}
-				const approvalId = generateId();
-				const signature = toolApprovalStatus.type === "denied" ? void 0 : await maybeSignApproval({
-					secret: toolApprovalSecret,
-					approvalId,
-					toolCallId: chunk.toolCallId,
-					toolName: chunk.toolName,
-					input: chunk.input
-				});
-				switch (toolApprovalStatus.type) {
-					case "user-approval":
-						controller.enqueue({
-							type: "tool-approval-request",
-							approvalId,
-							toolCall: chunk,
-							...toolApprovalStatus.reason != null ? { reason: toolApprovalStatus.reason } : {},
-							...signature != null ? { signature } : {}
-						});
-						return;
-					case "denied":
-						controller.enqueue({
-							type: "tool-approval-request",
-							approvalId,
-							toolCall: chunk,
-							isAutomatic: true
-						});
-						controller.enqueue({
-							type: "tool-approval-response",
-							approvalId,
-							approved: false,
-							toolCall: chunk,
-							reason: toolApprovalStatus.reason,
-							providerExecuted: chunk.providerExecuted
-						});
+				}, generateId, toolApprovalSecret);
+				if (approval.type !== "not-applicable") {
+					controller.enqueue(approval.request);
+					if (approval.type === "user-approval") return;
+					controller.enqueue(approval.response);
+					if (approval.type === "denied") {
 						controller.enqueue({
 							type: "tool-output-denied",
 							toolCallId: chunk.toolCallId,
 							toolName: chunk.toolName
 						});
 						return;
-					case "approved":
-						controller.enqueue({
-							type: "tool-approval-request",
-							approvalId,
-							toolCall: chunk,
-							isAutomatic: true,
-							...signature != null ? { signature } : {}
-						});
-						controller.enqueue({
-							type: "tool-approval-response",
-							approvalId,
-							approved: true,
-							toolCall: chunk,
-							reason: toolApprovalStatus.reason,
-							providerExecuted: chunk.providerExecuted
-						});
+					}
 				}
-				if (tool.execute != null && chunk.providerExecuted !== true) toolCallsToExecute.push(chunk);
+				if (canExecute) toolCallsToExecute.push(chunk);
 				return;
 			}
-			case "model-call-end":
+			case "model-call-end": {
 				if (!isToolExecutionAllowedFinishReason(chunk.finishReason)) return;
-				await mapWithConcurrency({
-					items: toolCallsToExecute,
-					concurrency: toolCallConcurrency,
+				if (tools == null) return;
+				const { running } = await executeTools({
+					tools,
+					asyncTools,
+					lastStep,
+					toolCalls: toolCallsToExecute.splice(0),
+					allToolCalls: allToolCalls.splice(0),
+					rawFinishReason: chunk.rawFinishReason,
+					toolCallConcurrency,
+					callId,
+					messages,
 					abortSignal,
-					execute: async (toolCall) => {
-						try {
-							const result = await executeToolCall({
-								toolCall,
-								tools,
-								callId,
-								messages,
-								abortSignal,
-								timeout,
-								experimental_sandbox: sandbox,
-								toolsContext,
-								onToolExecutionStart,
-								onToolExecutionEnd,
-								executeToolInTelemetryContext,
-								runInTracingChannelSpan,
-								onPreliminaryToolResult: (result) => {
-									controller.enqueue(result);
-								}
-							});
-							if (result != null) {
-								controller.enqueue({
-									type: "tool-execution-end",
-									toolCallId: result.output.toolCallId,
-									toolExecutionMs: result.toolExecutionMs
-								});
-								controller.enqueue(result.output);
-							}
-						} catch (error) {
-							controller.enqueue({
-								type: "error",
-								error
-							});
-						}
-					}
+					timeout,
+					experimental_sandbox: sandbox,
+					toolsContext,
+					onToolExecutionStart,
+					onToolExecutionEnd,
+					executeToolInTelemetryContext,
+					runInTracingChannelSpan,
+					onPreliminaryToolResult: (result) => controller.enqueue(result),
+					onResult: (result) => {
+						controller.enqueue({
+							type: "tool-execution-end",
+							toolCallId: result.output.toolCallId,
+							toolExecutionMs: result.toolExecutionMs
+						});
+						controller.enqueue(result.output);
+					},
+					onError: (error) => controller.enqueue({
+						type: "error",
+						error
+					})
 				});
+				onRunningToolResults?.(running);
+			}
 		}
 	} }));
 }
-//#endregion
-//#region src/generate-text/is-output-chunk.ts
+// src/generate-text/is-output-chunk.ts
 const isOutputChunkType = (/* unused pure expression or super */ null && ({
 	file: true,
 	custom: false,
@@ -15170,19 +15011,18 @@ function isOutputChunk$1(chunk) {
 		default: return false;
 	}
 }
-//#endregion
-//#region src/generate-text/invoke-tool-callbacks-from-stream.ts
+// src/generate-text/invoke-tool-callbacks-from-stream.ts
 function invokeToolCallbacksFromStream({ stream, tools, stepInputMessages, abortSignal, toolsContext }) {
 	if (tools == null) return stream;
-	let ongoingToolCalls = core_gLOrfnLF_createIdMap();
+	let ongoingToolCalls = core_5e1972c3_createIdMap();
 	const getValidatedContext = ({ toolCallId, toolName }) => {
 		const ongoingToolCall = ongoingToolCalls[toolCallId];
 		const validatedContext = ongoingToolCall?.validatedContexts[toolName];
 		if (validatedContext != null) return validatedContext;
-		const tool = core_gLOrfnLF_getOwn(tools, toolName);
+		const tool = core_5e1972c3_getOwn(tools, toolName);
 		const newValidatedContext = validateToolContext({
 			toolName,
-			context: core_gLOrfnLF_getOwn(toolsContext, toolName),
+			context: core_5e1972c3_getOwn(toolsContext, toolName),
 			contextSchema: tool?.contextSchema
 		});
 		if (ongoingToolCall != null) ongoingToolCall.validatedContexts[toolName] = newValidatedContext;
@@ -15191,16 +15031,16 @@ function invokeToolCallbacksFromStream({ stream, tools, stepInputMessages, abort
 	return stream.pipeThrough(new TransformStream({ async transform(chunk, controller) {
 		controller.enqueue(chunk);
 		if (isStreamRetryAttemptBoundaryPart(chunk)) {
-			ongoingToolCalls = core_gLOrfnLF_createIdMap();
+			ongoingToolCalls = core_5e1972c3_createIdMap();
 			return;
 		}
 		switch (chunk.type) {
 			case "tool-input-start": {
 				ongoingToolCalls[chunk.id] = {
 					toolName: chunk.toolName,
-					validatedContexts: core_gLOrfnLF_createIdMap()
+					validatedContexts: core_5e1972c3_createIdMap()
 				};
-				const tool = core_gLOrfnLF_getOwn(tools, chunk.toolName);
+				const tool = core_5e1972c3_getOwn(tools, chunk.toolName);
 				if (tool?.onInputStart != null) await tool.onInputStart({
 					toolCallId: chunk.id,
 					messages: stepInputMessages,
@@ -15214,7 +15054,7 @@ function invokeToolCallbacksFromStream({ stream, tools, stepInputMessages, abort
 			}
 			case "tool-input-delta": {
 				const toolName = ongoingToolCalls[chunk.id]?.toolName;
-				const tool = core_gLOrfnLF_getOwn(tools, toolName);
+				const tool = core_5e1972c3_getOwn(tools, toolName);
 				if (tool?.onInputDelta != null) await tool.onInputDelta({
 					inputTextDelta: chunk.delta,
 					toolCallId: chunk.id,
@@ -15229,7 +15069,7 @@ function invokeToolCallbacksFromStream({ stream, tools, stepInputMessages, abort
 			}
 			case "tool-call": {
 				const toolName = chunk.toolName;
-				const tool = core_gLOrfnLF_getOwn(tools, toolName);
+				const tool = core_5e1972c3_getOwn(tools, toolName);
 				if (!chunk.invalid && tool?.onInputAvailable != null) {
 					const validatedContext = getValidatedContext({
 						toolCallId: chunk.toolCallId,
@@ -15248,8 +15088,7 @@ function invokeToolCallbacksFromStream({ stream, tools, stepInputMessages, abort
 		}
 	} }));
 }
-//#endregion
-//#region src/generate-text/stream-text-single-consumer-result.ts
+// src/generate-text/stream-text-single-consumer-result.ts
 /** Expose only the stream and completion metadata for a single consumer. */
 function createSingleConsumerStreamTextResult(result) {
 	return {
@@ -15288,8 +15127,7 @@ function createSingleConsumerStreamTextResult(result) {
 		pipeTextStreamToResponse: result.pipeTextStreamToResponse.bind(result)
 	};
 }
-//#endregion
-//#region src/generate-text/stream-content-accumulator.ts
+// src/generate-text/stream-content-accumulator.ts
 function createBlockAccumulator({ collectContent, strictPartLifecycle, includeUndefinedProviderMetadata, pushPart }) {
 	const active = {
 		text: /* @__PURE__ */ new Map(),
@@ -15445,19 +15283,18 @@ function createRawLanguageModelContentAccumulator({ collectContent }) {
 		}
 	};
 }
-//#endregion
-//#region src/prompt/normalize-stream-provider-error.ts
+// src/prompt/normalize-stream-provider-error.ts
 /**
 * Normalizes well-formed provider error payloads without changing existing
 * Error instances or malformed/unknown values.
 */
 function normalizeStreamProviderError(error) {
-	if (isError(error) || AISDKError.isInstance(error) || core_gLOrfnLF_StreamProviderError.isInstance(error)) return error;
-	if (!core_gLOrfnLF_isRecord(error)) return error;
+	if (isError(error) || AISDKError.isInstance(error) || core_5e1972c3_StreamProviderError.isInstance(error)) return error;
+	if (!core_5e1972c3_isRecord(error)) return error;
 	const outer = error;
 	const providerStreamError = isProviderStreamError(error);
-	const response = core_gLOrfnLF_isRecord(outer.response) ? outer.response : void 0;
-	const details = providerStreamError ? outer : core_gLOrfnLF_isRecord(response?.error) ? response.error : core_gLOrfnLF_isRecord(outer.error) ? outer.error : outer;
+	const response = core_5e1972c3_isRecord(outer.response) ? outer.response : void 0;
+	const details = providerStreamError ? outer : core_5e1972c3_isRecord(response?.error) ? response.error : core_5e1972c3_isRecord(outer.error) ? outer.error : outer;
 	if (typeof details.message !== "string") return error;
 	const type = getString(details.type) ?? getString(outer.type);
 	const code = getStringOrNumber(details.code) ?? getStringOrNumber(outer.code);
@@ -15465,12 +15302,12 @@ function normalizeStreamProviderError(error) {
 	const messageMetadata = inferExactMessageMetadata(details.message);
 	const statusCode = explicitStatusCode ?? messageMetadata?.statusCode;
 	const explicitRetryability = getBoolean(details.isRetryable) ?? getBoolean(outer.isRetryable) ?? getBoolean(details.is_retryable) ?? getBoolean(outer.is_retryable);
-	return new core_gLOrfnLF_StreamProviderError({
+	return new core_5e1972c3_StreamProviderError({
 		message: details.message,
 		type,
 		code,
 		statusCode,
-		isRetryable: explicitRetryability ?? messageMetadata?.isRetryable ?? core_gLOrfnLF_isRetryableStatusCode(statusCode),
+		isRetryable: explicitRetryability ?? messageMetadata?.isRetryable ?? core_5e1972c3_isRetryableStatusCode(statusCode),
 		data: providerStreamError ? error.data : error
 	});
 }
@@ -15493,7 +15330,7 @@ function inferExactMessageMetadata(message) {
 		default: return;
 	}
 }
-function core_gLOrfnLF_isRetryableStatusCode(statusCode) {
+function core_5e1972c3_isRetryableStatusCode(statusCode) {
 	return statusCode != null && (statusCode === 408 || statusCode === 409 || statusCode === 429 || statusCode >= 500);
 }
 function isError(value) {
@@ -15512,13 +15349,12 @@ function getHttpStatusCode(value) {
 	const statusCode = typeof value === "string" && /^\d{3}$/.test(value) ? Number(value) : value;
 	return typeof statusCode === "number" && Number.isInteger(statusCode) && statusCode >= 400 && statusCode <= 599 ? statusCode : void 0;
 }
-//#endregion
-//#region src/generate-text/stream-language-model-call.ts
-const originalGenerateId$3 = (0,utils_iWInHWVk.st)({
+// src/generate-text/stream-language-model-call.ts
+const originalGenerateId$3 = (0,utils_fd1e595d.st)({
 	prefix: "aitxt",
 	size: 24
 });
-const originalGenerateCallId$9 = (0,utils_iWInHWVk.st)({
+const originalGenerateCallId$9 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -15571,7 +15407,7 @@ const originalGenerateCallId$9 = (0,utils_iWInHWVk.st)({
 *
 * @returns A stream of model call parts together with request and response metadata when available.
 */
-async function streamLanguageModelCall({ model, tools, toolOrder, output, toolChoice, prompt, system, instructions, messages, allowSystemInMessages, download, abortSignal, headers, includeRawChunks, providerOptions, repairToolCall, refineToolInput, executeLanguageModelCallInTelemetryContext = async ({ execute }) => await execute(), callId, toolsContext, experimental_sandbox: sandbox, _internal: { generateId = originalGenerateId$3, generateCallId = originalGenerateCallId$9, now: now$3 = core_gLOrfnLF_now } = {}, onStart, onLanguageModelCallStart, onLanguageModelCallEnd, ...callSettings }) {
+async function streamLanguageModelCall({ model, tools, toolOrder, output, toolChoice, prompt, system, instructions, messages, allowSystemInMessages, download, abortSignal, headers, includeRawChunks, providerOptions, repairToolCall, refineToolInput, executeLanguageModelCallInTelemetryContext = async ({ execute }) => await execute(), callId, toolsContext, experimental_sandbox: sandbox, _internal: { preparedTools, generateId = originalGenerateId$3, generateCallId = originalGenerateCallId$9, now: now$3 = core_5e1972c3_now } = {}, onStart, onLanguageModelCallStart, onLanguageModelCallEnd, ...callSettings }) {
 	const resolvedModel = resolveLanguageModel(model);
 	const effectiveCallId = callId ?? generateCallId();
 	const standardizedPrompt = await standardizePrompt({
@@ -15593,14 +15429,14 @@ async function streamLanguageModelCall({ model, tools, toolOrder, output, toolCh
 		provider: resolvedModel.provider.split(".")[0],
 		warnings: promptWarnings
 	});
-	const stepTools = await prepareTools({
+	const stepTools = preparedTools ?? await prepareTools({
 		tools,
 		toolOrder,
 		toolsContext,
 		experimental_sandbox: sandbox
 	});
 	const stepToolChoice = prepareToolChoice({ toolChoice });
-	await core_gLOrfnLF_notify({
+	await core_5e1972c3_notify({
 		event: {
 			promptMessages,
 			promptWarnings
@@ -15616,7 +15452,7 @@ async function streamLanguageModelCall({ model, tools, toolOrder, output, toolCh
 		tools: stepTools,
 		...callSettings
 	};
-	await core_gLOrfnLF_notify({
+	await core_5e1972c3_notify({
 		event: languageModelCallStartEvent,
 		callbacks: onLanguageModelCallStart
 	});
@@ -15661,14 +15497,14 @@ async function streamLanguageModelCall({ model, tools, toolOrder, output, toolCh
 		promptWarnings
 	}));
 	return {
-		stream: core_gLOrfnLF_createAsyncIterableStream(standardizedStream),
+		stream: core_5e1972c3_createAsyncIterableStream(standardizedStream),
 		response,
 		request
 	};
 }
 function createLanguageModelV4StreamPartToLanguageModelStreamPartTransform({ tools, instructions, messages, repairToolCall, refineToolInput, download, abortSignal, callId, provider, modelId, toolChoice, generateId, now, callStartTimestampMs, request, onLanguageModelCallEnd, promptWarnings }) {
 	const toolCallsByToolCallId = /* @__PURE__ */ new Map();
-	const onLanguageModelCallEndCallbacks = core_gLOrfnLF_asArray(onLanguageModelCallEnd).filter((callback) => callback != null);
+	const onLanguageModelCallEndCallbacks = core_5e1972c3_asArray(onLanguageModelCallEnd).filter((callback) => callback != null);
 	const modelCallContentAccumulator = createStreamContentAccumulator({
 		collectContent: onLanguageModelCallEndCallbacks.length > 0,
 		includePreliminaryToolResults: true
@@ -15753,7 +15589,7 @@ function createLanguageModelV4StreamPartToLanguageModelStreamPartTransform({ too
 				break;
 			}
 			case "finish": {
-				const usage = core_gLOrfnLF_asLanguageModelUsage(chunk.usage);
+				const usage = core_5e1972c3_asLanguageModelUsage(chunk.usage);
 				const responseTimeMs = now() - callStartTimestampMs;
 				const performance = {
 					responseTimeMs,
@@ -15776,7 +15612,7 @@ function createLanguageModelV4StreamPartToLanguageModelStreamPartTransform({ too
 					timeToFirstOutputMs,
 					timeBetweenOutputChunksMs: timeBetweenOutputChunksMs.length > 0 ? calculateOutputChunkTimingStats(timeBetweenOutputChunksMs) : void 0
 				};
-				if (onLanguageModelCallEndCallbacks.length > 0) await core_gLOrfnLF_notify({
+				if (onLanguageModelCallEndCallbacks.length > 0) await core_5e1972c3_notify({
 					event: {
 						callId,
 						provider,
@@ -15792,7 +15628,7 @@ function createLanguageModelV4StreamPartToLanguageModelStreamPartTransform({ too
 					callbacks: onLanguageModelCallEndCallbacks
 				});
 				const enforcedToolChoice = toolChoice.type === "auto" ? void 0 : toolChoice;
-				const toolChoiceViolationError = enforcedToolChoice != null && (enforcedToolChoice.type === "none" ? toolCallsByToolCallId.size > 0 : chunk.finishReason.unified !== "interrupted" && ![...toolCallsByToolCallId.values()].some((toolCall) => enforcedToolChoice.type === "required" || toolCall.toolName === enforcedToolChoice.toolName)) ? new core_gLOrfnLF_ToolChoiceViolationError({
+				const toolChoiceViolationError = enforcedToolChoice != null && (enforcedToolChoice.type === "none" ? toolCallsByToolCallId.size > 0 : chunk.finishReason.unified !== "interrupted" && ![...toolCallsByToolCallId.values()].some((toolCall) => enforcedToolChoice.type === "required" || toolCall.toolName === enforcedToolChoice.toolName)) ? new core_5e1972c3_ToolChoiceViolationError({
 					toolChoice: enforcedToolChoice,
 					finishReason: chunk.finishReason.unified,
 					provider,
@@ -15857,7 +15693,7 @@ function createLanguageModelV4StreamPartToLanguageModelStreamPartTransform({ too
 				if (toolCall == null) {
 					controller.enqueue({
 						type: "error",
-						error: new core_gLOrfnLF_ToolCallNotFoundForApprovalError({
+						error: new core_5e1972c3_ToolCallNotFoundForApprovalError({
 							toolCallId: chunk.toolCallId,
 							approvalId: chunk.approvalId
 						})
@@ -15903,7 +15739,7 @@ function createLanguageModelV4StreamPartToLanguageModelStreamPartTransform({ too
 				break;
 			}
 			case "tool-input-start": {
-				const tool = core_gLOrfnLF_getOwn(tools, chunk.toolName);
+				const tool = core_5e1972c3_getOwn(tools, chunk.toolName);
 				controller.enqueue({
 					...chunk,
 					dynamic: chunk.dynamic ?? tool?.type === "dynamic",
@@ -15958,13 +15794,12 @@ function calculateOutputChunkTimingStats(timingsMs) {
 function calculateNearestRankPercentile(sortedValues, percentile) {
 	return sortedValues[Math.ceil(percentile * sortedValues.length) - 1];
 }
-//#endregion
-//#region src/generate-text/stream-text.ts
-const originalGenerateId$2 = (0,utils_iWInHWVk.st)({
+// src/generate-text/stream-text.ts
+const originalGenerateId$2 = (0,utils_fd1e595d.st)({
 	prefix: "aitxt",
 	size: 24
 });
-const originalGenerateCallId$8 = (0,utils_iWInHWVk.st)({
+const originalGenerateCallId$8 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -15982,7 +15817,7 @@ const nonOutputStreamPartTypes = /* @__PURE__ */ (/* unused pure expression or s
 	"raw"
 ])));
 function isRetryableStreamError(error) {
-	return isRetryableError(error) || core_gLOrfnLF_StreamProviderError.isInstance(error) && error.isRetryable === true;
+	return isRetryableError(error) || core_5e1972c3_StreamProviderError.isInstance(error) && error.isRetryable === true;
 }
 /**
 * Generate a text and call tools for a given prompt using a language model.
@@ -16064,7 +15899,7 @@ function streamText(options) {
 */
 function streamTextLowMemory(options) {
 	const telemetry = options.telemetry ?? options.experimental_telemetry;
-	const integrations = telemetry?.integrations != null ? core_gLOrfnLF_asArray(telemetry.integrations) : getGlobalTelemetryIntegrations();
+	const integrations = telemetry?.integrations != null ? core_5e1972c3_asArray(telemetry.integrations) : getGlobalTelemetryIntegrations();
 	const collectContent = options.tools != null && Object.keys(options.tools).length > 0 || options.toolChoice != null || options.output != null || options.prepareStep != null || options.stopWhen != null || options.onEnd != null || options.onFinish != null || options.onStepEnd != null || options.onStepFinish != null || options.onAbort != null || telemetry?.isEnabled !== false && integrations.length > 0;
 	return createSingleConsumerStreamTextResult(startStreamText({
 		...options,
@@ -16086,7 +15921,7 @@ function startStreamText(options) {
 		throw error;
 	}
 }
-function streamTextInternal({ model, tools, toolChoice, instructions, system, prompt, messages, allowSystemInMessages, maxRetries, streamRetries, abortSignal, timeout, headers, stopWhen = isStepCount(1), experimental_sandbox: sandbox, output, toolApproval, experimental_toolCallers, experimental_toolApprovalSecret, experimental_telemetry, telemetry = experimental_telemetry, prepareStep, providerOptions: providerOptionsInput, activeTools, toolOrder, toolCallConcurrency, experimental_repairToolCall, repairToolCall = experimental_repairToolCall, experimental_refineToolInput: refineToolInput, experimental_transform: transform, experimental_download: download, includeRawChunks, onChunk, onError: onErrorArg, onFinish, onEnd = onFinish, onAbort, onStepEnd, onStepError, onStepFinish, onWarning, onStart, experimental_onStart, onStepStart, experimental_onStepStart, onLanguageModelCallStart, experimental_onLanguageModelCallStart, onLanguageModelCallEnd, experimental_onLanguageModelCallEnd, onToolExecutionStart, onToolExecutionEnd, experimental_onToolCallStart, experimental_onToolCallFinish, runtimeContext = {}, toolsContext = {}, experimental_include, include = experimental_include, _internal: { now: now$2 = core_gLOrfnLF_now, generateId = originalGenerateId$2, generateCallId = originalGenerateCallId$8, retention = {
+function streamTextInternal({ model, tools, toolChoice, instructions, system, prompt, messages, allowSystemInMessages, maxRetries, streamRetries, abortSignal, timeout, headers, stopWhen = isStepCount(1), experimental_sandbox: sandbox, output, toolApproval, experimental_toolCallers, experimental_toolApprovalSecret, experimental_telemetry, telemetry = experimental_telemetry, prepareStep, providerOptions: providerOptionsInput, activeTools, toolOrder, toolCallConcurrency, experimental_repairToolCall, repairToolCall = experimental_repairToolCall, experimental_refineToolInput: refineToolInput, experimental_transform: transform, experimental_download: download, includeRawChunks, onChunk, onError: onErrorArg, onFinish, onEnd = onFinish, onAbort, onStepEnd, onStepError, onStepFinish, onWarning, onStart, experimental_onStart, onStepStart, experimental_onStepStart, onLanguageModelCallStart, experimental_onLanguageModelCallStart, onLanguageModelCallEnd, experimental_onLanguageModelCallEnd, onToolExecutionStart, onToolExecutionEnd, experimental_onToolCallStart, experimental_onToolCallFinish, runtimeContext = {}, toolsContext = {}, experimental_include, include = experimental_include, _internal: { now: now$2 = core_5e1972c3_now, generateId = originalGenerateId$2, generateCallId = originalGenerateCallId$8, retention = {
 	replay: true,
 	collectContent: true
 } } = {}, ...settings }, steeringRun) {
@@ -16117,7 +15952,7 @@ function streamTextInternal({ model, tools, toolChoice, instructions, system, pr
 		settings,
 		maxRetries,
 		streamRetries,
-		abortSignal: core_gLOrfnLF_mergeAbortSignals(abortSignal, totalTimeoutMs, stepAbortController?.signal, firstChunkAbortController?.signal, chunkAbortController?.signal),
+		abortSignal: core_5e1972c3_mergeAbortSignals(abortSignal, totalTimeoutMs, stepAbortController?.signal, firstChunkAbortController?.signal, chunkAbortController?.signal),
 		stepTimeoutMs,
 		stepAbortController,
 		firstChunkTimeoutMs,
@@ -16135,13 +15970,13 @@ function streamTextInternal({ model, tools, toolChoice, instructions, system, pr
 		toolsContext,
 		runtimeContext,
 		toolChoice,
-		transforms: core_gLOrfnLF_asArray(transform),
+		transforms: core_5e1972c3_asArray(transform),
 		activeTools,
 		toolOrder,
 		toolCallConcurrency: resolvedToolCallConcurrency,
 		repairToolCall,
 		refineToolInput,
-		stopConditions: core_gLOrfnLF_asArray(stopWhen),
+		stopConditions: core_5e1972c3_asArray(stopWhen),
 		output,
 		toolApproval,
 		experimental_toolCallers,
@@ -16188,12 +16023,12 @@ function createOutputTransformStream(output, collectOutput = true) {
 	let text = "";
 	let textChunk = "";
 	let textProviderMetadata = void 0;
-	let arrayStreamParser = core_gLOrfnLF_createArrayStreamParser(output);
+	let arrayStreamParser = core_5e1972c3_createArrayStreamParser(output);
 	let lastArraySnapshot;
 	let lastPublishedValue = void 0;
 	let hasPublishedValue = false;
 	function resetOutputState() {
-		arrayStreamParser = core_gLOrfnLF_createArrayStreamParser(output);
+		arrayStreamParser = core_5e1972c3_createArrayStreamParser(output);
 		lastArraySnapshot = void 0;
 		firstTextChunkId = void 0;
 		text = "";
@@ -16271,7 +16106,7 @@ function createOutputTransformStream(output, collectOutput = true) {
 			if (result !== "fallback") {
 				if (result != null) {
 					lastArraySnapshot = result;
-					controller.enqueue(core_gLOrfnLF_createArrayOutputChunk(takeTextPart(), result));
+					controller.enqueue(core_5e1972c3_createArrayOutputChunk(takeTextPart(), result));
 				}
 				return;
 			}
@@ -16357,24 +16192,22 @@ var DefaultStreamTextResult = class {
 		this._steps = new DelayedPromise();
 		this._initialResponseMessages = new DelayedPromise();
 		this.streamClaimed = false;
+		this.isStreamSettled = false;
 		this.retention = retention;
 		this.outputSpecification = output;
 		this.tools = tools;
-		const resolvedToolCallers = resolveToolCallerConfiguration({
+		const prepareStepTools = createStepToolPreparer({
 			tools,
 			toolCallers: experimental_toolCallers
-		});
-		const prepareToolSearch = createToolSearchState({
-			tools,
-			toolCallers: resolvedToolCallers
 		});
 		const telemetryDispatcher = createRestrictedTelemetryDispatcher$4({
 			telemetry,
 			includeRuntimeContext: telemetry?.includeRuntimeContext,
 			includeToolsContext: telemetry?.includeToolsContext
 		});
+		const hasTelemetryOnEnd = (telemetry?.isEnabled === false ? [] : telemetry?.integrations != null ? core_5e1972c3_asArray(telemetry.integrations) : getGlobalTelemetryIntegrations()).some((integration) => typeof integration?.onEnd === "function");
 		let stepFinish;
-		const logCallWarnings = core_gLOrfnLF_createLogWarnings(onWarning);
+		const logCallWarnings = core_5e1972c3_createLogWarnings(onWarning);
 		const stepContentAccumulator = createStreamContentAccumulator({
 			collectContent: retention.collectContent,
 			strictPartLifecycle: true,
@@ -16413,6 +16246,7 @@ var DefaultStreamTextResult = class {
 		};
 		const reserveTextPartId = createPartIdReserver();
 		const reserveReasoningPartId = createPartIdReserver();
+		const asyncTools = new AsyncToolExecution(steeringRun);
 		const pendingDeferredToolCalls = /* @__PURE__ */ new Map();
 		let recordedNoOutputError;
 		const errorsHandledForStreamRetry = /* @__PURE__ */ new Set();
@@ -16421,7 +16255,7 @@ var DefaultStreamTextResult = class {
 			if (openStep == null || abortSignal?.aborted) return;
 			const { event } = openStep;
 			openStep = void 0;
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: {
 					...event,
 					error
@@ -16429,30 +16263,36 @@ var DefaultStreamTextResult = class {
 				callbacks: [onStepError, telemetryDispatcher.onStepError]
 			});
 		};
+		let nextChunkStartsRetry = false;
 		const eventProcessor = new TransformStream({
 			async transform(chunk, controller) {
 				if (isStreamRetryBoundaryPart(chunk)) {
 					const retryBoundary = chunk[streamRetryBoundarySymbol];
+					nextChunkStartsRetry = true;
 					stepContentAccumulator.reset();
 					recordedRequest = retryBoundary.request;
 					recordedRequestMessages = retryBoundary.request.messages ?? [];
 					recordedWarnings = retryBoundary.warnings;
 					return;
 				}
+				if (nextChunkStartsRetry) {
+					core_5e1972c3_arrayRetryStarts.add(chunk);
+					nextChunkStartsRetry = false;
+				}
 				const { part } = chunk;
 				controller.enqueue(chunk);
 				const callbacksHandledForStreamRetry = part.type === "error" && errorsHandledForStreamRetry.has(part.error);
-				if (!callbacksHandledForStreamRetry) await core_gLOrfnLF_notify({
+				if (!callbacksHandledForStreamRetry && onChunk != null) await core_5e1972c3_notify({
 					event: { chunk: part },
 					callbacks: onChunk
 				});
 				if (part.type === "error") {
 					const error = wrapGatewayError(part.error);
-					if (core_gLOrfnLF_NoOutputGeneratedError.isInstance(error)) recordedNoOutputError = error;
+					if (core_5e1972c3_NoOutputGeneratedError.isInstance(error)) recordedNoOutputError = error;
 					if (callbacksHandledForStreamRetry) errorsHandledForStreamRetry.delete(part.error);
 					else {
 						if (openStep != null) openStep.error = error;
-						await core_gLOrfnLF_notify({
+						await core_5e1972c3_notify({
 							event: { error },
 							callbacks: async (event) => {
 								await onError(event);
@@ -16480,6 +16320,7 @@ var DefaultStreamTextResult = class {
 					const recordedContent = stepContentAccumulator.content;
 					const stepResponseMessages = await toResponseMessages({
 						content: recordedContent,
+						runningToolResults: part.runningToolResults,
 						tools
 					});
 					const currentStepResult = new DefaultStepResult({
@@ -16507,7 +16348,7 @@ var DefaultStreamTextResult = class {
 						steeringMessages: currentStepSteeringMessages
 					});
 					openStep = void 0;
-					await core_gLOrfnLF_notify({
+					await core_5e1972c3_notify({
 						event: currentStepResult,
 						callbacks: [onStepFinish, telemetryDispatcher.onStepEnd]
 					});
@@ -16528,9 +16369,10 @@ var DefaultStreamTextResult = class {
 				}
 			},
 			async flush(controller) {
+				asyncTools.stop();
 				steeringRun?.end(recordedSteps.length === 0 || recordedNoOutputError != null ? "error" : "finished");
 				try {
-					const noOutputError = new core_gLOrfnLF_NoOutputGeneratedError({ message: "No output generated. Check the stream for errors." });
+					const noOutputError = new core_5e1972c3_NoOutputGeneratedError({ message: "No output generated. Check the stream for errors." });
 					await notifyStepError(openStep?.error ?? noOutputError);
 					if (recordedSteps.length === 0 || recordedNoOutputError != null) {
 						const error = abortSignal?.aborted ? abortSignal.reason : recordedNoOutputError ?? noOutputError;
@@ -16539,16 +16381,19 @@ var DefaultStreamTextResult = class {
 							error: recordedNoOutputError
 						});
 						self.rejectResultPromises(error);
+						self.isStreamSettled = true;
 						return;
 					}
 					const finishReason = recordedFinishReason ?? "other";
-					const totalUsage = recordedTotalUsage ?? core_gLOrfnLF_createNullLanguageModelUsage();
+					const totalUsage = recordedTotalUsage ?? core_5e1972c3_createNullLanguageModelUsage();
 					self._finishReason.resolve(finishReason);
 					self._rawFinishReason.resolve(recordedRawFinishReason);
 					self._stoppedBy.resolve(recordedStoppedBy);
 					self._totalUsage.resolve(totalUsage);
 					self._steps.resolve(retention.replay ? recordedSteps : []);
+					self.isStreamSettled = true;
 					if (isAborted) return;
+					if (onEnd == null && !hasTelemetryOnEnd) return;
 					const finalStep = recordedSteps[recordedSteps.length - 1];
 					const content = recordedSteps.flatMap((step) => step.content);
 					const files = recordedSteps.flatMap((step) => step.files);
@@ -16598,13 +16443,16 @@ var DefaultStreamTextResult = class {
 						steps: recordedSteps,
 						finalStep
 					};
-					await Promise.all([core_gLOrfnLF_notify({
+					const onEndNotifications = [];
+					if (onEndWithOutput != null) onEndNotifications.push(core_5e1972c3_notify({
 						event: onEndEvent,
 						callbacks: onEndWithOutput
-					}), core_gLOrfnLF_notify({
+					}));
+					if (hasTelemetryOnEnd) onEndNotifications.push(core_5e1972c3_notify({
 						event: onEndEvent,
 						callbacks: telemetryDispatcher.onEnd
-					})]);
+					}));
+					await Promise.all(onEndNotifications);
 				} catch (error) {
 					controller.error(error);
 				} finally {
@@ -16618,7 +16466,7 @@ var DefaultStreamTextResult = class {
 				}
 			}
 		});
-		const stitchableStream = core_gLOrfnLF_createStitchableStream();
+		const stitchableStream = core_5e1972c3_createStitchableStream();
 		this.addStream = stitchableStream.addStream;
 		this.closeStream = stitchableStream.close;
 		const reader = stitchableStream.stream.getReader();
@@ -16638,7 +16486,7 @@ var DefaultStreamTextResult = class {
 					isAborted = true;
 					removeAbortListener();
 					steeringRun?.end("aborted");
-					await core_gLOrfnLF_notify({
+					await core_5e1972c3_notify({
 						event: {
 							callId,
 							steps: recordedSteps,
@@ -16666,19 +16514,23 @@ var DefaultStreamTextResult = class {
 					controller.enqueue(value);
 				} catch (error) {
 					removeAbortListener();
-					if (core_gLOrfnLF_isAbortError(error) && abortSignal?.aborted) await abort();
+					if (core_5e1972c3_isAbortError(error) && abortSignal?.aborted) await abort();
 					else {
 						steeringRun?.end("error");
+						asyncTools.stop();
 						await notifyStepError(wrapGatewayError(error));
 						await telemetryDispatcher.onError?.({
 							callId,
 							error
 						});
+						self.rejectResultPromises(error);
+						self.isStreamSettled = true;
 						controller.error(error);
 					}
 				}
 			},
 			cancel(reason) {
+				asyncTools.stop();
 				removeAbortListener();
 				steeringRun?.end("aborted");
 				return reader.cancel(reason);
@@ -16697,7 +16549,7 @@ var DefaultStreamTextResult = class {
 				isRunning = false;
 			}
 		});
-		this.baseStream = stream.pipeThrough(createOutputTransformStream(output ?? core_gLOrfnLF_text(), retention.replay || output != null)).pipeThrough(eventProcessor);
+		this.baseStream = stream.pipeThrough(createOutputTransformStream(output ?? core_5e1972c3_text(), retention.replay || output != null)).pipeThrough(eventProcessor);
 		const { maxRetries } = prepareRetries({
 			maxRetries: maxRetriesArg,
 			abortSignal
@@ -16754,7 +16606,7 @@ var DefaultStreamTextResult = class {
 			});
 			const runInStreamTextTracingChannelContext = (execute) => streamTextTracingChannelContext?.run(execute) ?? execute();
 			const runInTracingChannelSpanInStreamText = telemetryDispatcher.runInTracingChannelSpan == null ? void 0 : (options) => runInStreamTextTracingChannelContext(() => telemetryDispatcher.runInTracingChannelSpan(options));
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: startEvent,
 				callbacks: [onStart, telemetryDispatcher.onStart]
 			});
@@ -16762,6 +16614,15 @@ var DefaultStreamTextResult = class {
 			let instructionsForNextStep = initialPrompt.instructions;
 			const { approvedToolApprovals, deniedToolApprovals } = collectToolApprovals({ messages: initialMessages });
 			if (deniedToolApprovals.length > 0 || approvedToolApprovals.length > 0) {
+				const abortPreStepToolExecution = () => {
+					steeringRun?.end("aborted");
+					self.rejectResultPromises(abortSignal?.reason);
+					self.closeStream();
+				};
+				if (abortSignal?.aborted) {
+					abortPreStepToolExecution();
+					return;
+				}
 				const { approvedToolApprovals: localApprovedToolApprovals, deniedToolApprovals: revalidationDeniedToolApprovals, invalidToolApprovals } = await validateApprovedToolApprovals({
 					approvedToolApprovals: approvedToolApprovals.filter((toolApproval) => !toolApproval.toolCall.providerExecuted),
 					tools,
@@ -16770,8 +16631,13 @@ var DefaultStreamTextResult = class {
 					toolsContext,
 					runtimeContext,
 					toolApprovalSecret: experimental_toolApprovalSecret,
-					refineToolInput
+					refineToolInput,
+					abortSignal
 				});
+				if (abortSignal?.aborted) {
+					abortPreStepToolExecution();
+					return;
+				}
 				const localDeniedToolApprovals = [...deniedToolApprovals.filter((toolApproval) => !toolApproval.toolCall.providerExecuted), ...revalidationDeniedToolApprovals];
 				const localDeniedToolApprovalsWithoutResults = localDeniedToolApprovals.filter((toolApproval) => toolApproval.existingToolResult == null);
 				const deniedProviderExecutedToolApprovals = deniedToolApprovals.filter((toolApproval) => toolApproval.toolCall.providerExecuted);
@@ -16834,7 +16700,7 @@ var DefaultStreamTextResult = class {
 							output: await createToolModelOutput({
 								toolCallId: output.toolCallId,
 								input: output.input,
-								tool: core_gLOrfnLF_getOwn(tools, output.toolName),
+								tool: core_5e1972c3_getOwn(tools, output.toolName),
 								output: output.type === "tool-result" ? output.output : output.error,
 								errorMode: output.type === "tool-error" ? "text" : "none"
 							})
@@ -16846,7 +16712,7 @@ var DefaultStreamTextResult = class {
 							output: await createToolModelOutput({
 								toolCallId: toolApproval.toolCall.toolCallId,
 								input: toolApproval.toolCall.input,
-								tool: core_gLOrfnLF_getOwn(tools, toolApproval.toolCall.toolName),
+								tool: core_5e1972c3_getOwn(tools, toolApproval.toolCall.toolName),
 								output: toolApproval.error,
 								errorMode: "text"
 							})
@@ -16868,10 +16734,14 @@ var DefaultStreamTextResult = class {
 				} finally {
 					toolExecutionStepStreamController?.close();
 				}
+				if (abortSignal?.aborted) {
+					abortPreStepToolExecution();
+					return;
+				}
 			}
 			self._initialResponseMessages.resolve(initialResponseMessages);
 			async function streamStep({ currentStep, usage, redo }) {
-				const stepTimeoutId = redo != null ? redo.stepTimeoutId : core_gLOrfnLF_setAbortTimeout({
+				const stepTimeoutId = redo != null ? redo.stepTimeoutId : core_5e1972c3_setAbortTimeout({
 					abortController: stepAbortController,
 					label: "Step",
 					timeoutMs: stepTimeoutMs
@@ -16879,7 +16749,7 @@ var DefaultStreamTextResult = class {
 				let firstChunkTimeoutId;
 				function startFirstChunkTimeout() {
 					if (abortSignal?.aborted) return;
-					firstChunkTimeoutId = core_gLOrfnLF_setAbortTimeout({
+					firstChunkTimeoutId = core_5e1972c3_setAbortTimeout({
 						abortController: firstChunkAbortController,
 						label: "First chunk",
 						timeoutMs: firstChunkTimeoutMs
@@ -16895,7 +16765,7 @@ var DefaultStreamTextResult = class {
 				function resetChunkTimeout() {
 					if (chunkTimeoutId != null) clearTimeout(chunkTimeoutId);
 					if (abortSignal?.aborted) return;
-					chunkTimeoutId = core_gLOrfnLF_setAbortTimeout({
+					chunkTimeoutId = core_5e1972c3_setAbortTimeout({
 						abortController: chunkAbortController,
 						label: "Chunk",
 						timeoutMs: chunkTimeoutMs
@@ -16965,26 +16835,17 @@ var DefaultStreamTextResult = class {
 					toolsContext = prepareStepResult?.toolsContext ?? toolsContext;
 					const stepModel = resolveLanguageModel(prepareStepResult?.model ?? model, onWarning);
 					currentStepModel = stepModel;
-					const stepActiveTools = filterActiveTools({
-						tools,
-						activeTools: prepareStepResult?.activeTools ?? activeTools
-					});
-					const { executionTools, modelTools: stepModelTools, toolCallerMessages } = prepareToolsForToolCallers({
-						tools: prepareToolSearch(stepActiveTools, {
-							toolsContext,
-							experimental_sandbox: stepSandbox
-						}),
-						toolCallers: resolvedToolCallers
-					});
+					const stepActiveTools = prepareStepResult?.activeTools ?? activeTools;
 					const stepToolOrder = prepareStepResult?.toolOrder ?? toolOrder;
-					const stepTools = await prepareTools({
-						tools: stepModelTools,
+					const { tools: stepTools, modelTools: stepModelTools, executionTools: stepExecutionTools, choice, stepToolChoice, toolCallerMessages } = await prepareStepTools({
+						activeTools: stepActiveTools,
+						historyTools: asyncTools.historyTools,
+						messages: prepareStepResult?.messages ?? stepInputMessages,
+						toolChoice: prepareStepResult?.toolChoice ?? toolChoice,
 						toolOrder: stepToolOrder,
 						toolsContext,
 						experimental_sandbox: stepSandbox
 					});
-					const stepToolChoice = prepareToolChoice({ toolChoice: prepareStepResult?.toolChoice ?? toolChoice });
-					const stepExecutionTools = stepToolChoice.type === "none" ? void 0 : executionTools;
 					const stepMessages = appendToolCallerMessages({
 						messages: prepareStepResult?.messages != null ? [...prepareStepResult.messages] : stepInputMessages,
 						toolCallerMessages
@@ -17006,7 +16867,7 @@ var DefaultStreamTextResult = class {
 					} }));
 					const stepInstructions = prepareStepResult?.instructions ?? prepareStepResult?.system ?? instructionsForNextStep;
 					instructionsForNextStep = stepInstructions;
-					const stepProviderOptions = core_gLOrfnLF_mergeObjects(providerOptions, prepareStepResult?.providerOptions);
+					const stepProviderOptions = core_5e1972c3_mergeObjects(providerOptions, prepareStepResult?.providerOptions);
 					const stepCallSettings = prepareStepCallSettings({
 						callSettings,
 						stepSettings: prepareStepResult
@@ -17023,7 +16884,7 @@ var DefaultStreamTextResult = class {
 					});
 					const stopWatchingInterrupt = steeringRun?.watchInterrupt(() => interruptController?.abort()) ?? (() => {});
 					const isInterrupted = () => interruptController?.signal.aborted === true && abortSignal?.aborted !== true;
-					const modelCallAbortSignal = core_gLOrfnLF_mergeAbortSignals(abortSignal, interruptController?.signal);
+					const modelCallAbortSignal = core_5e1972c3_mergeAbortSignals(abortSignal, interruptController?.signal);
 					const redoStep = () => {
 						abortSignal?.removeEventListener("abort", cleanupStepTimeouts);
 						clearModelOutputTimeouts();
@@ -17054,8 +16915,7 @@ var DefaultStreamTextResult = class {
 							return streamLanguageModelCall({
 								model: stepModel,
 								tools: stepModelTools,
-								toolOrder: stepToolOrder,
-								toolChoice: prepareStepResult?.toolChoice ?? toolChoice,
+								toolChoice: choice,
 								instructions: stepInstructions,
 								messages: stepMessages,
 								allowSystemInMessages,
@@ -17069,8 +16929,6 @@ var DefaultStreamTextResult = class {
 								output,
 								callId,
 								executeLanguageModelCallInTelemetryContext: telemetryDispatcher.executeLanguageModelCall,
-								toolsContext,
-								experimental_sandbox: stepSandbox,
 								onLanguageModelCallStart: filterNullable(onLanguageModelCallStart, telemetryDispatcher.onLanguageModelCallStart),
 								onLanguageModelCallEnd: filterNullable(onLanguageModelCallEnd, telemetryDispatcher.onLanguageModelCallEnd),
 								onStart: async ({ promptMessages, promptWarnings }) => {
@@ -17086,8 +16944,8 @@ var DefaultStreamTextResult = class {
 										instructions: stepInstructions,
 										messages: stepMessages,
 										tools,
-										toolChoice: prepareStepResult?.toolChoice ?? toolChoice,
-										activeTools: prepareStepResult?.activeTools ?? activeTools,
+										toolChoice: choice,
+										activeTools: stepActiveTools,
 										toolOrder: stepToolOrder,
 										steps: [...recordedSteps],
 										providerOptions: stepProviderOptions,
@@ -17098,13 +16956,16 @@ var DefaultStreamTextResult = class {
 										stepTools,
 										stepToolChoice
 									};
-									await core_gLOrfnLF_notify({
+									await core_5e1972c3_notify({
 										event: stepStartEvent,
 										callbacks: [onStepStart, telemetryDispatcher.onStepStart]
 									});
 									openStep = { event: stepStartEvent };
 								},
-								_internal: { now },
+								_internal: {
+									preparedTools: stepTools,
+									now
+								},
 								...stepCallSettings
 							});
 						}));
@@ -17126,7 +16987,7 @@ var DefaultStreamTextResult = class {
 					let automaticStreamRetryCount = 0;
 					let callbackStreamRetryCount = 0;
 					const streamRetryAbortController = new AbortController();
-					const streamRetryAbortSignal = core_gLOrfnLF_mergeAbortSignals(modelCallAbortSignal, streamRetryAbortController.signal);
+					const streamRetryAbortSignal = core_5e1972c3_mergeAbortSignals(modelCallAbortSignal, streamRetryAbortController.signal);
 					let bufferedAttemptParts = [];
 					const openTextParts = /* @__PURE__ */ new Set();
 					const openReasoningParts = /* @__PURE__ */ new Set();
@@ -17229,13 +17090,13 @@ var DefaultStreamTextResult = class {
 								}
 								clearModelOutputTimeouts();
 								const error = wrapGatewayError(value.error);
-								const isToolChoiceViolation = core_gLOrfnLF_ToolChoiceViolationError.isInstance(error);
+								const isToolChoiceViolation = core_5e1972c3_ToolChoiceViolationError.isInstance(error);
 								const switchToRetryAttempt = async (delayMs) => {
 									await languageModelStreamReader.cancel(error);
 									bufferedAttemptParts = [];
 									closeOpenAttemptParts();
 									try {
-										await core_gLOrfnLF_delay(delayMs, { abortSignal: streamRetryAbortSignal });
+										await core_5e1972c3_delay(delayMs, { abortSignal: streamRetryAbortSignal });
 										streamRetryAbortSignal?.throwIfAborted();
 										const retryLanguageModelCall = await callLanguageModel();
 										request = retryLanguageModelCall.request;
@@ -17268,7 +17129,7 @@ var DefaultStreamTextResult = class {
 									}))) return;
 									continue;
 								}
-								await core_gLOrfnLF_notify({
+								if (onChunk != null) await core_5e1972c3_notify({
 									event: { chunk: value },
 									callbacks: onChunk
 								});
@@ -17309,7 +17170,13 @@ var DefaultStreamTextResult = class {
 						toolsContext
 					});
 					const runInTracingChannelSpanInStep = telemetryDispatcher.runInTracingChannelSpan == null ? void 0 : (options) => runInStepTracingChannelContext(() => telemetryDispatcher.runInTracingChannelSpan(options));
+					let runningToolResults = [];
 					const streamWithToolResults = executeToolsFromStream({
+						asyncTools,
+						lastStep: mayStopAfterStep(stopConditions, currentStep),
+						onRunningToolResults: (results) => {
+							runningToolResults = results;
+						},
 						stream: streamAfterToolCallbackInvocation,
 						tools: stepExecutionTools,
 						callId,
@@ -17342,7 +17209,7 @@ var DefaultStreamTextResult = class {
 					let stepRawFinishReason;
 					let hasReceivedTerminalChunk = false;
 					let hasReceivedOutputChunk = false;
-					let stepUsage = core_gLOrfnLF_createNullLanguageModelUsage();
+					let stepUsage = core_5e1972c3_createNullLanguageModelUsage();
 					let stepProviderMetadata;
 					let stepFirstChunk = true;
 					const createModelCallPerformance = () => ({
@@ -17375,7 +17242,7 @@ var DefaultStreamTextResult = class {
 								stepRawFinishReason = void 0;
 								hasReceivedTerminalChunk = false;
 								hasReceivedOutputChunk = false;
-								stepUsage = core_gLOrfnLF_createNullLanguageModelUsage();
+								stepUsage = core_5e1972c3_createNullLanguageModelUsage();
 								stepProviderMetadata = void 0;
 								modelCallPerformance = createModelCallPerformance();
 								stepResponse = createStepResponse();
@@ -17530,15 +17397,18 @@ var DefaultStreamTextResult = class {
 							if (!hasReceivedTerminalChunk && !hasReceivedOutputChunk) {
 								enqueueStepPart(controller, {
 									type: "error",
-									error: new core_gLOrfnLF_NoOutputGeneratedError({ message: "No output generated. The model stream ended without a finish chunk." })
+									error: new core_5e1972c3_NoOutputGeneratedError({ message: "No output generated. The model stream ended without a finish chunk." })
 								});
 								cleanupStepTimeouts();
 								self.closeStream();
 								return;
 							}
 							const stepTimeMs = now() - stepStartTimestampMs;
+							const lateToolCallIds = stepToolOutputs.filter((output) => !output.providerExecuted && !stepToolCalls.some((call) => call.toolCallId === output.toolCallId)).map((output) => output.toolCallId);
 							const finishStepPart = {
 								type: "finish-step",
+								...lateToolCallIds.length > 0 && { lateToolCallIds },
+								...runningToolResults.length > 0 && { runningToolResults },
 								finishReason: stepFinishReason,
 								rawFinishReason: stepRawFinishReason,
 								usage: stepUsage,
@@ -17554,55 +17424,20 @@ var DefaultStreamTextResult = class {
 								}
 							};
 							enqueueStepPart(controller, finishStepPart);
-							const combinedUsage = core_gLOrfnLF_addLanguageModelUsage(usage, stepUsage);
+							const combinedUsage = core_5e1972c3_addLanguageModelUsage(usage, stepUsage);
 							await stepFinish.promise;
 							const clientToolCalls = stepToolCalls.filter((toolCall) => toolCall.providerExecuted !== true);
 							const clientToolOutputs = stepToolOutputs.filter((toolOutput) => toolOutput.providerExecuted !== true);
 							const deniedToolApprovalResponses = stepToolApprovalResponses.filter((toolApprovalResponse) => toolApprovalResponse.approved === false);
-							for (const toolCall of stepToolCalls) {
-								if (toolCall.providerExecuted !== true) continue;
-								const tool = core_gLOrfnLF_getOwn(stepExecutionTools, toolCall.toolName);
-								if (tool?.type === "provider" && tool.supportsDeferredResults) {
-									if (!stepToolOutputs.some((output) => (output.type === "tool-result" || output.type === "tool-error") && output.toolCallId === toolCall.toolCallId)) pendingDeferredToolCalls.set(toolCall.toolCallId, { toolName: toolCall.toolName });
-								}
-							}
-							for (const output of stepToolOutputs) if (output.type === "tool-result" || output.type === "tool-error") pendingDeferredToolCalls.delete(output.toolCallId);
+							updatePendingDeferredToolCalls(pendingDeferredToolCalls, stepToolCalls, stepExecutionTools, stepToolOutputs);
 							cleanupStepTimeouts();
-							let steeringEndReason = "finished";
-							let stoppedBy = "model";
-							const shouldStartNextStep = async () => {
-								if (stepFinishReason === "interrupted") return false;
-								if (clientToolCalls.length !== clientToolOutputs.length + deniedToolApprovalResponses.length) {
-									steeringEndReason = "waiting-for-tool-results";
-									stoppedBy = getPendingToolCallStoppedBy(recordedSteps[recordedSteps.length - 1]);
-									return false;
-								}
-								if (clientToolCalls.length === 0 && pendingDeferredToolCalls.size === 0) {
-									const isTruncated = stepFinishReason === "length" || stepFinishReason === "content-filter";
-									if (!steeringRun?.hasPendingMessages() && (isTruncated || !steeringRun?.promoteQueuedMessage())) {
-										stoppedBy = getModelStoppedBy(recordedSteps[recordedSteps.length - 1]);
-										return false;
-									}
-									if (stepFinishReason === "error") {
-										steeringEndReason = "error";
-										return false;
-									}
-								}
-								if (await isStopConditionMet({
-									stopConditions,
-									steps: recordedSteps
-								})) {
-									steeringEndReason = "stop-condition";
-									stoppedBy = "stop-condition";
-									return false;
-								}
-								return true;
-							};
-							if (await shouldStartNextStep()) await startFollowingStream(() => streamStep({
+							const stop = await decideNextStep(recordedSteps, clientToolCalls, clientToolOutputs, runningToolResults, deniedToolApprovalResponses, pendingDeferredToolCalls, steeringRun, stopConditions);
+							if (stop == null) await startFollowingStream(() => streamStep({
 								currentStep: currentStep + 1,
 								usage: combinedUsage
 							}));
 							else {
+								const [stoppedBy, steeringEndReason] = stop;
 								steeringRun?.end(steeringEndReason);
 								enqueueStepPart(controller, {
 									type: "finish",
@@ -17625,7 +17460,7 @@ var DefaultStreamTextResult = class {
 			}
 			await runInStreamTextTracingChannelContext(() => streamStep({
 				currentStep: 0,
-				usage: core_gLOrfnLF_createNullLanguageModelUsage()
+				usage: core_5e1972c3_createNullLanguageModelUsage()
 			}));
 		})().catch(async (error) => {
 			steeringRun?.end(abortSignal?.aborted ? "aborted" : "error");
@@ -17647,8 +17482,7 @@ var DefaultStreamTextResult = class {
 		});
 	}
 	get steps() {
-		if (this.retention.replay) this.consumeStream();
-		return this._steps.promise;
+		return this.getResultPromise(this._steps);
 	}
 	get finalStep() {
 		return this.steps.then((steps) => steps.at(-1));
@@ -17708,20 +17542,16 @@ var DefaultStreamTextResult = class {
 		return Promise.all([this._initialResponseMessages.promise, this.steps]).then(([initialResponseMessages, steps]) => [...initialResponseMessages, ...steps.flatMap((step) => step.response.messages)]);
 	}
 	get totalUsage() {
-		if (this.retention.replay) this.consumeStream();
-		return this._totalUsage.promise;
+		return this.getResultPromise(this._totalUsage);
 	}
 	get finishReason() {
-		if (this.retention.replay) this.consumeStream();
-		return this._finishReason.promise;
+		return this.getResultPromise(this._finishReason);
 	}
 	get rawFinishReason() {
-		if (this.retention.replay) this.consumeStream();
-		return this._rawFinishReason.promise;
+		return this.getResultPromise(this._rawFinishReason);
 	}
 	get stoppedBy() {
-		if (this.retention.replay) this.consumeStream();
-		return this._stoppedBy.promise;
+		return this.getResultPromise(this._stoppedBy);
 	}
 	/**
 	* Split out a new stream from the original stream.
@@ -17769,10 +17599,10 @@ var DefaultStreamTextResult = class {
 		return stream1;
 	}
 	get textStream() {
-		return core_gLOrfnLF_asAsyncIterableStream(toTextStream$1({ stream: this.stream }));
+		return core_5e1972c3_asAsyncIterableStream(toTextStream$1({ stream: this.stream }));
 	}
 	get stream() {
-		return core_gLOrfnLF_asAsyncIterableStream(this.teeStream().pipeThrough(new TransformStream({ transform({ part }, controller) {
+		return core_5e1972c3_asAsyncIterableStream(this.teeStream().pipeThrough(new TransformStream({ transform({ part }, controller) {
 			controller.enqueue(part);
 		} })));
 	}
@@ -17780,73 +17610,63 @@ var DefaultStreamTextResult = class {
 		return this.stream;
 	}
 	rejectResultPromises(error) {
-		this.rejectResultPromise({
-			delayedPromise: this._finishReason,
-			error
-		});
-		this.rejectResultPromise({
-			delayedPromise: this._rawFinishReason,
-			error
-		});
-		this.rejectResultPromise({
-			delayedPromise: this._stoppedBy,
-			error
-		});
-		this.rejectResultPromise({
-			delayedPromise: this._totalUsage,
-			error
-		});
-		this.rejectResultPromise({
-			delayedPromise: this._steps,
-			error
-		});
-		this.rejectResultPromise({
-			delayedPromise: this._initialResponseMessages,
-			error
-		});
-	}
-	rejectResultPromise({ delayedPromise, error }) {
-		if (delayedPromise.isPending()) {
+		const delayedPromises = [
+			this._finishReason,
+			this._rawFinishReason,
+			this._stoppedBy,
+			this._totalUsage,
+			this._steps,
+			this._initialResponseMessages
+		];
+		for (const delayedPromise of delayedPromises) if (delayedPromise.isPending()) {
 			delayedPromise.reject(error);
 			markPromiseAsHandled$1(delayedPromise.promise);
 		}
 	}
-	async consumeStream(options) {
-		const stream = this.stream;
+	getResultPromise(delayedPromise) {
+		if (this.retention.replay && !(this.isStreamSettled && !delayedPromise.isPending())) this.internalConsumeStreamPromise ??= this.consumeBaseStream();
+		return delayedPromise.promise;
+	}
+	async consumeBaseStream(options) {
+		const stream = this.teeStream();
+		const handleError = (error) => {
+			this.rejectResultPromises(error);
+			this.isStreamSettled = true;
+			options?.onError?.(error);
+		};
 		try {
-			await core_gLOrfnLF_consumeStream({
+			await core_5e1972c3_consumeStream({
 				stream,
-				onError: (error) => {
-					this.rejectResultPromises(error);
-					options?.onError?.(error);
-				}
+				onError: handleError
 			});
 		} catch (error) {
-			this.rejectResultPromises(error);
-			options?.onError?.(error);
+			handleError(error);
 		}
+	}
+	consumeStream(options) {
+		return this.consumeBaseStream(options);
 	}
 	get experimental_partialOutputStream() {
 		return this.partialOutputStream;
 	}
 	get partialOutputStream() {
-		if (!this.retention.replay && this.outputSpecification == null) throw new core_gLOrfnLF_UnsupportedFunctionalityError({ functionality: "partialOutputStream without an explicit output specification with experimental_streamTextLowMemory" });
-		return core_gLOrfnLF_asAsyncIterableStream(this.teeStream().pipeThrough(new TransformStream({ transform({ partialOutput }, controller) {
+		if (!this.retention.replay && this.outputSpecification == null) throw new UnsupportedFunctionalityError({ functionality: "partialOutputStream without an explicit output specification with experimental_streamTextLowMemory" });
+		return core_5e1972c3_asAsyncIterableStream(this.teeStream().pipeThrough(new TransformStream({ transform({ partialOutput }, controller) {
 			if (partialOutput !== void 0) controller.enqueue(partialOutput);
 		} })));
 	}
 	get elementStream() {
 		const transform = this.outputSpecification?.createElementStreamTransform();
-		if (transform == null) throw new core_gLOrfnLF_UnsupportedFunctionalityError({ functionality: `element streams in ${this.outputSpecification?.name ?? "text"} mode` });
+		if (transform == null) throw new UnsupportedFunctionalityError({ functionality: `element streams in ${this.outputSpecification?.name ?? "text"} mode` });
 		const stream = this.teeStream().pipeThrough(transform);
-		return this.retention.replay ? core_gLOrfnLF_createAsyncIterableStream(stream) : core_gLOrfnLF_asAsyncIterableStream(stream);
+		return this.retention.replay ? core_5e1972c3_createAsyncIterableStream(stream) : core_5e1972c3_asAsyncIterableStream(stream);
 	}
 	getOutputPromise() {
 		if (this.outputPromise == null) this.outputPromise = this.finalStep.then((step) => this.parseOutput(step));
 		return this.outputPromise;
 	}
 	parseOutput(step) {
-		return (this.outputSpecification ?? core_gLOrfnLF_text()).parseCompleteOutput({ text: step.text }, {
+		return (this.outputSpecification ?? core_5e1972c3_text()).parseCompleteOutput({ text: step.text }, {
 			response: step.response,
 			usage: step.usage,
 			finishReason: step.finishReason
@@ -17856,7 +17676,7 @@ var DefaultStreamTextResult = class {
 		return this.getOutputPromise();
 	}
 	toUIMessageStream({ originalMessages, generateMessageId, onStepEnd, onStepFinish, onEnd, onFinish, messageMetadata, sendReasoning, sendSources, sendStart, sendFinish, onError, redactToolErrors } = {}) {
-		return core_gLOrfnLF_asAsyncIterableStream(toUIMessageStream({
+		return core_5e1972c3_asAsyncIterableStream(toUIMessageStream({
 			stream: this.stream,
 			tools: this.tools,
 			originalMessages,
@@ -17923,13 +17743,12 @@ var DefaultStreamTextResult = class {
 		});
 	}
 };
-//#endregion
-//#region src/agent/default-stop-condition.ts
+// src/agent/default-stop-condition.ts
 /**
 * Logs the warning for the default stopWhen condition.
 */
 function logDefaultStopConditionWarning({ stepCount, provider, modelId, onWarning }) {
-	core_gLOrfnLF_createLogWarnings(onWarning)({
+	core_5e1972c3_createLogWarnings(onWarning)({
 		provider,
 		model: modelId,
 		warnings: [{
@@ -17943,7 +17762,7 @@ function logDefaultStopConditionWarning({ stepCount, provider, modelId, onWarnin
 * so logging here avoids warning when a call finishes naturally at the limit.
 */
 function createDefaultStopCondition(stepCount, onWarning) {
-	return ({ steps }) => {
+	return withStepLimit(stepCount, ({ steps }) => {
 		if (steps.length !== stepCount) return false;
 		const { provider, modelId } = steps[steps.length - 1].model;
 		logDefaultStopConditionWarning({
@@ -17953,10 +17772,9 @@ function createDefaultStopCondition(stepCount, onWarning) {
 			onWarning
 		});
 		return true;
-	};
+	});
 }
-//#endregion
-//#region src/agent/tool-loop-agent.ts
+// src/agent/tool-loop-agent.ts
 var ToolLoopAgent = class {
 	constructor(settings) {
 		this.version = "agent-v1";
@@ -18037,12 +17855,12 @@ var ToolLoopAgent = class {
 			timeout: timeout ?? preparedCall.timeout,
 			experimental_sandbox: sandbox,
 			experimental_steering: steering,
-			onStart: core_gLOrfnLF_mergeCallbacks(this.settings.onStart ?? this.settings.experimental_onStart, onStart ?? experimental_onStart),
-			onStepStart: core_gLOrfnLF_mergeCallbacks(this.settings.onStepStart ?? this.settings.experimental_onStepStart, onStepStart ?? experimental_onStepStart),
-			onToolExecutionStart: core_gLOrfnLF_mergeCallbacks(this.settings.onToolExecutionStart, onToolExecutionStart),
-			onToolExecutionEnd: core_gLOrfnLF_mergeCallbacks(this.settings.onToolExecutionEnd, onToolExecutionEnd),
-			onStepEnd: core_gLOrfnLF_mergeCallbacks(this.settings.onStepEnd ?? this.settings.onStepFinish, onStepEnd ?? onStepFinish),
-			onEnd: core_gLOrfnLF_mergeCallbacks(this.settings.onEnd ?? this.settings.onFinish, onEnd)
+			onStart: core_5e1972c3_mergeCallbacks(this.settings.onStart ?? this.settings.experimental_onStart, onStart ?? experimental_onStart),
+			onStepStart: core_5e1972c3_mergeCallbacks(this.settings.onStepStart ?? this.settings.experimental_onStepStart, onStepStart ?? experimental_onStepStart),
+			onToolExecutionStart: core_5e1972c3_mergeCallbacks(this.settings.onToolExecutionStart, onToolExecutionStart),
+			onToolExecutionEnd: core_5e1972c3_mergeCallbacks(this.settings.onToolExecutionEnd, onToolExecutionEnd),
+			onStepEnd: core_5e1972c3_mergeCallbacks(this.settings.onStepEnd ?? this.settings.onStepFinish, onStepEnd ?? onStepFinish),
+			onEnd: core_5e1972c3_mergeCallbacks(this.settings.onEnd ?? this.settings.onFinish, onEnd)
 		};
 		try {
 			return await generate({
@@ -18051,7 +17869,7 @@ var ToolLoopAgent = class {
 				headers: this.agentHeaders(preparedCall)
 			});
 		} catch (error) {
-			if (!core_gLOrfnLF_isCausedByAbort(error) && !abortSignal?.aborted) await core_gLOrfnLF_notify({
+			if (!core_5e1972c3_isCausedByAbort(error) && !abortSignal?.aborted) await core_5e1972c3_notify({
 				event: { error },
 				callbacks: this.settings.onError
 			});
@@ -18073,12 +17891,12 @@ var ToolLoopAgent = class {
 			experimental_sandbox: sandbox,
 			experimental_steering: steering,
 			experimental_transform,
-			onStart: core_gLOrfnLF_mergeCallbacks(this.settings.onStart ?? this.settings.experimental_onStart, onStart ?? experimental_onStart),
-			onStepStart: core_gLOrfnLF_mergeCallbacks(this.settings.onStepStart ?? this.settings.experimental_onStepStart, onStepStart ?? experimental_onStepStart),
-			onToolExecutionStart: core_gLOrfnLF_mergeCallbacks(this.settings.onToolExecutionStart, onToolExecutionStart),
-			onToolExecutionEnd: core_gLOrfnLF_mergeCallbacks(this.settings.onToolExecutionEnd, onToolExecutionEnd),
-			onStepEnd: core_gLOrfnLF_mergeCallbacks(this.settings.onStepEnd ?? this.settings.onStepFinish, onStepEnd ?? onStepFinish),
-			onEnd: core_gLOrfnLF_mergeCallbacks(this.settings.onEnd ?? this.settings.onFinish, onEnd),
+			onStart: core_5e1972c3_mergeCallbacks(this.settings.onStart ?? this.settings.experimental_onStart, onStart ?? experimental_onStart),
+			onStepStart: core_5e1972c3_mergeCallbacks(this.settings.onStepStart ?? this.settings.experimental_onStepStart, onStepStart ?? experimental_onStepStart),
+			onToolExecutionStart: core_5e1972c3_mergeCallbacks(this.settings.onToolExecutionStart, onToolExecutionStart),
+			onToolExecutionEnd: core_5e1972c3_mergeCallbacks(this.settings.onToolExecutionEnd, onToolExecutionEnd),
+			onStepEnd: core_5e1972c3_mergeCallbacks(this.settings.onStepEnd ?? this.settings.onStepFinish, onStepEnd ?? onStepFinish),
+			onEnd: core_5e1972c3_mergeCallbacks(this.settings.onEnd ?? this.settings.onFinish, onEnd),
 			onError: this.settings.onError,
 			onAbort: this.settings.onAbort
 		};
@@ -18090,8 +17908,7 @@ var ToolLoopAgent = class {
 	}
 };
 const ModelAwareToolLoopAgent = (/* unused pure expression or super */ null && (ToolLoopAgent));
-//#endregion
-//#region src/ui/convert-to-model-messages.ts
+// src/ui/convert-to-model-messages.ts
 /**
 * Converts an array of UI messages from useChat into an array of ModelMessages that can be used
 * with the AI functions (e.g. `streamText`, `generateText`).
@@ -18109,20 +17926,20 @@ async function convertToModelMessages(messages, options) {
 	const lastUserMessageIndex = messages.reduce((lastIndex, message, index) => message.role === "user" ? index : lastIndex, -1);
 	if (options?.ignoreIncompleteToolCalls || lastUserMessageIndex > 0) messages = messages.map((message, messageIndex) => ({
 		...message,
-		parts: message.parts.filter((part) => !core_gLOrfnLF_isToolUIPart(part) || (part.state !== "approval-requested" || messageIndex >= lastUserMessageIndex) && (!options?.ignoreIncompleteToolCalls || part.state === "approval-responded" || part.state === "output-available" && part.preliminary !== true || part.state === "output-error" || part.state === "output-denied"))
+		parts: message.parts.filter((part) => !core_5e1972c3_isToolUIPart(part) || (part.state !== "approval-requested" || messageIndex >= lastUserMessageIndex) && (!options?.ignoreIncompleteToolCalls || part.state === "approval-responded" || part.state === "output-available" && part.preliminary !== true || part.state === "output-error" || part.state === "output-denied"))
 	}));
-	async function createModelOutput({ toolPart, toolName, output, errorMode }) {
-		const tool = core_gLOrfnLF_getOwn(options?.tools, toolName);
-		if (errorMode === "none" && tool == null && isToolPartFromUnavailableTool(toolPart)) return {
+	async function createModelOutput(toolPart, toolName, errorMode) {
+		const tool = core_5e1972c3_getOwn(options?.tools, toolName);
+		if (toolPart.state === "output-available" && tool == null && isToolPartFromUnavailableTool(toolPart)) return {
 			type: "text",
 			value: "Tool output omitted because the tool is no longer available."
 		};
 		return createToolModelOutput({
 			toolCallId: toolPart.toolCallId,
 			input: toolPart.input,
-			output,
+			output: toolPart.state === "output-error" ? toolPart.errorText : toolPart.output,
 			tool,
-			errorMode
+			errorMode: toolPart.state === "output-error" ? errorMode : "none"
 		});
 	}
 	for (const message of messages) switch (message.role) {
@@ -18141,28 +17958,32 @@ async function convertToModelMessages(messages, options) {
 			modelMessages.push({
 				role: "user",
 				content: message.parts.map((part) => {
-					if (core_gLOrfnLF_isTextUIPart(part) || core_gLOrfnLF_isFileUIPart(part)) return convertUserContentUIPart(part);
-					if (core_gLOrfnLF_isDataUIPart(part)) return options?.convertDataPart?.(part);
+					if (core_5e1972c3_isTextUIPart(part) || core_5e1972c3_isFileUIPart(part)) return convertUserContentUIPart(part);
+					if (core_5e1972c3_isDataUIPart(part)) return options?.convertDataPart?.(part);
 				}).filter(isNonNullable)
 			});
 			break;
 		case "assistant":
 			if (message.parts != null) {
 				let block = [];
-				async function processBlock() {
-					if (block.length === 0) return;
+				const pending = /* @__PURE__ */ new Map();
+				let step;
+				async function processBlock(last = false) {
+					const currentStep = step;
+					step = void 0;
+					if (block.length === 0 && pending.size === 0) return;
 					const content = [];
-					for (const part of block) if (core_gLOrfnLF_isTextUIPart(part)) content.push({
+					for (const part of block) if (core_5e1972c3_isTextUIPart(part)) content.push({
 						type: "text",
 						text: part.text,
 						...part.providerMetadata != null ? { providerOptions: part.providerMetadata } : {}
 					});
-					else if (core_gLOrfnLF_isCustomContentUIPart(part)) content.push({
+					else if (core_5e1972c3_isCustomContentUIPart(part)) content.push({
 						type: "custom",
 						kind: part.kind,
 						...part.providerMetadata != null ? { providerOptions: part.providerMetadata } : {}
 					});
-					else if (core_gLOrfnLF_isFileUIPart(part)) content.push({
+					else if (core_5e1972c3_isFileUIPart(part)) content.push({
 						type: "file",
 						mediaType: part.mediaType,
 						filename: part.filename,
@@ -18175,7 +17996,7 @@ async function convertToModelMessages(messages, options) {
 						},
 						...part.providerMetadata != null ? { providerOptions: part.providerMetadata } : {}
 					});
-					else if (core_gLOrfnLF_isReasoningFileUIPart(part)) content.push({
+					else if (core_5e1972c3_isReasoningFileUIPart(part)) content.push({
 						type: "reasoning-file",
 						data: {
 							type: "url",
@@ -18184,13 +18005,13 @@ async function convertToModelMessages(messages, options) {
 						mediaType: part.mediaType,
 						providerOptions: part.providerMetadata
 					});
-					else if (core_gLOrfnLF_isReasoningUIPart(part)) content.push({
+					else if (core_5e1972c3_isReasoningUIPart(part)) content.push({
 						type: "reasoning",
 						text: part.text,
 						providerOptions: part.providerMetadata
 					});
-					else if (core_gLOrfnLF_isToolUIPart(part)) {
-						const toolName = core_gLOrfnLF_getToolName(part);
+					else if (core_5e1972c3_isToolUIPart(part)) {
+						const toolName = core_5e1972c3_getToolName(part);
 						if (part.state !== "input-streaming") {
 							const callProviderMetadata = part.callProviderMetadata ?? (part.state === "output-error" ? part.resultProviderMetadata : void 0);
 							content.push({
@@ -18216,17 +18037,12 @@ async function convertToModelMessages(messages, options) {
 									type: "tool-result",
 									toolCallId: part.toolCallId,
 									toolName,
-									output: await createModelOutput({
-										toolPart: part,
-										toolName,
-										output: part.state === "output-error" ? part.errorText : part.output,
-										errorMode: part.state === "output-error" ? "json" : "none"
-									}),
+									output: await createModelOutput(part, toolName, "json"),
 									...resultProviderMetadata != null ? { providerOptions: resultProviderMetadata } : {}
 								});
 							}
 						}
-					} else if (core_gLOrfnLF_isDataUIPart(part)) {
+					} else if (core_5e1972c3_isDataUIPart(part)) {
 						const dataPart = options?.convertDataPart?.(part);
 						if (dataPart != null) content.push(dataPart);
 					} else throw new Error(`Unsupported part: ${part}`);
@@ -18234,58 +18050,73 @@ async function convertToModelMessages(messages, options) {
 						role: "assistant",
 						content
 					});
-					const toolParts = block.filter((part) => core_gLOrfnLF_isToolUIPart(part) && (part.providerExecuted !== true || part.approval?.approved != null));
+					const toolParts = block.filter((part) => core_5e1972c3_isToolUIPart(part) && (part.providerExecuted !== true || part.approval?.approved != null));
+					const currentToolCount = toolParts.length;
+					for (const id of currentStep?.lateToolCallIds ?? []) {
+						const part = pending.get(id);
+						if (part != null) {
+							toolParts.push(part);
+							pending.delete(id);
+						}
+					}
+					if (last) for (const part of pending.values()) toolParts.push(part);
 					if (toolParts.length > 0) {
 						const content = [];
-						for (const toolPart of toolParts) {
-							if (toolPart.approval?.approved != null) content.push({
+						const acknowledgements = currentStep?.runningToolResults && new Map(currentStep.runningToolResults.map((result) => [result.toolCallId, result]));
+						for (const [index, toolPart] of toolParts.entries()) {
+							const { toolCallId, approval, callProviderMetadata } = toolPart;
+							const toolName = core_5e1972c3_getToolName(toolPart);
+							const metadata = callProviderMetadata == null ? {} : { providerOptions: callProviderMetadata };
+							const isCurrent = index < currentToolCount;
+							if (isCurrent && approval?.approved != null) content.push({
 								type: "tool-approval-response",
-								approvalId: toolPart.approval.id,
-								approved: toolPart.approval.approved,
-								reason: toolPart.approval.reason,
+								approvalId: approval.id,
+								approved: approval.approved,
+								reason: approval.reason,
 								providerExecuted: toolPart.providerExecuted
 							});
-							if (toolPart.state === "approval-responded" && toolPart.approval?.approved === false) content.push({
+							if (toolPart.state === "approval-responded" && approval?.approved === false) content.push({
 								type: "tool-result",
-								toolCallId: toolPart.toolCallId,
-								toolName: core_gLOrfnLF_getToolName(toolPart),
+								toolCallId,
+								toolName,
 								output: {
 									type: "execution-denied",
-									reason: toolPart.approval.reason
+									reason: approval.reason
 								},
-								...toolPart.callProviderMetadata != null ? { providerOptions: toolPart.callProviderMetadata } : {}
+								...metadata
 							});
 							if (toolPart.providerExecuted === true) continue;
+							const running = isCurrent ? acknowledgements?.get(toolCallId) : void 0;
+							if (running && running.toolName === toolName) {
+								acknowledgements?.delete(toolCallId);
+								const completed = toolPart.state === "output-error" || toolPart.state === "output-available" && !toolPart.preliminary;
+								if (!last || !completed) {
+									content.push(running);
+									if (completed) pending.set(toolCallId, toolPart);
+									continue;
+								}
+							}
 							switch (toolPart.state) {
 								case "output-denied":
 									content.push({
 										type: "tool-result",
-										toolCallId: toolPart.toolCallId,
-										toolName: core_gLOrfnLF_getToolName(toolPart),
+										toolCallId,
+										toolName,
 										output: {
 											type: "error-text",
-											value: toolPart.approval?.reason ?? "Tool call execution denied."
+											value: approval?.reason ?? "Tool call execution denied."
 										},
-										...toolPart.callProviderMetadata != null ? { providerOptions: toolPart.callProviderMetadata } : {}
+										...metadata
 									});
 									break;
 								case "output-error":
-								case "output-available": {
-									const toolName = core_gLOrfnLF_getToolName(toolPart);
-									content.push({
-										type: "tool-result",
-										toolCallId: toolPart.toolCallId,
-										toolName,
-										output: await createModelOutput({
-											toolPart,
-											toolName,
-											output: toolPart.state === "output-error" ? toolPart.errorText : toolPart.output,
-											errorMode: toolPart.state === "output-error" ? "text" : "none"
-										}),
-										...toolPart.callProviderMetadata != null ? { providerOptions: toolPart.callProviderMetadata } : {}
-									});
-									break;
-								}
+								case "output-available": content.push({
+									type: "tool-result",
+									toolCallId,
+									toolName,
+									output: await createModelOutput(toolPart, toolName, "text"),
+									...metadata
+								});
 							}
 						}
 						if (content.length > 0) modelMessages.push({
@@ -18295,26 +18126,25 @@ async function convertToModelMessages(messages, options) {
 					}
 					block = [];
 				}
-				for (const part of message.parts) if (core_gLOrfnLF_isCustomContentUIPart(part) || core_gLOrfnLF_isTextUIPart(part) || core_gLOrfnLF_isReasoningUIPart(part) || core_gLOrfnLF_isReasoningFileUIPart(part) || core_gLOrfnLF_isFileUIPart(part) || core_gLOrfnLF_isToolUIPart(part) || core_gLOrfnLF_isDataUIPart(part)) block.push(part);
-				else if (part.type === "step-start") await processBlock();
-				else if (part.type === "steering-message") {
+				for (const part of message.parts) if (core_5e1972c3_isCustomContentUIPart(part) || core_5e1972c3_isTextUIPart(part) || core_5e1972c3_isReasoningUIPart(part) || core_5e1972c3_isReasoningFileUIPart(part) || core_5e1972c3_isFileUIPart(part) || core_5e1972c3_isToolUIPart(part) || core_5e1972c3_isDataUIPart(part)) block.push(part);
+				else if (part.type === "step-start") {
+					await processBlock();
+					step = part;
+				} else if (part.type === "steering-message") {
 					await processBlock();
 					modelMessages.push({
 						role: "user",
 						content: part.parts.map(convertUserContentUIPart)
 					});
 				}
-				await processBlock();
+				await processBlock(true);
 				break;
 			}
 			break;
-		default: {
-			const _exhaustiveCheck = message.role;
-			throw new MessageConversionError({
-				originalMessage: message,
-				message: `Unsupported role: ${_exhaustiveCheck}`
-			});
-		}
+		default: throw new MessageConversionError({
+			originalMessage: message,
+			message: `Unsupported role: ${message.role}`
+		});
 	}
 	return modelMessages;
 }
@@ -18338,8 +18168,7 @@ function convertUserContentUIPart(part) {
 		...part.providerMetadata != null ? { providerOptions: part.providerMetadata } : {}
 	};
 }
-//#endregion
-//#region src/agent/create-agent-ui-stream.ts
+// src/agent/create-agent-ui-stream.ts
 /**
 * Runs the agent and stream the output as a UI message stream.
 *
@@ -18359,7 +18188,7 @@ function convertUserContentUIPart(part) {
 * @returns The UI message stream.
 */
 async function createAgentUIStream({ agent, uiMessages, convertDataPart, options, abortSignal, timeout, experimental_sandbox: sandbox, experimental_steering: steering, experimental_transform, onStepEnd, onStepFinish, onUIMessageStepEnd, ...uiMessageStreamOptions }) {
-	if (steering != null && !(agent instanceof ModelAwareToolLoopAgent)) throw new core_gLOrfnLF_InvalidArgumentError({
+	if (steering != null && !(agent instanceof ModelAwareToolLoopAgent)) throw new core_5e1972c3_InvalidArgumentError({
 		parameter: "experimental_steering",
 		value: steering,
 		message: "Steering is only supported by ToolLoopAgent."
@@ -18383,7 +18212,7 @@ async function createAgentUIStream({ agent, uiMessages, convertDataPart, options
 		onStepEnd: onStepEnd ?? onStepFinish
 	});
 	const originalMessages = uiMessageStreamOptions.originalMessages ?? validatedMessages;
-	return core_gLOrfnLF_asAsyncIterableStream(toUIMessageStream({
+	return core_5e1972c3_asAsyncIterableStream(toUIMessageStream({
 		...uiMessageStreamOptions,
 		originalMessages,
 		onStepEnd: onUIMessageStepEnd,
@@ -18391,8 +18220,7 @@ async function createAgentUIStream({ agent, uiMessages, convertDataPart, options
 		tools: agent.tools
 	}));
 }
-//#endregion
-//#region src/agent/create-agent-ui-stream-response.ts
+// src/agent/create-agent-ui-stream-response.ts
 /**
 * Runs the agent and returns a response object with a UI message stream.
 *
@@ -18426,8 +18254,7 @@ async function createAgentUIStreamResponse({ headers, status, statusText, keepAl
 		stream: await createAgentUIStream(options)
 	});
 }
-//#endregion
-//#region src/agent/pipe-agent-ui-stream-to-response.ts
+// src/agent/pipe-agent-ui-stream-to-response.ts
 /**
 * Pipes the agent UI message stream to a Node.js ServerResponse object.
 *
@@ -18461,8 +18288,7 @@ async function pipeAgentUIStreamToResponse({ response, headers, status, statusTe
 		stream: await createAgentUIStream(options)
 	});
 }
-//#endregion
-//#region src/generate-image/generate-image.ts
+// src/generate-image/generate-image.ts
 const gatewayCostMetadataKeys = (/* unused pure expression or super */ null && ([
 	"cost",
 	"gatewayCost",
@@ -18499,7 +18325,7 @@ var RetryableNoImageResultError = class extends Error {
 async function generateImage({ model: modelArg, prompt: promptArg, n = 1, maxImagesPerCall, size, aspectRatio, seed, providerOptions: providerOptionsInput, maxRetries: maxRetriesArg, abortSignal, headers }) {
 	const providerOptions = providerOptionsInput;
 	const model = resolveImageModel(modelArg);
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	const { retry } = prepareRetries({
 		maxRetries: maxRetriesArg,
 		abortSignal,
@@ -18535,7 +18361,7 @@ async function generateImage({ model: modelArg, prompt: promptArg, n = 1, maxIma
 			});
 			return callResults;
 		} catch (error) {
-			if ((error instanceof RetryableNoImageResultError ? error : core_gLOrfnLF_RetryError.isInstance(error) && error.lastError instanceof RetryableNoImageResultError ? error.lastError : void 0) != null) return callResults;
+			if ((error instanceof RetryableNoImageResultError ? error : core_5e1972c3_RetryError.isInstance(error) && error.lastError instanceof RetryableNoImageResultError ? error.lastError : void 0) != null) return callResults;
 			throw error;
 		}
 	}))).flat();
@@ -18564,7 +18390,7 @@ async function generateImage({ model: modelArg, prompt: promptArg, n = 1, maxIma
 			usage: result.usage
 		});
 		warnings.push(...result.warnings);
-		if (result.usage != null) totalUsage = core_gLOrfnLF_addImageModelUsage(totalUsage, result.usage);
+		if (result.usage != null) totalUsage = core_5e1972c3_addImageModelUsage(totalUsage, result.usage);
 		if (result.providerMetadata) for (const [providerName, metadata] of Object.entries(result.providerMetadata)) if (providerName === "gateway") {
 			const currentEntry = providerMetadata[providerName];
 			if (currentEntry != null && typeof currentEntry === "object") {
@@ -18582,18 +18408,18 @@ async function generateImage({ model: modelArg, prompt: promptArg, n = 1, maxIma
 			const imagesValue = providerMetadata[providerName].images;
 			if (Array.isArray(imagesValue) && imagesValue.length === 0) delete providerMetadata[providerName].images;
 		} else {
-			const currentEntry = core_gLOrfnLF_getOwn(providerMetadata, providerName) ?? { images: [] };
+			const currentEntry = core_5e1972c3_getOwn(providerMetadata, providerName) ?? { images: [] };
 			currentEntry.images.push(...metadata.images);
-			core_gLOrfnLF_setOwn(providerMetadata, providerName, currentEntry);
+			core_5e1972c3_setOwn(providerMetadata, providerName, currentEntry);
 		}
 		responses.push(result.response);
 	}
-	core_gLOrfnLF_logWarnings({
+	core_5e1972c3_logWarnings({
 		warnings,
 		provider: model.provider,
 		model: model.modelId
 	});
-	if (!images.length) throw new core_gLOrfnLF_NoImageGeneratedError({
+	if (!images.length) throw new core_5e1972c3_NoImageGeneratedError({
 		calls,
 		responses
 	});
@@ -18638,7 +18464,7 @@ function getImageProviderMetadata(providerMetadata, imageIndex) {
 	let imageMetadata;
 	for (const [providerName, metadata] of Object.entries(providerMetadata)) {
 		const value = metadata.images?.[imageIndex];
-		if (isJSONObject(value) && !Array.isArray(value)) core_gLOrfnLF_setOwn(imageMetadata ??= {}, providerName, value);
+		if (isJSONObject(value) && !Array.isArray(value)) core_5e1972c3_setOwn(imageMetadata ??= {}, providerName, value);
 	}
 	return imageMetadata;
 }
@@ -18695,8 +18521,7 @@ function toImageModelV4File(dataContent) {
 		}) || "image/png"
 	};
 }
-//#endregion
-//#region src/batch/batch.ts
+// src/batch/batch.ts
 /**
 * Requests cancellation of a batch.
 */
@@ -18706,17 +18531,17 @@ async function cancelBatch({ provider, batch, providerOptions, abortSignal, head
 		batchApi,
 		batch
 	});
-	if (batchApi.doCancelBatch == null) throw new core_gLOrfnLF_UnsupportedFunctionalityError({
+	if (batchApi.doCancelBatch == null) throw new UnsupportedFunctionalityError({
 		functionality: "batch cancellation",
 		message: "The provider does not support batch cancellation."
 	});
-	const operationAbortSignal = core_gLOrfnLF_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout));
+	const operationAbortSignal = core_5e1972c3_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout));
 	try {
 		return await batchApi.doCancelBatch({
 			batchId: batch.id,
 			providerOptions,
 			abortSignal: operationAbortSignal,
-			headers: withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`)
+			headers: withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`)
 		});
 	} catch (error) {
 		throw wrapGatewayError(error);
@@ -18728,11 +18553,11 @@ async function cancelBatch({ provider, batch, providerOptions, abortSignal, head
 async function listBatches({ provider, providerOptions, limit, cursor, maxRetries, abortSignal, headers, timeout } = {}) {
 	const batchApi = resolveBatchApi(provider);
 	const doListBatches = batchApi.doListBatches?.bind(batchApi);
-	if (doListBatches == null) throw new core_gLOrfnLF_UnsupportedFunctionalityError({
+	if (doListBatches == null) throw new UnsupportedFunctionalityError({
 		functionality: "batch listing",
 		message: "The provider does not support listing batches."
 	});
-	const operationAbortSignal = core_gLOrfnLF_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout));
+	const operationAbortSignal = core_5e1972c3_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout));
 	const { retry } = prepareRetries({
 		maxRetries,
 		abortSignal: operationAbortSignal
@@ -18741,7 +18566,7 @@ async function listBatches({ provider, providerOptions, limit, cursor, maxRetrie
 		const { batches, nextCursor, providerMetadata } = await retry(() => doListBatches({
 			providerOptions,
 			abortSignal: operationAbortSignal,
-			headers: withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`),
+			headers: withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`),
 			...limit != null && { limit },
 			...cursor != null && { cursor }
 		}));
@@ -18765,7 +18590,7 @@ async function listBatches({ provider, providerOptions, limit, cursor, maxRetrie
 async function startBatch({ provider, requests, providerOptions, output, webhookUrl, abortSignal, headers, timeout }) {
 	validateRequests(requests);
 	const batchApi = resolveBatchApi(provider);
-	const operationAbortSignal = core_gLOrfnLF_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout));
+	const operationAbortSignal = core_5e1972c3_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout));
 	const supportedUrls = await batchApi.supportedUrls;
 	operationAbortSignal?.throwIfAborted();
 	const responseFormat = await output?.responseFormat;
@@ -18828,7 +18653,7 @@ async function startBatch({ provider, requests, providerOptions, output, webhook
 			}
 			default: {
 				const _exhaustiveCheck = requestType;
-				throw new core_gLOrfnLF_InvalidArgumentError({
+				throw new core_5e1972c3_InvalidArgumentError({
 					parameter: "requests",
 					value: _exhaustiveCheck,
 					message: `Unsupported batch request type "${_exhaustiveCheck}".`
@@ -18837,7 +18662,7 @@ async function startBatch({ provider, requests, providerOptions, output, webhook
 		}
 		operationAbortSignal?.throwIfAborted();
 	}
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	try {
 		const { batchId, warnings, ...status } = await batchApi.doStartBatch({
 			requests: normalizedRequests,
@@ -18847,7 +18672,7 @@ async function startBatch({ provider, requests, providerOptions, output, webhook
 			...webhookUrl != null && { webhookUrl }
 		});
 		const modelByRequestId = new Map(normalizedRequests.map((request) => [request.id, request.modelId]));
-		for (const { requestId, warning } of warnings) core_gLOrfnLF_logWarnings({
+		for (const { requestId, warning } of warnings) core_5e1972c3_logWarnings({
 			warnings: [warning],
 			provider: batchApi.provider,
 			model: requestId == null ? void 0 : modelByRequestId.get(requestId)
@@ -18866,7 +18691,7 @@ async function startBatch({ provider, requests, providerOptions, output, webhook
 function validateCompatibleTools({ requestId, tools, toolsByName }) {
 	for (const tool of tools ?? []) {
 		const previousTool = toolsByName.get(tool.name);
-		if (previousTool != null && !core_gLOrfnLF_isDeepEqualData(previousTool, tool)) throw new core_gLOrfnLF_InvalidArgumentError({
+		if (previousTool != null && !core_5e1972c3_isDeepEqualData(previousTool, tool)) throw new core_5e1972c3_InvalidArgumentError({
 			parameter: "requests",
 			value: requestId,
 			message: `tool "${tool.name}" must have the same definition in every batch request`
@@ -18883,7 +18708,7 @@ async function getBatchStatus({ provider, batch, providerOptions, maxRetries, ab
 		batchApi,
 		batch
 	});
-	const operationAbortSignal = core_gLOrfnLF_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout));
+	const operationAbortSignal = core_5e1972c3_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout));
 	const { retry } = prepareRetries({
 		maxRetries,
 		abortSignal: operationAbortSignal
@@ -18893,7 +18718,7 @@ async function getBatchStatus({ provider, batch, providerOptions, maxRetries, ab
 			batchId: batch.id,
 			providerOptions,
 			abortSignal: operationAbortSignal,
-			headers: withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`)
+			headers: withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`)
 		}));
 	} catch (error) {
 		throw wrapGatewayError(error);
@@ -18909,7 +18734,7 @@ function getBatchResults({ provider, batch, tools, output, providerOptions, maxR
 		batch
 	});
 	const streamAbortController = new AbortController();
-	const operationAbortSignal = core_gLOrfnLF_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout), streamAbortController.signal);
+	const operationAbortSignal = core_5e1972c3_mergeAbortSignals(abortSignal, getTotalTimeoutMs(timeout), streamAbortController.signal);
 	const { retry } = prepareRetries({
 		maxRetries,
 		abortSignal: operationAbortSignal
@@ -18933,18 +18758,18 @@ function getBatchResults({ provider, batch, tools, output, providerOptions, maxR
 				batchId: batch.id,
 				providerOptions,
 				abortSignal: operationAbortSignal,
-				headers: withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`)
+				headers: withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`)
 			}))).pipeTo(transform.writable, { signal: operationAbortSignal });
 		} catch (error) {
 			await transform.writable.abort(wrapGatewayError(error)).catch(() => {});
 		}
 	})();
-	return core_gLOrfnLF_asAsyncIterableStream(transform.readable);
+	return core_5e1972c3_asAsyncIterableStream(transform.readable);
 }
 function resolveBatchApi(provider) {
-	provider ??= core_gLOrfnLF_asProviderV4(globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_gLOrfnLF_gateway);
+	provider ??= core_5e1972c3_asProviderV4(globalThis.AI_SDK_DEFAULT_PROVIDER ?? core_5e1972c3_gateway);
 	if (isBatchApi(provider)) return provider;
-	if (!hasBatchFactory(provider)) throw new core_gLOrfnLF_UnsupportedFunctionalityError({
+	if (!hasBatchFactory(provider)) throw new UnsupportedFunctionalityError({
 		functionality: "batch processing",
 		message: "The provider does not support batch processing. Make sure it exposes an experimental_batch() method."
 	});
@@ -18958,19 +18783,19 @@ function isBatchApi(provider) {
 	return typeof candidate.doStartBatch === "function" && typeof candidate.doGetBatchStatus === "function" && typeof candidate.doGetBatchResults === "function";
 }
 function validateRequests(requests) {
-	if (requests.length === 0) throw new core_gLOrfnLF_InvalidArgumentError({
+	if (requests.length === 0) throw new core_5e1972c3_InvalidArgumentError({
 		parameter: "requests",
 		value: requests,
 		message: "requests must not be empty"
 	});
 	const ids = /* @__PURE__ */ new Set();
 	for (const request of requests) {
-		if (request.id.trim().length === 0) throw new core_gLOrfnLF_InvalidArgumentError({
+		if (request.id.trim().length === 0) throw new core_5e1972c3_InvalidArgumentError({
 			parameter: "requests",
 			value: requests,
 			message: "request IDs must not be empty"
 		});
-		if (ids.has(request.id)) throw new core_gLOrfnLF_InvalidArgumentError({
+		if (ids.has(request.id)) throw new core_5e1972c3_InvalidArgumentError({
 			parameter: "requests",
 			value: requests,
 			message: `request IDs must be unique; duplicate ID "${request.id}"`
@@ -18979,7 +18804,7 @@ function validateRequests(requests) {
 	}
 }
 function validateBatchReference({ batchApi, batch }) {
-	if (batch.provider !== batchApi.provider) throw new core_gLOrfnLF_InvalidArgumentError({
+	if (batch.provider !== batchApi.provider) throw new core_5e1972c3_InvalidArgumentError({
 		parameter: "provider",
 		value: batchApi,
 		message: `provider ${batchApi.provider} is not compatible with batch provider ${batch.provider}`
@@ -19071,7 +18896,7 @@ async function parseBatchOutput({ result, output }) {
 	}).map((part) => part.text).join("");
 	const finishReason = result.finishReason.unified;
 	if (!(finishReason === "stop" || finishReason !== "tool-calls" && generatedText.length > 0)) {
-		const error = new core_gLOrfnLF_NoOutputGeneratedError();
+		const error = new core_5e1972c3_NoOutputGeneratedError();
 		return { outputError: {
 			message: error.message,
 			type: error.name
@@ -19086,7 +18911,7 @@ async function parseBatchOutput({ result, output }) {
 				modelId: result.response?.modelId ?? "",
 				headers: result.response?.headers
 			},
-			usage: core_gLOrfnLF_asLanguageModelUsage(result.usage),
+			usage: core_5e1972c3_asLanguageModelUsage(result.usage),
 			finishReason
 		}) };
 	} catch (error) {
@@ -19118,7 +18943,7 @@ async function convertGenerateResult({ result, tools, abortSignal }) {
 		text: result.content.filter((part) => part.type === "text").map((part) => part.text).join(""),
 		finishReason: result.finishReason.unified,
 		rawFinishReason: result.finishReason.raw,
-		usage: core_gLOrfnLF_asLanguageModelUsage(result.usage),
+		usage: core_5e1972c3_asLanguageModelUsage(result.usage),
 		...result.response != null ? { response: {
 			id: result.response.id,
 			timestamp: result.response.timestamp?.toISOString(),
@@ -19127,8 +18952,7 @@ async function convertGenerateResult({ result, tools, abortSignal }) {
 		providerMetadata: result.providerMetadata
 	};
 }
-//#endregion
-//#region src/embed/restricted-telemetry-dispatcher.ts
+// src/embed/restricted-telemetry-dispatcher.ts
 /**
 * Filters runtime context before sending operation events to telemetry integrations.
 * User callbacks continue to receive the original context.
@@ -19153,18 +18977,16 @@ function createRestrictedTelemetryDispatcher$3({ telemetry }) {
 		})
 	};
 }
-//#endregion
-//#region src/embed/validate-embedding-dimensions.ts
+// src/embed/validate-embedding-dimensions.ts
 function validateEmbeddingDimensions(dimensions) {
-	if (dimensions !== void 0 && (!Number.isInteger(dimensions) || dimensions <= 0)) throw new core_gLOrfnLF_InvalidArgumentError({
+	if (dimensions !== void 0 && (!Number.isInteger(dimensions) || dimensions <= 0)) throw new core_5e1972c3_InvalidArgumentError({
 		parameter: "dimensions",
 		value: dimensions,
 		message: "dimensions must be a positive integer"
 	});
 }
-//#endregion
-//#region src/embed/embed.ts
-const originalGenerateCallId$7 = (0,utils_iWInHWVk.st)({
+// src/embed/embed.ts
+const originalGenerateCallId$7 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -19189,7 +19011,7 @@ const originalGenerateCallId$7 = (0,utils_iWInHWVk.st)({
 *
 * @returns A result object that contains the embedding, the value, and additional information.
 */
-async function core_gLOrfnLF_embed({ model: modelArg, value, dimensions, providerOptions: providerOptionsInput, maxRetries: maxRetriesArg, abortSignal, headers, experimental_telemetry, telemetry = experimental_telemetry, runtimeContext = {}, onStart, experimental_onStart, onEnd, experimental_onEnd, _internal: { generateCallId = originalGenerateCallId$7 } = {} }) {
+async function core_5e1972c3_embed({ model: modelArg, value, dimensions, providerOptions: providerOptionsInput, maxRetries: maxRetriesArg, abortSignal, headers, experimental_telemetry, telemetry = experimental_telemetry, runtimeContext = {}, onStart, experimental_onStart, onEnd, experimental_onEnd, _internal: { generateCallId = originalGenerateCallId$7 } = {} }) {
 	const providerOptions = providerOptionsInput;
 	validateEmbeddingDimensions(dimensions);
 	const model = resolveEmbeddingModel(modelArg);
@@ -19199,7 +19021,7 @@ async function core_gLOrfnLF_embed({ model: modelArg, value, dimensions, provide
 	});
 	const resolvedOnStart = onStart ?? experimental_onStart;
 	const resolvedOnEnd = onEnd ?? experimental_onEnd;
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	const callId = generateCallId();
 	const telemetryDispatcher = createRestrictedTelemetryDispatcher$3({ telemetry });
 	const runInTracingChannelSpan = telemetryDispatcher.runInTracingChannelSpan ?? (async ({ execute }) => await execute());
@@ -19219,14 +19041,14 @@ async function core_gLOrfnLF_embed({ model: modelArg, value, dimensions, provide
 		type: "embed",
 		event: startEvent,
 		execute: async () => {
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: startEvent,
 				callbacks: [resolvedOnStart, telemetryDispatcher.onStart]
 			});
 			try {
 				const { embedding, usage, warnings, response, providerMetadata } = await retry(async () => {
 					const embedCallId = generateCallId();
-					await core_gLOrfnLF_notify({
+					await core_5e1972c3_notify({
 						event: {
 							callId,
 							embedCallId,
@@ -19247,7 +19069,7 @@ async function core_gLOrfnLF_embed({ model: modelArg, value, dimensions, provide
 					});
 					const embedding = modelResponse.embeddings[0];
 					const usage = modelResponse.usage ?? { tokens: NaN };
-					await core_gLOrfnLF_notify({
+					await core_5e1972c3_notify({
 						event: {
 							callId,
 							embedCallId,
@@ -19272,12 +19094,12 @@ async function core_gLOrfnLF_embed({ model: modelArg, value, dimensions, provide
 						response: modelResponse.response
 					};
 				});
-				core_gLOrfnLF_logWarnings({
+				core_5e1972c3_logWarnings({
 					warnings,
 					provider: model.provider,
 					model: model.modelId
 				});
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: {
 						callId,
 						operationId: "ai.embed",
@@ -19321,9 +19143,8 @@ var DefaultEmbedResult = class {
 		this.response = options.response;
 	}
 };
-//#endregion
-//#region src/embed/embed-many.ts
-const originalGenerateCallId$6 = (0,utils_iWInHWVk.st)({
+// src/embed/embed-many.ts
+const originalGenerateCallId$6 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -19357,7 +19178,7 @@ const originalGenerateCallId$6 = (0,utils_iWInHWVk.st)({
 *
 * @returns A result object that contains the embeddings, the value, and additional information.
 */
-async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls = Infinity, maxRetries: maxRetriesArg, abortSignal, headers, providerOptions: providerOptionsInput, experimental_telemetry, telemetry = experimental_telemetry, runtimeContext = {}, onStart, experimental_onStart, onEnd, experimental_onEnd, _internal: { generateCallId = originalGenerateCallId$6 } = {} }) {
+async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls = 1e400, maxRetries: maxRetriesArg, abortSignal, headers, providerOptions: providerOptionsInput, experimental_telemetry, telemetry = experimental_telemetry, runtimeContext = {}, onStart, experimental_onStart, onEnd, experimental_onEnd, _internal: { generateCallId = originalGenerateCallId$6 } = {} }) {
 	const providerOptions = providerOptionsInput;
 	validateEmbeddingDimensions(dimensions);
 	const model = resolveEmbeddingModel(modelArg);
@@ -19367,7 +19188,7 @@ async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls
 	});
 	const resolvedOnStart = onStart ?? experimental_onStart;
 	const resolvedOnEnd = onEnd ?? experimental_onEnd;
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	const callId = generateCallId();
 	const telemetryDispatcher = createRestrictedTelemetryDispatcher$3({ telemetry });
 	const runInTracingChannelSpan = telemetryDispatcher.runInTracingChannelSpan ?? (async ({ execute }) => await execute());
@@ -19387,22 +19208,22 @@ async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls
 		type: "embedMany",
 		event: startEvent,
 		execute: async () => {
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: startEvent,
 				callbacks: [resolvedOnStart, telemetryDispatcher.onStart]
 			});
 			try {
 				const [maxEmbeddingsPerCall, maxInputBytesPerCall, supportsParallelCalls] = await Promise.all([
 					model.maxEmbeddingsPerCall,
-					core_gLOrfnLF_getEmbeddingModelMaxInputBytesPerCall(model),
+					core_5e1972c3_getEmbeddingModelMaxInputBytesPerCall(model),
 					model.supportsParallelCalls
 				]);
-				const hasEmbeddingLimit = maxEmbeddingsPerCall != null && maxEmbeddingsPerCall !== Infinity;
-				const hasInputByteLimit = maxInputBytesPerCall != null && maxInputBytesPerCall !== Infinity;
-				if (!hasEmbeddingLimit && !hasInputByteLimit) {
+				const hasEmbeddingLimit = maxEmbeddingsPerCall != null && maxEmbeddingsPerCall !== 1e400;
+				const hasInputByteLimit = maxInputBytesPerCall != null && maxInputBytesPerCall !== 1e400;
+				if (values.length > 0 && !hasEmbeddingLimit && !hasInputByteLimit) {
 					const { embeddings, usage, warnings, response, providerMetadata } = await retry(async () => {
 						const embedCallId = generateCallId();
-						await core_gLOrfnLF_notify({
+						await core_5e1972c3_notify({
 							event: {
 								callId,
 								embedCallId,
@@ -19423,7 +19244,7 @@ async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls
 						});
 						const embeddings = modelResponse.embeddings;
 						const usage = modelResponse.usage ?? { tokens: NaN };
-						await core_gLOrfnLF_notify({
+						await core_5e1972c3_notify({
 							event: {
 								callId,
 								embedCallId,
@@ -19448,12 +19269,12 @@ async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls
 						embeddings,
 						values
 					});
-					core_gLOrfnLF_logWarnings({
+					core_5e1972c3_logWarnings({
 						warnings,
 						provider: model.provider,
 						model: model.modelId
 					});
-					await core_gLOrfnLF_notify({
+					await core_5e1972c3_notify({
 						event: {
 							callId,
 							operationId: "ai.embedMany",
@@ -19480,16 +19301,16 @@ async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls
 				}
 				const valueChunks = splitByEmbeddingLimits({
 					values,
-					maxEmbeddingsPerCall: hasEmbeddingLimit ? maxEmbeddingsPerCall : Infinity,
-					maxInputBytesPerCall: hasInputByteLimit ? maxInputBytesPerCall : Infinity
+					maxEmbeddingsPerCall: hasEmbeddingLimit ? maxEmbeddingsPerCall : 1e400,
+					maxInputBytesPerCall: hasInputByteLimit ? maxInputBytesPerCall : 1e400
 				});
-				const providerOptionsTransformer = core_gLOrfnLF_getEmbeddingModelProviderOptionsTransformer(model);
+				const providerOptionsTransformer = core_5e1972c3_getEmbeddingModelProviderOptionsTransformer(model);
 				const embeddings = [];
 				const warnings = [];
 				const responses = [];
 				let tokens = 0;
 				let providerMetadata;
-				const parallelChunks = core_gLOrfnLF_splitArray(valueChunks, supportsParallelCalls ? maxParallelCalls : 1);
+				const parallelChunks = core_5e1972c3_splitArray(valueChunks, supportsParallelCalls ? maxParallelCalls : 1);
 				let nextChunkStartIndex = 0;
 				for (const parallelChunk of parallelChunks) {
 					const results = await Promise.all(parallelChunk.map(async (chunk) => {
@@ -19503,7 +19324,7 @@ async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls
 						}) : providerOptions;
 						const result = await retry(async () => {
 							const embedCallId = generateCallId();
-							await core_gLOrfnLF_notify({
+							await core_5e1972c3_notify({
 								event: {
 									callId,
 									embedCallId,
@@ -19524,7 +19345,7 @@ async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls
 							});
 							const chunkEmbeddings = modelResponse.embeddings;
 							const usage = modelResponse.usage ?? { tokens: NaN };
-							await core_gLOrfnLF_notify({
+							await core_5e1972c3_notify({
 								event: {
 									callId,
 									embedCallId,
@@ -19558,19 +19379,19 @@ async function embedMany({ model: modelArg, values, dimensions, maxParallelCalls
 						tokens += result.usage.tokens;
 						if (result.providerMetadata) {
 							if (!providerMetadata) providerMetadata = { ...result.providerMetadata };
-							else for (const [providerName, metadata] of Object.entries(result.providerMetadata)) core_gLOrfnLF_setOwn(providerMetadata, providerName, {
-								...core_gLOrfnLF_getOwn(providerMetadata, providerName),
+							else for (const [providerName, metadata] of Object.entries(result.providerMetadata)) core_5e1972c3_setOwn(providerMetadata, providerName, {
+								...core_5e1972c3_getOwn(providerMetadata, providerName),
 								...metadata
 							});
 						}
 					}
 				}
-				core_gLOrfnLF_logWarnings({
+				core_5e1972c3_logWarnings({
 					warnings,
 					provider: model.provider,
 					model: model.modelId
 				});
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: {
 						callId,
 						operationId: "ai.embedMany",
@@ -19641,8 +19462,7 @@ var DefaultEmbedManyResult = class {
 		this.responses = options.responses;
 	}
 };
-//#endregion
-//#region src/decide/decision-state.ts
+// src/decide/decision-state.ts
 function isDecisionStateParts(state) {
 	return Array.isArray(state);
 }
@@ -19678,8 +19498,7 @@ async function prepareDecisionState({ state, abortSignal, download }) {
 	let fileIndex = 0;
 	return state.map((part) => part.type === "file" ? message.content[fileIndex++] : part);
 }
-//#endregion
-//#region src/decide/restricted-telemetry-dispatcher.ts
+// src/decide/restricted-telemetry-dispatcher.ts
 function createRestrictedTelemetryDispatcher$2({ telemetry }) {
 	const dispatcher = createTelemetryDispatcher({ telemetry });
 	return {
@@ -19700,8 +19519,7 @@ function createRestrictedTelemetryDispatcher$2({ telemetry }) {
 		})
 	};
 }
-//#endregion
-//#region src/decide/validate-decision.ts
+// src/decide/validate-decision.ts
 const tolerance = 1e-6;
 /**
 * Checks the JSON constraints that types cannot express: finite numbers, no
@@ -19718,7 +19536,7 @@ function isSerializableJSON(value, ancestors = /* @__PURE__ */ new Set()) {
 	return valid;
 }
 function invalidInput(parameter, value, message) {
-	throw new core_gLOrfnLF_InvalidArgumentError({
+	throw new core_5e1972c3_InvalidArgumentError({
 		parameter,
 		value,
 		message
@@ -19763,7 +19581,7 @@ function hasExactKeys(value, keys) {
 	return Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
 }
 function validateDistribution(value, keys, answers, id, roundingError) {
-	if (!core_gLOrfnLF_isRecord(value) || !hasExactKeys(value, keys) || !Object.values(value).every(isProbability)) invalidAnswer$1(answers, `Question "${id}" must have a complete distribution of finite probabilities in [0, 1].`);
+	if (!core_5e1972c3_isRecord(value) || !hasExactKeys(value, keys) || !Object.values(value).every(isProbability)) invalidAnswer$1(answers, `Question "${id}" must have a complete distribution of finite probabilities in [0, 1].`);
 	const sum = Object.values(value).reduce((total, probability) => total + probability, 0);
 	if (Math.abs(sum - 1) > tolerance + keys.length * roundingError) invalidAnswer$1(answers, `Question "${id}" probabilities must sum to 1 within the declared rounding precision.`);
 }
@@ -19775,11 +19593,11 @@ function validateDecisionAnswers({ questions, answers, rounding }) {
 	}
 	const probabilityError = roundingError(rounding?.probabilityDecimals);
 	const scoreError = roundingError(rounding?.scoreDecimals);
-	if (!core_gLOrfnLF_isRecord(answers) || !hasExactKeys(answers, Object.keys(questions))) invalidAnswer$1(answers, "Decision must return exactly one answer for every question.");
+	if (!core_5e1972c3_isRecord(answers) || !hasExactKeys(answers, Object.keys(questions))) invalidAnswer$1(answers, "Decision must return exactly one answer for every question.");
 	for (const [id, question] of Object.entries(questions)) {
 		const answer = answers[id];
-		if (core_gLOrfnLF_isRecord(answer) && answer.type === "refusal") continue;
-		if (!core_gLOrfnLF_isRecord(answer) || answer.type !== question.type) invalidAnswer$1(answers, `Question "${id}" returned an answer with the wrong type.`);
+		if (core_5e1972c3_isRecord(answer) && answer.type === "refusal") continue;
+		if (!core_5e1972c3_isRecord(answer) || answer.type !== question.type) invalidAnswer$1(answers, `Question "${id}" returned an answer with the wrong type.`);
 		switch (question.type) {
 			case "choice":
 				if (typeof answer.choice !== "string" || !Object.hasOwn(question.criteria, answer.choice)) invalidAnswer$1(answers, `Question "${id}" selected an unknown option.`);
@@ -19801,7 +19619,7 @@ function validateDecisionAnswers({ questions, answers, rounding }) {
 				break;
 			case "box": {
 				const box = answer.box;
-				if (!core_gLOrfnLF_isRecord(box) || !hasExactKeys(box, [
+				if (!core_5e1972c3_isRecord(box) || !hasExactKeys(box, [
 					"top",
 					"bottom",
 					"left",
@@ -19813,9 +19631,8 @@ function validateDecisionAnswers({ questions, answers, rounding }) {
 		}
 	}
 }
-//#endregion
-//#region src/decide/decide.ts
-const originalGenerateCallId$5 = (0,utils_iWInHWVk.st)({
+// src/decide/decide.ts
+const originalGenerateCallId$5 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -19828,7 +19645,7 @@ async function decide({ model: modelArg, state, questions, maxOutputTokens, reas
 		state,
 		questions
 	});
-	for (const [questionId, question] of Object.entries(questions)) if (!model.supportedQuestionTypes.includes(question.type)) throw new core_gLOrfnLF_Experimental_DecisionUnsupportedQuestionTypeError({
+	for (const [questionId, question] of Object.entries(questions)) if (!model.supportedQuestionTypes.includes(question.type)) throw new Experimental_DecisionUnsupportedQuestionTypeError({
 		questionId,
 		questionType: question.type,
 		provider: model.provider,
@@ -19859,7 +19676,7 @@ async function decide({ model: modelArg, state, questions, maxOutputTokens, reas
 		type: "experimental_decide",
 		event: startEvent,
 		execute: async () => {
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: startEvent,
 				callbacks: [onStart, telemetryDispatcher.onStart]
 			});
@@ -19877,7 +19694,7 @@ async function decide({ model: modelArg, state, questions, maxOutputTokens, reas
 					state: preparedState,
 					questions
 				};
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: modelCallEvent,
 					callbacks: [telemetryDispatcher.experimental_onDecisionModelCallStart]
 				});
@@ -19889,7 +19706,7 @@ async function decide({ model: modelArg, state, questions, maxOutputTokens, reas
 						maxOutputTokens,
 						reasoning,
 						abortSignal,
-						headers: withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`),
+						headers: withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`),
 						providerOptions
 					});
 				});
@@ -19905,14 +19722,14 @@ async function decide({ model: modelArg, state, questions, maxOutputTokens, reas
 					provider: model.provider,
 					modelId: model.modelId
 				});
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: {
 						...modelCallEvent,
 						...result
 					},
 					callbacks: [telemetryDispatcher.experimental_onDecisionModelCallEnd]
 				});
-				core_gLOrfnLF_logWarnings({
+				core_5e1972c3_logWarnings({
 					warnings: result.warnings,
 					provider: model.provider,
 					model: model.modelId
@@ -19935,7 +19752,7 @@ async function decide({ model: modelArg, state, questions, maxOutputTokens, reas
 						modelId: result.response?.modelId ?? model.modelId
 					}
 				};
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: {
 						...startEvent,
 						...decisionResult
@@ -19953,12 +19770,10 @@ async function decide({ model: modelArg, state, questions, maxOutputTokens, reas
 		}
 	});
 }
-//#endregion
-//#region src/decide/index.ts
+// src/decide/index.ts
 /** @deprecated Use `experimental_decide` instead. */
 const experimental_evaluate = (/* unused pure expression or super */ null && (decide));
-//#endregion
-//#region src/extract/restricted-telemetry-dispatcher.ts
+// src/extract/restricted-telemetry-dispatcher.ts
 function toTelemetryEvent(event) {
 	return {
 		...event,
@@ -20014,8 +19829,7 @@ function createRestrictedTelemetryDispatcher$1({ telemetry }) {
 		})
 	};
 }
-//#endregion
-//#region src/extract/validate-extraction.ts
+// src/extract/validate-extraction.ts
 const durationUnits = (/* unused pure expression or super */ null && ([
 	"seconds",
 	"minutes",
@@ -20056,7 +19870,7 @@ function isValue(field, value) {
 	}
 }
 function isSource(source, state) {
-	if (!core_gLOrfnLF_isRecord(source) || typeof source.part !== "number" || !Number.isInteger(source.part) || source.part < 0 || source.part >= state.length) return false;
+	if (!core_5e1972c3_isRecord(source) || typeof source.part !== "number" || !Number.isInteger(source.part) || source.part < 0 || source.part >= state.length) return false;
 	const part = state[source.part];
 	switch (source.type) {
 		case "text": return part.type === "text" && typeof source.start === "number" && typeof source.end === "number" && Number.isInteger(source.start) && Number.isInteger(source.end) && source.start >= 0 && source.start < source.end && source.end <= part.text.length;
@@ -20083,11 +19897,11 @@ function invalidAnswer(answers, message) {
 	});
 }
 function validateExtractionAnswers({ fields, state, answers }) {
-	if (!core_gLOrfnLF_isRecord(answers) || !hasExactKeys(answers, Object.keys(fields))) invalidAnswer(answers, "Extraction must return exactly one answer for every field.");
+	if (!core_5e1972c3_isRecord(answers) || !hasExactKeys(answers, Object.keys(fields))) invalidAnswer(answers, "Extraction must return exactly one answer for every field.");
 	for (const [id, field] of Object.entries(fields)) {
 		const answer = answers[id];
-		if (core_gLOrfnLF_isRecord(answer) && answer.type === "refusal") continue;
-		if (!core_gLOrfnLF_isRecord(answer) || answer.type !== field.type) invalidAnswer(answers, `Field "${id}" returned an answer with the wrong type.`);
+		if (core_5e1972c3_isRecord(answer) && answer.type === "refusal") continue;
+		if (!core_5e1972c3_isRecord(answer) || answer.type !== field.type) invalidAnswer(answers, `Field "${id}" returned an answer with the wrong type.`);
 		if (answer.pNull !== void 0 && !isProbability(answer.pNull) || answer.confidence !== void 0 && !isProbability(answer.confidence)) invalidAnswer(answers, `Field "${id}" must return pNull and confidence as finite probabilities in [0, 1].`);
 		if (field.type === "list") {
 			const item = field.items === "number" ? {
@@ -20098,7 +19912,7 @@ function validateExtractionAnswers({ fields, state, answers }) {
 			const value = answer.value;
 			if (value !== null && !(isDenseArray(value) && value.every((entry) => isValue(item, entry)))) invalidAnswer(answers, `Field "${id}" must return null or a list of ${field.items} values.`);
 			const items = answer.items;
-			if (items !== void 0 && !(isDenseArray(items) && Array.isArray(value) && items.length === value.length && items.every((entry) => core_gLOrfnLF_isRecord(entry) && (entry.confidence === void 0 || isProbability(entry.confidence)) && (entry.source === void 0 || isSource(entry.source, state))))) invalidAnswer(answers, `Field "${id}" must return one item entry per list value, with confidences in [0, 1] and sources inside the state.`);
+			if (items !== void 0 && !(isDenseArray(items) && Array.isArray(value) && items.length === value.length && items.every((entry) => core_5e1972c3_isRecord(entry) && (entry.confidence === void 0 || isProbability(entry.confidence)) && (entry.source === void 0 || isSource(entry.source, state))))) invalidAnswer(answers, `Field "${id}" must return one item entry per list value, with confidences in [0, 1] and sources inside the state.`);
 			continue;
 		}
 		if (answer.value !== null && !isValue(field, answer.value)) invalidAnswer(answers, `Field "${id}" must return null or a valid ${field.type} value.`);
@@ -20106,9 +19920,8 @@ function validateExtractionAnswers({ fields, state, answers }) {
 		if (answer.source !== void 0 && !isSource(answer.source, state)) invalidAnswer(answers, `Field "${id}" returned a source outside the state.`);
 	}
 }
-//#endregion
-//#region src/extract/extract.ts
-const originalGenerateCallId$4 = (0,utils_iWInHWVk.st)({
+// src/extract/extract.ts
+const originalGenerateCallId$4 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -20154,7 +19967,7 @@ async function extract({ model: modelArg, state, fields, referenceDate, maxOutpu
 		type: "experimental_extract",
 		event: toTelemetryEvent(startEvent),
 		execute: async () => {
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: startEvent,
 				callbacks: [onStart, telemetryDispatcher.onStart]
 			});
@@ -20173,7 +19986,7 @@ async function extract({ model: modelArg, state, fields, referenceDate, maxOutpu
 					fields,
 					referenceDate
 				};
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: modelCallEvent,
 					callbacks: [telemetryDispatcher.experimental_onExtractionModelCallStart]
 				});
@@ -20186,13 +19999,13 @@ async function extract({ model: modelArg, state, fields, referenceDate, maxOutpu
 						maxOutputTokens,
 						reasoning,
 						abortSignal,
-						headers: withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`),
+						headers: withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`),
 						providerOptions
 					});
 				});
 				abortSignal?.throwIfAborted();
-				const answers = core_gLOrfnLF_isRecord(result.answers) ? Object.fromEntries(Object.entries(result.answers).map(([id, answer]) => {
-					if (!core_gLOrfnLF_isRecord(answer) || answer.type === "refusal") return [id, answer];
+				const answers = core_5e1972c3_isRecord(result.answers) ? Object.fromEntries(Object.entries(result.answers).map(([id, answer]) => {
+					if (!core_5e1972c3_isRecord(answer) || answer.type === "refusal") return [id, answer];
 					if (answer.value === "" || Array.isArray(answer.value) && answer.value.length === 0) {
 						const normalized = {
 							...answer,
@@ -20214,7 +20027,7 @@ async function extract({ model: modelArg, state, fields, referenceDate, maxOutpu
 					provider: model.provider,
 					modelId: model.modelId
 				});
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: {
 						...modelCallEvent,
 						...result,
@@ -20222,7 +20035,7 @@ async function extract({ model: modelArg, state, fields, referenceDate, maxOutpu
 					},
 					callbacks: [telemetryDispatcher.experimental_onExtractionModelCallEnd]
 				});
-				core_gLOrfnLF_logWarnings({
+				core_5e1972c3_logWarnings({
 					warnings: result.warnings,
 					provider: model.provider,
 					model: model.modelId
@@ -20244,7 +20057,7 @@ async function extract({ model: modelArg, state, fields, referenceDate, maxOutpu
 						modelId: result.response?.modelId ?? model.modelId
 					}
 				};
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: {
 						...startEvent,
 						...extractionResult
@@ -20262,21 +20075,18 @@ async function extract({ model: modelArg, state, fields, referenceDate, maxOutpu
 		}
 	});
 }
-//#endregion
-//#region src/generate-text/extract-reasoning-content.ts
+// src/generate-text/extract-reasoning-content.ts
 function extractReasoningContent(content) {
 	const parts = content.filter((content) => content.type === "reasoning");
 	return parts.length === 0 ? void 0 : parts.map((content) => content.text).join("\n");
 }
-//#endregion
-//#region src/generate-text/extract-text-content.ts
+// src/generate-text/extract-text-content.ts
 function extractTextContent(content) {
 	const parts = content.filter((content) => content.type === "text");
 	if (parts.length === 0) return;
 	return parts.map((content) => content.text).join("");
 }
-//#endregion
-//#region src/generate-object/output-strategy.ts
+// src/generate-object/output-strategy.ts
 const noSchemaOutputStrategy = {
 	type: "no-schema",
 	jsonSchema: async () => void 0,
@@ -20321,7 +20131,7 @@ const objectOutputStrategy = (schema) => ({
 		};
 	},
 	async validateFinalResult(value) {
-		return (0,validate_v5KA7GSt.s)({
+		return (0,validate_5f20661f.s)({
 			value,
 			schema
 		});
@@ -20361,7 +20171,7 @@ const arrayOutputStrategy = (schema) => {
 			const resultArray = [];
 			for (let i = 0; i < inputArray.length; i++) {
 				const element = inputArray[i];
-				const result = await (0,validate_v5KA7GSt.s)({
+				const result = await (0,validate_5f20661f.s)({
 					value: element,
 					schema
 				});
@@ -20394,7 +20204,7 @@ const arrayOutputStrategy = (schema) => {
 			const inputArray = value.elements;
 			const resultArray = [];
 			for (const element of inputArray) {
-				const result = await (0,validate_v5KA7GSt.s)({
+				const result = await (0,validate_5f20661f.s)({
 					value: element,
 					schema
 				});
@@ -20489,15 +20299,14 @@ const enumOutputStrategy = (enumValues) => {
 };
 function getOutputStrategy({ output, schema, enumValues }) {
 	switch (output) {
-		case "object": return objectOutputStrategy((0,schema_CX_Kn4S0.c)(schema));
-		case "array": return arrayOutputStrategy((0,schema_CX_Kn4S0.c)(schema));
+		case "object": return objectOutputStrategy((0,schema_ba7249aa.c)(schema));
+		case "array": return arrayOutputStrategy((0,schema_ba7249aa.c)(schema));
 		case "enum": return enumOutputStrategy(enumValues);
 		case "no-schema": return noSchemaOutputStrategy;
 		default: throw new Error(`Unsupported output: ${output}`);
 	}
 }
-//#endregion
-//#region src/generate-object/parse-and-validate-object-result.ts
+// src/generate-object/parse-and-validate-object-result.ts
 /**
 * Parses and validates a result string by parsing it as JSON and validating against the output strategy.
 *
@@ -20508,7 +20317,7 @@ function getOutputStrategy({ output, schema, enumValues }) {
 * @throws NoObjectGeneratedError if parsing or validation fails
 */
 async function parseAndValidateObjectResult(result, outputStrategy, context) {
-	const parseResult = await (0,validate_v5KA7GSt.o)({ text: result });
+	const parseResult = await (0,validate_5f20661f.o)({ text: result });
 	if (!parseResult.success) throw new NoObjectGeneratedError({
 		message: "No object generated: could not parse the response.",
 		cause: parseResult.error,
@@ -20558,8 +20367,7 @@ async function parseAndValidateObjectResultWithRepair(result, outputStrategy, re
 		throw error;
 	}
 }
-//#endregion
-//#region src/generate-object/validate-object-generation-input.ts
+// src/generate-object/validate-object-generation-input.ts
 function validateObjectGenerationInput({ output, schema, schemaName, schemaDescription, enumValues }) {
 	if (output === "no-schema") {
 		if (schema != null) throw new InvalidArgumentError({
@@ -20620,9 +20428,8 @@ function validateObjectGenerationInput({ output, schema, schemaName, schemaDescr
 		});
 	}
 }
-//#endregion
-//#region src/generate-object/generate-object.ts
-const originalGenerateId$1 = (0,utils_iWInHWVk.st)({
+// src/generate-object/generate-object.ts
+const originalGenerateId$1 = (0,utils_fd1e595d.st)({
 	prefix: "aiobj",
 	size: 24
 });
@@ -20729,7 +20536,7 @@ async function generateObject(options) {
 		enumValues
 	});
 	const callSettings = prepareLanguageModelCallOptions(settings);
-	const headersWithUserAgent = (0,utils_iWInHWVk.kt)(headers ?? {}, `ai/${VERSION}`);
+	const headersWithUserAgent = (0,utils_fd1e595d.kt)(headers ?? {}, `ai/${VERSION}`);
 	const telemetryDispatcher = createTelemetryDispatcher({ telemetry });
 	const resolvedOnStart = onStart ?? experimental_onStart;
 	const resolvedOnStepStart = onStepStart ?? experimental_onStepStart;
@@ -20902,9 +20709,8 @@ var DefaultGenerateObjectResult = class {
 		});
 	}
 };
-//#endregion
-//#region src/generate-object/stream-object.ts
-const originalGenerateId = (0,utils_iWInHWVk.st)({
+// src/generate-object/stream-object.ts
+const originalGenerateId = (0,utils_fd1e595d.st)({
 	prefix: "aiobj",
 	size: 24
 });
@@ -20981,14 +20787,14 @@ async function markPromiseAsHandled(promise) {
 * @deprecated Use `streamText` with an `output` setting instead.
 */
 function streamObject(options) {
-	core_gLOrfnLF_logWarnings({ warnings: [{
+	core_5e1972c3_logWarnings({ warnings: [{
 		type: "deprecated",
 		setting: "streamObject",
 		message: "Use streamText with an output setting instead."
 	}] });
 	const { model, output = "object", instructions, system, prompt, messages, allowSystemInMessages, maxRetries, abortSignal, headers, experimental_repairText, repairText = experimental_repairText, experimental_telemetry, telemetry = experimental_telemetry, experimental_download: download, providerOptions: providerOptionsInput, onStart, experimental_onStart, onStepStart, experimental_onStepStart, onStepEnd, onStepFinish, onError = ({ error }) => {
 		console.error(error);
-	}, onFinish, _internal: { generateId = originalGenerateId, currentDate = () => /* @__PURE__ */ new Date(), now: now$1 = core_gLOrfnLF_now } = {}, ...settings } = options;
+	}, onFinish, _internal: { generateId = originalGenerateId, currentDate = () => /* @__PURE__ */ new Date(), now: now$1 = core_5e1972c3_now } = {}, ...settings } = options;
 	const providerOptions = providerOptionsInput;
 	const enumValues = "enum" in options && options.enum ? options.enum : void 0;
 	const { schema: inputSchema, schemaDescription, schemaName } = "schema" in options ? options : {};
@@ -21048,10 +20854,10 @@ var DefaultStreamObjectResult = class {
 		const callSettings = prepareLanguageModelCallOptions(settings);
 		const telemetryDispatcher = createTelemetryDispatcher({ telemetry });
 		const self = this;
-		const stitchableStream = core_gLOrfnLF_createStitchableStream();
+		const stitchableStream = core_5e1972c3_createStitchableStream();
 		const eventProcessor = new TransformStream({ transform(chunk, controller) {
 			controller.enqueue(chunk);
-			if (chunk.type === "error") core_gLOrfnLF_notify({
+			if (chunk.type === "error") core_5e1972c3_notify({
 				event: { error: wrapGatewayError(chunk.error) },
 				callbacks: onError
 			});
@@ -21060,7 +20866,7 @@ var DefaultStreamObjectResult = class {
 		const callId = generateId();
 		(async () => {
 			const jsonSchema = await outputStrategy.jsonSchema();
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: {
 					callId,
 					operationId: "ai.streamObject",
@@ -21113,7 +20919,7 @@ var DefaultStreamObjectResult = class {
 				headers,
 				includeRawChunks: false
 			};
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: {
 					callId,
 					stepNumber: 0,
@@ -21141,7 +20947,7 @@ var DefaultStreamObjectResult = class {
 			const request = sanitizeRequestMetadata(rawRequest);
 			self._request.resolve(request ?? {});
 			let warnings;
-			let usage = core_gLOrfnLF_createNullLanguageModelUsage();
+			let usage = core_5e1972c3_createNullLanguageModelUsage();
 			let finishReason;
 			let providerMetadata;
 			let object;
@@ -21193,8 +20999,8 @@ var DefaultStreamObjectResult = class {
 							}
 							arrayStreamParser = void 0;
 						}
-						const { value: currentObjectJson, state: parseState } = await core_gLOrfnLF_parsePartialJson(accumulatedText);
-						if (currentObjectJson !== void 0 && !core_gLOrfnLF_isDeepEqualData(latestObjectJson, currentObjectJson)) {
+						const { value: currentObjectJson, state: parseState } = await core_5e1972c3_parsePartialJson(accumulatedText);
+						if (currentObjectJson !== void 0 && !core_5e1972c3_isDeepEqualData(latestObjectJson, currentObjectJson)) {
 							const validationResult = await outputStrategy.validatePartialResult({
 								value: currentObjectJson,
 								textDelta,
@@ -21202,7 +21008,7 @@ var DefaultStreamObjectResult = class {
 								isFirstDelta,
 								isFinalDelta: parseState === "successful-parse"
 							});
-							if (validationResult.success && !core_gLOrfnLF_isDeepEqualData(latestObject, validationResult.value.partial)) {
+							if (validationResult.success && !core_5e1972c3_isDeepEqualData(latestObject, validationResult.value.partial)) {
 								latestObjectJson = currentObjectJson;
 								latestObject = validationResult.value.partial;
 								controller.enqueue({
@@ -21243,7 +21049,7 @@ var DefaultStreamObjectResult = class {
 								textDelta
 							});
 							finishReason = terminalError === void 0 ? chunk.finishReason.unified : "error";
-							usage = core_gLOrfnLF_asLanguageModelUsage(chunk.usage);
+							usage = core_5e1972c3_asLanguageModelUsage(chunk.usage);
 							providerMetadata = chunk.providerMetadata;
 							controller.enqueue({
 								...chunk,
@@ -21251,7 +21057,7 @@ var DefaultStreamObjectResult = class {
 								usage,
 								response: fullResponse
 							});
-							core_gLOrfnLF_logWarnings({
+							core_5e1972c3_logWarnings({
 								warnings: warnings ?? [],
 								provider: model.provider,
 								model: model.modelId
@@ -21287,7 +21093,7 @@ var DefaultStreamObjectResult = class {
 							completionTokens: NaN,
 							totalTokens: NaN
 						};
-						await core_gLOrfnLF_notify({
+						await core_5e1972c3_notify({
 							event: {
 								callId,
 								stepNumber: 0,
@@ -21308,7 +21114,7 @@ var DefaultStreamObjectResult = class {
 							},
 							callbacks: [onStepFinish, telemetryDispatcher.onObjectStepEnd]
 						});
-						await core_gLOrfnLF_notify({
+						await core_5e1972c3_notify({
 							event: {
 								callId,
 								object,
@@ -21337,7 +21143,7 @@ var DefaultStreamObjectResult = class {
 			stitchableStream.addStream(transformedStream, { onError(error) {
 				const wrappedError = wrapGatewayError(error);
 				self.rejectResultPromises(wrappedError);
-				core_gLOrfnLF_notify({
+				core_5e1972c3_notify({
 					event: { error: wrappedError },
 					callbacks: onError
 				});
@@ -21418,7 +21224,7 @@ var DefaultStreamObjectResult = class {
 		return this._finishReason.promise;
 	}
 	get partialObjectStream() {
-		return core_gLOrfnLF_createAsyncIterableStream(this.baseStream.pipeThrough(new TransformStream({ transform(chunk, controller) {
+		return core_5e1972c3_createAsyncIterableStream(this.baseStream.pipeThrough(new TransformStream({ transform(chunk, controller) {
 			switch (chunk.type) {
 				case "object":
 					controller.enqueue(chunk.object);
@@ -21434,7 +21240,7 @@ var DefaultStreamObjectResult = class {
 		return this.outputStrategy.createElementStream(this.baseStream);
 	}
 	get textStream() {
-		return core_gLOrfnLF_createAsyncIterableStream(this.baseStream.pipeThrough(new TransformStream({ transform(chunk, controller) {
+		return core_5e1972c3_createAsyncIterableStream(this.baseStream.pipeThrough(new TransformStream({ transform(chunk, controller) {
 			switch (chunk.type) {
 				case "text-delta":
 					controller.enqueue(chunk.textDelta);
@@ -21447,7 +21253,7 @@ var DefaultStreamObjectResult = class {
 		} })));
 	}
 	get fullStream() {
-		return core_gLOrfnLF_createAsyncIterableStream(this.baseStream);
+		return core_5e1972c3_createAsyncIterableStream(this.baseStream);
 	}
 	pipeTextStreamToResponse(response, init) {
 		return pipeTextStreamToResponse({
@@ -21463,8 +21269,7 @@ var DefaultStreamObjectResult = class {
 		});
 	}
 };
-//#endregion
-//#region src/generate-speech/generated-audio-file.ts
+// src/generate-speech/generated-audio-file.ts
 var DefaultGeneratedAudioFile = class extends DefaultGeneratedFile {
 	constructor({ data, mediaType }) {
 		super({
@@ -21485,9 +21290,8 @@ var DefaultGeneratedAudioFile = class extends DefaultGeneratedFile {
 		this.format = format;
 	}
 };
-//#endregion
-//#region src/generate-speech/generate-speech.ts
-const originalGenerateCallId$3 = (0,utils_iWInHWVk.st)({
+// src/generate-speech/generate-speech.ts
+const originalGenerateCallId$3 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -21514,7 +21318,7 @@ async function generateSpeech({ model, text, voice, outputFormat, instructions, 
 	const providerOptions = providerOptionsInput ?? {};
 	const resolvedModel = resolveSpeechModel(model);
 	if (!resolvedModel) throw new Error("Model could not be resolved");
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	const { maxRetries, retry } = prepareRetries({
 		maxRetries: maxRetriesArg,
 		abortSignal
@@ -21541,7 +21345,7 @@ async function generateSpeech({ model, text, voice, outputFormat, instructions, 
 		type: "generateSpeech",
 		event: startEvent,
 		execute: async () => {
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: startEvent,
 				callbacks: [telemetryDispatcher.onStart]
 			});
@@ -21557,8 +21361,8 @@ async function generateSpeech({ model, text, voice, outputFormat, instructions, 
 					headers: headersWithUserAgent,
 					providerOptions
 				}));
-				if (!result.audio || result.audio.length === 0) throw new core_gLOrfnLF_NoSpeechGeneratedError({ responses: [result.response] });
-				core_gLOrfnLF_logWarnings({
+				if (!result.audio || result.audio.length === 0) throw new core_5e1972c3_NoSpeechGeneratedError({ responses: [result.response] });
+				core_5e1972c3_logWarnings({
 					warnings: result.warnings,
 					provider: resolvedModel.provider,
 					model: resolvedModel.modelId
@@ -21588,7 +21392,7 @@ async function generateSpeech({ model, text, voice, outputFormat, instructions, 
 						providerMetadata: result.providerMetadata,
 						response: getTelemetryResponseMetadata(result.response)
 					};
-					await core_gLOrfnLF_notify({
+					await core_5e1972c3_notify({
 						event: endEvent,
 						callbacks: [telemetryDispatcher.onEnd]
 					});
@@ -21657,8 +21461,7 @@ var DefaultSpeechResult = class {
 		this.providerMetadata = options.providerMetadata ?? {};
 	}
 };
-//#endregion
-//#region src/generate-speech/is-streaming-speech-model.ts
+// src/generate-speech/is-streaming-speech-model.ts
 /**
 * Whether a resolved speech model implements the experimental streaming
 * speech extension (`Experimental_StreamingSpeechModelV4`).
@@ -21666,8 +21469,7 @@ var DefaultSpeechResult = class {
 function isStreamingSpeechModel(model) {
 	return typeof model.doStream === "function";
 }
-//#endregion
-//#region src/generate-speech/stream-speech.ts
+// src/generate-speech/stream-speech.ts
 /**
 * Streams speech audio using a speech model.
 *
@@ -21694,12 +21496,12 @@ function streamSpeech({ model, text, voice, outputFormat, instructions, speed, l
 	const providerOptions = providerOptionsInput ?? {};
 	const resolvedModel = resolveSpeechModel(model);
 	if (!resolvedModel) throw new Error("Model could not be resolved");
-	if (!isStreamingSpeechModel(resolvedModel)) throw new core_gLOrfnLF_UnsupportedFunctionalityError({
+	if (!isStreamingSpeechModel(resolvedModel)) throw new UnsupportedFunctionalityError({
 		functionality: "streaming speech",
 		message: `The ${resolvedModel.provider} model "${resolvedModel.modelId}" does not support streaming speech.` + (typeof model === "string" ? " String model IDs resolve through the global provider (AI Gateway by default). If that provider does not support streaming speech, pass a provider model instance instead (e.g. elevenLabs.speech('eleven_flash_v2_5')) or upgrade @ai-sdk/gateway to a version with streaming speech support." : "")
 	});
 	const textStream = toTextStream(text);
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	const usagePromise = new DelayedPromise();
 	const warningsPromise = new DelayedPromise();
 	const responsesPromise = new DelayedPromise();
@@ -21720,7 +21522,7 @@ function streamSpeech({ model, text, voice, outputFormat, instructions, speed, l
 	};
 	const resolveWarnings = (warnings) => {
 		warningsPromise.resolve(warnings);
-		core_gLOrfnLF_logWarnings({
+		core_5e1972c3_logWarnings({
 			warnings,
 			provider: resolvedModel.provider,
 			model: resolvedModel.modelId
@@ -21730,7 +21532,7 @@ function streamSpeech({ model, text, voice, outputFormat, instructions, speed, l
 	let hasAudio = false;
 	let finished = false;
 	let lastError;
-	const incompleteStreamError = () => hasAudio ? lastError ?? new core_gLOrfnLF_StreamProviderError({ message: "The speech stream ended before it finished." }) : new core_gLOrfnLF_NoSpeechGeneratedError({
+	const incompleteStreamError = () => hasAudio ? lastError ?? new core_5e1972c3_StreamProviderError({ message: "The speech stream ended before it finished." }) : new core_5e1972c3_NoSpeechGeneratedError({
 		responses: [currentResponseMetadata()],
 		cause: lastError
 	});
@@ -21771,7 +21573,7 @@ function streamSpeech({ model, text, voice, outputFormat, instructions, speed, l
 					break;
 				case "finish":
 					if (!warningsPromise.isResolved()) resolveWarnings([]);
-					if (!hasAudio) throw new core_gLOrfnLF_NoSpeechGeneratedError({
+					if (!hasAudio) throw new core_5e1972c3_NoSpeechGeneratedError({
 						responses: [currentResponseMetadata()],
 						cause: lastError
 					});
@@ -21808,7 +21610,7 @@ function streamSpeech({ model, text, voice, outputFormat, instructions, speed, l
 			speed,
 			language,
 			providerOptions,
-			abortSignal: core_gLOrfnLF_mergeAbortSignals(abortSignal, cancelAbortController.signal),
+			abortSignal: core_5e1972c3_mergeAbortSignals(abortSignal, cancelAbortController.signal),
 			headers: headersWithUserAgent,
 			includeRawChunks
 		});
@@ -21861,10 +21663,10 @@ function streamSpeech({ model, text, voice, outputFormat, instructions, speed, l
 			return providerMetadataPromise.promise;
 		},
 		get fullStream() {
-			return core_gLOrfnLF_asAsyncIterableStream(claimStream("full-stream"));
+			return core_5e1972c3_asAsyncIterableStream(claimStream("full-stream"));
 		},
 		get audioStream() {
-			return core_gLOrfnLF_asAsyncIterableStream(createAudioByteStream(claimStream("audio-stream")));
+			return core_5e1972c3_asAsyncIterableStream(createAudioByteStream(claimStream("audio-stream")));
 		}
 	};
 }
@@ -21928,21 +21730,19 @@ function toTextPart(value) {
 		...value.providerOptions != null && { providerOptions: value.providerOptions }
 	};
 }
-//#endregion
-//#region src/generate-speech/index.ts
+// src/generate-speech/index.ts
 /**
 * @deprecated Use `generateSpeech` instead.
 */
 const experimental_generateSpeech = (options) => {
-	core_gLOrfnLF_logWarnings({ warnings: [{
+	core_5e1972c3_logWarnings({ warnings: [{
 		type: "deprecated",
 		setting: "experimental_generateSpeech",
 		message: "Use generateSpeech instead."
 	}] });
 	return generateSpeech(options);
 };
-//#endregion
-//#region src/generate-text/prune-messages.ts
+// src/generate-text/prune-messages.ts
 /**
 * Prunes model messages from a list of model messages.
 *
@@ -22031,8 +21831,7 @@ function pruneMessages({ messages, reasoning = "none", toolCalls = [], emptyMess
 	if (emptyMessages === "remove") messages = messages.filter((message) => message.content.length > 0);
 	return messages;
 }
-//#endregion
-//#region src/generate-text/smooth-stream.ts
+// src/generate-text/smooth-stream.ts
 const CHUNKING_REGEXPS = (/* unused pure expression or super */ null && ({
 	word: /\S+\s+/m,
 	line: /\n+/m
@@ -22048,7 +21847,7 @@ function isDocumentHidden() {
 *
 * @returns A transform stream that smooths text streaming output.
 */
-function smoothStream({ delayInMs = 10, chunking = "word", _internal: { delay: delay$2 = core_gLOrfnLF_delay } = {} } = {}) {
+function smoothStream({ delayInMs = 10, chunking = "word", _internal: { delay: delay$2 = core_5e1972c3_delay } = {} } = {}) {
 	let detectChunk;
 	if (chunking != null && typeof chunking === "object" && "segment" in chunking && typeof chunking.segment === "function") {
 		const segmenter = chunking;
@@ -22131,8 +21930,7 @@ function smoothStream({ delayInMs = 10, chunking = "word", _internal: { delay: d
 		} });
 	};
 }
-//#endregion
-//#region src/generate-text/tool-fingerprint.ts
+// src/generate-text/tool-fingerprint.ts
 /**
 * Tag a tool description for hashing. A function description is developer-owned
 * (evaluated per call from local context), not a server-controlled "rug pull"
@@ -22160,7 +21958,7 @@ function tagDescription(description) {
 async function fingerprintTools(tools) {
 	const entries = await Promise.all(Object.keys(tools).map(async (name) => {
 		const tool = tools[name];
-		return [name, await core_gLOrfnLF_hashCanonical({
+		return [name, await core_5e1972c3_hashCanonical({
 			description: tagDescription(tool.description),
 			inputSchema: await asSchema(tool.inputSchema).jsonSchema,
 			title: tool.title
@@ -22187,8 +21985,7 @@ function detectToolDrift(current, baseline) {
 		changed
 	};
 }
-//#endregion
-//#region src/generate-video/generate-video.ts
+// src/generate-video/generate-video.ts
 /**
 * Generates videos using a video model.
 *
@@ -22217,7 +22014,7 @@ const defaultDownload$1 = createDownload();
 async function experimental_generateVideo({ model: modelArg, prompt: promptArg, n = 1, maxVideosPerCall, aspectRatio, resolution, duration, fps, seed, frameImages, inputReferences, generateAudio, providerOptions: providerOptionsInput, maxRetries: maxRetriesArg, abortSignal, headers, download: downloadFn = defaultDownload$1, poll, webhook }) {
 	const providerOptions = providerOptionsInput;
 	const model = resolveVideoModel(modelArg);
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	const { maxRetries, retry } = prepareRetries({
 		maxRetries: maxRetriesArg,
 		abortSignal
@@ -22231,7 +22028,7 @@ async function experimental_generateVideo({ model: modelArg, prompt: promptArg, 
 	const hasStartStatus = model.doStart != null && model.doStatus != null;
 	const useStartStatus = hasStartStatus && (poll != null || webhook != null || model.doGenerate == null);
 	if (model.doGenerate == null && !hasStartStatus) throw new Error(`Video model ${model.modelId} does not implement doGenerate or doStart/doStatus.`);
-	if ((poll != null || webhook != null) && !hasStartStatus) core_gLOrfnLF_logWarnings({
+	if ((poll != null || webhook != null) && !hasStartStatus) core_5e1972c3_logWarnings({
 		warnings: [{
 			type: "other",
 			message: "poll/webhook options were provided but the model does not support doStart/doStatus. Falling back to doGenerate."
@@ -22323,8 +22120,8 @@ async function experimental_generateVideo({ model: modelArg, prompt: promptArg, 
 		});
 		if (result.providerMetadata != null) mergeProviderMetadata(providerMetadata, result.providerMetadata);
 	}
-	if (videos.length === 0 && uploadedVideos === 0) throw new core_gLOrfnLF_NoVideoGeneratedError({ responses });
-	if (warnings.length > 0) core_gLOrfnLF_logWarnings({
+	if (videos.length === 0 && uploadedVideos === 0) throw new core_5e1972c3_NoVideoGeneratedError({ responses });
+	if (warnings.length > 0) core_5e1972c3_logWarnings({
 		warnings,
 		provider: model.provider,
 		model: model.modelId
@@ -22340,7 +22137,7 @@ async function experimental_generateVideo({ model: modelArg, prompt: promptArg, 
 	if (videos.length === 0) Object.defineProperty(result, "video", {
 		enumerable: false,
 		get() {
-			throw new core_gLOrfnLF_NoVideoGeneratedError({
+			throw new core_5e1972c3_NoVideoGeneratedError({
 				message: "Videos were delivered to the upload destination. Use uploadedVideos instead of video.",
 				responses
 			});
@@ -22378,7 +22175,7 @@ async function executeStartStatusFlow({ model, callOptions, poll: pollConfig, we
 	let operationProviderMetadata = startResult.providerMetadata == null ? void 0 : { ...startResult.providerMetadata };
 	const intervalMs = pollConfig?.intervalMs ?? 5e3;
 	const timeoutMs = pollConfig?.timeoutMs ?? 6e5;
-	const delay$1 = pollConfig?.delay ?? core_gLOrfnLF_delay;
+	const delay$1 = pollConfig?.delay ?? core_5e1972c3_delay;
 	const startTime = Date.now();
 	const pollingTimeoutError = /* @__PURE__ */ new Error(`Video generation timed out after ${timeoutMs}ms.`);
 	if (webhookReceived != null) await waitForWebhook({
@@ -22402,7 +22199,7 @@ async function executeStartStatusFlow({ model, callOptions, poll: pollConfig, we
 		}));
 		else {
 			const statusTimeoutController = new AbortController();
-			const statusAbortSignal = core_gLOrfnLF_mergeAbortSignals(callOptions.abortSignal, statusTimeoutController.signal);
+			const statusAbortSignal = core_5e1972c3_mergeAbortSignals(callOptions.abortSignal, statusTimeoutController.signal);
 			const statusTimeoutId = setTimeout(() => statusTimeoutController.abort(pollingTimeoutError), timeoutMs - (Date.now() - startTime));
 			const statusTimeoutPromise = new Promise((_, reject) => {
 				statusTimeoutController.signal.addEventListener("abort", () => reject(pollingTimeoutError), { once: true });
@@ -22442,7 +22239,7 @@ async function executeStartStatusFlow({ model, callOptions, poll: pollConfig, we
 async function waitForWebhook({ received, timeoutMs, abortSignal, delay }) {
 	const timeoutController = typeof globalThis.AbortController === "function" ? new globalThis.AbortController() : void 0;
 	try {
-		await Promise.race([received, delay(timeoutMs, { abortSignal: timeoutController == null ? abortSignal : core_gLOrfnLF_mergeAbortSignals(abortSignal, timeoutController.signal) }).then(() => {
+		await Promise.race([received, delay(timeoutMs, { abortSignal: timeoutController == null ? abortSignal : core_5e1972c3_mergeAbortSignals(abortSignal, timeoutController.signal) }).then(() => {
 			throw new Error(`Video generation timed out after ${timeoutMs}ms.`);
 		})]);
 	} finally {
@@ -22451,14 +22248,14 @@ async function waitForWebhook({ received, timeoutMs, abortSignal, delay }) {
 }
 function mergeProviderMetadata(target, source) {
 	for (const [providerName, metadataValue] of Object.entries(source)) {
-		const existingMetadata = core_gLOrfnLF_getOwn(target, providerName);
+		const existingMetadata = core_5e1972c3_getOwn(target, providerName);
 		if (existingMetadata != null && typeof existingMetadata === "object" && metadataValue != null && typeof metadataValue === "object") {
-			core_gLOrfnLF_setOwn(target, providerName, {
+			core_5e1972c3_setOwn(target, providerName, {
 				...existingMetadata,
 				...metadataValue
 			});
 			if ("videos" in existingMetadata && Array.isArray(existingMetadata.videos) && "videos" in metadataValue && Array.isArray(metadataValue.videos)) target[providerName].videos = [...existingMetadata.videos, ...metadataValue.videos];
-		} else core_gLOrfnLF_setOwn(target, providerName, metadataValue);
+		} else core_5e1972c3_setOwn(target, providerName, metadataValue);
 	}
 }
 function normalizePrompt(promptArg) {
@@ -22567,8 +22364,7 @@ async function invokeModelMaxVideosPerCall(model) {
 	if (typeof model.maxVideosPerCall === "function") return await model.maxVideosPerCall({ modelId: model.modelId });
 	return model.maxVideosPerCall;
 }
-//#endregion
-//#region src/generate-video/start-video.ts
+// src/generate-video/start-video.ts
 /**
 * Starts an asynchronous video generation and returns immediately with an
 * opaque `operation` reference — without waiting for the video to finish.
@@ -22634,7 +22430,7 @@ async function experimental_startVideo({ model: modelArg, prompt: promptArg, n =
 		generateAudio,
 		providerOptions: providerOptions ?? {},
 		headers: {
-			...withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`),
+			...withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`),
 			...callerIdempotencyKey ? {} : { "idempotency-key": `aisdk_vid_${generateId()}` }
 		},
 		abortSignal,
@@ -22648,8 +22444,7 @@ async function experimental_startVideo({ model: modelArg, prompt: promptArg, n =
 		response: startResult.response
 	};
 }
-//#endregion
-//#region src/generate-video/get-video-status.ts
+// src/generate-video/get-video-status.ts
 /**
 * Checks the status of an asynchronous video generation started with
 * `experimental_startVideo`.
@@ -22673,12 +22468,11 @@ async function experimental_getVideoStatus(modelArg, { operation, headers, abort
 	});
 	return retry(() => model.doStatus({
 		operation,
-		headers: withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`),
+		headers: withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`),
 		abortSignal
 	}));
 }
-//#endregion
-//#region src/registry/custom-provider.ts
+// src/registry/custom-provider.ts
 /**
 * Creates a custom provider with specified language models, text embedding models, image models, transcription models, speech models, file APIs, skill APIs, and an optional fallback provider.
 *
@@ -22701,7 +22495,7 @@ async function experimental_getVideoStatus(modelArg, { operation, headers, abort
 */
 function customProvider({ languageModels, embeddingModels, imageModels, transcriptionModels, speechModels, rerankingModels, videoModels, decisionModels: decisionModelsArg, evaluationModels, extractionModels, files, skills, fallbackProvider: fallbackProviderArg }) {
 	const decisionModels = decisionModelsArg ?? evaluationModels;
-	const fallbackProvider = fallbackProviderArg == null ? void 0 : core_gLOrfnLF_asProviderV4(fallbackProviderArg);
+	const fallbackProvider = fallbackProviderArg == null ? void 0 : core_5e1972c3_asProviderV4(fallbackProviderArg);
 	const baseProvider = {
 		specificationVersion: "v4",
 		languageModel(modelId) {
@@ -22806,29 +22600,27 @@ function customProvider({ languageModels, embeddingModels, imageModels, transcri
 	};
 	return Object.assign(baseProvider, filesAndSkills);
 }
-//#endregion
-//#region src/registry/no-such-provider-error.ts
-const core_gLOrfnLF_name = "AI_NoSuchProviderError";
-const core_gLOrfnLF_marker = `vercel.ai.error.${core_gLOrfnLF_name}`;
-const core_gLOrfnLF_symbol = Symbol.for(core_gLOrfnLF_marker);
+// src/registry/no-such-provider-error.ts
+const core_5e1972c3_name = "AI_NoSuchProviderError";
+const core_5e1972c3_marker = `vercel.ai.error.${core_5e1972c3_name}`;
+const core_5e1972c3_symbol = Symbol.for(core_5e1972c3_marker);
 var NoSuchProviderError = class extends dist/* NoSuchModelError */.eM {
 	constructor({ modelId, modelType, providerId, availableProviders, message = `No such provider: ${providerId} (available providers: ${availableProviders.join()})` }) {
 		super({
-			errorName: core_gLOrfnLF_name,
+			errorName: core_5e1972c3_name,
 			modelId,
 			modelType,
 			message
 		});
-		this[core_gLOrfnLF_symbol] = true;
+		this[core_5e1972c3_symbol] = true;
 		this.providerId = providerId;
 		this.availableProviders = availableProviders;
 	}
 	static isInstance(error) {
-		return dist/* AISDKError */.bD.hasMarker(error, core_gLOrfnLF_marker);
+		return dist/* AISDKError */.bD.hasMarker(error, core_5e1972c3_marker);
 	}
 };
-//#endregion
-//#region src/registry/provider-registry.ts
+// src/registry/provider-registry.ts
 /**
 * Creates a registry for the given providers with optional middleware functionality.
 * This function allows you to register multiple providers and optionally apply middleware
@@ -22866,14 +22658,14 @@ var DefaultProviderRegistry = class {
 		this.imageModelMiddleware = imageModelMiddleware;
 	}
 	registerProvider({ id, provider }) {
-		const providerV4 = core_gLOrfnLF_asProviderV4(provider);
+		const providerV4 = core_5e1972c3_asProviderV4(provider);
 		const videoModel = provider.videoModel?.bind(provider);
 		const decisionProvider = provider;
 		const decisionModel = (decisionProvider.decisionModel ?? decisionProvider.evaluationModel)?.bind(provider);
 		const extractionModel = provider.extractionModel?.bind(provider);
 		const registeredProvider = videoModel == null ? providerV4 : Object.assign(Object.create(Object.getPrototypeOf(providerV4)), {
 			...providerV4,
-			videoModel: (modelId) => core_gLOrfnLF_asVideoModelV4(videoModel(modelId))
+			videoModel: (modelId) => core_5e1972c3_asVideoModelV4(videoModel(modelId))
 		});
 		if (registeredProvider !== provider && decisionModel != null) Object.assign(registeredProvider, { decisionModel });
 		if (registeredProvider !== provider && extractionModel != null) Object.assign(registeredProvider, { extractionModel });
@@ -22905,7 +22697,7 @@ var DefaultProviderRegistry = class {
 			modelId: id,
 			modelType: "languageModel"
 		});
-		if (this.languageModelMiddleware != null) model = core_gLOrfnLF_wrapLanguageModel({
+		if (this.languageModelMiddleware != null) model = core_5e1972c3_wrapLanguageModel({
 			model,
 			middleware: this.languageModelMiddleware
 		});
@@ -22927,7 +22719,7 @@ var DefaultProviderRegistry = class {
 			modelId: id,
 			modelType: "imageModel"
 		});
-		if (this.imageModelMiddleware != null) model = core_gLOrfnLF_wrapImageModel({
+		if (this.imageModelMiddleware != null) model = core_5e1972c3_wrapImageModel({
 			model,
 			middleware: this.imageModelMiddleware
 		});
@@ -22967,7 +22759,7 @@ var DefaultProviderRegistry = class {
 			modelId: id,
 			modelType: "videoModel"
 		});
-		return core_gLOrfnLF_asVideoModelV4(model);
+		return core_5e1972c3_asVideoModelV4(model);
 	}
 	decisionModel(id) {
 		const [providerId, modelId] = this.splitId(id, "decisionModel");
@@ -23003,8 +22795,7 @@ var DefaultProviderRegistry = class {
 		return skills;
 	}
 };
-//#endregion
-//#region src/rerank/restricted-telemetry-dispatcher.ts
+// src/rerank/restricted-telemetry-dispatcher.ts
 /**
 * Filters runtime context before sending operation events to telemetry integrations.
 * User callbacks continue to receive the original context.
@@ -23029,9 +22820,8 @@ function createRestrictedTelemetryDispatcher({ telemetry }) {
 		})
 	};
 }
-//#endregion
-//#region src/rerank/rerank.ts
-const originalGenerateCallId$2 = (0,utils_iWInHWVk.st)({
+// src/rerank/rerank.ts
+const originalGenerateCallId$2 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -23061,7 +22851,7 @@ async function rerank({ model: modelArg, documents, query, topN, maxRetries: max
 	const telemetryDispatcher = createRestrictedTelemetryDispatcher({ telemetry });
 	const runInTracingChannelSpan = telemetryDispatcher.runInTracingChannelSpan ?? (async ({ execute }) => await execute());
 	if (documents.length === 0) {
-		await core_gLOrfnLF_notify({
+		await core_5e1972c3_notify({
 			event: {
 				callId,
 				operationId: "ai.rerank",
@@ -23077,7 +22867,7 @@ async function rerank({ model: modelArg, documents, query, topN, maxRetries: max
 			},
 			callbacks: [resolvedOnStart, telemetryDispatcher.onStart]
 		});
-		await core_gLOrfnLF_notify({
+		await core_5e1972c3_notify({
 			event: {
 				callId,
 				operationId: "ai.rerank",
@@ -23134,13 +22924,13 @@ async function rerank({ model: modelArg, documents, query, topN, maxRetries: max
 		type: "rerank",
 		event: startEvent,
 		execute: async () => {
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: startEvent,
 				callbacks: [resolvedOnStart, telemetryDispatcher.onStart]
 			});
 			try {
 				const { ranking, response, providerMetadata, warnings } = await retry(async () => {
-					await core_gLOrfnLF_notify({
+					await core_5e1972c3_notify({
 						event: {
 							callId,
 							operationId: "ai.rerank.doRerank",
@@ -23162,7 +22952,7 @@ async function rerank({ model: modelArg, documents, query, topN, maxRetries: max
 						headers
 					});
 					const ranking = modelResponse.ranking;
-					await core_gLOrfnLF_notify({
+					await core_5e1972c3_notify({
 						event: {
 							callId,
 							operationId: "ai.rerank.doRerank",
@@ -23184,12 +22974,12 @@ async function rerank({ model: modelArg, documents, query, topN, maxRetries: max
 					ranking,
 					documents
 				});
-				core_gLOrfnLF_logWarnings({
+				core_5e1972c3_logWarnings({
 					warnings: warnings ?? [],
 					provider: model.provider,
 					model: model.modelId
 				});
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: {
 						callId,
 						operationId: "ai.rerank",
@@ -23258,9 +23048,8 @@ var DefaultRerankResult = class {
 		return this.ranking.map((ranking) => ranking.document);
 	}
 };
-//#endregion
-//#region src/transcribe/transcribe.ts
-const originalGenerateCallId$1 = (0,utils_iWInHWVk.st)({
+// src/transcribe/transcribe.ts
+const originalGenerateCallId$1 = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -23287,7 +23076,7 @@ async function transcribe({ model, audio, providerOptions: providerOptionsInput,
 		maxRetries: maxRetriesArg,
 		abortSignal
 	});
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	const callId = generateCallId();
 	const telemetryDispatcher = createTelemetryDispatcher({ telemetry });
 	const runInTracingChannelSpan = telemetryDispatcher.runInTracingChannelSpan ?? (async ({ execute }) => await execute());
@@ -23310,7 +23099,7 @@ async function transcribe({ model, audio, providerOptions: providerOptionsInput,
 		type: "transcribe",
 		event: startEvent,
 		execute: async () => {
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: startEvent,
 				callbacks: [telemetryDispatcher.onStart]
 			});
@@ -23401,12 +23190,12 @@ async function transcribe({ model, audio, providerOptions: providerOptionsInput,
 						mediaType: mediaType ?? "audio/wav"
 					});
 				});
-				core_gLOrfnLF_logWarnings({
+				core_5e1972c3_logWarnings({
 					warnings: result.warnings,
 					provider: resolvedModel.provider,
 					model: resolvedModel.modelId
 				});
-				if (result.text == null) throw new core_gLOrfnLF_NoTranscriptGeneratedError({ responses: [result.response] });
+				if (result.text == null) throw new core_5e1972c3_NoTranscriptGeneratedError({ responses: [result.response] });
 				const endEvent = {
 					callId,
 					operationId: "ai.transcribe",
@@ -23426,7 +23215,7 @@ async function transcribe({ model, audio, providerOptions: providerOptionsInput,
 					providerMetadata: result.providerMetadata,
 					response: result.response
 				};
-				await core_gLOrfnLF_notify({
+				await core_5e1972c3_notify({
 					event: endEvent,
 					callbacks: [telemetryDispatcher.onEnd]
 				});
@@ -23473,9 +23262,8 @@ var DefaultTranscriptionResult = class {
 		this.providerMetadata = options.providerMetadata ?? {};
 	}
 };
-//#endregion
-//#region src/transcribe/stream-transcribe.ts
-const originalGenerateCallId = (0,utils_iWInHWVk.st)({
+// src/transcribe/stream-transcribe.ts
+const originalGenerateCallId = (0,utils_fd1e595d.st)({
 	prefix: "call",
 	size: 24
 });
@@ -23497,11 +23285,11 @@ function streamTranscription({ model, audio, inputAudioFormat, providerOptions: 
 	const resolvedModel = resolveTranscriptionModel(model);
 	if (!resolvedModel) throw new Error("Model could not be resolved");
 	const doStream = resolvedModel.doStream?.bind(resolvedModel);
-	if (doStream == null) throw new core_gLOrfnLF_UnsupportedFunctionalityError({
+	if (doStream == null) throw new UnsupportedFunctionalityError({
 		functionality: "streaming transcription",
 		message: `The ${resolvedModel.provider} model "${resolvedModel.modelId}" does not support streaming transcription.` + (typeof model === "string" ? " String model IDs resolve through the global provider (AI Gateway by default). If that provider does not support streaming transcription, pass a provider model instance instead (e.g. openai.transcription('gpt-realtime-whisper')) or upgrade @ai-sdk/gateway to a version with streaming transcription support." : "")
 	});
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	const callId = generateCallId();
 	const telemetryDispatcher = createTelemetryDispatcher({ telemetry });
 	const runInTracingChannelSpan = telemetryDispatcher.runInTracingChannelSpan ?? (async ({ execute }) => await execute());
@@ -23552,14 +23340,14 @@ function streamTranscription({ model, audio, inputAudioFormat, providerOptions: 
 	const resolveWarnings = (resolvedWarnings) => {
 		warnings = resolvedWarnings;
 		warningsPromise.resolve(resolvedWarnings);
-		core_gLOrfnLF_logWarnings({
+		core_5e1972c3_logWarnings({
 			warnings: resolvedWarnings,
 			provider: resolvedModel.provider,
 			model: resolvedModel.modelId
 		});
 	};
 	let providerError;
-	const createNoTranscriptGeneratedError = () => new core_gLOrfnLF_NoTranscriptGeneratedError({
+	const createNoTranscriptGeneratedError = () => new core_5e1972c3_NoTranscriptGeneratedError({
 		cause: providerError,
 		responses: [currentResponseMetadata()]
 	});
@@ -23616,7 +23404,7 @@ function streamTranscription({ model, audio, inputAudioFormat, providerOptions: 
 							providerMetadata: value.providerMetadata,
 							response: currentResponseMetadata()
 						};
-						await core_gLOrfnLF_notify({
+						await core_5e1972c3_notify({
 							event: endEvent,
 							callbacks: [telemetryDispatcher.experimental_onStreamTranscriptionEnd]
 						});
@@ -23634,7 +23422,7 @@ function streamTranscription({ model, audio, inputAudioFormat, providerOptions: 
 		type: "streamTranscribe",
 		event: startEvent,
 		execute: async () => {
-			await core_gLOrfnLF_notify({
+			await core_5e1972c3_notify({
 				event: startEvent,
 				callbacks: [telemetryDispatcher.experimental_onStreamTranscriptionStart]
 			});
@@ -23642,7 +23430,7 @@ function streamTranscription({ model, audio, inputAudioFormat, providerOptions: 
 				audio: countedAudio,
 				inputAudioFormat,
 				providerOptions,
-				abortSignal: core_gLOrfnLF_mergeAbortSignals(abortSignal, cancelAbortController.signal),
+				abortSignal: core_5e1972c3_mergeAbortSignals(abortSignal, cancelAbortController.signal),
 				headers: headersWithUserAgent,
 				includeRawChunks
 			});
@@ -23682,7 +23470,7 @@ function streamTranscription({ model, audio, inputAudioFormat, providerOptions: 
 	function getFullStream() {
 		if (streamOwner !== "unclaimed") throw new Error(streamOwner === "full-stream" ? "fullStream can only be accessed once." : "fullStream cannot be accessed after a result promise.");
 		streamOwner = "full-stream";
-		return core_gLOrfnLF_asAsyncIterableStream(transform.readable);
+		return core_5e1972c3_asAsyncIterableStream(transform.readable);
 	}
 	return {
 		get text() {
@@ -23750,13 +23538,12 @@ function getBase64ByteLength(value) {
 	const padding = lastCharacter === "=" ? secondLastCharacter === "=" ? 2 : 1 : 0;
 	return Math.floor(characterCount * 3 / 4) - padding;
 }
-//#endregion
-//#region src/transcribe/index.ts
+// src/transcribe/index.ts
 /**
 * @deprecated Use `transcribe` instead.
 */
 const experimental_transcribe = (options) => {
-	core_gLOrfnLF_logWarnings({ warnings: [{
+	core_5e1972c3_logWarnings({ warnings: [{
 		type: "deprecated",
 		setting: "experimental_transcribe",
 		message: "Use transcribe instead."
@@ -23767,15 +23554,14 @@ const experimental_transcribe = (options) => {
 * @deprecated Use `streamTranscription` instead.
 */
 const experimental_streamTranscribe = (options) => {
-	core_gLOrfnLF_logWarnings({ warnings: [{
+	core_5e1972c3_logWarnings({ warnings: [{
 		type: "deprecated",
 		setting: "experimental_streamTranscribe",
 		message: "Use streamTranscription instead."
 	}] });
 	return streamTranscription(options);
 };
-//#endregion
-//#region src/translate/stream-translate.ts
+// src/translate/stream-translate.ts
 /**
 * Streams speech-to-speech translations using a speech translation model.
 *
@@ -23796,7 +23582,7 @@ function streamSpeechTranslation({ model, audio, inputAudioFormat, targetLanguag
 	const providerOptions = providerOptionsInput ?? {};
 	const resolvedModel = resolveSpeechTranslationModel(model);
 	const doStream = resolvedModel.doStream.bind(resolvedModel);
-	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_gLOrfnLF_VERSION}`);
+	const headersWithUserAgent = withUserAgentSuffix(headers ?? {}, `ai/${core_5e1972c3_VERSION}`);
 	const sourceTextPromise = new DelayedPromise();
 	const translationTextPromise = new DelayedPromise();
 	const durationInSecondsPromise = new DelayedPromise();
@@ -23823,7 +23609,7 @@ function streamSpeechTranslation({ model, audio, inputAudioFormat, targetLanguag
 	};
 	const resolveWarnings = (warnings) => {
 		warningsPromise.resolve(warnings);
-		core_gLOrfnLF_logWarnings({
+		core_5e1972c3_logWarnings({
 			warnings,
 			provider: resolvedModel.provider,
 			model: resolvedModel.modelId
@@ -23832,7 +23618,7 @@ function streamSpeechTranslation({ model, audio, inputAudioFormat, targetLanguag
 	const cancelAbortController = new AbortController();
 	let hasAudioOutput = false;
 	let providerError;
-	const createNoTranslationGeneratedError = () => new core_gLOrfnLF_NoTranslationGeneratedError({
+	const createNoTranslationGeneratedError = () => new core_5e1972c3_NoTranslationGeneratedError({
 		cause: providerError,
 		response: currentResponseMetadata()
 	});
@@ -23893,7 +23679,7 @@ function streamSpeechTranslation({ model, audio, inputAudioFormat, targetLanguag
 			sourceLanguage,
 			outputAudioFormat,
 			providerOptions,
-			abortSignal: core_gLOrfnLF_mergeAbortSignals(abortSignal, cancelAbortController.signal),
+			abortSignal: core_5e1972c3_mergeAbortSignals(abortSignal, cancelAbortController.signal),
 			headers: headersWithUserAgent,
 			includeRawChunks
 		});
@@ -23925,7 +23711,7 @@ function streamSpeechTranslation({ model, audio, inputAudioFormat, targetLanguag
 	function getFullStream() {
 		if (streamOwner !== "unclaimed") throw new Error(streamOwner === "full-stream" ? "fullStream can only be accessed once." : "fullStream cannot be accessed after a result promise.");
 		streamOwner = "full-stream";
-		return core_gLOrfnLF_asAsyncIterableStream(transform.readable);
+		return core_5e1972c3_asAsyncIterableStream(transform.readable);
 	}
 	return {
 		get sourceText() {
@@ -23961,21 +23747,19 @@ function streamSpeechTranslation({ model, audio, inputAudioFormat, targetLanguag
 		}
 	};
 }
-//#endregion
-//#region src/translate/index.ts
+// src/translate/index.ts
 /**
 * @deprecated Use `streamSpeechTranslation` instead.
 */
 const experimental_streamTranslate = (options) => {
-	core_gLOrfnLF_logWarnings({ warnings: [{
+	core_5e1972c3_logWarnings({ warnings: [{
 		type: "deprecated",
 		setting: "experimental_streamTranslate",
 		message: "Use streamSpeechTranslation instead."
 	}] });
 	return streamSpeechTranslation(options);
 };
-//#endregion
-//#region src/ui/direct-chat-transport.ts
+// src/ui/direct-chat-transport.ts
 /**
 * A transport that directly communicates with an Agent in-process,
 * without going through HTTP. This is useful for:
@@ -24028,8 +23812,7 @@ var DirectChatTransport = class {
 		return null;
 	}
 };
-//#endregion
-//#region src/upload-file/upload-file.ts
+// src/upload-file/upload-file.ts
 /**
 * Uploads a file using a files API interface.
 *
@@ -24109,8 +23892,7 @@ function isLikelyText(data) {
 	}
 	return true;
 }
-//#endregion
-//#region src/upload-skill/upload-skill.ts
+// src/upload-skill/upload-skill.ts
 async function uploadSkill({ api, files, displayTitle, providerOptions }) {
 	const skillsApi = "uploadSkill" in api ? api : typeof api.skills === "function" ? api.skills() : (() => {
 		throw new Error("The provider does not support skills. Make sure it exposes a skills() method.");
@@ -24128,11 +23910,10 @@ async function uploadSkill({ api, files, displayTitle, providerOptions }) {
 		providerOptions
 	});
 }
-//#endregion
 
 
-//# sourceMappingURL=core-gLOrfnLF.js.map
-;// ../../node_modules/.pnpm/ai@7.1.15_zod@4.6.7/node_modules/ai/dist/index.js
+//# sourceMappingURL=core-5e1972c3.js.map
+;// ../../node_modules/.pnpm/ai@7.1.21_zod@4.6.7/node_modules/ai/dist/index.js
 
 
 
