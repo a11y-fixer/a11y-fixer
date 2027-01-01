@@ -68,6 +68,10 @@ inputs:
     description: 'Also flag likely images of text (WCAG 1.4.5): an <img> whose filename/alt hints at text (banner/headline/wordmark) or an inline <svg> that draws text with a <text> element, in .html/.jsx/.tsx/.vue/.svelte/.astro/.md files. With an AI key, a VISION model confirms the image is text and transcribes it, emitting confidence-scored PROPOSALS to the approval queue (a separate "a11y-fixer-semantic" Check Run); NEVER auto-applied — remediation (replacing the image with real styled text) is a manual developer change. Unlike the other producers the backend cannot re-verify the pixels, so every proposal is routed to a human. Conservative detector (low false-positive). Static source only (not honored with url).'
     required: false
     default: 'false'
+  link-only:
+    description: 'Also flag links whose purpose is not clear from the link text ALONE (WCAG 2.4.9, Level AAA): empty, generic ("click here", "read more"), or bare-URL link text in .html/.jsx/.tsx/.md files. The stricter sibling of the 2.4.4 link check — 2.4.9 does not let surrounding text disambiguate. With an AI key, emits confidence-scored self-describing-link-text PROPOSALS to the approval queue (a separate "a11y-fixer-semantic" Check Run); never auto-applied. Because AAA is out of warranty scope, these mint below-floor semantic claims and EVERY proposal is routed to a human. Conservative detector (low false-positive). Static source only (not honored with url).'
+    required: false
+    default: 'false'
   base-branch:
     description: 'Base branch for the fix-mode PR (default: main)'
     required: false

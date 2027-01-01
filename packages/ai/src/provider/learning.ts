@@ -1,6 +1,7 @@
 import type {
   AltTextProposalDraft,
   LinkNameProposalDraft,
+  LinkOnlyProposalDraft,
   SensoryInstructionProposalDraft,
   DescriptiveTextProposalDraft,
   ImageTextProposalDraft,
@@ -84,6 +85,18 @@ export class LearningProvider implements AIProvider {
       throw new Error('LearningProvider: delegate does not support proposeLinkName.');
     }
     return this.delegate.proposeLinkName(this.enrich('link', context));
+  }
+
+  /**
+   * Structured link-purpose (link only, WCAG 2.4.9) proposal. Enriches with the
+   * same `link` house-style example bucket as {@link proposeLinkName}. Throws if
+   * the underlying provider has no structured path.
+   */
+  async proposeLinkOnly(context: string): Promise<LinkOnlyProposalDraft> {
+    if (!this.delegate.proposeLinkOnly) {
+      throw new Error('LearningProvider: delegate does not support proposeLinkOnly.');
+    }
+    return this.delegate.proposeLinkOnly(this.enrich('link', context));
   }
 
   /**

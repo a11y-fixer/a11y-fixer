@@ -19,3 +19,5 @@ add the matching `NNNN_*.sql` delta here and record the apply + verify steps in
 | Migration | Adds | Issue |
 |---|---|---|
 | `0001_semantic_proposals.sql` | `semantic_proposals` table + indexes + RLS member-select policy | [#98](https://github.com/a11y-fixer/a11y-fixer/issues/98) |
+| `0002_api_tokens.sql` | `api_tokens` table + indexes + RLS member-select policy | [#106](https://github.com/a11y-fixer/a11y-fixer/issues/106) |
+| `0003_claim_level_aaa.sql` | widen `conformance_claim.level` CHECK to allow `AAA` (below-floor 2.4.9 semantic claims) | [#154](https://github.com/a11y-fixer/a11y-fixer/issues/154) |

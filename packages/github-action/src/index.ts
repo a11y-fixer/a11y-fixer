@@ -13,7 +13,7 @@ import {
   runNonTextContrastSensor,
 } from '@a11y-fixer/core';
 import type { A11yViolation, FixResult } from '@a11y-fixer/core';
-import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, scanSensoryInstructions, scanVagueHeadings, scanImagesOfText, resolveLocalImage, generateSemanticProposals, PRODUCER_TOOLS } from '@a11y-fixer/ai';
+import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, scanSensoryInstructions, scanVagueHeadings, scanImagesOfText, scanLinkPurposeLinkOnly, resolveLocalImage, generateSemanticProposals, PRODUCER_TOOLS } from '@a11y-fixer/ai';
 import type { CookieParam } from 'puppeteer-core';
 import { scanWithCookies } from './cookies-scanner.js';
 import { verifyLicenseKey } from './license.js';
@@ -43,7 +43,7 @@ import { postFocusVisibleCheckRun } from './focus-visible-report.js';
 import { postNoKeyboardTrapCheckRun } from './no-keyboard-trap-report.js';
 import { postFocusOrderCheckRun } from './focus-order-report.js';
 import { postNonTextContrastCheckRun } from './non-text-contrast-report.js';
-import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT, SENSORY_AGENT, DESCRIPTIVE_TEXT_AGENT, IMAGE_TEXT_AGENT, type SemanticAgent } from './semantic-report.js';
+import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT, LINK_ONLY_AGENT, SENSORY_AGENT, DESCRIPTIVE_TEXT_AGENT, IMAGE_TEXT_AGENT, type SemanticAgent } from './semantic-report.js';
 import { sendTelemetry, runtimeContext } from './telemetry.js';
 import path from 'node:path';
 import { stat } from 'node:fs/promises';
@@ -88,8 +88,8 @@ function reportHeadSha(): string {
  * A URL-only scan yields no repo-relative locations, so it produces no pass claims
  * regardless; requiring `html` keeps the rule simple and conservative.
  */
-function scanContextFor(flags: { html: boolean; markdown: boolean; components: boolean; sensory: boolean; descriptive: boolean; imagesOfText: boolean }): ScanContext {
-  if (flags.html && !flags.markdown && !flags.components && !flags.sensory && !flags.descriptive && !flags.imagesOfText) {
+function scanContextFor(flags: { html: boolean; markdown: boolean; components: boolean; sensory: boolean; descriptive: boolean; imagesOfText: boolean; linkOnly: boolean }): ScanContext {
+  if (flags.html && !flags.markdown && !flags.components && !flags.sensory && !flags.descriptive && !flags.imagesOfText && !flags.linkOnly) {
     return { engine: 'axe-core', engineVersion: AXE_CORE_VERSION, scanPath: 'html' };
   }
   return NO_SCAN_CONTEXT;
@@ -185,7 +185,7 @@ async function reportToGitHub(
  */
 async function scanAll(
   rootDir: string,
-  opts: { url?: string; html?: boolean; markdown?: boolean; components?: boolean; sensory?: boolean; descriptive?: boolean; imagesOfText?: boolean; cookies?: CookieParam[] },
+  opts: { url?: string; html?: boolean; markdown?: boolean; components?: boolean; sensory?: boolean; descriptive?: boolean; imagesOfText?: boolean; linkOnly?: boolean; cookies?: CookieParam[] },
 ): Promise<A11yViolation[]> {
   const base = opts.url && opts.cookies
     ? await scanWithCookies(rootDir, { url: opts.url, cookies: opts.cookies })
@@ -197,6 +197,7 @@ async function scanAll(
     ...(opts.sensory ? await scanSensoryInstructions(rootDir) : []),
     ...(opts.descriptive ? await scanVagueHeadings(rootDir) : []),
     ...(opts.imagesOfText ? await scanImagesOfText(rootDir) : []),
+    ...(opts.linkOnly ? await scanLinkPurposeLinkOnly(rootDir) : []),
   ];
 }
 
@@ -390,6 +391,10 @@ export async function run(): Promise<void> {
   // proposals come from a VISION model. Like `html`, getInput (not getBooleanInput)
   // so an absent input doesn't throw.
   const imagesOfText = core.getInput('images-of-text').toLowerCase() === 'true';
+  // Opt-in link-purpose (link only) candidate detector (WCAG 2.4.9, Level AAA)
+  // over markup/prose files. Like `html`, getInput (not getBooleanInput) so an
+  // absent input doesn't throw.
+  const linkOnly = core.getInput('link-only').toLowerCase() === 'true';
   const baseBranch = core.getInput('base-branch') || 'main';
 
   // Opt-in runtime sensor (WCAG 4.1.3 SPA route-change). Needs a running app URL
@@ -513,12 +518,12 @@ export async function run(): Promise<void> {
     });
 
     if (mode === 'check') {
-      const violations = await scanAll(rootDir, { url, html, markdown, components, sensory, descriptive, imagesOfText, cookies });
+      const violations = await scanAll(rootDir, { url, html, markdown, components, sensory, descriptive, imagesOfText, linkOnly, cookies });
 
       // Surface results on the PR (Check Run + inline annotations + sticky
       // comment) before deciding the job outcome. Best-effort, never fails here.
       await reportToGitHub(violations, githubToken, summaryMarkdown(violations), {
-        context: scanContextFor({ html, markdown, components, sensory, descriptive, imagesOfText }),
+        context: scanContextFor({ html, markdown, components, sensory, descriptive, imagesOfText, linkOnly }),
       });
 
       await reportTelemetry({ violationsBefore: violations.length, violationsAfter: violations.length });
@@ -532,7 +537,7 @@ export async function run(): Promise<void> {
         core.info('No accessibility violations found. ✓');
       }
     } else if (mode === 'scan') {
-      const violations = await scanAll(rootDir, { url, html, markdown, components, sensory, descriptive, imagesOfText, cookies });
+      const violations = await scanAll(rootDir, { url, html, markdown, components, sensory, descriptive, imagesOfText, linkOnly, cookies });
       core.setOutput('violations', JSON.stringify(violations));
       core.info(`Found ${violations.length} violation(s).`);
       await reportTelemetry({ violationsBefore: violations.length, violationsAfter: violations.length });
@@ -567,7 +572,7 @@ export async function run(): Promise<void> {
       // only for URL scans, which fix mode does not support.
       const registry = buildFullRegistry(aiProvider, rootDir);
 
-      const before = await scanAll(rootDir, { html, markdown, components, sensory, descriptive, imagesOfText });
+      const before = await scanAll(rootDir, { html, markdown, components, sensory, descriptive, imagesOfText, linkOnly });
 
       // Phase 3 governed path: emit confidence-scored alt-text PROPOSALS for human
       // approval. Unlike the auto-applying AltTextFixer, these are NEVER written to
@@ -592,6 +597,7 @@ export async function run(): Promise<void> {
           '1.3.3': SENSORY_AGENT,
           '2.4.6': DESCRIPTIVE_TEXT_AGENT,
           '1.4.5': IMAGE_TEXT_AGENT,
+          '2.4.9': LINK_ONLY_AGENT,
         };
         // The images-of-text (1.4.5) producer reads local image bytes for its vision
         // call; bind the reader to the repo root so root-relative `src` resolves and
@@ -622,7 +628,7 @@ export async function run(): Promise<void> {
       const snapshot = await snapshotFiles(before);
       const fixes = await registry.applyAll(before);
       await aiProvider.save();
-      const after = await scanAll(rootDir, { html, markdown, components, sensory, descriptive, imagesOfText });
+      const after = await scanAll(rootDir, { html, markdown, components, sensory, descriptive, imagesOfText, linkOnly });
 
       // Gate the re-scan: confirm each edited file's violations net-decreased and
       // that no fix introduced a new one. Files that fail are restored to their
@@ -633,7 +639,7 @@ export async function run(): Promise<void> {
         fixes,
         changedFiles: dedupeFixFiles(fixes),
         snapshot,
-        rescan: () => scanAll(rootDir, { html, markdown, components, sensory, descriptive, imagesOfText }),
+        rescan: () => scanAll(rootDir, { html, markdown, components, sensory, descriptive, imagesOfText, linkOnly }),
       });
       const applied = report.verifiedFixes;
 
@@ -663,7 +669,7 @@ export async function run(): Promise<void> {
       // required `check`-mode gate would. Best-effort; never fails the run.
       await reportToGitHub(report.finalAfter, githubToken, summaryMarkdown(before, report.finalAfter), {
         neutral: true,
-        context: scanContextFor({ html, markdown, components, sensory, descriptive, imagesOfText }),
+        context: scanContextFor({ html, markdown, components, sensory, descriptive, imagesOfText, linkOnly }),
       });
 
       await reportTelemetry({

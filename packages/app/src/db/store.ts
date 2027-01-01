@@ -321,7 +321,7 @@ export interface SignedClaimRecord {
   subjectKey: string;
   criterion: string;
   wcagVersion: string;
-  level: 'A' | 'AA';
+  level: 'A' | 'AA' | 'AAA';
   state: 'pass' | 'fail' | 'not-applicable' | 'not-evaluated' | 'human-reviewed';
   method: 'deterministic' | 'runtime' | 'semantic' | 'human';
   confidence: number;

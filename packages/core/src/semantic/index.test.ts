@@ -6,18 +6,21 @@ import {
   SEMANTIC_TOOLS,
   altTextVeto,
   linkNameVeto,
+  linkPurposeLinkOnlyVeto,
   sensoryCharacteristicsVeto,
   descriptiveTextVeto,
   imageTextVeto,
   errorSuggestionVeto,
   ALT_TEXT_CRITERION,
   LINK_PURPOSE_CRITERION,
+  LINK_PURPOSE_LINK_ONLY_CRITERION,
   SENSORY_CHARACTERISTICS_CRITERION,
   DESCRIPTIVE_TEXT_CRITERION,
   IMAGES_OF_TEXT_CRITERION,
   ERROR_SUGGESTION_CRITERION,
   type AltTextProposal,
   type LinkNameProposal,
+  type LinkOnlyProposal,
   type SensoryInstructionProposal,
   type DescriptiveTextProposal,
   type ImageTextProposal,
@@ -47,6 +50,17 @@ const link: LinkNameProposal = {
   rationale: 'r',
   context: '<a>read more</a>',
   href: '/report',
+};
+
+const linkOnly: LinkOnlyProposal = {
+  criterion: LINK_PURPOSE_LINK_ONLY_CRITERION,
+  path: 'b9.tsx',
+  locator: 'line:9',
+  linkText: 'Download the 2024 annual report (PDF)',
+  confidence: 0.9,
+  rationale: 'r',
+  context: '', // empty context is NOT a veto for 2.4.9 — judged on the text alone
+  href: '/files/annual.pdf',
 };
 
 const sensory: SensoryInstructionProposal = {
@@ -95,13 +109,16 @@ const errorSuggestion: ErrorSuggestionProposal = {
 };
 
 describe('semantic dispatch table', () => {
-  it('SEMANTIC_TOOLS covers the six governed criteria', () => {
-    expect(SEMANTIC_TOOLS.map(t => t.criterion).sort()).toEqual(['1.1.1', '1.3.3', '1.4.5', '2.4.4', '2.4.6', '3.3.3']);
+  it('SEMANTIC_TOOLS covers the seven governed criteria', () => {
+    expect(SEMANTIC_TOOLS.map(t => t.criterion).sort()).toEqual([
+      '1.1.1', '1.3.3', '1.4.5', '2.4.4', '2.4.6', '2.4.9', '3.3.3',
+    ]);
   });
 
   it('semanticCriterionOf reads the field, defaulting legacy alt-text to 1.1.1', () => {
     expect(semanticCriterionOf(alt)).toBe('1.1.1');
     expect(semanticCriterionOf(link)).toBe('2.4.4');
+    expect(semanticCriterionOf(linkOnly)).toBe('2.4.9');
     expect(semanticCriterionOf(sensory)).toBe('1.3.3');
     expect(semanticCriterionOf(descriptive)).toBe('2.4.6');
     expect(semanticCriterionOf(imageText)).toBe('1.4.5');
@@ -112,6 +129,7 @@ describe('semantic dispatch table', () => {
   it('semanticValue returns the criterion-specific proposed value', () => {
     expect(semanticValue(alt)).toBe(alt.altText);
     expect(semanticValue(link)).toBe(link.linkText);
+    expect(semanticValue(linkOnly)).toBe(linkOnly.linkText);
     expect(semanticValue(sensory)).toBe(sensory.instructionText);
     expect(semanticValue(descriptive)).toBe(descriptive.descriptiveText);
     expect(semanticValue(imageText)).toBe(imageText.text);
@@ -125,6 +143,9 @@ describe('semantic dispatch table', () => {
     );
     expect(semanticVeto(link)).toEqual(
       linkNameVeto({ linkText: link.linkText, context: link.context, href: link.href }),
+    );
+    expect(semanticVeto(linkOnly)).toEqual(
+      linkPurposeLinkOnlyVeto({ linkText: linkOnly.linkText, context: linkOnly.context, href: linkOnly.href }),
     );
     expect(semanticVeto(sensory)).toEqual(
       sensoryCharacteristicsVeto({ instructionText: sensory.instructionText, context: sensory.context }),

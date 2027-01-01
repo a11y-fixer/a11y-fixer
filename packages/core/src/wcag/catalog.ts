@@ -101,6 +101,9 @@ const META: readonly SuccessCriterionMeta[] = [
   { id: '2.4.5', title: 'Multiple Ways', level: 'AA', wcagVersion: '2.0' },
   { id: '2.4.6', title: 'Headings and Labels', level: 'AA', wcagVersion: '2.0' },
   { id: '2.4.7', title: 'Focus Visible', level: 'AA', wcagVersion: '2.0' },
+  // AAA, included because the 2.4.9 semantic producer mints a below-floor claim
+  // here (out of warranty scope, which is A/AA only).
+  { id: '2.4.9', title: 'Link Purpose (Link Only)', level: 'AAA', wcagVersion: '2.0' },
   { id: '2.4.11', title: 'Focus Not Obscured (Minimum)', level: 'AA', wcagVersion: '2.2' },
   { id: '2.5.1', title: 'Pointer Gestures', level: 'A', wcagVersion: '2.1' },
   { id: '2.5.2', title: 'Pointer Cancellation', level: 'A', wcagVersion: '2.1' },

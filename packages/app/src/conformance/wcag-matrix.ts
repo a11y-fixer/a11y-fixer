@@ -73,6 +73,10 @@ export const WCAG_2_2_BUCKETS: Readonly<Record<string, Bucket>> = {
   '2.4.5': 'R',
   '2.4.6': 'M',
   '2.4.7': 'R',
+  // Level AAA — the only bucketed AAA criterion. It mints a below-floor `semantic`
+  // claim (2.4.9 Link Purpose, Link Only) that reaches the approval queue but is
+  // out of WARRANTY scope (`reconciledToClaimDrafts` emits A/AA only).
+  '2.4.9': 'S',
   '2.4.11': 'R',
   '2.5.7': 'R',
   '2.5.8': 'R',
@@ -86,14 +90,17 @@ export const WCAG_2_2_BUCKETS: Readonly<Record<string, Bucket>> = {
 };
 
 /**
- * Level of a criterion, or null if it is not a tracked WCAG 2.2 A/AA SC. The
- * level is read from the core catalog (shared source of truth); a criterion the
- * ledger doesn't bucket, or one the catalog doesn't carry at A/AA, returns null.
+ * Level of a criterion, or null if it is not a tracked WCAG 2.2 SC. The level is
+ * read from the core catalog (shared source of truth); a criterion the ledger
+ * doesn't bucket returns null. Almost all tracked criteria are A/AA, but a bucketed
+ * AAA criterion (2.4.9 Link Purpose Link Only) passes its `AAA` level through — it
+ * mints a below-floor `semantic` claim yet stays out of warranty scope, which
+ * `reconciledToClaimDrafts` enforces independently.
  */
-export function levelOf(criterion: string): 'A' | 'AA' | null {
+export function levelOf(criterion: string): 'A' | 'AA' | 'AAA' | null {
   if (!(criterion in WCAG_2_2_BUCKETS)) return null;
   const sc = getSuccessCriterion(criterion);
-  return sc && (sc.level === 'A' || sc.level === 'AA') ? sc.level : null;
+  return sc ? sc.level : null;
 }
 
 /** Primary producer bucket of a criterion, or null if it is not tracked. */

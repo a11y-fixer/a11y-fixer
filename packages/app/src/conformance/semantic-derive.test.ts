@@ -4,6 +4,7 @@ import {
   SEMANTIC_PROPOSAL_SCHEMA,
   type AltTextProposal,
   type LinkNameProposal,
+  type LinkOnlyProposal,
   type SensoryInstructionProposal,
   type DescriptiveTextProposal,
   type ImageTextProposal,
@@ -312,6 +313,59 @@ describe('semanticDerive — 2.4.4 link purpose (criterion routing)', () => {
     };
     const derivations = deriveSemantic(mixed as never, REPO, AT);
     expect(derivations.map(d => d.proposal.criterion).sort()).toEqual(['1.1.1', '2.4.4']);
+  });
+});
+
+function linkOnlyProposal(over: Partial<LinkOnlyProposal> = {}): LinkOnlyProposal {
+  return {
+    criterion: '2.4.9',
+    path: 'src/Footer.tsx',
+    locator: 'line:12',
+    linkText: 'Download the 2024 annual report (PDF)',
+    confidence: 0.82,
+    rationale: 'The href points at the annual report PDF; the text now stands alone.',
+    context: LINK_CONTEXT,
+    href: '/files/annual-2024.pdf',
+    diff: '- <a href="/files/annual-2024.pdf">read more</a>\n+ <a href="/files/annual-2024.pdf">Download the 2024 annual report (PDF)</a>',
+    ...over,
+  };
+}
+
+function linkOnlyReport(proposals: LinkOnlyProposal[]) {
+  return { schema: SEMANTIC_PROPOSAL_SCHEMA, agent: 'link-only-agent', agentVersion: '1', proposals };
+}
+
+describe('semanticDerive — 2.4.9 link purpose link only (AAA, below-floor)', () => {
+  it('emits an AAA semantic pass claim that always escalates to a human (queued)', () => {
+    const derivations = deriveSemantic(linkOnlyReport([linkOnlyProposal()]), REPO, AT);
+    expect(derivations).toHaveLength(1);
+    const { draft, proposal } = derivations[0];
+    expect(draft.body).toMatchObject({
+      criterion: '2.4.9',
+      method: 'semantic',
+      state: 'pass',
+      level: 'AAA',
+      assertedBy: 'link-only-agent/1',
+    });
+    // Below the warranty floor — confidence clamped under 1, never warranted.
+    expect(draft.body.confidence).toBeLessThan(1);
+    expect(draft.body.confidence).toBeCloseTo(0.82);
+    // T = 0 override: every admitted 2.4.9 proposal is routed to a human.
+    expect(proposal.queued).toBe(true);
+    expect(proposal.criterion).toBe('2.4.9');
+  });
+
+  it('judges the link text ALONE — an empty surrounding context is not a veto', () => {
+    const noContext = linkOnlyProposal({ context: '   ' });
+    const derivations = deriveSemantic(linkOnlyReport([noContext]), REPO, AT);
+    expect(derivations).toHaveLength(1); // 2.4.4 would decline here; 2.4.9 does not
+    expect(derivations[0].draft.body.level).toBe('AAA');
+  });
+
+  it('declines (no claim) when the link text still says nothing on its own', () => {
+    const stillGeneric = linkOnlyProposal({ locator: 'line:2', linkText: 'read more' }); // low-signal
+    const slugEcho = linkOnlyProposal({ locator: 'line:3', linkText: 'annual', href: '/annual' }); // href-only
+    expect(semanticDerive(linkOnlyReport([stillGeneric, slugEcho]), REPO, AT)).toEqual([]);
   });
 });
 

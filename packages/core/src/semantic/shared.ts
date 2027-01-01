@@ -140,6 +140,9 @@ export function gatedConfidence(selfReported: number, veto: VetoResult): number 
  * `altTextVeto`, `linkNameVeto`, and `sensoryCharacteristicsVeto` stay byte-for-byte
  * identical in shape and can never drift. The five steps, in order:
  *   1. empty-context     — the model had no surrounding context to work from;
+ *                          SKIPPED when `requireContext` is false (2.4.9 Link
+ *                          Purpose "link only" judges the text ALONE, so an empty
+ *                          surrounding context is not itself a veto);
  *   2. degenerate-output — the value is empty / overlong / a refusal / hedge /
  *                          echoed JSX / echoed markup / a pasted URL ({@link isDegenerate});
  *   3. contentVeto       — the criterion's own "still says nothing" check (alt/link
@@ -157,9 +160,17 @@ export function semanticFloor(
     maxLength: number;
     contentVeto: (value: string) => VetoReason | null;
     derivationVeto?: (value: string) => VetoReason | null;
+    /**
+     * Whether a missing surrounding context is itself a veto. Defaults to true
+     * (the "in context" criteria: 1.1.1, 2.4.4, …). Set false for 2.4.9 (link
+     * purpose judged on the text ALONE), where empty context is not disqualifying.
+     */
+    requireContext?: boolean;
   },
 ): VetoResult {
-  if (!context.trim()) return { vetoed: true, reason: 'empty-context' };
+  if (spec.requireContext !== false && !context.trim()) {
+    return { vetoed: true, reason: 'empty-context' };
+  }
   if (isDegenerate(value, spec.maxLength)) return { vetoed: true, reason: 'degenerate-output' };
   const content = spec.contentVeto(value);
   if (content) return { vetoed: true, reason: content };

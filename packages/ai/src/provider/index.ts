@@ -1,6 +1,7 @@
 import type {
   AltTextProposalDraft,
   LinkNameProposalDraft,
+  LinkOnlyProposalDraft,
   SensoryInstructionProposalDraft,
   DescriptiveTextProposalDraft,
   ImageTextProposalDraft,
@@ -43,6 +44,16 @@ export interface AIProvider {
    * the authoritative value (see `@a11y-fixer/core/semantic`).
    */
   proposeLinkName?(context: string): Promise<LinkNameProposalDraft>;
+  /**
+   * Structured link-purpose (LINK ONLY) PROPOSAL: `{ linkText, confidence,
+   * rationale }` via the model's structured-output path, for the Phase 3 semantic
+   * producer (WCAG 2.4.9, Level AAA). Optional — same shape and trust model as
+   * {@link proposeLinkName}, but the proposed text must convey the link's purpose
+   * from the text ALONE (no reliance on surrounding context). The returned
+   * `confidence` is UNTRUSTED; the deterministic veto floor + backend gate decide
+   * the authoritative value (see `@a11y-fixer/core/semantic`).
+   */
+  proposeLinkOnly?(context: string): Promise<LinkOnlyProposalDraft>;
   /**
    * Structured sensory-characteristics PROPOSAL: `{ instructionText, confidence,
    * rationale }` via the model's structured-output path, for the Phase 3 semantic

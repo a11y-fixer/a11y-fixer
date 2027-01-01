@@ -24,6 +24,7 @@ import {
   gatedConfidence,
   ALT_TEXT_CRITERION,
   LINK_PURPOSE_CRITERION,
+  LINK_PURPOSE_LINK_ONLY_CRITERION,
   SENSORY_CHARACTERISTICS_CRITERION,
   DESCRIPTIVE_TEXT_CRITERION,
   IMAGES_OF_TEXT_CRITERION,
@@ -51,6 +52,12 @@ function isObject(v: unknown): v is Record<string, unknown> {
  */
 const QUEUE_THRESHOLD_OVERRIDES: Readonly<Record<string, number>> = {
   [IMAGES_OF_TEXT_CRITERION]: 0,
+  // 2.4.9 (Link Purpose, Link Only) is Level AAA: whether a link reads clearly
+  // ON ITS OWN is an editorial judgement the deterministic floor cannot fully
+  // re-verify (it can only catch still-generic / slug-echo text). Force T = 0 so
+  // EVERY admitted proposal escalates to a human reviewer — the queue, not the
+  // floor, is the authority, exactly as for 1.4.5.
+  [LINK_PURPOSE_LINK_ONLY_CRITERION]: 0,
 };
 
 /** The admission threshold T for a criterion (its override, else the report default). */
@@ -75,7 +82,9 @@ function parseProposal(v: unknown): SemanticProposal | null {
   if (typeof v.context !== 'string') return null;
   const diff = typeof v.diff === 'string' ? v.diff : null;
 
-  if (criterion === LINK_PURPOSE_CRITERION) {
+  if (criterion === LINK_PURPOSE_CRITERION || criterion === LINK_PURPOSE_LINK_ONLY_CRITERION) {
+    // 2.4.4 (in context) and 2.4.9 (link only) share the identical proposal shape;
+    // they differ only in criterion id and the veto floor the dispatcher selects.
     if (typeof v.linkText !== 'string') return null;
     if (!(v.href === null || typeof v.href === 'string')) return null;
     return {

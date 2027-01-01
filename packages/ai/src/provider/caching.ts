@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import type {
   AltTextProposalDraft,
   LinkNameProposalDraft,
+  LinkOnlyProposalDraft,
   SensoryInstructionProposalDraft,
   DescriptiveTextProposalDraft,
   ImageTextProposalDraft,
@@ -91,6 +92,18 @@ export class CachingProvider implements AIProvider {
       throw new Error('CachingProvider: delegate does not support proposeLinkName.');
     }
     return this.delegate.proposeLinkName(context);
+  }
+
+  /**
+   * Structured link-purpose (link only, 2.4.9) proposal — forwarded to the
+   * delegate, string-only memoize does not cache it (same as {@link proposeAltText}).
+   * Throws if the delegate has no structured path.
+   */
+  proposeLinkOnly(context: string): Promise<LinkOnlyProposalDraft> {
+    if (!this.delegate.proposeLinkOnly) {
+      throw new Error('CachingProvider: delegate does not support proposeLinkOnly.');
+    }
+    return this.delegate.proposeLinkOnly(context);
   }
 
   /**

@@ -126,6 +126,11 @@ export { scanSensoryInstructions, detectSensoryInstruction, SENSORY_INSTRUCTION_
 export { scanVagueHeadings, detectVagueHeading, VAGUE_HEADING_RULE } from './scanner/vague-headings.js';
 export { scanErrorSuggestions, detectErrorMessage, ERROR_SUGGESTION_RULE } from './scanner/error-suggestion.js';
 export { scanImagesOfText, detectImageOfText, IMAGES_OF_TEXT_RULE } from './scanner/images-of-text.js';
+export {
+  scanLinkPurposeLinkOnly,
+  detectNonDescriptiveLink,
+  LINK_ONLY_PURPOSE_RULE,
+} from './scanner/link-purpose-link-only.js';
 export { scanFakeTableCaptions, FAKE_TABLE_CAPTION_RULE } from './scanner/fake-table-caption.js';
 export { stripTags } from './fixer/shared/strip-tags.js';
 export { scanHtmlContent } from './runners/render-locate.js';

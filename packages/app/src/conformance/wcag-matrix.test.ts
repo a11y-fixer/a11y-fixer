@@ -7,12 +7,21 @@ import { WCAG_2_2_BUCKETS, levelOf, bucketOf } from './wcag-matrix.js';
 // level changes, a criterion is added or removed — these tests fail, so a `fail`
 // claim and a `partially_supports` verdict can never disagree on identity/level.
 describe('wcag-matrix ↔ core catalog reconciliation', () => {
-  it('every bucketed criterion is a real A/AA criterion in the core catalog', () => {
+  it('every bucketed criterion is a real WCAG criterion in the core catalog', () => {
+    // Almost all are A/AA; 2.4.9 (Link Purpose Link Only) is the one bucketed AAA
+    // criterion — a below-floor semantic claim that stays out of warranty scope.
     for (const id of Object.keys(WCAG_2_2_BUCKETS)) {
       const sc = getSuccessCriterion(id);
       expect(sc, `criterion ${id} must exist in the core catalog`).toBeDefined();
-      expect(['A', 'AA'], `criterion ${id} must be level A or AA`).toContain(sc!.level);
+      expect(['A', 'AA', 'AAA'], `criterion ${id} must be a real conformance level`).toContain(sc!.level);
     }
+  });
+
+  it('only 2.4.9 is bucketed at AAA (the lone below-floor semantic exception)', () => {
+    const aaa = Object.keys(WCAG_2_2_BUCKETS).filter(id => getSuccessCriterion(id)?.level === 'AAA');
+    expect(aaa).toEqual(['2.4.9']);
+    expect(bucketOf('2.4.9')).toBe('S');
+    expect(levelOf('2.4.9')).toBe('AAA');
   });
 
   it('levelOf returns the catalog level for every tracked criterion', () => {

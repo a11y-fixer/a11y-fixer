@@ -25,7 +25,12 @@ export interface ClaimBody {
   /** WCAG SC id, e.g. '1.1.1'. */
   criterion: string;
   wcagVersion: string;
-  level: 'A' | 'AA';
+  /**
+   * Conformance level. A/AA are the warranty scope; AAA is permitted only for a
+   * below-floor `semantic` claim (2.4.9 Link Purpose Link Only) and never reaches
+   * a warranted verdict (`reconciledToClaimDrafts` emits A/AA only).
+   */
+  level: 'A' | 'AA' | 'AAA';
   state: ClaimState;
   method: ClaimMethod;
   /** 0..1; deterministic producers assert exactly 1. */

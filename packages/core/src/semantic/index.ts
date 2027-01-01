@@ -26,6 +26,16 @@ export type {
 export { LINK_PURPOSE_CRITERION, linkNameVeto } from './link-purpose.js';
 export type { LinkNameProposalDraft, LinkNameProposal } from './link-purpose.js';
 
+// 2.4.9 link purpose (link only) — the Level AAA sibling of 2.4.4.
+export {
+  LINK_PURPOSE_LINK_ONLY_CRITERION,
+  linkPurposeLinkOnlyVeto,
+} from './link-purpose-link-only.js';
+export type {
+  LinkOnlyProposalDraft,
+  LinkOnlyProposal,
+} from './link-purpose-link-only.js';
+
 // 1.3.3 sensory characteristics.
 export {
   SENSORY_CHARACTERISTICS_CRITERION,
@@ -79,6 +89,11 @@ export type {
 import { ALT_TEXT_CRITERION, altTextVeto, type AltTextProposal } from './alt-text.js';
 import { LINK_PURPOSE_CRITERION, linkNameVeto, type LinkNameProposal } from './link-purpose.js';
 import {
+  LINK_PURPOSE_LINK_ONLY_CRITERION,
+  linkPurposeLinkOnlyVeto,
+  type LinkOnlyProposal,
+} from './link-purpose-link-only.js';
+import {
   SENSORY_CHARACTERISTICS_CRITERION,
   sensoryCharacteristicsVeto,
   type SensoryInstructionProposal,
@@ -109,6 +124,7 @@ import type { VetoResult } from './shared.js';
 export type SemanticProposal =
   | AltTextProposal
   | LinkNameProposal
+  | LinkOnlyProposal
   | SensoryInstructionProposal
   | DescriptiveTextProposal
   | ImageTextProposal
@@ -159,6 +175,16 @@ const LINK_PURPOSE_TOOL: SemanticTool = {
   },
 };
 
+const LINK_PURPOSE_LINK_ONLY_TOOL: SemanticTool = {
+  criterion: LINK_PURPOSE_LINK_ONLY_CRITERION,
+  matches: (p, criterion) => criterion === LINK_PURPOSE_LINK_ONLY_CRITERION && 'linkText' in p,
+  valueOf: p => (p as LinkOnlyProposal).linkText,
+  veto: p => {
+    const link = p as LinkOnlyProposal;
+    return linkPurposeLinkOnlyVeto({ linkText: link.linkText, context: link.context, href: link.href });
+  },
+};
+
 const SENSORY_TOOL: SemanticTool = {
   criterion: SENSORY_CHARACTERISTICS_CRITERION,
   matches: (p, criterion) => criterion === SENSORY_CHARACTERISTICS_CRITERION && 'instructionText' in p,
@@ -206,6 +232,7 @@ const ERROR_SUGGESTION_TOOL: SemanticTool = {
  */
 export const SEMANTIC_TOOLS: readonly SemanticTool[] = [
   LINK_PURPOSE_TOOL,
+  LINK_PURPOSE_LINK_ONLY_TOOL,
   SENSORY_TOOL,
   DESCRIPTIVE_TEXT_TOOL,
   IMAGE_TEXT_TOOL,

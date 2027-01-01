@@ -252,7 +252,7 @@ create table if not exists conformance_claim (
   subject_key   text        not null,
   criterion     text        not null,
   wcag_version  text        not null default '2.2',
-  level         text        not null check (level in ('A','AA')),
+  level         text        not null check (level in ('A','AA','AAA')),  -- AAA only for below-floor 2.4.9 semantic claims (out of warranty scope)
   state         text        not null check (state in ('pass','fail','not-applicable','not-evaluated','human-reviewed')),
   method        text        not null check (method in ('deterministic','runtime','semantic','human')),
   confidence    real        not null check (confidence >= 0 and confidence <= 1),

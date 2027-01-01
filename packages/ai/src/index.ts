@@ -51,6 +51,7 @@ export { MarkdownLinkTextFixer } from './fixers/markdown-link-text.js';
 export { buildFullRegistry } from './fixers/registry.js';
 export { generateAltTextProposals } from './fixers/alt-text-proposal.js';
 export { generateLinkNameProposals } from './fixers/link-name-proposal.js';
+export { generateLinkOnlyProposals } from './fixers/link-only-proposal.js';
 export { generateSensoryInstructionProposals } from './fixers/sensory-characteristics-proposal.js';
 export { generateDescriptiveTextProposals } from './fixers/descriptive-text-proposal.js';
 export { generateImageTextProposals, resolveLocalImage } from './fixers/images-of-text-proposal.js';
@@ -70,4 +71,4 @@ export type { PdfProposalOptions } from './pdf/proposals.js';
 export { PdfFigureAltRemediator, PdfLinkNameRemediator } from './pdf/remediators.js';
 export { buildFullPdfRegistry } from './pdf/registry.js';
 
-export { scanMarkdown, scanSensoryInstructions, scanVagueHeadings, scanImagesOfText } from '@a11y-fixer/core';
+export { scanMarkdown, scanSensoryInstructions, scanVagueHeadings, scanImagesOfText, scanLinkPurposeLinkOnly } from '@a11y-fixer/core';

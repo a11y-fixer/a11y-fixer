@@ -1,6 +1,7 @@
 import type {
   AltTextProposalDraft,
   LinkNameProposalDraft,
+  LinkOnlyProposalDraft,
   SensoryInstructionProposalDraft,
   DescriptiveTextProposalDraft,
   ImageTextProposalDraft,
@@ -388,6 +389,25 @@ export class AISDKProvider implements AIProvider {
         `Score your own confidence honestly: low when the context does not tell you where the link goes. ` +
         `Context: ${context}.`,
     });
+    return narrowLinkNameProposal(object);
+  }
+
+  async proposeLinkOnly(context: string): Promise<LinkOnlyProposalDraft> {
+    const model = await this.getModel();
+    const { object } = await this.generateObj({
+      model,
+      maxOutputTokens: 200,
+      schema: LINK_NAME_PROPOSAL_SCHEMA,
+      prompt:
+        `Propose link text for a link whose current text is generic or empty, so the ` +
+        `text conveys the link's purpose ON ITS OWN — a user who reads only the link ` +
+        `text, with NO surrounding sentence, must understand where it goes (WCAG 2.4.9, ` +
+        `Link Purpose Link Only). Use the link's href and surrounding code/context to ` +
+        `work out the destination, but write text that stands alone. ` +
+        `Score your own confidence honestly: low when the context does not tell you where the link goes. ` +
+        `Context: ${context}.`,
+    });
+    // Structurally identical to a link-name draft ({ linkText, confidence, rationale }).
     return narrowLinkNameProposal(object);
   }
 

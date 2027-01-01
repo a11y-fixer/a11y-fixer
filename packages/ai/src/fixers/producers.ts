@@ -10,16 +10,18 @@
 // import cycle through `semantic-loop.ts`.
 import { altTextProducerTool } from './alt-text-proposal.js';
 import { linkNameProducerTool } from './link-name-proposal.js';
+import { linkOnlyProducerTool } from './link-only-proposal.js';
 import { sensoryProducerTool } from './sensory-characteristics-proposal.js';
 import { descriptiveTextProducerTool } from './descriptive-text-proposal.js';
 import { imageTextProducerTool } from './images-of-text-proposal.js';
 import { errorSuggestionProducerTool } from './error-suggestion-proposal.js';
 import type { ProducerTool } from './semantic-loop.js';
 
-/** Every governed semantic producer, in Action fan-out order (1.1.1, 2.4.4, 1.3.3, 2.4.6, 1.4.5, 3.3.3). */
+/** Every governed semantic producer, in Action fan-out order (1.1.1, 2.4.4, 2.4.9, 1.3.3, 2.4.6, 1.4.5, 3.3.3). */
 export const PRODUCER_TOOLS: readonly ProducerTool[] = [
   altTextProducerTool,
   linkNameProducerTool,
+  linkOnlyProducerTool,
   sensoryProducerTool,
   descriptiveTextProducerTool,
   imageTextProducerTool,

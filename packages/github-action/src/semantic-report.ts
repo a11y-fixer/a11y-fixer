@@ -44,6 +44,13 @@ export const LINK_NAME_AGENT: SemanticAgent = {
   label: '2.4.4 link purpose (in context)',
 };
 
+/** The link-purpose (link only) agent (WCAG 2.4.9, Level AAA). */
+export const LINK_ONLY_AGENT: SemanticAgent = {
+  id: 'link-only-agent',
+  version: '1',
+  label: '2.4.9 link purpose (link only)',
+};
+
 /** The sensory-characteristics agent (WCAG 1.3.3). */
 export const SENSORY_AGENT: SemanticAgent = {
   id: 'sensory-characteristics-agent',

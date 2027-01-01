@@ -90,7 +90,7 @@ const GENERIC_LINK_WORDS = new Set([
  * (e.g. "click here", "read more", "learn more") — it still fails to convey the
  * link's purpose. Requires at least one real content token to pass.
  */
-function isLowSignal(linkText: string): boolean {
+export function isLowSignal(linkText: string): boolean {
   const words = tokens(stripWrappingQuotes(linkText.trim()));
   if (words.length === 0) return false; // empty is caught by the degenerate check
   return words.every(t => GENERIC_LINK_WORDS.has(t) || /^[0-9]+$/.test(t));

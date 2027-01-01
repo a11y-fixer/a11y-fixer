@@ -26,11 +26,15 @@ describe('WCAG catalog', () => {
     expect(SUCCESS_CRITERIA.map((s) => s.id)).toEqual(sorted.map((s) => s.id));
   });
 
-  it('contains Level A and AA criteria, plus only AAA criteria a detector can emit', () => {
+  it('contains Level A and AA criteria, plus only AAA criteria a detector or governed producer can emit', () => {
+    // AAA is out of scope for AA procurement, except where a11y-fixer can emit a
+    // finding for it: an axe/eslint rule maps to it (so it carries coverage
+    // metadata), OR a governed semantic producer mints a below-floor claim for it.
+    // 2.4.9 (Link Purpose, Link Only) is the latter — its candidate detector is the
+    // opt-in `scanLinkPurposeLinkOnly` scanner, not an axe rule.
+    const SEMANTIC_AAA = new Set(['2.4.9']);
     for (const sc of SUCCESS_CRITERIA) {
-      // AAA is out of scope for AA procurement, except where an axe/eslint rule
-      // maps to it: then it must carry metadata so the finding never drops.
-      const allowed = sc.level === 'AAA' ? sc.hasAutomatedCoverage : true;
+      const allowed = sc.level === 'AAA' ? sc.hasAutomatedCoverage || SEMANTIC_AAA.has(sc.id) : true;
       expect(allowed, `${sc.id} (${sc.level})`).toBe(true);
       expect(['A', 'AA', 'AAA'], sc.id).toContain(sc.level);
     }
