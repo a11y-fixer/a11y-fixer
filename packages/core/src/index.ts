@@ -133,6 +133,7 @@ export { scanVagueHeadings, detectVagueHeading, VAGUE_HEADING_RULE } from './sca
 export { scanErrorSuggestions, detectErrorMessage, ERROR_SUGGESTION_RULE } from './scanner/error-suggestion.js';
 export { scanImagesOfText, detectImageOfText, IMAGES_OF_TEXT_RULE } from './scanner/images-of-text.js';
 export { scanFakeTableCaptions, FAKE_TABLE_CAPTION_RULE } from './scanner/fake-table-caption.js';
+export { scanCharacterKeyShortcuts, detectKeyShortcut, CHARACTER_KEY_SHORTCUT_RULE } from './scanner/character-key-shortcut.js';
 export { stripTags } from './fixer/shared/strip-tags.js';
 export { scanHtmlContent } from './runners/render-locate.js';
 export {

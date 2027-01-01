@@ -7,6 +7,7 @@ import {
   scanVagueHeadings,
   scanErrorSuggestions,
   scanFakeTableCaptions,
+  scanCharacterKeyShortcuts,
   loadBaseline,
   buildBaseline,
   saveBaseline,
@@ -28,6 +29,7 @@ export function checkCommand(): Command {
     .option('--descriptive', 'Also flag vague headings/labels (WCAG 2.4.6) in .html/.jsx/.tsx/.md files — present but uninformative ("Section", "More") (static source; no browser required)', false)
     .option('--errors', 'Also flag form error messages that identify but do not suggest a fix (WCAG 3.3.3) in .html/.jsx/.tsx files — "Invalid"/"Required" without guidance (static source; no browser required)', false)
     .option('--tables', 'Also flag data tables that fake a caption (WCAG 1.3.1) in .html files — a bold banner row or adjacent bolded text instead of a real <caption> (static source; no browser required)', false)
+    .option('--shortcuts', 'Also flag single-character key shortcuts without a modifier (WCAG 2.1.4) in .html/.js/.ts/.jsx/.tsx files — a speech/switch-user trap unless there is a turn-off/remap control (static source; no browser required)', false)
     .option('--url <url>', 'URL to check with axe-core (requires puppeteer)')
     .option('--baseline [file]', `Compare against a baseline file (default: ${DEFAULT_BASELINE_FILE}); fail only on new violations`)
     .option('--update-baseline', 'Write the current violations to the baseline file and exit 0', false)
@@ -42,6 +44,7 @@ export function checkCommand(): Command {
           descriptive?: boolean;
           errors?: boolean;
           tables?: boolean;
+          shortcuts?: boolean;
           url?: string;
           baseline?: string | boolean;
           updateBaseline?: boolean;
@@ -57,6 +60,7 @@ export function checkCommand(): Command {
           ...(opts.descriptive ? await scanVagueHeadings(rootDir) : []),
           ...(opts.errors ? await scanErrorSuggestions(rootDir) : []),
           ...(opts.tables ? await scanFakeTableCaptions(rootDir) : []),
+          ...(opts.shortcuts ? await scanCharacterKeyShortcuts(rootDir) : []),
         ];
 
         // Resolve the baseline path when either baseline flag is present.

@@ -156,3 +156,28 @@ describe('scan command --errors (3.3.3 candidate detector)', () => {
     expect(out).toMatch(/WCAG 3\.3\.3/);
   });
 });
+
+describe('scan command --shortcuts (2.1.4 candidate detector)', () => {
+  let dir: string;
+  beforeEach(async () => {
+    scanSourceMock.mockReset();
+    scanSourceMock.mockResolvedValue([]); // isolate the shortcuts path (real scanCharacterKeyShortcuts)
+    dir = await mkdtemp(path.join(tmpdir(), 'cli-shortcuts-'));
+  });
+  afterEach(async () => {
+    vi.clearAllMocks();
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  it('also scans source files and reports a 2.1.4 single-character shortcut violation', async () => {
+    await writeFile(
+      path.join(dir, 'search.tsx'),
+      "export const Search = () => <input onKeyDown={e => { if (e.key === 's') focusSearch(); }} />;\n",
+    );
+    const out = await captureOutput(() =>
+      scanCommand().parseAsync([dir, '--shortcuts'], { from: 'user' }),
+    );
+    expect(out).toContain('single-character key shortcuts');
+    expect(out).toMatch(/WCAG 2\.1\.4/);
+  });
+});
