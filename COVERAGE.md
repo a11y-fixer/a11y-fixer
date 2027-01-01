@@ -185,6 +185,7 @@ evidence) and to fail closed on tampering by
 | 2.1.2 | No Keyboard Trap | `judgeKeyboardTrap` (`no-keyboard-trap-judge.ts`) | `a11y-fixer-no-keyboard-trap` (`a11y-fixer.no-keyboard-trap/1`) | Tabs through each discovered page's focus order; fails when focus is confined to a proper subset with no keyboard escape (Shift+Tab or Escape) |
 | 2.4.3 | Focus Order | `judgeFocusOrder` (`focus-order-judge.ts`) | `a11y-fixer-focus-order` (`a11y-fixer.focus-order/1`) | Walks the real keyboard tab order on each discovered page and flags a meaningful regression of the visual (geometric) reading order (`countFocusOrderRegressions`) |
 | 1.4.11 | Non-text Contrast | `judgeNonTextContrast` (`non-text-contrast-judge.ts`) | `a11y-fixer-non-text-contrast` (`a11y-fixer.non-text-contrast/1`) | Measures computed-style contrast of UI-component boundaries, focus indicators, and graphical objects against the 3:1 threshold (`contrastRatio`). Detect/fail-only — NOT `RUNTIME_PASS_ELIGIBLE` (graphical objects can't be exhaustively enumerated, so a clean page is `not-evaluated`, never a warranted pass) |
+| 3.3.1 | Error Identification | `judgeErrorIdentification` (`error-identification-judge.ts`) | `a11y-fixer-error-identification` (`a11y-fixer.error-identification/1`) | Probes each form with a bounded invalid submit (required fields left empty, `requestSubmit()`) and fails when a detected error is not described in programmatically-associated text. A form that navigates or fires a mutating network request is dropped (no data written). Detect/fail-only — NOT `RUNTIME_PASS_ELIGIBLE` (a clean probe can't prove every error path identifies itself, so a clean page is `not-evaluated`). 3.3.3 Error Suggestion is the separate semantic producer |
 
 When adding a new runtime sensor: add its pure facts/judge modules under
 `packages/core/src/sensor/`, export them from `@a11y-fixer/core/sensor`, post
@@ -267,8 +268,9 @@ The genuinely-unfixable remainder (reported, left for a human) still includes:
   BYOK): the AI proposes a corrective message, the deterministic
   `errorSuggestionVeto` floor re-checks it, and a human approves via the queue
   before any `semantic` claim is signed (`confidence < 1`, never self-certified).
-  3.3.1 (whether an error is surfaced at all) is runtime-observable and stays on
-  the sensor path, not here.
+  3.3.1 (whether a detected error is identified in text at all) is
+  runtime-observable and lives on the sensor path (`a11y-fixer-error-identification`),
+  not here.
 - Bypass blocks when no `<main>` landmark exists to target — `BypassBlocksFixer` adds a skip link only when `<main>` is present
 - ARIA value correctness for *token-valued* / tristate / required attributes and
   children — an *invalid* or *deprecated* role, an *unknown* or *conditional*

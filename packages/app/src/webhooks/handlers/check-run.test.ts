@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { generateKeyPairSync } from 'node:crypto';
 import { MemoryStore } from '../../db/memory-store.js';
-import { handleCheckRun, parseScanReport, A11Y_FIXER_SENSOR_CHECK_NAME, A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME, A11Y_FIXER_NO_KEYBOARD_TRAP_CHECK_NAME, A11Y_FIXER_FOCUS_ORDER_CHECK_NAME, A11Y_FIXER_NON_TEXT_CONTRAST_CHECK_NAME, type ConformanceConfig } from './check-run.js';
+import { handleCheckRun, parseScanReport, A11Y_FIXER_SENSOR_CHECK_NAME, A11Y_FIXER_FOCUS_VISIBLE_CHECK_NAME, A11Y_FIXER_NO_KEYBOARD_TRAP_CHECK_NAME, A11Y_FIXER_FOCUS_ORDER_CHECK_NAME, A11Y_FIXER_NON_TEXT_CONTRAST_CHECK_NAME, A11Y_FIXER_ERROR_IDENTIFICATION_CHECK_NAME, type ConformanceConfig } from './check-run.js';
 import { routeEvent } from '../router.js';
 import type { CheckRunEvent } from '../events.js';
 import { SENSOR_REPORT_SCHEMA } from '../../conformance/sensor-derive.js';
@@ -9,6 +9,7 @@ import { FOCUS_VISIBLE_REPORT_SCHEMA } from '../../conformance/focus-visible-der
 import { NO_KEYBOARD_TRAP_REPORT_SCHEMA } from '../../conformance/no-keyboard-trap-derive.js';
 import { FOCUS_ORDER_REPORT_SCHEMA } from '../../conformance/focus-order-derive.js';
 import { NON_TEXT_CONTRAST_REPORT_SCHEMA } from '../../conformance/non-text-contrast-derive.js';
+import { ERROR_IDENTIFICATION_REPORT_SCHEMA } from '../../conformance/error-identification-derive.js';
 import { flowSubjectKeyForName, pageSubjectKey } from '../../conformance/claim.js';
 
 const repository = { id: 42, full_name: 'acme/web', private: false, default_branch: 'main' };
@@ -269,6 +270,59 @@ describe('handleCheckRun — runtime sensor ingest', () => {
     expect(claims).toHaveLength(1);
     expect(claims[0]).toMatchObject({ method: 'runtime', state: 'fail', criterion: '1.4.11', subjectKind: 'page' });
     expect(store.scans.has(9001)).toBe(false);
+  });
+
+  /** A form that flagged an error with no text identification → backend judges fail (3.3.1). */
+  function errorIdentificationContract(): string {
+    return JSON.stringify({
+      schema: ERROR_IDENTIFICATION_REPORT_SCHEMA,
+      sha: 'abc123',
+      prNumber: 7,
+      engine: 'puppeteer',
+      engineVersion: '25.18.1',
+      pages: [
+        {
+          routeName: '/signup',
+          criterion: '3.3.1',
+          facts: {
+            routeLabel: '/signup',
+            settled: true,
+            forms: [
+              { formSigHash: 'a', errorDetected: true, identifiedInText: false, erroringFieldSigHashes: ['f1'] },
+            ],
+          },
+        },
+      ],
+    });
+  }
+
+  it('appends a signed runtime fail claim on the page subject (3.3.1)', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      event({ name: A11Y_FIXER_ERROR_IDENTIFICATION_CHECK_NAME, output: { text: errorIdentificationContract() } }),
+      store,
+      undefined,
+      conformance,
+    );
+    const subject = pageSubjectKey(42, '/signup');
+    const claims = await store.listClaims(subject);
+    expect(claims).toHaveLength(1);
+    expect(claims[0]).toMatchObject({ method: 'runtime', state: 'fail', criterion: '3.3.1', subjectKind: 'page' });
+    expect(store.scans.has(9001)).toBe(false);
+  });
+
+  it('mints no claim from a forged error-identification report (A9)', async () => {
+    const store = new MemoryStore();
+    await handleCheckRun(
+      event({
+        name: A11Y_FIXER_ERROR_IDENTIFICATION_CHECK_NAME,
+        output: { text: JSON.stringify({ schema: ERROR_IDENTIFICATION_REPORT_SCHEMA, pages: [{ routeName: '/x', criterion: '3.3.1', facts: { settled: 'yes' } }] }) },
+      }),
+      store,
+      undefined,
+      conformance,
+    );
+    expect(await store.listSubjectKeys()).toEqual([]);
   });
 
   /** A page with an element lacking a visible focus indicator → backend judges fail (2.4.7). */
