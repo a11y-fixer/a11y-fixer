@@ -269,6 +269,14 @@ The genuinely-unfixable remainder (reported, left for a human) still includes:
   before any `semantic` claim is signed (`confidence < 1`, never self-certified).
   3.3.1 (whether an error is surfaced at all) is runtime-observable and stays on
   the sensor path, not here.
+- Character key shortcuts (2.1.4): our own opt-in `character-key-shortcut`
+  scanner (`--shortcuts`) surfaces keyboard handlers bound to a single character
+  key (letter/number/punctuation) with no Ctrl/Alt/Meta modifier in
+  `.html`/`.js`/`.ts`/`.jsx`/`.tsx`. Never auto-fixed and never a pass: a static
+  scan can't prove an app-wide turn-off/remap/focus-limit control is *absent*, so
+  every match is **human-flagged** (no fixer registered) for a person to confirm.
+  Modifier-gated and named-key (`Enter`, `Escape`, …) handlers are exempt and not
+  flagged.
 - Bypass blocks when no `<main>` landmark exists to target — `BypassBlocksFixer` adds a skip link only when `<main>` is present
 - ARIA value correctness for *token-valued* / tristate / required attributes and
   children — an *invalid* or *deprecated* role, an *unknown* or *conditional*
