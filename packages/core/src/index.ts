@@ -132,6 +132,7 @@ export {
   LINK_ONLY_PURPOSE_RULE,
 } from './scanner/link-purpose-link-only.js';
 export { scanFakeTableCaptions, FAKE_TABLE_CAPTION_RULE } from './scanner/fake-table-caption.js';
+export { scanCharacterKeyShortcuts, detectKeyShortcut, CHARACTER_KEY_SHORTCUT_RULE } from './scanner/character-key-shortcut.js';
 export { stripTags } from './fixer/shared/strip-tags.js';
 export { scanHtmlContent } from './runners/render-locate.js';
 export {
