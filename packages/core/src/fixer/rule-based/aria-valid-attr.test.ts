@@ -21,10 +21,33 @@ describe('AriaValidAttrFixer', () => {
   beforeEach(async () => { dir = await mkdtemp(path.join(tmpdir(), 'aria-valid-attr-')); });
   afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
-  it('canFix matches the axe id only', () => {
+  it('canFix matches the axe id and the jsx-a11y id', () => {
     const fixer = new AriaValidAttrFixer(dir);
     expect(fixer.canFix(violation('x.html', 1))).toBe(true);
+    expect(fixer.canFix(violation('x.tsx', 1, undefined, 'jsx-a11y/aria-props'))).toBe(true);
     expect(fixer.canFix(violation('x.html', 1, undefined, 'aria-allowed-attr'))).toBe(false);
+  });
+
+  it('removes an invalid aria-* prop named in a jsx-a11y/aria-props summary', async () => {
+    const file = path.join(dir, 'Comp.tsx');
+    await writeFile(file, '<div aria-foobar="x" className="y">z</div>');
+    const result = await new AriaValidAttrFixer(dir).fix(
+      violation(file, 1, 'aria-foobar: This attribute is an invalid ARIA attribute.', 'jsx-a11y/aria-props'),
+    );
+    expect(result.applied).toBe(true);
+    const contents = await readFile(file, 'utf8');
+    expect(contents).not.toContain('aria-foobar');
+    expect(contents).toContain('className="y"');
+  });
+
+  it('leaves a dynamic JSX aria-* value untouched', async () => {
+    const file = path.join(dir, 'Comp.tsx');
+    await writeFile(file, '<div aria-foobar={expr}>z</div>');
+    const result = await new AriaValidAttrFixer(dir).fix(
+      violation(file, 1, 'aria-foobar: This attribute is an invalid ARIA attribute.', 'jsx-a11y/aria-props'),
+    );
+    expect(result.bucket).toBe('human-flagged');
+    expect(await readFile(file, 'utf8')).toContain('aria-foobar={expr}');
   });
 
   it('removes only the invalid attribute named in the summary', async () => {

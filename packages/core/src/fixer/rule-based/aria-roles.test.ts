@@ -24,6 +24,14 @@ describe('removeRole', () => {
   it('returns null when there is no role', () => {
     expect(removeRole('<div class="x">y</div>')).toBeNull();
   });
+
+  it('leaves a dynamic JSX role={expr} untouched', () => {
+    expect(removeRole('<div role={dynamicRole}>y</div>')).toBeNull();
+  });
+
+  it('removes a static JSX role value', () => {
+    expect(removeRole('<div role="buton" className="x">y</div>')).toBe('<div className="x">y</div>');
+  });
 });
 
 describe('AriaRolesFixer', () => {
@@ -31,10 +39,19 @@ describe('AriaRolesFixer', () => {
   beforeEach(async () => { dir = await mkdtemp(path.join(tmpdir(), 'aria-roles-')); });
   afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
-  it('canFix matches the axe id only', () => {
+  it('canFix matches the axe id and the jsx-a11y id', () => {
     const fixer = new AriaRolesFixer(dir);
     expect(fixer.canFix(violation('x.html', 1))).toBe(true);
+    expect(fixer.canFix(violation('x.tsx', 1, 'jsx-a11y/aria-role'))).toBe(true);
     expect(fixer.canFix(violation('x.html', 1, 'aria-allowed-attr'))).toBe(false);
+  });
+
+  it('human-flags a dynamic JSX role on the recorded line', async () => {
+    const file = path.join(dir, 'Comp.tsx');
+    await writeFile(file, '<div role={dynamicRole}>x</div>');
+    const result = await new AriaRolesFixer(dir).fix(violation(file, 1, 'jsx-a11y/aria-role'));
+    expect(result.bucket).toBe('human-flagged');
+    expect(await readFile(file, 'utf8')).toContain('role={dynamicRole}');
   });
 
   it('removes an invalid role on the recorded line', async () => {

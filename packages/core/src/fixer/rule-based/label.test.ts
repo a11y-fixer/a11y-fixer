@@ -67,6 +67,20 @@ describe('associateAdjacentLabel', () => {
     expect(associateAdjacentLabel('<label for="z">Name</label><input id="y">', 1)).toBeNull();
   });
 
+  it('emits htmlFor (not for) in JSX mode', () => {
+    expect(associateAdjacentLabel('<label>Name</label><input type="text" id="y" />', 1, true))
+      .toBe('<label htmlFor="y">Name</label><input type="text" id="y" />');
+  });
+
+  it('synthesizes an id and emits htmlFor in JSX mode when the control has none', () => {
+    expect(associateAdjacentLabel('<label>Full Name</label><input type="text" />', 1, true))
+      .toBe('<label htmlFor="full-name">Full Name</label><input id="full-name" type="text" />');
+  });
+
+  it('returns null when a JSX label already has htmlFor', () => {
+    expect(associateAdjacentLabel('<label htmlFor="z">Name</label><input id="y" />', 1, true)).toBeNull();
+  });
+
   it('returns null when the label has no text', () => {
     expect(associateAdjacentLabel('<label></label><input id="y">', 1)).toBeNull();
   });
@@ -81,10 +95,25 @@ describe('LabelFixer', () => {
   beforeEach(async () => { dir = await mkdtemp(path.join(tmpdir(), 'label-')); });
   afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
-  it('canFix matches the axe id, not another id', () => {
+  it('canFix matches the axe id and the custom JSX input-label id', () => {
     const fixer = new LabelFixer(dir);
     expect(fixer.canFix(violation('x.html', 1))).toBe(true);
+    expect(fixer.canFix(violation('x.tsx', 1, 'a11y-custom/input-must-have-label'))).toBe(true);
     expect(fixer.canFix(violation('x.html', 1, 'input-image-alt'))).toBe(false);
+  });
+
+  it('associates a JSX control with its adjacent label using htmlFor', async () => {
+    const file = path.join(dir, 'Form.tsx');
+    await writeFile(file, '<form>\n<label>Full Name</label>\n<input type="text" />\n</form>');
+    const fixer = new LabelFixer(dir);
+
+    const result = await fixer.fix(violation(file, 3, 'a11y-custom/input-must-have-label'));
+
+    expect(result.applied).toBe(true);
+    const contents = await readFile(file, 'utf8');
+    expect(contents).toContain('<label htmlFor="full-name">Full Name</label>');
+    expect(contents).toContain('<input id="full-name" type="text" />');
+    expect(contents).not.toContain(' for="');
   });
 
   it('associates the control with its adjacent label on the recorded line', async () => {

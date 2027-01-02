@@ -208,18 +208,34 @@ describe('buildCoreRegistry dispatch', () => {
     expect(fixer).toBeInstanceOf(EslintFixer);
   });
 
-  // The default static-JSX path emits these four ESLint rule ids. alt-text is
-  // deterministically fixable; the three a11y-custom rules are detection-only
-  // (no deterministic label/link text) and must fall through to human-flag.
+  // The default static-JSX path emits several ESLint rule ids. alt-text is
+  // deterministically fixable; the JSX ARIA/role ids and the input-label custom
+  // rule now bridge to the deterministic core fixers (issue #156); button/link
+  // text stay detection-only (no deterministic name) and fall through to human-flag.
   describe('default static-JSX violation types', () => {
     it('routes ESLint jsx-a11y/alt-text (WCAG 1.1.1) to ImageAltFixer', () => {
       const fixer = registry.getFixer(violation('jsx-a11y/alt-text', '1.1.1'));
       expect(fixer).toBeInstanceOf(ImageAltFixer);
     });
 
+    it('routes ESLint jsx-a11y/aria-role (WCAG 4.1.2) to AriaRolesFixer', () => {
+      expect(registry.getFixer(violation('jsx-a11y/aria-role', '4.1.2'))).toBeInstanceOf(AriaRolesFixer);
+    });
+
+    it('routes ESLint jsx-a11y/aria-props (WCAG 4.1.2) to AriaValidAttrFixer', () => {
+      expect(registry.getFixer(violation('jsx-a11y/aria-props', '4.1.2'))).toBeInstanceOf(AriaValidAttrFixer);
+    });
+
+    it('routes ESLint jsx-a11y/role-supports-aria-props (WCAG 4.1.2) to AriaAllowedAttrFixer', () => {
+      expect(registry.getFixer(violation('jsx-a11y/role-supports-aria-props', '4.1.2'))).toBeInstanceOf(AriaAllowedAttrFixer);
+    });
+
+    it('routes the custom input-must-have-label (WCAG 1.3.1) to LabelFixer in core', () => {
+      expect(registry.getFixer(violation('a11y-custom/input-must-have-label', '1.3.1'))).toBeInstanceOf(LabelFixer);
+    });
+
     it.each([
       ['a11y-custom/button-must-have-label', '4.1.2'],
-      ['a11y-custom/input-must-have-label', '1.3.1'],
       ['a11y-custom/no-generic-link-text', '2.4.4'],
     ])('leaves %s (WCAG %s) unclaimed so it human-flags', (id, wcagId) => {
       expect(registry.getFixer(violation(id, wcagId))).toBeUndefined();

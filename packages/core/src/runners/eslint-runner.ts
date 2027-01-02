@@ -220,6 +220,11 @@ export class EslintRunner {
             'jsx-a11y/anchor-has-content': 'error',
             'jsx-a11y/heading-has-content': 'error',
             'jsx-a11y/aria-props': 'error',
+            // WCAG 4.1.2 — an invalid/abstract ARIA role (fixed by AriaRolesFixer,
+            // which strips the role) and an aria-* attribute the element's role
+            // does not support (fixed by AriaAllowedAttrFixer, which strips it).
+            'jsx-a11y/aria-role': 'error',
+            'jsx-a11y/role-supports-aria-props': 'error',
             'jsx-a11y/aria-activedescendant-has-tabindex': 'error',
             'jsx-a11y/interactive-supports-focus': 'error',
             // WCAG 2.4.3 — a positive tabIndex forces an element ahead of the

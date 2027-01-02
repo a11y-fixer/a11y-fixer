@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import type { Fixer, FixResult } from '../index.js';
 import type { A11yViolation } from '../../detector/index.js';
-import { removeAttribute } from '../shared/attrs.js';
+import { removeAttribute, hasDynamicJsxValue } from '../shared/attrs.js';
 
 /**
  * Extracts the offending ARIA attribute names from an axe `aria-allowed-attr` /
@@ -25,15 +25,24 @@ export function offendingAriaAttrs(failureSummary: string, html: string): string
  * or its role. Stripping an unsupported/prohibited attribute is the deterministic
  * repair axe itself recommends, so this lives in the rule-based bucket. Anything
  * it can't locate on the recorded source line is human-flagged, never guessed.
+ *
+ * Claims the axe ids (`aria-allowed-attr`/`aria-prohibited-attr`, HTML/URL/
+ * component path) and the ESLint id (`jsx-a11y/role-supports-aria-props`,
+ * static-JSX path) — each names the unsupported aria-* attribute in its summary.
  */
 export class AriaAllowedAttrFixer implements Fixer {
   readonly wcagId = '4.1.2';
   readonly bucket = 'rule-based' as const;
+  readonly perNode = true;
 
   constructor(private readonly rootDir: string) {}
 
   canFix(violation: A11yViolation): boolean {
-    return violation.id === 'aria-allowed-attr' || violation.id === 'aria-prohibited-attr';
+    return (
+      violation.id === 'aria-allowed-attr' ||
+      violation.id === 'aria-prohibited-attr' ||
+      violation.id === 'jsx-a11y/role-supports-aria-props'
+    );
   }
 
   async fix(violation: A11yViolation): Promise<FixResult> {
@@ -66,6 +75,8 @@ export class AriaAllowedAttrFixer implements Fixer {
     let updated = original;
     const removed: string[] = [];
     for (const name of attrs) {
+      // A dynamic JSX value (aria-foo={expr}) is left untouched.
+      if (hasDynamicJsxValue(updated, name)) continue;
       const next = removeAttribute(updated, name);
       if (next !== null) {
         updated = next;
