@@ -55,6 +55,7 @@ import { DuplicateIdFixer } from './rule-based/duplicate-id.js';
 import { LandmarkOneMainFixer } from './rule-based/landmark-one-main.js';
 import { LandmarkUniqueFixer } from './rule-based/landmark-unique.js';
 import { RegionFixer } from './rule-based/region.js';
+import { VideoCaptionFixer } from './rule-based/video-caption.js';
 
 /** WCAG ids whose ESLint rules eslint-plugin-jsx-a11y can auto-fix with --fix. */
 const ESLINT_FIXABLE_WCAG_IDS = ['3.1.1', '4.1.2', '1.3.1', '2.4.6', '2.4.4'];
@@ -163,6 +164,7 @@ export function registerCoreFixers(
   registry.register(new LandmarkOneMainFixer(rootDir));
   registry.register(new LandmarkUniqueFixer(rootDir));
   registry.register(new RegionFixer(rootDir));
+  registry.register(new VideoCaptionFixer(rootDir));
 
   for (const wcagId of ESLINT_FIXABLE_WCAG_IDS) {
     registry.register(new EslintFixer(wcagId, rootDir));
