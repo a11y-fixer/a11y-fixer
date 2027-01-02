@@ -25,6 +25,11 @@ export const ESLINT_TO_WCAG: Record<string, string> = {
   ...Object.fromEntries(
     Object.entries(WCAG_TO_ESLINT).map(([wcag, rule]) => [rule, wcag])
   ),
+  // Additional jsx-a11y rules that share WCAG 4.1.2 with the canonical
+  // aria-props mapping above. Bridged to the deterministic ARIA/role fixers on
+  // the JSX path (AriaRolesFixer / AriaAllowedAttrFixer).
+  'jsx-a11y/aria-role': '4.1.2',
+  'jsx-a11y/role-supports-aria-props': '4.1.2',
   // Custom inline rules (defined in EslintRunner) that fill jsx-a11y gaps
   'a11y-custom/button-must-have-label': '4.1.2',
   'a11y-custom/input-must-have-label': '1.3.1',

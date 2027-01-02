@@ -11,6 +11,19 @@ export function escapeAttr(value: string): string {
 }
 
 /**
+ * True when `name` on `line` is a JSX expression-container value (`name={…}`)
+ * rather than a static string. Such a value is computed at runtime, so the
+ * attribute-stripping fixers must leave it untouched — removing it would delete
+ * a dynamic value a human meant to be there, and `removeAttribute`'s bare-value
+ * branch would otherwise happily swallow `{expr}`. Mirrors the `tabIndex={…}`
+ * pass-through guard in TabindexFixer. The name is treated literally.
+ */
+export function hasDynamicJsxValue(line: string, name: string): boolean {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${escaped}\\s*=\\s*\\{`, 'i').test(line);
+}
+
+/**
  * Removes the named attribute (and its leading whitespace) from `line`, matching
  * the quoted-value, unquoted-value and valueless forms, case-insensitively.
  * Returns the rewritten line, or `null` if the attribute isn't present so callers
