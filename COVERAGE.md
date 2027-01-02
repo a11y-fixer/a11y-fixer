@@ -305,13 +305,18 @@ component paths are independent and **layer onto** whichever core path you pick
 Practically:
 
 - **HTML/axe path** auto-fixes the full HTML set above.
-- **JSX path** auto-fixes **alt-text** and **positive `tabIndex`** (`tabIndex={3}`
-  / `tabIndex="3"` → `0`, WCAG 2.4.3), and human-flags most of the rest. The
-  broader element-level fixers the HTML/component path runs (ARIA/role hygiene,
-  labels) are not yet bridged to JSX: those fixers read the offending attribute
-  from axe's failure summary, but the JSX detector (ESLint) records only a source
-  location, not element markup — so bridging them needs the JSX detector enriched
-  to emit the element's attributes first (tracked as follow-up).
+- **JSX path** auto-fixes **alt-text**, **positive `tabIndex`** (`tabIndex={3}`
+  / `tabIndex="3"` → `0`, WCAG 2.4.3), and — since issue #156 — the deterministic
+  **ARIA/role/label** repairs: an invalid ARIA role is stripped
+  (`jsx-a11y/aria-role`), an invalid or role-unsupported `aria-*` attribute is
+  stripped (`jsx-a11y/aria-props`, `jsx-a11y/role-supports-aria-props`), and an
+  unlabeled input adjacent to a `<label>` is wired up via `htmlFor`/`id`
+  (`a11y-custom/input-must-have-label`, core/no-AI path). These fixers rewrite the
+  recorded source line directly and take the offending attribute name from the
+  ESLint message, so no axe-style element markup is needed; a **dynamic JSX value**
+  (`role={expr}`, `aria-foo={expr}`) is left untouched. Names/labels that need
+  invented text (button/link accessible names) still human-flag in core and are
+  handled by the AI path.
 - **Markdown path** auto-fixes image alt, link text, heading order, and empty
   table headers in `.md`/`.markdown`/`.mdx` source, independent of the core path.
 - **Component path** reuses axe + the HTML fixers against component/template

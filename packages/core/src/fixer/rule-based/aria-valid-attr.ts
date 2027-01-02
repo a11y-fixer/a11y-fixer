@@ -1,6 +1,6 @@
 import type { Fixer, FixResult } from '../index.js';
 import type { A11yViolation } from '../../detector/index.js';
-import { removeNamedAttrs } from '../shared/attrs.js';
+import { removeNamedAttrs, hasDynamicJsxValue } from '../shared/attrs.js';
 import { offendingAriaAttrs } from './aria-allowed-attr.js';
 import { editRecordedLine } from '../shared/line-edit.js';
 
@@ -15,16 +15,21 @@ import { editRecordedLine } from '../shared/line-edit.js';
  * invalid name — so, unlike the all-`aria-*` fallback used by
  * {@link offendingAriaAttrs}, we pass an empty markup string and rely on the
  * summary alone, never stripping a *valid* `aria-*` attribute that happens to
- * sit on the same element. Claims only the axe id.
+ * sit on the same element.
+ *
+ * Claims the axe id (`aria-valid-attr`, HTML/URL/component path) and the ESLint
+ * id (`jsx-a11y/aria-props`, static-JSX path) — both report an invalid aria-*
+ * attribute name in their summary, and the same removal fixes either.
  */
 export class AriaValidAttrFixer implements Fixer {
   readonly wcagId = '4.1.2';
   readonly bucket = 'rule-based' as const;
+  readonly perNode = true;
 
   constructor(private readonly rootDir: string) {}
 
   canFix(violation: A11yViolation): boolean {
-    return violation.id === 'aria-valid-attr';
+    return violation.id === 'aria-valid-attr' || violation.id === 'jsx-a11y/aria-props';
   }
 
   async fix(violation: A11yViolation): Promise<FixResult> {
@@ -42,7 +47,9 @@ export class AriaValidAttrFixer implements Fixer {
     const result = await editRecordedLine(
       node,
       line => {
-        const out = removeNamedAttrs(line, names);
+        // A dynamic JSX value (aria-foo={expr}) is left untouched.
+        const removable = names.filter(n => !hasDynamicJsxValue(line, n));
+        const out = removeNamedAttrs(line, removable);
         removed = out.removed;
         return out.removed.length > 0 ? out.line : null;
       },

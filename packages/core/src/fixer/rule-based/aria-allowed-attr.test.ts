@@ -50,11 +50,42 @@ describe('AriaAllowedAttrFixer', () => {
   beforeEach(async () => { dir = await mkdtemp(path.join(tmpdir(), 'aria-allowed-')); });
   afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
-  it('canFix matches both axe ids, not unrelated 4.1.2 rules', () => {
+  it('canFix matches both axe ids and the jsx-a11y id, not unrelated 4.1.2 rules', () => {
     const fixer = new AriaAllowedAttrFixer(dir);
     expect(fixer.canFix(violation({ id: 'aria-allowed-attr' }))).toBe(true);
     expect(fixer.canFix(violation({ id: 'aria-prohibited-attr' }))).toBe(true);
+    expect(fixer.canFix(violation({ id: 'jsx-a11y/role-supports-aria-props' }))).toBe(true);
     expect(fixer.canFix(violation({ id: 'aria-hidden-body' }))).toBe(false);
+  });
+
+  it('removes an unsupported aria-* named in a jsx-a11y/role-supports-aria-props summary', async () => {
+    const file = path.join(dir, 'Comp.tsx');
+    await writeFile(file, '<div role="button" aria-valuenow="3">Go</div>');
+    const result = await new AriaAllowedAttrFixer(dir).fix(violation({
+      file,
+      line: 1,
+      id: 'jsx-a11y/role-supports-aria-props',
+      html: `${file}:1:1`,
+      failureSummary: 'The attribute aria-valuenow is not supported by the role button.',
+    }));
+    expect(result.applied).toBe(true);
+    const contents = await readFile(file, 'utf8');
+    expect(contents).toContain('<div role="button">Go</div>');
+    expect(contents).not.toContain('aria-valuenow');
+  });
+
+  it('leaves a dynamic JSX aria-* value untouched', async () => {
+    const file = path.join(dir, 'Comp.tsx');
+    await writeFile(file, '<div role="button" aria-valuenow={n}>Go</div>');
+    const result = await new AriaAllowedAttrFixer(dir).fix(violation({
+      file,
+      line: 1,
+      id: 'jsx-a11y/role-supports-aria-props',
+      html: `${file}:1:1`,
+      failureSummary: 'The attribute aria-valuenow is not supported by the role button.',
+    }));
+    expect(result.bucket).toBe('human-flagged');
+    expect(await readFile(file, 'utf8')).toContain('aria-valuenow={n}');
   });
 
   it('removes the disallowed ARIA attribute on the recorded line', async () => {

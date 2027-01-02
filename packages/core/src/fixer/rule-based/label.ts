@@ -32,10 +32,18 @@ function uniqueId(content: string, base: string): string {
  *
  * Returns the rewritten content, or `null` when nothing deterministic applies:
  * no control on the line, no adjacent labelled `</label>`, the label already has
- * a `for`, the label has no text, or no id can be derived. Those cases need a
- * human to decide the association, so the caller flags them.
+ * a `for`/`htmlFor`, the label has no text, or no id can be derived. Those cases
+ * need a human to decide the association, so the caller flags them.
+ *
+ * `jsx` selects the attribute spelling: React JSX uses `htmlFor` (`for` is a
+ * reserved word), plain HTML uses `for`. The control id attribute is `id` in
+ * both. Detection of an existing association accepts either spelling.
  */
-export function associateAdjacentLabel(content: string, line: number): string | null {
+export function associateAdjacentLabel(
+  content: string,
+  line: number,
+  jsx = false,
+): string | null {
   const lines = content.split('\n');
   const idx = line - 1;
   if (idx < 0 || idx >= lines.length) return null;
@@ -58,7 +66,10 @@ export function associateAdjacentLabel(content: string, line: number): string | 
   if (labelOpenEnd < 0 || labelOpenEnd >= labelCloseStart) return null;
 
   const labelOpenTag = content.slice(labelOpenIdx, labelOpenEnd + 1);
-  if (readAttr(labelOpenTag, 'for') !== null) return null; // already associated
+  // Already associated (either the HTML `for` or the JSX `htmlFor` spelling).
+  if (readAttr(labelOpenTag, 'for') !== null || readAttr(labelOpenTag, 'htmlFor') !== null) {
+    return null;
+  }
 
   const labelText = stripTags(content.slice(labelOpenEnd + 1, labelCloseStart));
   if (labelText.length === 0) return null;
@@ -79,7 +90,8 @@ export function associateAdjacentLabel(content: string, line: number): string | 
     newCtrlTag = ctrlTag.replace(/^<([a-z]+)/i, `<$1 id="${id}"`);
   }
 
-  const newLabelOpen = labelOpenTag.replace(/^<label/i, `<label for="${escapeAttr(id)}"`);
+  const forAttr = jsx ? 'htmlFor' : 'for';
+  const newLabelOpen = labelOpenTag.replace(/^<label/i, `<label ${forAttr}="${escapeAttr(id)}"`);
 
   // Apply the control edit first (it sits after the label, so the label offsets
   // stay valid), then the label edit.
@@ -97,15 +109,22 @@ export function associateAdjacentLabel(content: string, line: number): string | 
  * deterministically — a control with no nearby label needs a human to supply or
  * place one, so it human-flags. The association reuses existing markup, so it
  * lives in the rule-based bucket.
+ *
+ * Claims the axe id (`label`, HTML/URL/component path) and the custom ESLint id
+ * (`a11y-custom/input-must-have-label`, static-JSX path). On the JSX path it
+ * emits the `htmlFor` spelling. In the AI path the AI `InputLabelFixer` is
+ * registered first and claims the custom id (adding an `aria-label`); this
+ * deterministic adjacent-`<label>` association is the core/no-AI fallback.
  */
 export class LabelFixer implements Fixer {
   readonly wcagId = '1.3.1';
   readonly bucket = 'rule-based' as const;
+  readonly perNode = true;
 
   constructor(private readonly rootDir: string) {}
 
   canFix(violation: A11yViolation): boolean {
-    return violation.id === 'label';
+    return violation.id === 'label' || violation.id === 'a11y-custom/input-must-have-label';
   }
 
   async fix(violation: A11yViolation): Promise<FixResult> {
@@ -124,7 +143,8 @@ export class LabelFixer implements Fixer {
       return this.humanFlag(violation, 'Could not read source file');
     }
 
-    const updated = associateAdjacentLabel(content, node.sourceLine);
+    const jsx = /\.[jt]sx$/i.test(node.sourceFile);
+    const updated = associateAdjacentLabel(content, node.sourceLine, jsx);
     if (updated === null) {
       return this.humanFlag(
         violation,
