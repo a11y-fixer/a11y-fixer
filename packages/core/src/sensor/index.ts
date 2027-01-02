@@ -63,5 +63,9 @@ export type {
 } from './error-identification-facts.js';
 export { judgeErrorIdentification } from './error-identification-judge.js';
 export type { ErrorIdentificationObservation as ErrorIdentificationVerdict } from './error-identification-judge.js';
+export { canonicalizeHoverFocusFacts } from './hover-focus-facts.js';
+export type { HoverTarget, HoverFocusFacts } from './hover-focus-facts.js';
+export { judgeHoverFocus } from './hover-focus-judge.js';
+export type { HoverFocusObservation as HoverFocusVerdict } from './hover-focus-judge.js';
 export { NextAppRouterDiscovery, resolveFlowName } from './route-discovery.js';
 export type { RouteDiscovery, DiscoveredRoute } from './route-discovery.js';
