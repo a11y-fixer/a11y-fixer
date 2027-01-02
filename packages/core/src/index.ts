@@ -44,6 +44,7 @@ export { judgeKeyboardTrap } from './sensor/no-keyboard-trap-judge.js';
 export { judgeFocusOrder } from './sensor/focus-order-judge.js';
 export { judgeNonTextContrast } from './sensor/non-text-contrast-judge.js';
 export { judgeErrorIdentification } from './sensor/error-identification-judge.js';
+export { judgeHoverFocus } from './sensor/hover-focus-judge.js';
 export {
   NextAppRouterDiscovery,
   resolveFlowName,
@@ -76,6 +77,11 @@ export type {
   RunErrorIdentificationSensorOptions,
   ErrorIdentificationObservation,
 } from './sensor/observer-error-identification.js';
+export { runHoverFocusSensor } from './sensor/observer-hover-focus.js';
+export type {
+  RunHoverFocusSensorOptions,
+  HoverFocusObservation,
+} from './sensor/observer-hover-focus.js';
 
 export {
   SUCCESS_CRITERIA,

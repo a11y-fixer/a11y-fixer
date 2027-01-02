@@ -12,6 +12,7 @@ import {
   runFocusOrderSensor,
   runNonTextContrastSensor,
   runErrorIdentificationSensor,
+  runHoverFocusSensor,
 } from '@a11y-fixer/core';
 import type { A11yViolation, FixResult } from '@a11y-fixer/core';
 import { buildFullRegistry, AISDKProvider, resolveAIConfig, CachingProvider, LearningProvider, scanMarkdown, scanSensoryInstructions, scanVagueHeadings, scanImagesOfText, resolveLocalImage, generateSemanticProposals, PRODUCER_TOOLS } from '@a11y-fixer/ai';
@@ -45,6 +46,7 @@ import { postNoKeyboardTrapCheckRun } from './no-keyboard-trap-report.js';
 import { postFocusOrderCheckRun } from './focus-order-report.js';
 import { postNonTextContrastCheckRun } from './non-text-contrast-report.js';
 import { postErrorIdentificationCheckRun } from './error-identification-report.js';
+import { postHoverFocusCheckRun } from './hover-focus-report.js';
 import { postSemanticCheckRun, ALT_TEXT_AGENT, LINK_NAME_AGENT, SENSORY_AGENT, DESCRIPTIVE_TEXT_AGENT, IMAGE_TEXT_AGENT, type SemanticAgent } from './semantic-report.js';
 import { sendTelemetry, runtimeContext } from './telemetry.js';
 import path from 'node:path';
@@ -308,13 +310,18 @@ async function maybeRunRuntimeSensor(
     // routes — it probes each form with a bounded invalid submit and checks
     // whether a detected error is identified in text. Independent of the others.
     const errorIdObservations = await runErrorIdentificationSensor({ baseUrl: opts.url, routes });
+    // The hover/focus (1.4.13) sensor rides the same opt-in, URL, and routes — it
+    // hovers/focuses candidate triggers and checks that revealed content is
+    // dismissable, hoverable, and persistent. Independent of the others.
+    const hoverFocusObservations = await runHoverFocusSensor({ baseUrl: opts.url, routes });
     if (
       observations.length === 0 &&
       focusObservations.length === 0 &&
       trapObservations.length === 0 &&
       focusOrderObservations.length === 0 &&
       nonTextContrastObservations.length === 0 &&
-      errorIdObservations.length === 0
+      errorIdObservations.length === 0 &&
+      hoverFocusObservations.length === 0
     ) {
       core.info('Runtime sensor: nothing observed.');
       return;
@@ -350,6 +357,10 @@ async function maybeRunRuntimeSensor(
     if (errorIdObservations.length > 0) {
       await postErrorIdentificationCheckRun(octokit, { owner, repo, sha }, errorIdObservations, { prNumber });
       core.info(`Error-identification sensor: posted ${errorIdObservations.length} page(s).`);
+    }
+    if (hoverFocusObservations.length > 0) {
+      await postHoverFocusCheckRun(octokit, { owner, repo, sha }, hoverFocusObservations, { prNumber });
+      core.info(`Hover/focus sensor: posted ${hoverFocusObservations.length} page(s).`);
     }
   } catch (err) {
     core.warning(`Runtime sensor skipped: ${err instanceof Error ? err.message : String(err)}`);
